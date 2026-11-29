@@ -1,0 +1,322 @@
+{
+  "date": "2026-11-29",
+  "entries": [
+    {
+      "type": "bug_closed",
+      "devopsId": 2302,
+      "storyId": null,
+      "title": "MyShop - Portal | Missing Icon for the Browser Tab",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-11-29T12:12:45+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2302",
+      "bug": {
+        "issueType": "Feature Request",
+        "qaBugType": "",
+        "severity": "3 - Medium",
+        "screen": "General"
+      },
+      "id": "e-20261129-001",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-11-26T07:56:56.79Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-26T09:11:46.31Z",
+          "by": "Mohammad Zaini"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-26T09:24:31.493Z",
+          "by": "Mohammad Zaini"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-11-29T09:12:45.427Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-11-29T16:45:24+03:00"
+    }
+  ],
+  "team": [
+    {
+      "name": "Rahaf Abdullah",
+      "stories": [
+        {
+          "id": 1041,
+          "title": "myShop POS -  Share option Configurations & document assignment ",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1041"
+        }
+      ],
+      "testcases": [],
+      "bugsOpened": [],
+      "bugsClosed": [
+        {
+          "id": 1827,
+          "title": "MAC-ONE POS - Share Option Configuration - System will prevent readd the same printer after delete it in printer ",
+          "state": "Closed",
+          "storyId": 1041,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1827",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "2 - High",
+            "screen": "Printer"
+          }
+        },
+        {
+          "id": 2279,
+          "title": "MAC-ONE POS - WO - Share option screen should be display in payment screen",
+          "state": "Closed",
+          "storyId": 1041,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2279",
+          "bug": {
+            "issueType": "Feature Request",
+            "qaBugType": "Other",
+            "severity": "2 - High",
+            "screen": "Share option configuration"
+          }
+        },
+        {
+          "id": 2296,
+          "title": "MAC-ONE - Share option - hard copy text label is display as print",
+          "state": "Closed",
+          "storyId": 1041,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2296",
+          "bug": {
+            "issueType": "Cosmetic",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "Share options"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ahmad Hayajneh",
+      "stories": [
+        {
+          "id": 450,
+          "title": "myShop POS - Add a customer",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/450"
+        },
+        {
+          "id": 1299,
+          "title": "myShop POS - Pemission Screen",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1299"
+        }
+      ],
+      "testcases": [],
+      "bugsOpened": [],
+      "bugsClosed": [
+        {
+          "id": 2108,
+          "title": "MAC ONE POS - Permissions – User can open screens that his role has no View permission on",
+          "state": "Closed",
+          "storyId": 1299,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2108",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Happy Scenario",
+            "severity": "3 - Medium",
+            "screen": "Permissions"
+          }
+        },
+        {
+          "id": 2120,
+          "title": "MAC ONE POS - Permissions – Sensitive permission types are missing (Void, Delete, Refund, Apply Discount, Change Price)",
+          "state": "Closed",
+          "storyId": 1299,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2120",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Happy Scenario",
+            "severity": "3 - Medium",
+            "screen": "Permissions"
+          }
+        },
+        {
+          "id": 2295,
+          "title": "MAC1 - Permission screen | The System Allows Users to Print Work Orders from the Voucher List Screen Despite Having Printing Permission Disabled",
+          "state": "Closed",
+          "storyId": 1299,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2295",
+          "bug": {
+            "issueType": "Feature Request",
+            "qaBugType": "",
+            "severity": "2 - High",
+            "screen": "Permission"
+          }
+        }
+      ]
+    }
+  ],
+  "teamSyncedAt": "2026-11-29T16:45:24+03:00",
+  "mySyncedAt": "2026-11-29T16:45:24+03:00",
+  "storyRefs": {
+    "255": {
+      "title": "MiCAM - Automatic Camera Discovery via DVR Integration",
+      "state": "New"
+    },
+    "326": {
+      "title": "MiCAM - AI - Missing PPE",
+      "state": "Closed"
+    },
+    "334": {
+      "title": "MiCAM - AI - Connection Statuses Incident",
+      "state": "New"
+    },
+    "432": {
+      "title": "myShop POS - Closing Day",
+      "state": "Active"
+    },
+    "450": {
+      "title": "myShop POS - Add a customer",
+      "state": "Resolved"
+    },
+    "647": {
+      "title": "MiCAM - AI - Human Smoking Incident ",
+      "state": "Active"
+    },
+    "648": {
+      "title": "MiCAM - AI - Using Mobile Phone During Service Work",
+      "state": "Active"
+    },
+    "758": {
+      "title": "myShop POS - WO integrated with Camera System",
+      "state": "New"
+    },
+    "1041": {
+      "title": "myShop POS -  Share option Configurations & document assignment ",
+      "state": "Resolved"
+    },
+    "1073": {
+      "title": "MiCAM - AI - Missing Gloves",
+      "state": "Resolved"
+    },
+    "1075": {
+      "title": "MiCAM - AI - Missing Face Mask",
+      "state": "Resolved"
+    },
+    "1076": {
+      "title": "MiCAM - AI - Missing Head Protection",
+      "state": "New"
+    },
+    "1299": {
+      "title": "myShop POS - Pemission Screen",
+      "state": "Resolved"
+    },
+    "1306": {
+      "title": "myShop POS - Company Version Management for Production and Test App",
+      "state": "Active"
+    },
+    "1337": {
+      "title": "MiCAM - AI - Fire/Smoke Incident",
+      "state": "New"
+    },
+    "1600": {
+      "title": "MiCAM – Petromin – Test Environment Preparation",
+      "state": "New"
+    },
+    "1604": {
+      "title": "MiCAM – Nader Group – Test Environment Preparation",
+      "state": "New"
+    },
+    "1605": {
+      "title": "MiCAM – Katakit – Test Environment Preparation",
+      "state": "New"
+    },
+    "1606": {
+      "title": "MiCAM – Utopia School  – Test Environment Preparation",
+      "state": "New"
+    },
+    "1607": {
+      "title": "MiCAM – Wild Meat – Test Environment Preparation",
+      "state": "New"
+    },
+    "1618": {
+      "title": "myShop POS - Enhancements on Reports",
+      "state": "Resolved"
+    },
+    "1718": {
+      "title": "myShop POS - Vehicle Advisory (VIS) in Work Order",
+      "state": "Resolved"
+    },
+    "1726": {
+      "title": "myShop POS - Document Sharing Options in POS",
+      "state": "Active"
+    },
+    "1842": {
+      "title": "MiCAM - AI - Sandwich Counting Incident",
+      "state": "New"
+    },
+    "2169": {
+      "title": "myShop POS - Detected vehicles in check-in screen ",
+      "state": "New"
+    },
+    "2170": {
+      "title": "Master - Product Form",
+      "state": "Resolved"
+    },
+    "2262": {
+      "title": "myShop POS - Assign technician(s) to WO ",
+      "state": "New"
+    },
+    "2273": {
+      "title": "myShop - Support Remote control to POS (Hub)",
+      "state": "Active"
+    },
+    "2282": {
+      "title": "myShop Portal - Enhancement on terminal (Remote Popup)",
+      "state": "New"
+    },
+    "2306": {
+      "title": "Ticketing - Manage Customer Feature Requests",
+      "state": "New"
+    },
+    "2310": {
+      "title": "myShop - Support all screens in POS, Tablet, Mobile [Design & Functionality]",
+      "state": "New"
+    },
+    "2311": {
+      "title": "myShop - Support Logs for all Actions - need to review all stories",
+      "state": "New"
+    },
+    "2312": {
+      "title": "myShop POS - Add Purchase from avaliable Suppliers in VIS",
+      "state": "New"
+    },
+    "2313": {
+      "title": "myShop POS - Update Product feature",
+      "state": "New"
+    },
+    "2314": {
+      "title": "myShop Portal - Manage Update / backup/ test product",
+      "state": "New"
+    }
+  }
+}

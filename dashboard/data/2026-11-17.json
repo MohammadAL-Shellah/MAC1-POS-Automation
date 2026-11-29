@@ -105,7 +105,7 @@
       "notes": "Assigned to me",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1726",
       "id": "e-20261117-002",
-      "assignedTo": "Rahaf Abudelleh",
+      "assignedTo": "Saif Aladwan",
       "statusLog": [
         {
           "state": "New",
@@ -173,7 +173,7 @@
           "by": "Rahaf Abudelleh"
         }
       ],
-      "refreshedAt": "2026-11-28T16:45:22+03:00"
+      "refreshedAt": "2026-11-29T16:45:24+03:00"
     },
     {
       "type": "story",
@@ -270,7 +270,7 @@
           "by": "Saif Aladwan"
         }
       ],
-      "refreshedAt": "2026-11-28T16:45:22+03:00"
+      "refreshedAt": "2026-11-29T16:45:24+03:00"
     },
     {
       "type": "story",
@@ -532,9 +532,29 @@
           "state": "Resolved",
           "at": "2026-11-25T07:43:29.05Z",
           "by": "Alaa Ashour"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-29T09:19:01.617Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-29T09:19:09.513Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-29T11:42:50.51Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-29T12:06:32.337Z",
+          "by": "Rahaf Abudelleh"
         }
       ],
-      "refreshedAt": "2026-11-28T16:45:22+03:00"
+      "refreshedAt": "2026-11-29T16:45:24+03:00"
     },
     {
       "type": "bug_opened",

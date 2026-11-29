@@ -14,7 +14,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/431",
       "id": "e-20261115-001",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-11-28T16:45:22+03:00",
+      "refreshedAt": "2026-11-29T16:45:24+03:00",
       "statusLog": [
         {
           "state": "New",
@@ -2689,7 +2689,7 @@
       ],
       "reopened": true,
       "closedNow": false,
-      "refreshedAt": "2026-11-28T16:45:22+03:00"
+      "refreshedAt": "2026-11-29T16:45:24+03:00"
     },
     {
       "type": "story",
@@ -2806,7 +2806,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1041",
       "id": "e-20261115-163",
       "assignedTo": "Rahaf Abudelleh",
-      "refreshedAt": "2026-11-28T16:45:22+03:00",
+      "refreshedAt": "2026-11-29T16:45:24+03:00",
       "statusLog": [
         {
           "state": "New",
@@ -2902,6 +2902,26 @@
           "state": "Resolved",
           "at": "2026-11-25T07:43:29.05Z",
           "by": "Alaa Ashour"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-29T09:19:01.617Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-29T09:19:09.513Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-29T11:42:50.51Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-29T12:06:32.337Z",
+          "by": "Rahaf Abudelleh"
         }
       ]
     }

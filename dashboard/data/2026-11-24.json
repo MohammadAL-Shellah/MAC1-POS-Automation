@@ -140,7 +140,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-11-28T16:45:22+03:00"
+      "refreshedAt": "2026-11-29T16:45:24+03:00"
     },
     {
       "type": "bug_opened",
@@ -272,14 +272,14 @@
           "by": "Alaa Ashour"
         }
       ],
-      "refreshedAt": "2026-11-28T16:45:22+03:00"
+      "refreshedAt": "2026-11-29T16:45:24+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 2295,
       "storyId": 1299,
       "title": "MAC1 - Permission screen | The System Allows Users to Print Work Orders from the Voucher List Screen Despite Having Printing Permission Disabled",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-11-24T12:05:46+03:00",
@@ -308,11 +308,16 @@
           "state": "Resolved",
           "at": "2026-11-26T08:46:28.777Z",
           "by": "Alaa Ashour"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-11-29T07:57:51.843Z",
+          "by": "Ahmad Hayajneh"
         }
       ],
       "reopened": false,
-      "closedNow": false,
-      "refreshedAt": "2026-11-28T16:45:22+03:00"
+      "closedNow": true,
+      "refreshedAt": "2026-11-29T11:00:24+03:00"
     },
     {
       "type": "bug_closed",

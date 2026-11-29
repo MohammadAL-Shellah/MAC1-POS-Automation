@@ -147,9 +147,29 @@
           "state": "Resolved",
           "at": "2026-11-26T13:26:21.227Z",
           "by": "Mohammad Zaini"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-29T02:51:56.643Z",
+          "by": "Qusai Al Barahmeh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-29T05:16:48.863Z",
+          "by": "Raneen Al Abdalah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-29T09:28:32.18Z",
+          "by": "Qusai Al Barahmeh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-29T11:39:04.493Z",
+          "by": "Mohammad Zaini"
         }
       ],
-      "refreshedAt": "2026-11-28T16:45:22+03:00"
+      "refreshedAt": "2026-11-29T16:45:24+03:00"
     },
     {
       "type": "bug_opened",

@@ -60,7 +60,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-11-28T16:45:22+03:00"
+      "refreshedAt": "2026-11-29T16:45:24+03:00"
     },
     {
       "type": "story",
@@ -159,7 +159,7 @@
       "devopsId": 2302,
       "storyId": null,
       "title": "MyShop - Portal | Missing Icon for the Browser Tab",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-11-26T10:56:56+03:00",
@@ -188,11 +188,16 @@
           "state": "Resolved",
           "at": "2026-11-26T09:24:31.493Z",
           "by": "Mohammad Zaini"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-11-29T09:12:45.427Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
       "reopened": false,
-      "closedNow": false,
-      "refreshedAt": "2026-11-28T16:45:22+03:00"
+      "closedNow": true,
+      "refreshedAt": "2026-11-29T12:15:24+03:00"
     },
     {
       "source": "claude",
