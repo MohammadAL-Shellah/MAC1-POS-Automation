@@ -98,14 +98,14 @@
       "devopsId": 1726,
       "storyId": 1726,
       "title": "myShop POS - Document Sharing Options in POS",
-      "status": "Active",
+      "status": "Resolved",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-11-17T14:17:09+03:00",
       "notes": "Assigned to me",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1726",
       "id": "e-20261117-002",
-      "assignedTo": "Saif Aladwan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
@@ -171,9 +171,19 @@
           "state": "Active",
           "at": "2026-11-22T12:39:32.647Z",
           "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "New",
+          "at": "2026-11-30T08:02:51.857Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-30T13:41:01.543Z",
+          "by": "Saif Aladwan"
         }
       ],
-      "refreshedAt": "2026-11-29T16:45:24+03:00"
+      "refreshedAt": "2026-11-30T16:45:26+03:00"
     },
     {
       "type": "story",
@@ -270,7 +280,7 @@
           "by": "Saif Aladwan"
         }
       ],
-      "refreshedAt": "2026-11-29T16:45:24+03:00"
+      "refreshedAt": "2026-11-30T16:45:26+03:00"
     },
     {
       "type": "story",
@@ -554,7 +564,7 @@
           "by": "Rahaf Abudelleh"
         }
       ],
-      "refreshedAt": "2026-11-29T16:45:24+03:00"
+      "refreshedAt": "2026-11-30T16:45:26+03:00"
     },
     {
       "type": "bug_opened",

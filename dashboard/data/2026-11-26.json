@@ -25,14 +25,14 @@
       "devopsId": 1718,
       "storyId": 1718,
       "title": "myShop POS - Vehicle Advisory (VIS) in Work Order",
-      "status": "Resolved",
+      "status": "New",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-11-26T09:45:15+03:00",
       "notes": "Started: story reviewed; Development field: license not supported now; 13 business questions raised; preparing test environment",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1718",
       "id": "e-20261126-002",
-      "assignedTo": "Mohammad Al Shellah",
+      "assignedTo": "Haitham Tarakhan",
       "statusLog": [
         {
           "state": "New",
@@ -58,9 +58,19 @@
           "state": "Resolved",
           "at": "2026-11-25T13:33:05.84Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-30T07:49:21.52Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "New",
+          "at": "2026-11-30T12:27:33.163Z",
+          "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-11-29T16:45:24+03:00"
+      "refreshedAt": "2026-11-30T16:45:26+03:00"
     },
     {
       "type": "story",
@@ -272,7 +282,7 @@
       "type": "question",
       "storyId": 1718,
       "title": "History tab: how many last visits (N) are shown, is N configurable, which Work Order statuses count as a visit, and which WO Total (incl. or excl. VAT)?",
-      "notes": "Needed for History expected results.",
+      "notes": "1.2.532: History tab shows 5 visits for 1111BBB; Kind column shows 'General' for products and services alike (Battery 70Ah, Car Wash); Mileage empty when mileage was skipped.",
       "devopsId": null,
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-11-26T11:51:48+03:00",
@@ -289,7 +299,7 @@
       "type": "question",
       "storyId": 1718,
       "title": "Maintenance tab: where do Next Due Date and Next Due Mileage come from (item/service setup, VIS provider, or a rule)? What status is shown when a service has no interval configured?",
-      "notes": "Needed for Overdue / Up to Date / Added to Current WO expected results.",
+      "notes": "1.2.532: Car Wash Next date 28 Apr 2273; RService next date changes 29 Nov 2028 -> 30 Nov 2028 and Next mileage 2,000 km -> '-' once RService is in the current cart.",
       "devopsId": null,
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-11-26T11:51:48+03:00",
@@ -391,7 +401,7 @@
       "type": "question",
       "storyId": 1718,
       "title": "Screen layout: the story repeats BR-1 and BR-2. What are the final tabs of the Vehicle Advisory screen (Compatible Items, Oil Recommendation, Last Visit, History, Maintenance) and which are delivered in this build?",
-      "notes": "Needed to write UI test cases per tab.",
+      "notes": "Observed on 1.2.532 (2026-11-30): three tabs VIS Compatible Items, Vehicle History, Maintenance; oil recommendation sits inside VIS Compatible Items. Still needs business confirmation.",
       "devopsId": null,
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-11-26T11:51:50+03:00",

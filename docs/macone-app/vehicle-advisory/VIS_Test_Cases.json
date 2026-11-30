@@ -1,0 +1,1721 @@
+[
+ {
+  "id": "TC-VIS-001",
+  "group": "1. Access and vehicle eligibility",
+  "title": "Show the Vehicle Advisory (VIS) icon on the Work Order",
+  "sec": "Scope, BR-01",
+  "cat": "Positive / UI",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "Review the Cart Actions tab."
+  ],
+  "exp": "Vehicle Advisory is listed on the Cart Actions tab with its icon, under the WO number.",
+  "ev": [
+   [
+    "TC-VIS-001_ui_menu_vehicle_advisory.png",
+    "TC-VIS-001: Cart Actions menu, Vehicle Advisory entry boxed"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-002",
+  "group": "1. Access and vehicle eligibility",
+  "title": "Open the Vehicle Advisory screen with its sections",
+  "sec": "Scope, BR-1, BR-2",
+  "cat": "Positive / UI",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Review the screen header and the tabs."
+  ],
+  "exp": "The Vehicle Advisory screen opens with the WO number, the vehicle 1111BBB NISSAN NAVARA - 2019, the bay and the user in the header, and three tabs: VIS Compatible Items, Vehicle History and Maintenance.",
+  "ev": [
+   [
+    "TC-VIS-002_ui_vis_screen.png",
+    "TC-VIS-002: Vehicle Advisory screen: header and the three tabs boxed"
+   ]
+  ],
+  "note": "Needs Clarification (Q12, confirm the three tabs are the final layout): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-003",
+  "group": "1. Access and vehicle eligibility",
+  "title": "Open VIS directly for a vehicle that has full details",
+  "sec": "BR-01, AC-01",
+  "cat": "Positive",
+  "db": "Query B1",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Review the VIS Compatible Items tab.",
+   "Run query B1 for 1111BBB in SSMS."
+  ],
+  "exp": "No VIN prompt is shown; the VIS Compatible Items tab loads the results for 1111BBB. Make, Model and Year on the header match the vehicle row in the database.",
+  "ev": [
+   [
+    "TC-VIS-003_ui_vis_loaded.png",
+    "TC-VIS-003: VIS Compatible Items loaded for 1111BBB, header boxed"
+   ],
+   [
+    "TC-VIS-003_db_Q_B1.png",
+    "TC-VIS-003: SSMS: AutVehicle row of 1111BBB, Make/Model/Year boxed"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-004",
+  "group": "1. Access and vehicle eligibility",
+  "title": "Block VIS when no vehicle is on the Work Order",
+  "sec": "BR-01, UI messages",
+  "cat": "Negative",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "A Work Order can be opened without a vehicle (vehicle tracking setting allows it)."
+  ],
+  "steps": [
+   "Open MAC1, click the Menu icon, then click Workorder.",
+   "Open a Work Order without selecting a vehicle.",
+   "Click the three dots menu next to the WO number.",
+   "Click Vehicle Advisory."
+  ],
+  "exp": "Message: \"Please select a vehicle before checking product compatibility.\" The user is asked to enter the vehicle details; no lookup starts.",
+  "ev": [
+   [
+    "TC-VIS-004_ui_no_vehicle_msg.png",
+    "TC-VIS-004: Message for a Work Order without a vehicle, text boxed"
+   ]
+  ],
+  "note": "Needs Clarification (Q4, how a WO without a vehicle is opened): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-005",
+  "group": "1. Access and vehicle eligibility",
+  "title": "Show a message when the vehicle details are incomplete",
+  "sec": "BR-01, UI messages",
+  "cat": "Negative",
+  "db": "Query B1",
+  "pre": [
+   "A QA vehicle with Make, Model or Year missing (prepared in the Portal)."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type <incomplete vehicle plate> with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click <incomplete vehicle plate> <its model>.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory."
+  ],
+  "exp": "Message: \"The vehicle details are incomplete. Please complete the required information to check compatibility.\"",
+  "ev": [
+   [
+    "TC-VIS-005_ui_incomplete_msg.png",
+    "TC-VIS-005: Incomplete-details message, missing field boxed"
+   ],
+   [
+    "TC-VIS-005_db_Q_B1.png",
+    "TC-VIS-005: SSMS: vehicle row with the empty column"
+   ]
+  ],
+  "note": "Needs Clarification (Q3, minimum required fields): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-006",
+  "group": "1. Access and vehicle eligibility",
+  "title": "Retrieve Make, Model and Year from a valid VIN",
+  "sec": "Scope, BR-01",
+  "cat": "Positive",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "A vehicle without Make/Model/Year (or vehicle tracking off) and a valid VIN known to the provider."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type <vehicle without details> with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click <vehicle without details> <plate only>.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Enter the valid VIN when the VIN prompt opens and confirm."
+  ],
+  "exp": "The user must enter the VIN before VIS opens; Make, Model and Year are retrieved and the Vehicle Advisory details are displayed.",
+  "ev": [
+   [
+    "TC-VIS-006_ui_vin_prompt.png",
+    "TC-VIS-006: VIN entry prompt before VIS opens"
+   ],
+   [
+    "TC-VIS-006_ui_vin_result.png",
+    "TC-VIS-006: Retrieved Make/Model/Year, values boxed"
+   ]
+  ],
+  "note": "Needs Clarification (Q2 and Q4, known VIN and the VIN flow): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-007",
+  "group": "1. Access and vehicle eligibility",
+  "title": "Reject an invalid VIN",
+  "sec": "BR-01",
+  "cat": "Negative",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Same vehicle as TC-VIS-006."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type <vehicle without details> with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click <vehicle without details> <plate only>.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Enter a VIN with a wrong length or invalid characters and confirm."
+  ],
+  "exp": "No vehicle details are retrieved and the user is informed; the lookup does not start.",
+  "ev": [
+   [
+    "TC-VIS-007_ui_invalid_vin.png",
+    "TC-VIS-007: Invalid VIN and the system response, VIN field boxed"
+   ]
+  ],
+  "note": "Needs Clarification (Q3, exact message): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-008",
+  "group": "1. Access and vehicle eligibility",
+  "title": "Require the VIN when it is left empty",
+  "sec": "BR-01",
+  "cat": "Negative / Boundary",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Same vehicle as TC-VIS-006."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type <vehicle without details> with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click <vehicle without details> <plate only>.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Leave the VIN empty and confirm."
+  ],
+  "exp": "The user cannot continue without a VIN.",
+  "ev": [
+   [
+    "TC-VIS-008_ui_empty_vin.png",
+    "TC-VIS-008: Empty VIN field and the blocking behaviour"
+   ]
+  ],
+  "note": "Needs Clarification (Q4): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-009",
+  "group": "1. Access and vehicle eligibility",
+  "title": "Save the vehicle details retrieved by the VIN",
+  "sec": "BR-01",
+  "cat": "Integration / Data integrity",
+  "db": "Query B1 before and after",
+  "pre": [
+   "TC-VIS-006 data; run query B1 for the vehicle before the lookup."
+  ],
+  "steps": [
+   "Run query B1 for the vehicle in SSMS and save the result.",
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type <vehicle without details> with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click <vehicle without details> <plate only>.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Enter the valid VIN and confirm.",
+   "Run query B1 again."
+  ],
+  "exp": "The database change matches the business answer (VIN and Make/Model/Year stored or not stored) and no other vehicle row changes.",
+  "ev": [
+   [
+    "TC-VIS-009_db_Q_B1_before.png",
+    "TC-VIS-009: SSMS before: vehicle row without details"
+   ],
+   [
+    "TC-VIS-009_db_Q_B1_after.png",
+    "TC-VIS-009: SSMS after: changed columns boxed"
+   ]
+  ],
+  "note": "Needs Clarification (Q4, where the details are saved): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-010",
+  "group": "1. Access and vehicle eligibility",
+  "title": "Use VIS with no license check",
+  "sec": "BR-1.1, Development field",
+  "cat": "Positive",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Review the screen for any license message."
+  ],
+  "exp": "Vehicle Advisory opens without any license message (license is not supported in this release).",
+  "ev": [
+   [
+    "TC-VIS-010_ui_no_license_msg.png",
+    "TC-VIS-010: Vehicle Advisory opened with no license prompt"
+   ]
+  ],
+  "note": "Needs Clarification (Q1, VIS open to every user): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-011",
+  "group": "2. VIS compatible items",
+  "title": "Retrieve compatible items with Item Code, Kind and OEM tag",
+  "sec": "BR-1, AC-03",
+  "cat": "Positive",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Stay on the VIS Compatible Items tab.",
+   "Review the counter \"N Compatible items\" and each item card."
+  ],
+  "exp": "Each compatible item card shows item name, item code, price per unit, brand tag (for example INFINITI) and the OEM tag on OEM items. The counter equals the number of cards.",
+  "ev": [
+   [
+    "TC-VIS-011_ui_vis_list.png",
+    "TC-VIS-011: Compatible items list: counter, code, brand and OEM tags boxed"
+   ]
+  ],
+  "note": "Needs Clarification (Q2 expected list, Q8 OEM rule): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-012",
+  "group": "2. VIS compatible items",
+  "title": "Show the Add button only beside matching customer items",
+  "sec": "BR-1, AC-05",
+  "cat": "Positive",
+  "db": "Item match query (to write after query A4)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Review every compatible item card.",
+   "Run the item match query for the codes shown."
+  ],
+  "exp": "Every card whose code exists in the customer items shows Add +. The code on the card matches the customer item in the database.",
+  "ev": [
+   [
+    "TC-VIS-012_ui_add_button.png",
+    "TC-VIS-012: Compatible item card with Add + boxed"
+   ],
+   [
+    "TC-VIS-012_db_Q_match.png",
+    "TC-VIS-012: SSMS: InvItem row with the same code"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-013",
+  "group": "2. VIS compatible items",
+  "title": "Show external items as references that cannot be added",
+  "sec": "BR-1, BR-07, AC-04",
+  "cat": "Negative",
+  "db": "Item match query",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS.",
+   "VIS returns at least one code that is not in the customer items."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Look for VIS items that are not in the customer items.",
+   "Run the item match query."
+  ],
+  "exp": "Items not in the customer database are shown as fitment references without Add + and cannot be added to the Work Order.",
+  "ev": [
+   [
+    "TC-VIS-013_ui_external_item.png",
+    "TC-VIS-013: External reference without Add +, boxed"
+   ],
+   [
+    "TC-VIS-013_db_Q_match.png",
+    "TC-VIS-013: SSMS: no InvItem row for that code"
+   ]
+  ],
+  "note": "Needs Clarification (Q2, on 1.2.532 only customer items were seen; need a vehicle with external references): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-014",
+  "group": "2. VIS compatible items",
+  "title": "Add a compatible customer item to the Work Order",
+  "sec": "BR-1, AC-05, Workflow A",
+  "cat": "Positive / Integration",
+  "db": "WO lines query (to write after query A3)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Click Add + on Battery 70Ah (1520865F0E).",
+   "Click the back arrow to return to the Work Order.",
+   "Review the cart, then run the WO lines query."
+  ],
+  "exp": "Battery 70Ah is added to the cart once with qty 1 and price 97.75 per Each; Total, Sub-total and Tax update. The Work Order line exists in the database after the cart is saved.",
+  "ev": [
+   [
+    "TC-VIS-014_ui_added_to_wo.png",
+    "TC-VIS-014: Cart with Battery 70Ah added from VIS, line and totals boxed"
+   ],
+   [
+    "TC-VIS-014_db_Q_wo_lines.png",
+    "TC-VIS-014: SSMS: Work Order line row for the item"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-015",
+  "group": "2. VIS compatible items",
+  "title": "Add the same compatible item twice",
+  "sec": "BR-07",
+  "cat": "Negative / Duplicate",
+  "db": "WO lines query",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Click Add + on Battery 70Ah.",
+   "Click Add + on Battery 70Ah again.",
+   "Return to the Work Order and review the cart, then run the WO lines query."
+  ],
+  "exp": "The cart follows the existing rule for a repeated item, the same as adding it twice from the item list (quantity 2 on one line, or the rule in force).",
+  "ev": [
+   [
+    "TC-VIS-015_ui_add_twice.png",
+    "TC-VIS-015: Cart after the second Add, quantity or lines boxed"
+   ],
+   [
+    "TC-VIS-015_db_Q_wo_lines.png",
+    "TC-VIS-015: SSMS: Work Order lines after save"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-016",
+  "group": "2. VIS compatible items",
+  "title": "Match VIS items by Item Code, not by description",
+  "sec": "BR-07",
+  "cat": "Negative",
+  "db": "Item match query",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS.",
+   "A customer item with a name similar to a VIS item but a different code (prepared in the Portal)."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Review the compatible items.",
+   "Run the item match query."
+  ],
+  "exp": "The similar-name customer item is not shown as compatible; matching uses the item code only.",
+  "ev": [
+   [
+    "TC-VIS-016_ui_no_desc_match.png",
+    "TC-VIS-016: Compatible list without the similar-name item"
+   ],
+   [
+    "TC-VIS-016_db_Q_match.png",
+    "TC-VIS-016: SSMS: the codes differ"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-017",
+  "group": "2. VIS compatible items",
+  "title": "Match Item Code with case, space and dash differences",
+  "sec": "BR-07",
+  "cat": "Boundary",
+  "db": "Item match query",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS.",
+   "Customer items whose codes differ from a VIS code only by case, spaces or dashes (prepared in the Portal)."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Review the compatible items.",
+   "Run the item match query."
+  ],
+  "exp": "Matching follows the business rule for code format.",
+  "ev": [
+   [
+    "TC-VIS-017_ui_code_format.png",
+    "TC-VIS-017: VIS code and customer code side by side"
+   ],
+   [
+    "TC-VIS-017_db_Q_match.png",
+    "TC-VIS-017: SSMS: exact stored codes"
+   ]
+  ],
+  "note": "Needs Clarification (Q7): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-018",
+  "group": "2. VIS compatible items",
+  "title": "Block adding a compatible item that breaks Work Order rules",
+  "sec": "BR-07, AC-13",
+  "cat": "Negative",
+  "db": "Item eligibility query (to write after query A4)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS.",
+   "A compatible customer item set inactive, not in the branch, or without a price in the customer price list (prepared in the Portal, then Sync on MAC1)."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Click Add + on the ineligible item.",
+   "Review the message and the cart.",
+   "Run the item eligibility query."
+  ],
+  "exp": "The item stays unavailable for selection or addition, the same as in the normal item list; the cart is unchanged.",
+  "ev": [
+   [
+    "TC-VIS-018_ui_ineligible_item.png",
+    "TC-VIS-018: Ineligible item: blocked Add or message boxed"
+   ],
+   [
+    "TC-VIS-018_db_Q_item_state.png",
+    "TC-VIS-018: SSMS: item status, branch and price rows"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-019",
+  "group": "2. VIS compatible items",
+  "title": "Show a message when no compatible products are found",
+  "sec": "BR-1, UI messages",
+  "cat": "Negative",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "A vehicle for which the provider returns no products."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type <vehicle with no VIS results> with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click <vehicle with no VIS results> <its model>.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory."
+  ],
+  "exp": "Message: \"No compatible products were found for the selected vehicle\".",
+  "ev": [
+   [
+    "TC-VIS-019_ui_no_products.png",
+    "TC-VIS-019: No compatible products message boxed"
+   ]
+  ],
+  "note": "Needs Clarification (Q2, vehicle with no results): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-020",
+  "group": "2. VIS compatible items",
+  "title": "Show a message when no compatible items exist in the customer database",
+  "sec": "BR-05, UI messages",
+  "cat": "Negative",
+  "db": "Item match query",
+  "pre": [
+   "A vehicle whose VIS items have no matching code in the customer items."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type <vehicle with no matching items> with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click <vehicle with no matching items> <its model>.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Run the item match query."
+  ],
+  "exp": "Message: \"No compatible products available in your item database match the selected vehicle.\" No Add + is shown.",
+  "ev": [
+   [
+    "TC-VIS-020_ui_no_customer_items.png",
+    "TC-VIS-020: Message with no Add + buttons"
+   ],
+   [
+    "TC-VIS-020_db_Q_match.png",
+    "TC-VIS-020: SSMS: no matches"
+   ]
+  ],
+  "note": "Needs Clarification (Q2): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-021",
+  "group": "2. VIS compatible items",
+  "title": "Do not create or change customer items from VIS results",
+  "sec": "BR-07",
+  "cat": "Data integrity",
+  "db": "InvItem count query (to write)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Run the InvItem count query and save the result.",
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Click Add + on Battery 70Ah, then click the back arrow.",
+   "Run the InvItem count query again."
+  ],
+  "exp": "No item is created and no item data changes (same count and values before and after).",
+  "ev": [
+   [
+    "TC-VIS-021_db_Q_items_before.png",
+    "TC-VIS-021: SSMS before: item count and matched rows"
+   ],
+   [
+    "TC-VIS-021_db_Q_items_after.png",
+    "TC-VIS-021: SSMS after: same count and values"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-022",
+  "group": "2. VIS compatible items",
+  "title": "Show the engine oil recommendation with related customer items",
+  "sec": "BR-1, Objective",
+  "cat": "Positive",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Review the Recommended Engine Oil section at the top of the VIS Compatible Items tab."
+  ],
+  "exp": "Recommended Engine Oil shows the oil type, viscosity and quantity (for 1111BBB: Mineral 15W-40, 6 L) and the related customer item (engine oil - f, 8847, 150.00 per Each) with Add +.",
+  "ev": [
+   [
+    "TC-VIS-022_ui_oil.png",
+    "TC-VIS-022: Recommended Engine Oil: grade, quantity and related item boxed"
+   ]
+  ],
+  "note": "Needs Clarification (Q2, confirm the expected oil values for this vehicle): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-023",
+  "group": "2. VIS compatible items",
+  "title": "Close VIS without adding items",
+  "sec": "Lifecycle",
+  "cat": "Alternative / Cancel",
+  "db": "WO lines query",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Note the cart lines and Total.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Click the back arrow without clicking Add +.",
+   "Review the cart and run the WO lines query."
+  ],
+  "exp": "The cart lines and the Total are unchanged and no new Work Order line is saved.",
+  "ev": [
+   [
+    "TC-VIS-023_ui_close_no_change.png",
+    "TC-VIS-023: Cart before and after closing VIS"
+   ],
+   [
+    "TC-VIS-023_db_Q_wo_lines.png",
+    "TC-VIS-023: SSMS: no new Work Order lines"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-024",
+  "group": "3. Fitment service failure and recovery",
+  "title": "Show an error and Retry when the Fitment Database is unavailable",
+  "sec": "BR-1, AC-11",
+  "cat": "Failure",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS.",
+   "Fitment service made unavailable (method from Q13)."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory."
+  ],
+  "exp": "Message: \"The Fitment Database is currently unavailable. Please try again later.\" A Retry option is available.",
+  "ev": [
+   [
+    "TC-VIS-024_ui_service_down.png",
+    "TC-VIS-024: Service unavailable message and Retry boxed"
+   ]
+  ],
+  "note": "Needs Clarification (Q13): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-025",
+  "group": "3. Fitment service failure and recovery",
+  "title": "Load the results with Retry after the service is back",
+  "sec": "AC-11",
+  "cat": "Recovery",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS.",
+   "Fitment service made unavailable (method from Q13)."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Check that the unavailable message and Retry are shown.",
+   "Restore the fitment service.",
+   "Click Retry on the error message."
+  ],
+  "exp": "The request is sent again and the compatible items and the oil recommendation are shown.",
+  "ev": [
+   [
+    "TC-VIS-025_ui_retry_ok.png",
+    "TC-VIS-025: Results loaded after Retry"
+   ]
+  ],
+  "note": "Needs Clarification (Q13): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-026",
+  "group": "3. Fitment service failure and recovery",
+  "title": "Do not flag items as compatible when the request fails",
+  "sec": "AC-11, BR-05, BR-06",
+  "cat": "Failure / Data integrity",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS.",
+   "Fitment service unavailable."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click Filter Items (right of the item groups).",
+   "Switch on Compatible with the vehicle.",
+   "Click Apply.",
+   "Review the item list."
+  ],
+  "exp": "No item is listed or tagged Compatible.",
+  "ev": [
+   [
+    "TC-VIS-026_ui_no_false_flags.png",
+    "TC-VIS-026: Item list during the failure, no Compatible tags"
+   ]
+  ],
+  "note": "Needs Clarification (Q13): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-027",
+  "group": "3. Fitment service failure and recovery",
+  "title": "Handle a connection loss during the fitment request",
+  "sec": "Failure and recovery",
+  "cat": "Failure",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number.",
+   "Disconnect the network, then click Vehicle Advisory.",
+   "Review the screen.",
+   "Reconnect the network and retry."
+  ],
+  "exp": "An error is shown while offline, MAC1 stays usable and nothing is shown as compatible; after reconnecting the results load normally.",
+  "ev": [
+   [
+    "TC-VIS-027_ui_conn_loss.png",
+    "TC-VIS-027: Error after network loss"
+   ],
+   [
+    "TC-VIS-027_ui_conn_retry.png",
+    "TC-VIS-027: Results after reconnect and retry"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-028",
+  "group": "3. Fitment service failure and recovery",
+  "title": "Click VIS repeatedly",
+  "sec": "BR-1.2, Lifecycle",
+  "cat": "Negative / Repeat",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number.",
+   "Click Vehicle Advisory several times quickly.",
+   "Click the back arrow and review the cart."
+  ],
+  "exp": "Only one Vehicle Advisory screen opens and no line is added to the cart.",
+  "ev": [
+   [
+    "TC-VIS-028_ui_repeat_click.png",
+    "TC-VIS-028: Single Vehicle Advisory screen after repeated clicks"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-029",
+  "group": "4. Compatibility filter",
+  "title": "Show the Compatible with the vehicle filter in Work Order item selection",
+  "sec": "BR-05",
+  "cat": "Positive / UI",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click Filter Items (right of the item groups).",
+   "Review the Filter Items panel."
+  ],
+  "exp": "The panel shows the switch Compatible with the vehicle (off by default) together with Price Range, Items with a discount, Sort By, Availability and Item Type, and the Reset and Apply buttons.",
+  "ev": [
+   [
+    "TC-VIS-029_ui_filter_present.png",
+    "TC-VIS-029: Filter Items panel, Compatible with the vehicle boxed"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-030",
+  "group": "4. Compatibility filter",
+  "title": "Show only compatible items when the filter is enabled",
+  "sec": "BR-05, AC-06, Workflow B",
+  "cat": "Positive",
+  "db": "Item match query",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click Filter Items (right of the item groups).",
+   "Switch on Compatible with the vehicle.",
+   "Click Apply.",
+   "Review the item list.",
+   "Run the item match query."
+  ],
+  "exp": "Only compatible customer items are listed (for 1111BBB: Battery 70Ah, 1520865F0E), each with the Compatible tag; the list equals the matched codes in the database.",
+  "ev": [
+   [
+    "TC-VIS-030_ui_filter_on.png",
+    "TC-VIS-030: Item list with the filter on, Compatible tag boxed"
+   ],
+   [
+    "TC-VIS-030_db_Q_match.png",
+    "TC-VIS-030: SSMS: matched codes equal the listed items"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-031",
+  "group": "4. Compatibility filter",
+  "title": "Show the normal list when the filter is disabled",
+  "sec": "BR-05, AC-07",
+  "cat": "Positive",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click Filter Items (right of the item groups).",
+   "Switch on Compatible with the vehicle and select Availability In Stock.",
+   "Click Apply.",
+   "Click Filter Items, switch off Compatible with the vehicle and click Apply.",
+   "Review the item list."
+  ],
+  "exp": "The normal item list is shown with the In Stock filter still applied.",
+  "ev": [
+   [
+    "TC-VIS-031_ui_filter_off.png",
+    "TC-VIS-031: List after switching off the filter, In Stock still selected"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-032",
+  "group": "4. Compatibility filter",
+  "title": "Combine Compatible with the vehicle with the other filters",
+  "sec": "BR-05, AC-14",
+  "cat": "Alternative",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click Filter Items (right of the item groups).",
+   "Switch on Compatible with the vehicle.",
+   "Select Item Type Product, Availability In Stock and a Price Range that includes 97.75.",
+   "Click Apply and review the list.",
+   "Type part of the item name in Search by item name, number or barcode.",
+   "Change the Price Range to exclude 97.75 and click Apply."
+  ],
+  "exp": "All active filters are applied together: the compatible item is listed while it meets every filter and disappears when the price range excludes it.",
+  "ev": [
+   [
+    "TC-VIS-032_ui_filter_combo.png",
+    "TC-VIS-032: List with the compatibility filter plus other filters, all boxed"
+   ],
+   [
+    "TC-VIS-032_ui_filter_combo_excluded.png",
+    "TC-VIS-032: Empty list after excluding the price"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-033",
+  "group": "4. Compatibility filter",
+  "title": "Use Compatible with the vehicle on Service, Package and Item screens",
+  "sec": "BR-05",
+  "cat": "Alternative",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click Filter Items (right of the item groups).",
+   "Switch on Compatible with the vehicle, tick Item Type Service and click Apply.",
+   "Repeat with Service package, Product Package and Product.",
+   "Repeat inside an item group (for example Services Gr...)."
+  ],
+  "exp": "The filter works with every item type and inside the item groups named by the business.",
+  "ev": [
+   [
+    "TC-VIS-033_ui_filter_service.png",
+    "TC-VIS-033: Filter with Service type"
+   ],
+   [
+    "TC-VIS-033_ui_filter_package.png",
+    "TC-VIS-033: Filter with Service package type"
+   ]
+  ],
+  "note": "Needs Clarification (Q9): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-034",
+  "group": "4. Compatibility filter",
+  "title": "Hide or disable the filter when no vehicle is selected",
+  "sec": "BR-05",
+  "cat": "Negative",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "A Work Order can be opened without a vehicle."
+  ],
+  "steps": [
+   "Open MAC1, click the Menu icon, then click Workorder.",
+   "Open a Work Order without selecting a vehicle.",
+   "Click Filter Items."
+  ],
+  "exp": "Compatible with the vehicle is not available.",
+  "ev": [
+   [
+    "TC-VIS-034_ui_filter_no_vehicle.png",
+    "TC-VIS-034: Filter Items panel without a vehicle, switch state boxed"
+   ]
+  ],
+  "note": "Needs Clarification (Q4): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-035",
+  "group": "4. Compatibility filter",
+  "title": "Show a clear indication when the filter finds no customer items",
+  "sec": "BR-05",
+  "cat": "Negative",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "A vehicle with no matching customer items."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type <vehicle with no matching items> with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click <vehicle with no matching items> <its model>.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click Filter Items (right of the item groups).",
+   "Switch on Compatible with the vehicle.",
+   "Click Apply."
+  ],
+  "exp": "A clear indication that no products are available is shown instead of an empty grid.",
+  "ev": [
+   [
+    "TC-VIS-035_ui_filter_empty.png",
+    "TC-VIS-035: Empty filtered list with its message"
+   ]
+  ],
+  "note": "Needs Clarification (Q2): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-036",
+  "group": "5. Compatibility indicator",
+  "title": "Show the Compatible tag on compatible item cards",
+  "sec": "BR-06, AC-08",
+  "cat": "Positive",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click Filter Items (right of the item groups).",
+   "Switch on Compatible with the vehicle.",
+   "Click Apply.",
+   "Review the card of Battery 70Ah.",
+   "Click Filter Items, click Reset and find Battery 70Ah in the full list."
+  ],
+  "exp": "Battery 70Ah shows the Compatible tag in the filtered list and in the full list.",
+  "ev": [
+   [
+    "TC-VIS-036_ui_indicator.png",
+    "TC-VIS-036: Battery 70Ah card with the Compatible tag boxed"
+   ],
+   [
+    "TC-VIS-036_ui_indicator_full.png",
+    "TC-VIS-036: Same card in the full list"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-037",
+  "group": "5. Compatibility indicator",
+  "title": "Show the same compatibility in VIS results and the item list",
+  "sec": "BR-06",
+  "cat": "Integration / UI",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Note the compatible items.",
+   "Click the back arrow.",
+   "Click Filter Items (right of the item groups).",
+   "Switch on Compatible with the vehicle.",
+   "Click Apply.",
+   "Compare the list with the noted items."
+  ],
+  "exp": "The items in the compatible list of VIS and the items tagged Compatible in the item list are the same.",
+  "ev": [
+   [
+    "TC-VIS-037_ui_indicator_vis.png",
+    "TC-VIS-037: Compatible items in VIS"
+   ],
+   [
+    "TC-VIS-037_ui_indicator_list.png",
+    "TC-VIS-037: Same items tagged Compatible in the item list"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-038",
+  "group": "5. Compatibility indicator",
+  "title": "Do not show the tag on items without confirmed compatibility",
+  "sec": "BR-06",
+  "cat": "Negative",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Review cards of items not returned by VIS (for example Car Wash, Tire - Item)."
+  ],
+  "exp": "No Compatible tag is shown on these cards.",
+  "ev": [
+   [
+    "TC-VIS-038_ui_no_indicator.png",
+    "TC-VIS-038: Non-compatible cards without the tag"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-039",
+  "group": "6. Vehicle change",
+  "title": "Refresh results and tags when the vehicle changes",
+  "sec": "BR-01, BR-06, AC-10",
+  "cat": "State",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS.",
+   "Vehicle 5281DRB KIA SPORTAGE 2023 exists; the vehicle can be changed on the Work Order (vehicle not tracked)."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Note the results, then click the back arrow.",
+   "Click the edit (pencil) icon next to the vehicle and change it to 5281DRB.",
+   "Open Vehicle Advisory again.",
+   "Click the back arrow, then apply Compatible with the vehicle."
+  ],
+  "exp": "Results and Compatible tags of 1111BBB are cleared; the new results and tags belong to 5281DRB.",
+  "ev": [
+   [
+    "TC-VIS-039_ui_vehicle_a.png",
+    "TC-VIS-039: Results for 1111BBB"
+   ],
+   [
+    "TC-VIS-039_ui_vehicle_b.png",
+    "TC-VIS-039: Results for 5281DRB after the change"
+   ]
+  ],
+  "note": "Needs Clarification (Q4, when the vehicle can be changed): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-040",
+  "group": "6. Vehicle change",
+  "title": "Refresh compatibility when the vehicle changes on Quick Sales",
+  "sec": "BR-05",
+  "cat": "Integration",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Quick Sales allows a vehicle (1111BBB, then 5281DRB)."
+  ],
+  "steps": [
+   "Open MAC1, click the Menu icon and open Quick Sales.",
+   "Select vehicle 1111BBB.",
+   "Click Filter Items, switch on Compatible with the vehicle and click Apply.",
+   "Change the vehicle to 5281DRB.",
+   "Review the item list."
+  ],
+  "exp": "The compatible list refreshes for 5281DRB.",
+  "ev": [
+   [
+    "TC-VIS-040_ui_qs_before.png",
+    "TC-VIS-040: Quick Sales list for 1111BBB"
+   ],
+   [
+    "TC-VIS-040_ui_qs_after.png",
+    "TC-VIS-040: Quick Sales list after the change"
+   ]
+  ],
+  "note": "Needs Clarification (Q9): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-041",
+  "group": "7. Vehicle History",
+  "title": "Show the last visits of the vehicle in Vehicle History",
+  "sec": "BR-2",
+  "cat": "Positive / Integration",
+  "db": "Query B2",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Click the Vehicle History tab.",
+   "Click each visit in the left list.",
+   "Run query B2 for 1111BBB."
+  ],
+  "exp": "The left list shows each visit with date and WO number, newest first. The selected visit shows Last visit date, Mileage, WO total value and User ID, and a table with Kind, Item Number, Item Name, Qty and Total. The visits and values match the database.",
+  "ev": [
+   [
+    "TC-VIS-041_ui_history.png",
+    "TC-VIS-041: Vehicle History: visit list and Last completed visit boxed"
+   ],
+   [
+    "TC-VIS-041_db_Q_B2.png",
+    "TC-VIS-041: SSMS: Work Orders of 1111BBB, same row boxed"
+   ]
+  ],
+  "note": "Needs Clarification (Q5, number of visits and which statuses count): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-042",
+  "group": "7. Vehicle History",
+  "title": "Show Vehicle History for a vehicle with no previous visits",
+  "sec": "BR-2",
+  "cat": "Boundary",
+  "db": "Query B2",
+  "pre": [
+   "A vehicle with no earlier Work Orders (new QA vehicle)."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type <new vehicle> with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click <new vehicle> <its model>.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Click the Vehicle History tab.",
+   "Run query B2 for the vehicle."
+  ],
+  "exp": "An empty history is shown without errors.",
+  "ev": [
+   [
+    "TC-VIS-042_ui_history_empty.png",
+    "TC-VIS-042: Empty Vehicle History tab"
+   ],
+   [
+    "TC-VIS-042_db_Q_B2.png",
+    "TC-VIS-042: SSMS: no earlier Work Orders"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-043",
+  "group": "8. Maintenance",
+  "title": "List services performed on the vehicle in Maintenance",
+  "sec": "BR-2 Maintenance",
+  "cat": "Positive",
+  "db": "Maintenance query (to write after query A1, A4)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Click the Maintenance tab.",
+   "Run the maintenance query."
+  ],
+  "exp": "Current mileage is shown on top. Each service row shows Service name, Service number, Last date, Next date, Next mileage and Status, matching the service setup and history in the database.",
+  "ev": [
+   [
+    "TC-VIS-043_ui_maint.png",
+    "TC-VIS-043: Maintenance tab: Current mileage and columns boxed"
+   ],
+   [
+    "TC-VIS-043_db_Q_maint.png",
+    "TC-VIS-043: SSMS: service lines and intervals of the vehicle"
+   ]
+  ],
+  "note": "Needs Clarification (Q6, source of Next date and Next mileage): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-044",
+  "group": "8. Maintenance",
+  "title": "Show Overdue in red when the due date or mileage is exceeded",
+  "sec": "BR-2 Maintenance",
+  "cat": "Positive / State",
+  "db": "Maintenance query",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS.",
+   "A service on 1111BBB whose next date or next mileage has passed."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Click the Maintenance tab.",
+   "Review the status of that service."
+  ],
+  "exp": "Status Overdue in red.",
+  "ev": [
+   [
+    "TC-VIS-044_ui_overdue.png",
+    "TC-VIS-044: Overdue row in red, boxed"
+   ]
+  ],
+  "note": "Needs Clarification (Q6): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-045",
+  "group": "8. Maintenance",
+  "title": "Show Up to Date in black when the service is not due",
+  "sec": "BR-2 Maintenance",
+  "cat": "Positive / State",
+  "db": "Maintenance query",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Click the Maintenance tab.",
+   "Review RService (TO_12000002)."
+  ],
+  "exp": "Status Up to Date in black.",
+  "ev": [
+   [
+    "TC-VIS-045_ui_uptodate.png",
+    "TC-VIS-045: Up to Date row in black, boxed"
+   ]
+  ],
+  "note": "Needs Clarification (Q6): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-046",
+  "group": "8. Maintenance",
+  "title": "Show Added to Current WO in green for services in this Work Order",
+  "sec": "BR-2 Maintenance",
+  "cat": "Positive / Integration",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Add the service RService to the cart from the item list.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Click the Maintenance tab."
+  ],
+  "exp": "RService shows the status Added to Current WO in green.",
+  "ev": [
+   [
+    "TC-VIS-046_ui_added_green.png",
+    "TC-VIS-046: Service in the cart and green status in Maintenance"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-047",
+  "group": "8. Maintenance",
+  "title": "Give priority to Overdue when date and mileage disagree",
+  "sec": "BR-2 Maintenance",
+  "cat": "Boundary",
+  "db": "Maintenance query",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS.",
+   "A service overdue by mileage but not by date, and another overdue by date but not by mileage."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Click the Maintenance tab.",
+   "Review both services."
+  ],
+  "exp": "Status Overdue for both services.",
+  "ev": [
+   [
+    "TC-VIS-047_ui_overdue_priority.png",
+    "TC-VIS-047: Rows with one limit exceeded, Overdue boxed"
+   ]
+  ],
+  "note": "Needs Clarification (Q6): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-048",
+  "group": "8. Maintenance",
+  "title": "Show Maintenance for a service with no interval configured",
+  "sec": "BR-2 Maintenance",
+  "cat": "Boundary",
+  "db": "No DB impact (UI only)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS.",
+   "A service on the vehicle without next reminder period or mileage."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Click the Maintenance tab.",
+   "Review that service row."
+  ],
+  "exp": "Next date, Next mileage and Status follow the business answer (no invalid date is shown).",
+  "ev": [
+   [
+    "TC-VIS-048_ui_no_interval.png",
+    "TC-VIS-048: Service without interval in Maintenance"
+   ]
+  ],
+  "note": "Needs Clarification (Q6; on 1.2.532 Car Wash shows Next date 28 Apr 2273, to investigate): expected result pending the business answer; executed after the answer."
+ },
+ {
+  "id": "TC-VIS-049",
+  "group": "9. End to end and data integrity",
+  "title": "Save and pay a Work Order with an item added from VIS",
+  "sec": "Workflow A, BR-07",
+  "cat": "Integration",
+  "db": "Stock chain queries (to write, as in US-214)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Capture the POS Dashboard Executive Summary and the Inventory quantity of Battery 70Ah.",
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Click Add + on Battery 70Ah and click the back arrow.",
+   "Click Payment, select Cash and confirm.",
+   "Run the stock chain queries and capture the Executive Summary and Inventory again."
+  ],
+  "exp": "Totals, price and VAT equal adding the same item from the item list. Stock out, store transaction and invoice link exist as for any Work Order item; Inventory and Executive Summary change by the item cost and sale.",
+  "ev": [
+   [
+    "TC-VIS-049_ui_wo_paid.png",
+    "TC-VIS-049: Paid Work Order with the VIS item boxed"
+   ],
+   [
+    "TC-VIS-049_db_Q_stock_chain.png",
+    "TC-VIS-049: SSMS: stock out, store transaction and invoice link rows"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-050",
+  "group": "9. End to end and data integrity",
+  "title": "Show the completed Work Order in Vehicle History on the next visit",
+  "sec": "BR-2",
+  "cat": "Integration",
+  "db": "Query B2",
+  "pre": [
+   "TC-VIS-049 completed."
+  ],
+  "steps": [
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Click the Vehicle History tab.",
+   "Run query B2."
+  ],
+  "exp": "The Work Order paid in TC-VIS-049 is the newest visit with its date, total and items.",
+  "ev": [
+   [
+    "TC-VIS-050_ui_history_new.png",
+    "TC-VIS-050: Vehicle History with the new visit on top"
+   ],
+   [
+    "TC-VIS-050_db_Q_B2.png",
+    "TC-VIS-050: SSMS: the same Work Order"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "id": "TC-VIS-051",
+  "group": "9. End to end and data integrity",
+  "title": "Record the VIS usage event",
+  "sec": "BR-1.2, AC-12",
+  "cat": "Integration",
+  "db": "Usage query (after query A1)",
+  "pre": [
+   "Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.",
+   "A working day is open on the POS."
+  ],
+  "steps": [
+   "Run the usage query and save the result.",
+   "Open MAC1 and confirm the company QA - Company and the branch on the header.",
+   "Click the Menu icon (top left), then click Workorder under Quick Access.",
+   "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
+   "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
+   "On the Enter mileage panel click Skip, then click Continue.",
+   "On the Bay screen select Bay - 01 and click Assign Bay.",
+   "Click the three dots menu next to the WO number (top left).",
+   "On the Cart Actions tab click Vehicle Advisory.",
+   "Run the usage query again."
+  ],
+  "exp": "One usage record is created with the fields in BR-1.2.",
+  "ev": [
+   [
+    "TC-VIS-051_db_Q_usage.png",
+    "TC-VIS-051: SSMS: usage record row"
+   ]
+  ],
+  "note": "Needs Clarification (Q1, usage counter in scope or not): expected result pending the business answer; executed after the answer."
+ }
+]

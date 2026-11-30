@@ -119,6 +119,15 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 | A4 | Item and service columns for matching and intervals | INFORMATION_SCHEMA.COLUMNS (InvItem, InvItemService, InvLkpItemType) | SELECT | Mapping | W | 2026-11-26 |
 | B1 | My QA vehicles 5281DRB, 5282GZT | AutVehicle | SELECT | Test data | W | 2026-11-26 |
 | B2 | Work Order history of my QA vehicles | SalWorkOrder, AutVehicle | SELECT | History tab baseline | W | 2026-11-26 |
+| C1 | VIS vehicle 1111BBB | AutVehicle | SELECT | TC-VIS-003 | W E V | 2026-11-30 |
+| C2 | VIS items by code (1520865F0E, 8847) | InvItem | SELECT | TC-VIS-012, 021, 030 | W E V | 2026-11-30 |
+| C3 | Item count before and after VIS | InvItem | SELECT | TC-VIS-021 | W E V | 2026-11-30 |
+| C4 | Work Orders of 1111BBB today with lines | SalWorkOrder, SalWorkOrderItem, AutVehicle | SELECT | TC-VIS-014, 023, 049 | W E V | 2026-11-30 |
+| C5 | Invoice of TO_11000248 with lines and cost | SalWorkOrderInvoice, SalInvoice, SalInvoiceItem, SalInvoiceItemCost | SELECT | TC-VIS-049 | W E V | 2026-11-30 |
+| C6 | Store movements and running qty of Battery 70Ah | InvStoreTransaction, InvItem | SELECT | TC-VIS-049 | W E V | 2026-11-30 |
+| C7 | Batch cost of Battery 70Ah | InvItemBatch, InvItemBatchCost | SELECT | TC-VIS-049 | W E V | 2026-11-30 |
+| C1b | Make and Model names of 1111BBB | AutVehicle, AutVehicleMake, AutVehicleModel | SELECT | TC-VIS-003 | W E V | 2026-11-30 |
+| C8 | Work Orders of 1111BBB newest first | SalWorkOrder, AutVehicle | SELECT | TC-VIS-050 | W E V | 2026-11-30 |
 
 ## General: MAC1 local Sync storage, SQLite copy ([file](Database-Queries/General-Queries.sql))
 
@@ -160,4 +169,4 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 | ProInvoice, SalPriceListItem, GenLkpDocumentType, InvLkpItemType | 214 |
 | SalBankDeposit, SalBankDepositWorkingDay, SalWorkingDay (close, deposit, open), SalWorkOrder (WorkingDayID, ShiftedFromWorkingDayID) | 214 |
 | SyncUpload, SyncDelete, SalWorkOrder (local SQLite) | General |
-| AutVehicle, SalWorkOrder, InvItem, InvItemService (VIS mapping) | 1718 |
+| AutVehicle, AutVehicleMake, AutVehicleModel, SalWorkOrder, SalWorkOrderItem, SalWorkOrderInvoice, InvItem, InvItemService, InvItemBatch(Cost), InvStoreTransaction (VIS) | 1718 |
