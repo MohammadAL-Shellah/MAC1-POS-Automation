@@ -1,0 +1,253 @@
+S	S	1890	TC-POS-005 — Calculate Overview Daily Sales with discount and returns
+S	S	1907	TC-POS-022 — Calculate expected cash for opening cash, cash sales, and cash refund
+S	S	1926	TC-POS-031 — Calculate Gross Profit from net sales and COGS
+S	C	1929	TC-POS-034 — Calculate Output VAT net of sales-return VAT
+S	C	1931	TC-POS-036 — Calculate Net VAT Payable
+S	S	1991	TC-SST-013 — Print a manual sticker with mileage and date reminder
+S	S	2016	TC-SST-038 — Print stickers automatically after the invoice is confirmed
+S	S	2071	TC-SOC-036 — Print a document with the configured printer, layout and print count
+S	S	2198	TC-WO-001 — Open a new WO for an existing vehicle
+S	R	2199	TC-WO-002 — Search a vehicle by plate returns all matching vehicles
+S	S	2206	TC-WO-010 — Add a service to the cart
+S	S	2215	TC-WO-020 — Price comes from the branch default price list
+S	C	2217	TC-WO-022 — Apply an invoice discount
+S	S	2221	TC-WO-031 — Totals for a service and a product
+S	S	2225	TC-WO-040 — Pay the full amount in Cash
+S	C	2226	TC-WO-041 — Pay with Mada
+S	S	2234	TC-WO-050 — Invoice is created with a new number
+S	R	2235	TC-WO-051 — Print the invoice
+S	R	2236	TC-WO-052 — Printed invoice header and details
+S	S	2237	TC-WO-053 — Printed invoice lines and totals
+S	S	2238	TC-WO-054 — QR code on the invoice
+S	C	2242	TC-WO-060 — Void a WO
+S	S	2247	TC-WO-065 — Return an invoice made from a WO
+S	S	2248	TC-WO-070 — Selling a product reduces the stock
+S	S	2254	TC-WO-080 — Paid WO and invoice appear in the portal
+S	S	2263	REG-APP-001 — Log in to the company
+S	S	2264	REG-APP-002 — Open the business day with an opening balance
+S	S	2265	REG-APP-003 — Sync brings a Portal change to the app
+S	R	2266	REG-APP-010 — Full return with Cash refund and print the return invoice
+S	S	2267	REG-PRT-001 — Portal opens and the Item list loads
+S	S	2268	REG-PRT-002 — Invoice report layout and QR code
+S	C	2269	REG-PRT-003 — Return invoice report layout
+S	S	2270	REG-INT-001 — New customer and vehicle reach the app
+S	R	2322	TC-VIS-001 — Show the Vehicle Advisory (VIS) icon on the Work Order
+S	R	2324	TC-VIS-003 — Open VIS directly for a vehicle that has full details
+S	S	2335	TC-VIS-014 — Add a compatible customer item to the Work Order
+C	R	1887	TC-POS-002 — Navigate among all dashboard tabs
+C	C	1892	TC-POS-007 — Exclude ineligible documents from Overview Daily Sales
+C	C	1898	TC-POS-013 — Count today's confirmed invoices and fully paid invoices
+C	C	1902	TC-POS-017 — Count today's Work Orders by current status
+C	C	1904	TC-POS-019 — Classify Overview inventory stock states
+C	C	1908	TC-POS-023 — Exclude electronic sales and electronic refunds from physical cash
+C	C	1912	TC-POS-027 — Calculate payment-method distribution from actual confirmed collections
+C	R	1913	TC-POS-028 — Exclude failed, cancelled, and inapplicable payment methods
+C	R	1915	TC-POS-068 — Calculate Daily Sales for the mixed-payment-method example
+C	C	1918	TC-POS-071 — Count Work Orders by creation date and current status
+C	R	1919	TC-POS-072 — Keep Overview inventory counts consistent with the Inventory tab
+C	C	1921	TC-POS-074 — Calculate Cash Sales Balance and Cash Refunds Balance, including split payments
+C	C	1922	TC-POS-075 — Reduce Expected Cash Balance by a confirmed cash deposit
+C	R	1923	TC-POS-076 — Refresh dashboard figures after new transactions
+C	R	1927	TC-POS-032 — Calculate Gross Margin excluding tax
+C	C	1930	TC-POS-035 — Calculate Input VAT net of purchase-return VAT
+C	R	1932	TC-POS-077 — Show Daily Sales including VAT and Daily Net Sales excluding VAT in the Executive Summary
+C	R	1936	TC-POS-040 — Reject an invalid custom Sales date range
+C	C	1939	TC-POS-043 — Calculate Sales Total Sales, Net Sales, and invoice count
+C	R	1953	TC-POS-052 — Apply WO Info period and custom date filters
+C	R	1960	TC-POS-084 — Complete a pending WO from the WO Info action
+C	C	1961	TC-POS-058 — Calculate Total Payment Received and payment-method breakdown
+C	C	1966	TC-POS-086 — Apply Cash tab period controls and reject an invalid range
+C	C	1968	TC-POS-063 — Classify Inventory stock at minimum, zero, negative, and normal levels
+C	C	1981	TC-SST-003 — Save an item with mileage and period reminders
+C	R	1989	TC-SST-011 — Show the Service Reminder Sticker action in the Work Order menu
+C	C	1990	TC-SST-012 — List only configured items from the Work Order cart
+C	R	1992	TC-SST-014 — Print a manual sticker for a product item
+C	C	2007	TC-SST-029 — Calculate the next date for a period in days
+C	R	2009	TC-SST-031 — Calculate the next date for a period in months across the year end
+C	C	2010	TC-SST-032 — Print a mileage-only sticker without inventing a date
+C	R	2011	TC-SST-033 — Print a date-only sticker without inventing a mileage
+C	C	2012	TC-SST-034 — Request the current mileage when it is missing
+C	R	2013	TC-SST-035 — Use the latest mileage recorded on the Work Order
+C	C	2015	TC-SST-037 — Fit a long service name on the sticker
+C	C	2017	TC-SST-039 — Do not print automatically for items with Auto Print set to No
+C	C	2025	TC-SST-047 — Use the product value over the service value in a package
+C	R	2026	TC-SST-048 — Fall back to the service value when the product has no value
+C	C	2027	TC-SST-049 — Apply the minimum interval in a package
+C	R	2028	TC-SST-050 — Evaluate the mileage and period intervals separately
+C	C	2029	TC-SST-051 — Allow sticker printing only with the Print Service Sticker permission
+C	R	2030	TC-SST-052 — Allow configuration changes only with the Edit Service Sticker Configuration permission
+C	R	2031	TC-SST-053 — Prevent item definition changes without item-maintenance permission
+C	C	2045	TC-SOC-010 — Register a printer with a MAC One Printer Name
+C	R	2056	TC-SOC-021 — Add a document to the share configuration
+C	R	2061	TC-SOC-026 — Configure Hard Copy for a document
+C	C	2067	TC-SOC-032 — Assign a default printer per document
+C	R	2073	TC-SOC-038 — Each document prints on its own printer
+C	C	2074	TC-SOC-039 — Documents are not printed automatically
+C	C	2082	TC-SOC-047 — Message when the default printer is unavailable
+C	R	2084	TC-SOC-049 — Select Another Printer prints on the chosen printer
+C	C	2201	TC-WO-004 — Add a new vehicle and start a WO for it
+C	R	2202	TC-WO-005 — Enter mileage when starting a WO
+C	R	2204	TC-WO-007 — Assign a bay increases its count
+C	C	2207	TC-WO-011 — Add a product to the cart
+C	C	2208	TC-WO-012 — Change the quantity of a line
+C	C	2216	TC-WO-021 — Price comes from the customer price list
+C	R	2218	TC-WO-023 — Apply a discount on one line
+C	C	2219	TC-WO-024 — Discount above Max Discount is refused
+C	R	2220	TC-WO-030 — Totals for one taxable service
+C	R	2222	TC-WO-032 — Totals with quantity 2
+C	C	2223	TC-WO-033 — Totals after a discount
+C	R	2224	TC-WO-034 — Payment screen breakdown equals the cart
+C	R	2227	TC-WO-042 — Pay with Master
+C	C	2228	TC-WO-043 — Pay one invoice with Cash and Mada
+C	R	2230	TC-WO-045 — Partial payment is refused when the customer has no credit
+C	R	2231	TC-WO-046 — Remove a payment line before confirming
+C	R	2239	TC-WO-055 — Reprint the last invoice
+C	C	2243	TC-WO-061 — Leave a WO pending and continue it
+C	C	2245	TC-WO-063 — Pending WO is completed on the next day
+C	C	2249	TC-WO-071 — Selling a service does not move stock
+C	C	2250	TC-WO-072 — Voided WO does not move stock
+C	C	2251	TC-WO-073 — Returning a product puts it back in stock
+C	R	2253	TC-WO-075 — Invoice cost is saved
+C	C	2255	TC-WO-081 — Voided WO shows Cancelled in the portal
+C	C	2256	TC-WO-082 — New item from the portal reaches the WO catalog
+C	R	2257	TC-WO-083 — Cancelled item leaves the WO catalog
+C	C	2258	TC-WO-084 — Return made in the app appears in the portal
+C	R	2333	TC-VIS-012 — Show the Add button only beside matching customer items
+C	C	2342	TC-VIS-021 — Do not create or change customer items from VIS results
+C	R	2344	TC-VIS-023 — Close VIS without adding items
+C	R	2350	TC-VIS-029 — Show the Compatible with the vehicle filter in Work Order item selection
+C	C	2351	TC-VIS-030 — Show only compatible items when the filter is enabled
+C	R	2352	TC-VIS-031 — Show the normal list when the filter is disabled
+C	C	2353	TC-VIS-032 — Combine Compatible with the vehicle with the other filters
+C	R	2357	TC-VIS-036 — Show the Compatible tag on compatible item cards
+C	C	2358	TC-VIS-037 — Show the same compatibility in VIS results and the item list
+C	C	2367	TC-VIS-046 — Show Added to Current WO in green for services in this Work Order
+C	C	2371	TC-VIS-050 — Show the completed Work Order in Vehicle History on the next visit
+F	R	1886	TC-POS-001 — Open Overview by default
+F	R	1891	TC-POS-006 — Include confirmed sales regardless of payment method or collection
+F	R	1893	TC-POS-008 — Calculate Overview sales growth for non-zero yesterday sales
+F	F	1894	TC-POS-009 — Show New Sales when yesterday is zero and today is positive
+F	R	1895	TC-POS-010 — Show zero growth when both days have zero sales
+F	R	1896	TC-POS-011 — Open Daily Sales report filtered to the business date
+F	R	1897	TC-POS-012 — Open Sales Return List filtered to the business date
+F	R	1899	TC-POS-014 — Open the total invoice list from Overview
+F	R	1900	TC-POS-015 — Open fully paid invoices from Overview
+F	R	1901	TC-POS-016 — Open fully refunded invoices from Overview
+F	R	1903	TC-POS-018 — Open each Overview Work Order status list
+F	R	1905	TC-POS-020 — Open Overview inventory detail lists
+F	R	1906	TC-POS-021 — Display the current cash-register and session details on Overview
+F	R	1909	TC-POS-024 — Include only confirmed cash movements from the selected session
+F	R	1910	TC-POS-025 — Show the five top-selling products/services for today
+F	R	1911	TC-POS-026 — Open the Today Top Selling Report
+F	R	1914	TC-POS-067 — Show negative sales growth and a full drop to zero
+F	R	1916	TC-POS-069 — Count Fully Refunded invoices on Overview
+F	R	1917	TC-POS-070 — Hide invoice KPIs marked as not supported
+F	R	1920	TC-POS-073 — Show Top Selling when fewer than five items, or no items, were sold
+F	F	1924	TC-POS-029 — Calculate current Inventory Value
+F	R	1925	TC-POS-030 — Keep Inventory Value current rather than tied to the sales date
+F	R	1928	TC-POS-033 — Handle zero net sales in Gross Margin
+F	R	1933	TC-POS-037 — Use Daily as the default Sales period
+F	R	1934	TC-POS-038 — Populate MTD, QTD, and YTD date ranges
+F	R	1935	TC-POS-039 — Apply a valid custom Sales date range
+F	R	1937	TC-POS-041 — Refresh date range when changing period or manually editing dates
+F	R	1938	TC-POS-042 — Preserve Sales date range across All, Refunds, and Invoices
+F	R	1940	TC-POS-044 — Include eligible invoices once and exclude ineligible Sales documents
+F	R	1941	TC-POS-045 — Calculate Average Invoice and handle zero invoices
+F	F	1942	TC-POS-046 — Calculate Refund Amount and Return Rate using return date
+F	R	1943	TC-POS-047 — Handle zero gross sales in Return Rate
+F	R	1944	TC-POS-048 — Show Sales transaction categories and document counts
+F	R	1945	TC-POS-049 — Verify Sales transaction table columns and values
+F	R	1946	TC-POS-050 — Search Sales transactions using supported fields
+F	R	1947	TC-POS-051 — Export the currently displayed Sales transaction list
+F	F	1948	TC-POS-078 — Include documents on the boundary dates of a custom range
+F	F	1949	TC-POS-079 — Verify Items and Method values for multi-quantity, multi-line, and split-paid documents
+F	R	1950	TC-POS-080 — Keep Sales KPIs consistent with active search or filters
+F	R	1951	TC-POS-081 — Verify export file format, columns, and empty-list export
+F	R	1952	TC-POS-082 — Show a refunds-only period with zero gross sales
+F	R	1954	TC-POS-053 — Calculate Total WOs and distinct Total Customers Served
+F	R	1955	TC-POS-054 — Calculate Pending, Completed, and Voided rates
+F	R	1956	TC-POS-055 — Preserve WO Info range and category counts
+F	R	1957	TC-POS-056 — Verify WO transaction table, status action, and search
+F	R	1958	TC-POS-057 — Export the currently displayed WO list
+F	R	1959	TC-POS-083 — Show WO Info for a range with no work orders
+F	R	1962	TC-POS-059 — Apply Cash tab selected day or date range
+F	R	1964	TC-POS-061 — Keep Cash tab register details consistent with Overview
+F	R	1965	TC-POS-085 — Calculate Cash Sales % and Other Payments %
+F	R	1967	TC-POS-062 — Show Inventory Value and In Stock item count
+F	R	1969	TC-POS-064 — Filter Inventory by All, In Stock, Low Stock, and Out of Stock
+F	R	1970	TC-POS-065 — Verify Inventory grid columns and values
+F	R	1971	TC-POS-066 — Search Inventory by Item Name and Item Number
+F	F	1972	TC-POS-087 — Exclude inactive items from Inventory counts, value, and grid
+F	R	1978	TC-SST-001 — Show the service reminder fields on the Service item form
+F	R	1980	TC-SST-002 — Show the service reminder fields on the Product item form
+F	R	1982	TC-SST-004 — Save an item with a mileage reminder only
+F	R	1983	TC-SST-005 — Save an item with a period reminder only
+F	R	1984	TC-SST-006 — Save an item without reminder configuration
+F	F	1985	TC-SST-007 — Reject a zero or negative reminder period
+F	F	1986	TC-SST-008 — Reject a zero or negative reminder mileage
+F	R	1987	TC-SST-009 — Require the period unit when a reminder period is entered
+F	R	1988	TC-SST-010 — Offer the supported period and mileage units
+F	R	1993	TC-SST-015 — Print only the selected items when several are eligible
+F	R	1994	TC-SST-016 — Show a print preview that matches the sticker values
+F	R	1995	TC-SST-017 — Cancel sticker printing before confirmation
+F	F	1996	TC-SST-018 — Show a message when the Work Order has no eligible items
+F	R	1999	TC-SST-021 — Block printing when no active template is available
+F	F	2000	TC-SST-022 — Show a clear message when the printer is unavailable
+F	R	2001	TC-SST-023 — Edit sticker values before printing when manual entry is allowed
+F	R	2002	TC-SST-024 — Keep manual edits on the current sticker only
+F	R	2003	TC-SST-025 — Notify that configuration is required when manual entry is allowed
+F	R	2004	TC-SST-026 — Show sticker values as read-only when manual entry is not allowed
+F	F	2005	TC-SST-027 — Block printing of an unconfigured item when manual entry is not allowed
+F	R	2006	TC-SST-028 — Configure missing values from the item definition and retry printing
+F	R	2008	TC-SST-030 — Calculate the next date for a period in weeks
+F	R	2018	TC-SST-040 — Do not print automatically before the invoice is confirmed
+F	F	2019	TC-SST-041 — Print all eligible stickers automatically from one invoice
+F	R	2020	TC-SST-042 — Use the default template for automatic printing
+F	R	2021	TC-SST-043 — Report missing data during automatic printing
+F	R	2023	TC-SST-045 — Reprint a sticker
+F	R	2037	TC-SOC-002 — No manual IP entry is required to register a printer
+F	R	2038	TC-SOC-003 — Add Printer shows the printers installed on the terminal
+F	R	2039	TC-SOC-004 — A printer installed in Windows later appears in the detected list
+F	R	2040	TC-SOC-005 — Select a detected printer
+F	R	2041	TC-SOC-006 — Show the detected printer details
+F	R	2042	TC-SOC-007 — Operating system fields are read only
+F	R	2043	TC-SOC-008 — Printer Type values
+F	R	2044	TC-SOC-009 — Printer Type is suggested and can be changed
+F	R	2046	TC-SOC-011 — Printer Name is required
+F	F	2047	TC-SOC-012 — Printer Name must be unique within the terminal
+F	R	2048	TC-SOC-013 — Duplicate name validation on Edit Printer
+F	R	2051	TC-SOC-016 — Test Print from Add Printer succeeds
+F	R	2052	TC-SOC-017 — Test Print from Edit Printer succeeds
+F	F	2053	TC-SOC-018 — Test Print fails when the printer is unavailable
+F	R	2054	TC-SOC-019 — Edit printer name, type and status
+F	R	2055	TC-SOC-020 — System printer cannot be changed on Edit Printer
+F	R	2058	TC-SOC-023 — Select multiple share options for one document
+F	R	2059	TC-SOC-024 — Select a different layout for each share option
+F	R	2060	TC-SOC-025 — Layout list shows only the layouts of the selected document
+F	R	2062	TC-SOC-027 — Select multiple printers for Hard Copy
+F	R	2063	TC-SOC-028 — Hard Copy can be saved without a printer
+F	R	2064	TC-SOC-029 — Print Count can be empty
+F	F	2065	TC-SOC-030 — Print Count rejects invalid values
+F	R	2066	TC-SOC-031 — Select an export type for a share option
+F	R	2070	TC-SOC-035 — Change and remove a document configuration
+F	F	2075	TC-SOC-040 — Share a document by Email
+F	R	2077	TC-SOC-042 — Share a document by SMS
+F	R	2078	TC-SOC-043 — Message when a document has no share option
+F	R	2079	TC-SOC-044 — Set Share Configurations opens the configuration screen
+F	R	2080	TC-SOC-045 — Cancel closes the no share option message
+F	R	2088	TC-SOC-053 — Inactive printers are not offered in the Hard Copy printer list
+F	R	2089	TC-SOC-054 — Reactivate an inactive printer
+F	R	2091	TC-SOC-056 — Cancel keeps the assigned printer active
+F	R	2093	TC-SOC-058 — Register the same printer again after deleting it
+F	F	2200	TC-WO-003 — Search a vehicle by VIN
+F	F	2209	TC-WO-013 — Remove a line
+F	F	2210	TC-WO-014 — Search an item in the catalog
+F	R	2211	TC-WO-015 — Filter the catalog by group
+F	F	2232	TC-WO-047 — Switching method fills the remaining amount
+F	R	2233	TC-WO-048 — Card payment keeps the card reference
+F	R	2240	TC-WO-056 — Print the current cart before paying
+F	R	2241	TC-WO-057 — Invoice appears in the Sales list
+F	R	2244	TC-WO-062 — Complete a pending WO from WO Info
+F	F	2246	TC-WO-064 — Two WOs open at the same time
+F	R	2349	TC-VIS-028 — Click VIS repeatedly
+F	F	2359	TC-VIS-038 — Do not show the tag on items without confirmed compatibility

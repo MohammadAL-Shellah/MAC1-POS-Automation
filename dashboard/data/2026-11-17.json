@@ -105,7 +105,7 @@
       "notes": "Assigned to me",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1726",
       "id": "e-20261117-002",
-      "assignedTo": "Mohammad Al Shellah",
+      "assignedTo": "Rahaf Abudelleh",
       "statusLog": [
         {
           "state": "New",
@@ -183,7 +183,7 @@
           "by": "Saif Aladwan"
         }
       ],
-      "refreshedAt": "2026-11-30T16:45:26+03:00"
+      "refreshedAt": "2026-12-01T16:45:27+03:00"
     },
     {
       "type": "story",
@@ -197,7 +197,7 @@
       "notes": "Assigned to me",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/431",
       "id": "e-20261117-003",
-      "assignedTo": "Mohammad Al Shellah",
+      "assignedTo": "Rahaf Abudelleh",
       "statusLog": [
         {
           "state": "New",
@@ -280,7 +280,7 @@
           "by": "Saif Aladwan"
         }
       ],
-      "refreshedAt": "2026-11-30T16:45:26+03:00"
+      "refreshedAt": "2026-12-01T16:45:27+03:00"
     },
     {
       "type": "story",
@@ -439,14 +439,14 @@
       "devopsId": 1041,
       "storyId": 1041,
       "title": "myShop POS -  Share option Configurations & document assignment",
-      "status": "Resolved",
+      "status": "Active",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-11-17T17:02:09+03:00",
       "notes": "Assigned to me",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1041",
       "id": "e-20261117-006",
-      "assignedTo": "Rahaf Abudelleh",
+      "assignedTo": "Alaa Ashour",
       "statusLog": [
         {
           "state": "New",
@@ -562,9 +562,14 @@
           "state": "Resolved",
           "at": "2026-11-29T12:06:32.337Z",
           "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-01T12:53:23.367Z",
+          "by": "Rahaf Abudelleh"
         }
       ],
-      "refreshedAt": "2026-11-30T16:45:26+03:00"
+      "refreshedAt": "2026-12-01T16:45:27+03:00"
     },
     {
       "type": "bug_opened",

@@ -2,11 +2,11 @@
 
 | Item | Value |
 |---|---|
-| Version | Draft 3, 23 November 2026 (POS Dashboard updated after Run 80) |
+| Version | Draft 5, 1 December 2026 (plan trimmed from 253 to 101 cases, see section 14) |
 | Owner | QA, myShop (Azure DevOps project Shop) |
 | Applies to | Every MacOne app build and every Portal release in QA |
 | Detailed WO cases | [WO_Smoke_Regression.md](WO_Smoke_Regression.md) |
-| Azure DevOps | Test Plan 2115 "Release Regression", root suite 2116. Since the review of 20 November 2026 ([Release_Regression_Review_2026-11-20.html](Release_Regression_Review_2026-11-20.html)) each case sits in one level only: Smoke 2181 (33, including 8 REG cases 2263 to 2270 created 20/11/2026), Core 2182 (73), Full 2183 (126 since 24/11/2026). Two cases are on hold outside the suites (1904, 2014). Priority field: 1 = Smoke, 2 = Core, 3 and 4 = Full. The other REG-APP, REG-WO, REG-PRT and REG-INT cases (Core) are not on DevOps yet |
+| Azure DevOps | Test Plan 2115 "Release Regression", root suite 2116. Each case sits in one level only: Smoke 2181 (24), Core 2182 (55), Full 2183 (22) since the trim of 1 December 2026 (section 14). The other REG cases marked local are not on DevOps |
 
 ## 1. How to use this plan
 
@@ -55,20 +55,21 @@ The current QA values are in [WO_Smoke_Regression.md](WO_Smoke_Regression.md), s
 
 ## 5. Summary by area
 
-| No | Area | Story | Smoke | Core (added) | Full (added) | Excluded |
-|---|---|---|---|---|---|---|
-| 5.1 | Login, Opening Day and Sync | 431 | 3 | 2 | 1 | 0 |
-| 5.2 | Workorder, Invoice and Printing | WO plan 2184 (story 493 not complete) | 18 | 26 | 11 | 7 |
-| 5.3 | Return Invoice | none | 1 | 2 | 0 | 0 |
-| 5.4 | Reports and Vouchers | 1618 | 1 | 4 | 0 | 0 |
-| 5.5 | Share Options and Printers | 1041 | 2 | 12 | 29 | 15 |
-| 5.6 | Service Reminder Sticker | 1624 | 3 | 26 | 20 | 6 |
-| 5.7 | POS Dashboard | 214 | 5 | 25 | 55 | 3 |
-| 5.8 | Portal | 1632 and others | 3 | 4 | 0 | 0 |
-| 5.9 | Portal and MacOne Integration | none | 3 | 6 | 0 | 0 |
-| | Total | | 39 | 107 | 116 | 31 |
+Updated 1 December 2026 after the trim (section 14). Smoke, Core and Full count the cases in the DevOps suites 2181, 2182 and 2183. Local means a REG case written in this plan but not on DevOps.
 
-For 5.7, after Run 80 (22 and 23/11/2026, build 1.2.498) the 87 TC-POS cases split as in the DevOps suites: 5 Smoke, 19 Core, 55 Full and 8 Excluded (TC-009 added to Full on 24/11/2026). The Core column adds 1 for the stock tables DB check. Changed on 23/11/2026 with the user's approval: 13 cases added (Core 1922, 1927, 1968; Full 1891, 1914, 1952, 1924, 1925, 1967, 1969, 1942, 1965, 1950) and 3 removed from Full (1936, 1953, 1966, Bug 2288).
+| No | Area | Story | Smoke | Core | Full | Local | Removed 1/12 | Excluded |
+|---|---|---|---|---|---|---|---|---|
+| 5.1 | Login, Opening Day and Sync | 431 | 3 | 0 | 0 | 3 | 0 | 0 |
+| 5.2 | Workorder, Invoice and Printing | WO plan 2184 (story 493 not complete) | 11 | 18 | 5 | 1 | 20 | 7 |
+| 5.3 | Return Invoice | none | 0 | 0 | 0 | 2 | 1 | 0 |
+| 5.4 | Reports and Vouchers | 1618 | 0 | 0 | 0 | 5 | 0 | 0 |
+| 5.5 | Share Options and Printers | 1041 | 1 | 4 | 4 | 0 | 34 | 15 |
+| 5.6 | Service Reminder Sticker | 1624 | 2 | 10 | 6 | 0 | 30 | 6 |
+| 5.7 | POS Dashboard | 214 | 3 | 16 | 6 | 1 | 59 | 3 |
+| 5.7a | Vehicle Advisory (VIS) | 1718 | 1 | 6 | 1 | 0 | 8 | 35 |
+| 5.8 | Portal | 1632 and others | 2 | 1 | 0 | 4 | 0 | 0 |
+| 5.9 | Portal and MacOne Integration | none | 1 | 0 | 0 | 8 | 0 | 0 |
+| | Total | | 24 | 55 | 22 | 24 | 152 | 66 |
 
 ## 6. MacOne App
 
@@ -79,70 +80,170 @@ For 5.7, after Run 80 (22 and 23/11/2026, build 1.2.498) the 87 TC-POS cases spl
 | REG-APP-001 (2263) | Smoke | Log in to the company with a valid user | Bug 1863 |
 | REG-APP-002 (2264) | Smoke | Open the business day with an opening balance, then view the Opening Balance Summary with its details and delete icon | Story 431, Bug 1787 |
 | REG-APP-003 (2265) | Smoke | Run Sync. A change made in the Portal appears in the app | Bug 689 |
-| REG-APP-004 | Core | Close the day and print the End of Day report with data | Bug 1851 |
-| REG-APP-005 | Core | Log in again after a company clean | Bug 1699 |
-| REG-APP-006 | Full | Login and Opening Day screens display correctly at 1920x1080 and at a smaller resolution | Bugs 1782, 1785, 1781 |
+| REG-APP-004 (local) | Core | Close the day and print the End of Day report with data | Bug 1851 |
+| REG-APP-005 (local) | Core | Log in again after a company clean | Bug 1699 |
+| REG-APP-006 (local) | Full | Login and Opening Day screens display correctly at 1920x1080 and at a smaller resolution | Bugs 1782, 1785, 1781 |
 
 ### 6.2 Workorder, Invoice and Printing (Story 493, not complete)
 
 Cases come from QA's own Workorder test plan on DevOps, "MAC1 - Workorder (QA)" plan 2184 (not linked to the story), written in [WO_Test_Cases.md](../workorder/WO_Test_Cases.md). TC-WO-xxx numbers map to DevOps IDs 2198 to 2258. The story is not complete, so the cases carry the tag `Provisional`. They replace the local REG-WO-001 to REG-WO-021 of [WO_Smoke_Regression.md](WO_Smoke_Regression.md).
 
-| Level | Cases (TC-WO) | What they cover |
+| Level | Case | DevOps ID | Test |
+|---|---|---|---|
+| Smoke | TC-WO-001 | 2198 | Open a new WO for an existing vehicle |
+| Smoke | TC-WO-010 | 2206 | Add a service to the cart |
+| Smoke | TC-WO-020 | 2215 | Price comes from the branch default price list |
+| Smoke | TC-WO-031 | 2221 | Totals for a service and a product |
+| Smoke | TC-WO-040 | 2225 | Pay the full amount in Cash |
+| Smoke | TC-WO-050 | 2234 | Invoice is created with a new number |
+| Smoke | TC-WO-053 | 2237 | Printed invoice lines and totals |
+| Smoke | TC-WO-054 | 2238 | QR code on the invoice |
+| Smoke | TC-WO-065 | 2247 | Return an invoice made from a WO |
+| Smoke | TC-WO-070 | 2248 | Selling a product reduces the stock |
+| Smoke | TC-WO-080 | 2254 | Paid WO and invoice appear in the portal |
+| Core | TC-WO-022 | 2217 | Apply an invoice discount |
+| Core | TC-WO-041 | 2226 | Pay with Mada |
+| Core | TC-WO-060 | 2242 | Void a WO |
+| Core | TC-WO-004 | 2201 | Add a new vehicle and start a WO for it |
+| Core | TC-WO-011 | 2207 | Add a product to the cart |
+| Core | TC-WO-012 | 2208 | Change the quantity of a line |
+| Core | TC-WO-021 | 2216 | Price comes from the customer price list |
+| Core | TC-WO-024 | 2219 | Discount above Max Discount is refused |
+| Core | TC-WO-033 | 2223 | Totals after a discount |
+| Core | TC-WO-043 | 2228 | Pay one invoice with Cash and Mada |
+| Core | TC-WO-061 | 2243 | Leave a WO pending and continue it |
+| Core | TC-WO-063 | 2245 | Pending WO is completed on the next day |
+| Core | TC-WO-071 | 2249 | Selling a service does not move stock |
+| Core | TC-WO-072 | 2250 | Voided WO does not move stock |
+| Core | TC-WO-073 | 2251 | Returning a product puts it back in stock |
+| Core | TC-WO-081 | 2255 | Voided WO shows Cancelled in the portal |
+| Core | TC-WO-082 | 2256 | New item from the portal reaches the WO catalog |
+| Core | TC-WO-084 | 2258 | Return made in the app appears in the portal |
+| Full | TC-WO-003 | 2200 | Search a vehicle by VIN |
+| Full | TC-WO-013 | 2209 | Remove a line |
+| Full | TC-WO-014 | 2210 | Search an item in the catalog |
+| Full | TC-WO-047 | 2232 | Switching method fills the remaining amount |
+| Full | TC-WO-064 | 2246 | Two WOs open at the same time |
+
+Removed from the regression suites on 1 December 2026 (still in the story plan): 002 (2199), 051 (2235), 052 (2236), 005 (2202), 007 (2204), 023 (2218), 030 (2220), 032 (2222), 034 (2224), 042 (2227), 045 (2230), 046 (2231), 055 (2239), 075 (2253), 083 (2257), 015 (2211), 048 (2233), 056 (2240), 057 (2241), 062 (2244).
+
+| Level | Case | Test |
 |---|---|---|
-| Smoke | 001, 002, 007, 010, 020, 022, 031, 040, 041, 050, 051, 052, 053, 054, 055, 060, 080, 081 | Open a WO, find the vehicle, assign a bay, add an item at the branch price, invoice discount, totals and VAT, Cash and Mada payment, invoice number, print with header, lines, totals and QR, reprint, Void, WO and invoice in the Portal, voided WO Cancelled in the Portal |
-| Core | 004, 011, 012, 021, 023, 030, 032, 033, 034, 042, 043, 045, 046, 061, 062, 063, 065, 070, 071, 072, 073, 075, 082, 083, 084 | New vehicle, product line, quantity, customer price list, line discount, totals with quantity and discount, payment breakdown, Master, Cash + Mada on one invoice, partial payment refused, removed payment line, pending WO continued and completed (also on the next day), return, stock out for a product, no stock for a service or a voided WO, stock back on return, invoice cost, items synced from and cancelled in the Portal, return in the Portal |
-| Core | REG-WO-022 (local, not on DevOps) | Invoice printed in the company localized language (Bug 1799) and with the right company image (Bug 1822) |
-| Full | 003, 005, 013, 014, 015, 024, 047, 048, 056, 057, 064 | VIN search, mileage entry, remove a line, catalog search and group filter, max discount, method switch, card reference, print current cart, Sales list, two open WOs |
-| Excluded | 006, 008, 016, 017, 018, 044, 074 | See section 8 (8.2, 8.2a, 8.2b) |
+| Core (local, not on DevOps) | REG-WO-022 | Invoice printed in the company localized language (Bug 1799) and with the right company image (Bug 1822) |
+
+Excluded: 006, 008, 016, 017, 018, 044, 074, see section 8 (8.2, 8.2a, 8.2b).
 
 ### 6.3 Return Invoice
 
 | ID | Level | Test | Source |
 |---|---|---|---|
-| REG-APP-010 (2266) | Smoke | Full return of an invoice with Cash refund, then print the return invoice with no error | Bug 1858 |
-| REG-APP-011 | Core | Returnable item list scrolls and shows the full item name | Bug 1786 |
-| REG-APP-012 | Core | Return of an invoice paid by card updates Daily Sales on the dashboard | Bug 1854 |
+| REG-APP-010 (2266) | Removed 1/12/2026 (same flow as TC-WO-065) | Full return of an invoice with Cash refund, then print the return invoice with no error | Bug 1858 |
+| REG-APP-011 (local) | Core | Returnable item list scrolls and shows the full item name | Bug 1786 |
+| REG-APP-012 (local) | Core | Return of an invoice paid by card updates Daily Sales on the dashboard | Bug 1854 |
 
 ### 6.4 Reports and Vouchers (Story 1618)
 
 | ID | Level | Test | Source |
 |---|---|---|---|
-| REG-APP-020 | Smoke | Print any voucher with no error | Bug 1876 |
-| REG-APP-021 | Core | Print a completed WO voucher from the Voucher List. It prints the WO report, not the invoice | Bug 1801 |
-| REG-APP-022 | Core | Print the Opening Balance report with no error | Bug 1797 |
-| REG-APP-023 | Core | Open the Return Invoice report with no Application Error | Bug 1849 |
-| REG-APP-024 | Core | Invoice is not printed automatically unless configured | Bug 1833 |
+| REG-APP-020 (local) | Smoke | Print any voucher with no error | Bug 1876 |
+| REG-APP-021 (local) | Core | Print a completed WO voucher from the Voucher List. It prints the WO report, not the invoice | Bug 1801 |
+| REG-APP-022 (local) | Core | Print the Opening Balance report with no error | Bug 1797 |
+| REG-APP-023 (local) | Core | Open the Return Invoice report with no Application Error | Bug 1849 |
+| REG-APP-024 (local) | Core | Invoice is not printed automatically unless configured | Bug 1833 |
 
 ### 6.5 Share Options and Printers (Story 1041, plan cases TC-SOC)
 
-| Level | Cases (DevOps ID) | What they cover |
-|---|---|---|
-| Smoke | 036 (2071), 039 (2074) | Print a document with its configured printer, layout and count. Nothing prints by itself |
-| Core | 003 (2038), 010 (2045), 016 (2051), 021 (2056), 023 (2058), 026 (2061), 032 (2067), 038 (2073), 040 (2075), 043 (2078), 047 (2082), 049 (2084) | Add a printer, test print, assign documents, multiple share options, Hard Copy, default printer per document, Email share, unavailable printer and choosing another |
-| Full | 002, 004 to 009, 011 to 013, 017 to 020, 024, 025, 027 to 031, 035, 042, 044, 045, 053, 054, 056, 058 | Field rules, required and unique names, edit printer, layouts, print count validation, SMS, activation |
+| Level | Case | DevOps ID | Test |
+|---|---|---|---|
+| Smoke | TC-SOC-036 | 2071 | Print a document with the configured printer, layout and print count |
+| Core | TC-SOC-010 | 2045 | Register a printer with a MAC One Printer Name |
+| Core | TC-SOC-032 | 2067 | Assign a default printer per document |
+| Core | TC-SOC-039 | 2074 | Documents are not printed automatically |
+| Core | TC-SOC-047 | 2082 | Message when the default printer is unavailable |
+| Full | TC-SOC-012 | 2047 | Printer Name must be unique within the terminal |
+| Full | TC-SOC-018 | 2053 | Test Print fails when the printer is unavailable |
+| Full | TC-SOC-030 | 2065 | Print Count rejects invalid values |
+| Full | TC-SOC-040 | 2075 | Share a document by Email |
+
+Removed from the regression suites on 1 December 2026 (still in the story plan): 021 (2056), 026 (2061), 038 (2073), 049 (2084), 002 (2037), 003 (2038), 004 (2039), 005 (2040), 006 (2041), 007 (2042), 008 (2043), 009 (2044), 011 (2046), 013 (2048), 016 (2051), 017 (2052), 019 (2054), 020 (2055), 023 (2058), 024 (2059), 025 (2060), 027 (2062), 028 (2063), 029 (2064), 031 (2066), 035 (2070), 042 (2077), 043 (2078), 044 (2079), 045 (2080), 053 (2088), 054 (2089), 056 (2091), 058 (2093).
 
 ### 6.6 Service Reminder Sticker (Story 1624, plan cases TC-SST)
 
-| Level | Cases (DevOps ID) | What they cover |
-|---|---|---|
-| Smoke | 011 (1989), 013 (1991), 038 (2016) | Sticker action in the WO menu, manual print with mileage and date, automatic print after the invoice |
-| Core | 003 (1981), 012 (1990), 015 (1993), 016 (1994), 017 (1995), 029 (2007), 031 (2009), 032 (2010), 033 (2011), 045 (2023), 047 (2025), 048 (2026), 021 (1999), 022 (2000), 023 (2001), 024 (2002), 018 (1996), 014 (1992), 034 (2012), 035 (2013), 051 (2029), 053 (2031), 039 (2017), 052 (2030), 049 (2027), 050 (2028) | Item setup, only configured items listed, select items, preview, cancel, next date calculation, mileage only and date only stickers, reprint, package values, missing template message, printer offline, sticker pencil updates the item definition (business confirmed 17/11/2026), a product gets a sticker only inside a package with a service (business rule, 17/11/2026), mileage entered later from Customer actions, Service Reminder Sticker permissions (Print and Edit), no automatic print when Auto print is off in Share Options (passed 18/11/2026 on 1.2.494), My Items Edit permission (bug 2168, passed 18/11/2026 on 1.2.495), retest of fixed bugs 1824 (long service name wraps on the sticker), 1830 (prompt after invoice) and 2167 (sticker texts), 2165 (a pencil change updates the next date on other open WOs, passed 20/11/2026 on 1.2.498), package with product values: the item's own data always wins over the service (business confirmed 19/11/2026) |
-| Full | 001, 002, 004 to 010, 025, 026, 027, 028, 030, 036, 037, 040 to 043 | Item form fields, units, validation, missing configuration, long names, default template, miles converted to km (business confirmed 17/11/2026), sticker after invoice |
+| Level | Case | DevOps ID | Test |
+|---|---|---|---|
+| Smoke | TC-SST-013 | 1991 | Print a manual sticker with mileage and date reminder |
+| Smoke | TC-SST-038 | 2016 | Print stickers automatically after the invoice is confirmed |
+| Core | TC-SST-003 | 1981 | Save an item with mileage and period reminders |
+| Core | TC-SST-012 | 1990 | List only configured items from the Work Order cart |
+| Core | TC-SST-029 | 2007 | Calculate the next date for a period in days |
+| Core | TC-SST-032 | 2010 | Print a mileage-only sticker without inventing a date |
+| Core | TC-SST-034 | 2012 | Request the current mileage when it is missing |
+| Core | TC-SST-037 | 2015 | Fit a long service name on the sticker |
+| Core | TC-SST-039 | 2017 | Do not print automatically for items with Auto Print set to No |
+| Core | TC-SST-047 | 2025 | Use the product value over the service value in a package |
+| Core | TC-SST-049 | 2027 | Apply the minimum interval in a package |
+| Core | TC-SST-051 | 2029 | Allow sticker printing only with the Print Service Sticker permission |
+| Full | TC-SST-007 | 1985 | Reject a zero or negative reminder period |
+| Full | TC-SST-008 | 1986 | Reject a zero or negative reminder mileage |
+| Full | TC-SST-018 | 1996 | Show a message when the Work Order has no eligible items |
+| Full | TC-SST-022 | 2000 | Show a clear message when the printer is unavailable |
+| Full | TC-SST-027 | 2005 | Block printing of an unconfigured item when manual entry is not allowed |
+| Full | TC-SST-041 | 2019 | Print all eligible stickers automatically from one invoice |
+
+Removed from the regression suites on 1 December 2026 (still in the story plan): 011 (1989), 014 (1992), 031 (2009), 033 (2011), 035 (2013), 048 (2026), 050 (2028), 052 (2030), 053 (2031), 001 (1978), 002 (1980), 004 (1982), 005 (1983), 006 (1984), 009 (1987), 010 (1988), 015 (1993), 016 (1994), 017 (1995), 021 (1999), 023 (2001), 024 (2002), 025 (2003), 026 (2004), 028 (2006), 030 (2008), 040 (2018), 042 (2020), 043 (2021), 045 (2023).
 
 ### 6.7 POS Dashboard (Story 214, plan cases TC-POS)
 
-| Level | Cases (DevOps ID) | What they cover |
-|---|---|---|
-Since the review of 20/11/2026 the DevOps suites are the source. Updated after Run 80 (23/11/2026).
+| Level | Case | DevOps ID | Test |
+|---|---|---|---|
+| Smoke | TC-POS-005 | 1890 | Calculate Overview Daily Sales with discount and returns |
+| Smoke | TC-POS-022 | 1907 | Calculate expected cash for opening cash, cash sales, and cash refund |
+| Smoke | TC-POS-031 | 1926 | Calculate Gross Profit from net sales and COGS |
+| Core | TC-POS-034 | 1929 | Calculate Output VAT net of sales-return VAT |
+| Core | TC-POS-036 | 1931 | Calculate Net VAT Payable |
+| Core | TC-POS-007 | 1892 | Exclude ineligible documents from Overview Daily Sales |
+| Core | TC-POS-013 | 1898 | Count today's confirmed invoices and fully paid invoices |
+| Core | TC-POS-017 | 1902 | Count today's Work Orders by current status |
+| Core | TC-POS-019 | 1904 | Classify Overview inventory stock states |
+| Core | TC-POS-023 | 1908 | Exclude electronic sales and electronic refunds from physical cash |
+| Core | TC-POS-027 | 1912 | Calculate payment-method distribution from actual confirmed collections |
+| Core | TC-POS-071 | 1918 | Count Work Orders by creation date and current status |
+| Core | TC-POS-074 | 1921 | Calculate Cash Sales Balance and Cash Refunds Balance, including split payments |
+| Core | TC-POS-075 | 1922 | Reduce Expected Cash Balance by a confirmed cash deposit |
+| Core | TC-POS-035 | 1930 | Calculate Input VAT net of purchase-return VAT |
+| Core | TC-POS-043 | 1939 | Calculate Sales Total Sales, Net Sales, and invoice count |
+| Core | TC-POS-058 | 1961 | Calculate Total Payment Received and payment-method breakdown |
+| Core | TC-POS-086 | 1966 | Apply Cash tab period controls and reject an invalid range |
+| Core | TC-POS-063 | 1968 | Classify Inventory stock at minimum, zero, negative, and normal levels |
+| Full | TC-POS-009 | 1894 | Show New Sales when yesterday is zero and today is positive |
+| Full | TC-POS-029 | 1924 | Calculate current Inventory Value |
+| Full | TC-POS-046 | 1942 | Calculate Refund Amount and Return Rate using return date |
+| Full | TC-POS-078 | 1948 | Include documents on the boundary dates of a custom range |
+| Full | TC-POS-079 | 1949 | Verify Items and Method values for multi-quantity, multi-line, and split-paid documents |
+| Full | TC-POS-087 | 1972 | Exclude inactive items from Inventory counts, value, and grid |
 
-| Level | Cases (DevOps ID) | What they cover |
-|---|---|---|
-| Smoke | 005 (1890), 022 (1907), 031 (1926), 034 (1929), 036 (1931) | Daily Sales, expected cash, Executive Summary: Gross Profit, Output VAT, Net VAT Payable (moved from Core on 23/11/2026) |
-| Core | 002 (1887), 007 (1892), 013 (1898), 017 (1902), 023 (1908), 027 (1912), 028 (1913), 068 (1915), 072 (1919), 074 (1921), 075 (1922), 076 (1923), 032 (1927), 035 (1930), 077 (1932), 043 (1939), 084 (1960), 058 (1961), 063 (1968) | Tabs, voided WO excluded, invoice and WO counts, electronic payments outside cash, payment methods, removed payment line, split payment, Overview and Inventory counts equal, cash sales and refunds, cash deposit reduces Expected Cash (075), refresh, Gross Margin, Input VAT, Daily Sales and Net Sales in the Executive Summary, Sales totals, Complete a WO from WO Info, Cash tab totals, Low Stock levels (063) |
-| Core (bug retests) | 019 (1904) Bug 2286, 040 (1936), 052 (1953), 086 (1966) Bug 2288, 071 (1918) Bug 2294 | Store filter and stock categories per branch store; invalid From/To range cannot be chosen on Sales, WO Info, Cash; completing an earlier-day WO keeps its creation date. Passed in Run 82 (25/11/2026) |
-| Core (DB check) | Stock tables chain, queries H11 to H14, H22, H24, H27, H30, H32 of [US-214-POS-Dashboard.sql](../../QA-Database-Reference/Database-Queries/US-214-POS-Dashboard.sql) | Every sale of a product writes a Stock Out with its line and store transaction at the item cost; returns, purchases, purchase returns and adjustments write the matching Stock In or Stock Out. Checked in Run 80 |
-| Full | 1886, 1891, 1893, 1894, 1895, 1896, 1897, 1899, 1900, 1901, 1903, 1905, 1906, 1909, 1910, 1911, 1914, 1916, 1917, 1920, 1924, 1925, 1928, 1933, 1934, 1935, 1937, 1938, 1940, 1941, 1942, 1943, 1944, 1945, 1946, 1947, 1948, 1949, 1950, 1951, 1952, 1954, 1955, 1956, 1957, 1958, 1959, 1962, 1964, 1965, 1967, 1969, 1970, 1971, 1972 | Date periods and custom ranges, report links, growth cases, export, search, boundary dates, empty states, Inventory Value (feature not finished), Return Rate and Cash Sales % (questions 157 and 158 answered 25/11/2026: current behaviour is correct) |
+Removed from the regression suites on 1 December 2026 (still in the story plan): 002 (1887), 028 (1913), 068 (1915), 072 (1919), 076 (1923), 032 (1927), 077 (1932), 040 (1936), 052 (1953), 084 (1960), 001 (1886), 006 (1891), 008 (1893), 010 (1895), 011 (1896), 012 (1897), 014 (1899), 015 (1900), 016 (1901), 018 (1903), 020 (1905), 021 (1906), 024 (1909), 025 (1910), 026 (1911), 067 (1914), 069 (1916), 070 (1917), 073 (1920), 030 (1925), 033 (1928), 037 (1933), 038 (1934), 039 (1935), 041 (1937), 042 (1938), 044 (1940), 045 (1941), 047 (1943), 048 (1944), 049 (1945), 050 (1946), 051 (1947), 080 (1950), 081 (1951), 082 (1952), 053 (1954), 054 (1955), 055 (1956), 056 (1957), 057 (1958), 083 (1959), 059 (1962), 061 (1964), 085 (1965), 062 (1967), 064 (1969), 065 (1970), 066 (1971).
 
+| Level | Check | Test |
+|---|---|---|
+| Core (local DB check) | Stock tables chain, queries H11 to H14, H22, H24, H27, H30, H32 of [US-214-POS-Dashboard.sql](../../QA-Database-Reference/Database-Queries/US-214-POS-Dashboard.sql) | Every sale of a product writes a Stock Out with its line and store transaction at the item cost; returns, purchases, purchase returns and adjustments write the matching Stock In or Stock Out |
+
+### 6.8 Vehicle Advisory, VIS (Story 1718, plan 1882 suite 2321, cases TC-VIS)
+
+Added after Run 83 (30/11/2026, build 1.2.532, vehicle 1111BBB). License is out of scope (Development field).
+
+| Level | Case | DevOps ID | Test |
+|---|---|---|---|
+| Smoke | TC-VIS-014 | 2335 | Add a compatible customer item to the Work Order |
+| Core | TC-VIS-021 | 2342 | Do not create or change customer items from VIS results |
+| Core | TC-VIS-030 | 2351 | Show only compatible items when the filter is enabled |
+| Core | TC-VIS-032 | 2353 | Combine Compatible with the vehicle with the other filters |
+| Core | TC-VIS-037 | 2358 | Show the same compatibility in VIS results and the item list |
+| Core | TC-VIS-046 | 2367 | Show Added to Current WO in green for services in this Work Order |
+| Core | TC-VIS-050 | 2371 | Show the completed Work Order in Vehicle History on the next visit |
+| Full | TC-VIS-038 | 2359 | Do not show the tag on items without confirmed compatibility |
+
+Removed from the regression suites on 1 December 2026 (still in the story plan): 001 (2322), 003 (2324), 012 (2333), 023 (2344), 029 (2350), 031 (2352), 036 (2357), 028 (2349).
 
 ## 7. Portal
 
@@ -152,11 +253,11 @@ Since the review of 20/11/2026 the DevOps suites are the source. Updated after R
 |---|---|---|---|
 | REG-PRT-001 (2267) | Smoke | Portal opens with no Application Error and the Item list loads (automated: `npm run test:portal:smoke`) | Bug 1864 |
 | REG-PRT-002 (2268) | Smoke | Invoice report layout is correct and its QR code scans | Bugs 1976, 1857, Story 1632 |
-| REG-PRT-003 (2269) | Smoke | Return Invoice report layout is correct | Bug 1865 |
-| REG-PRT-004 | Core | End of Day report works and shows data | Bug 1850 |
-| REG-PRT-005 | Core | Create a new E-Invoice Certificate, and a clear message is shown on error | Bug 1696 |
-| REG-PRT-006 | Core | Only items whose status is assigned to a document type are offered | Bug 1750 |
-| REG-PRT-007 | Core | Company data and image match the app Company Profile | Bug 1822 |
+| REG-PRT-003 (2269) | Core | Return Invoice report layout is correct | Bug 1865 |
+| REG-PRT-004 (local) | Core | End of Day report works and shows data | Bug 1850 |
+| REG-PRT-005 (local) | Core | Create a new E-Invoice Certificate, and a clear message is shown on error | Bug 1696 |
+| REG-PRT-006 (local) | Core | Only items whose status is assigned to a document type are offered | Bug 1750 |
+| REG-PRT-007 (local) | Core | Company data and image match the app Company Profile | Bug 1822 |
 
 ### 7.2 Portal and MacOne Integration
 
@@ -165,14 +266,14 @@ Based on [Portal_MacOne_Integration_Report.md](../integration/Portal_MacOne_Inte
 | ID | Level | Test | Report ref |
 |---|---|---|---|
 | REG-INT-001 (2270) | Smoke | New customer and vehicle reach the app after Sync | 4.1, 4.2 |
-| REG-INT-002 | Smoke | New item reaches My items and the WO catalog with the right price | 4.3, 4.4, 4.18 |
-| REG-INT-003 | Smoke | WO, invoice and return made in the app appear in the Portal at once | Section 5 |
-| REG-INT-004 | Core | New discount reaches the app and applies correctly | 4.12, 4.13 |
-| REG-INT-005 | Core | New bay reaches the app with its capacity | 4.9 |
-| REG-INT-006 | Core | Branch payment methods appear on the Payment screen | 4.10 |
-| REG-INT-007 | Core | Cancelled item disappears from the app after Sync | 4.5 |
-| REG-INT-008 | Core | New vehicle make and bank reach the app | 4.6, 4.7 |
-| REG-INT-009 | Core | Tax procedure 15 percent applies on taxable items | 4.15 |
+| REG-INT-002 (local) | Smoke | New item reaches My items and the WO catalog with the right price | 4.3, 4.4, 4.18 |
+| REG-INT-003 (local) | Smoke | WO, invoice and return made in the app appear in the Portal at once | Section 5 |
+| REG-INT-004 (local) | Core | New discount reaches the app and applies correctly | 4.12, 4.13 |
+| REG-INT-005 (local) | Core | New bay reaches the app with its capacity | 4.9 |
+| REG-INT-006 (local) | Core | Branch payment methods appear on the Payment screen | 4.10 |
+| REG-INT-007 (local) | Core | Cancelled item disappears from the app after Sync | 4.5 |
+| REG-INT-008 (local) | Core | New vehicle make and bank reach the app | 4.6, 4.7 |
+| REG-INT-009 (local) | Core | Tax procedure 15 percent applies on taxable items | 4.15 |
 
 ## 8. Excluded for now
 
@@ -196,6 +297,9 @@ These join the plan when the bug is fixed, the feature is complete, or the busin
 | 8.12d | Stock tables | Sales Return of a service item; duplicate Stock Out header (H25); duplicate Stock Adjustment number | Bug draft e-20261120-007, bug draft for H25, Bug 2287 (Story 990) |
 | 8.13 | Version update | Update environment | Bug 1861 open (Story 928) |
 | 8.14 | Company Profile | Story 1046 | Story still active, no cases yet |
+| 8.15 | Vehicle Advisory | TC-VIS 015 (2336), 049 (2370) | Needs Investigation in Run 83: add twice and Remove behaviour (business question), Stock Value drop vs sale cost after paying a WO with a VIS item (story 214 formula, question e-20261130-055) |
+| 8.16 | Vehicle Advisory | TC-VIS 016 (2337), 018 (2339), 027 (2348), 042 (2363) | Not run: Portal data preparation (016, 018), approval to disconnect the network (027), a vehicle without history (042) |
+| 8.17 | Vehicle Advisory | TC-VIS 002, 004 to 011, 013, 017, 019, 020, 022, 024 to 026, 033 to 035, 039 to 041, 043 to 045, 047, 048, 051 | Wait for business answers (dashboard questions e-20261126-006 to 018, e-20261130-054); 010 and the license lines out of scope |
 
 ## 9. Run record
 
@@ -292,3 +396,31 @@ For every case:
 3. Hand to the user: the QR scan on a phone (REG-PRT-002), the real printer check, and the Go or No-Go decision when a Core case fails.
 
 Expected time: Smoke 2 to 3 hours, Core 1 to 2 days.
+
+## 14. Trim of 1 December 2026
+
+The plan had grown to 253 cases (Smoke 36, Core 89, Full 128). With the user's approval it was cut to 101, keeping only important flows. Removed cases leave the regression suites only; they stay in their story plans and can come back at any time.
+
+**The DevOps suites are the source of truth.** Sections 5 and 6 were rebuilt from them on 1 December 2026.
+
+| Rule | Applied as |
+|---|---|
+| Smoke | The cashier's daily flow only: open WO, add, price, totals, pay Cash, invoice, print with QR, return, stock, Portal, login, opening day, sync, sticker print, Daily Sales, expected cash, Gross Profit, add from VIS |
+| Core | One case per business rule or calculation, plus retests of fixed bugs. Duplicate and near-duplicate cases removed (for example the same total with quantity 2, a second card method, a second invalid date range on another tab) |
+| Full | Only edge cases with real risk: invalid values, boundaries, unavailable printer, inactive items, two WOs at once. Layout, navigation, link-opening, search and export cases removed |
+
+| Area | Smoke | Core | Full | Removed |
+|---|---|---|---|---|
+| Workorder (TC-WO) | 11 | 18 | 5 | 20 |
+| POS Dashboard (TC-POS) | 3 | 16 | 6 | 59 |
+| Service Sticker (TC-SST) | 2 | 10 | 6 | 30 |
+| Share Options (TC-SOC) | 1 | 4 | 4 | 34 |
+| Vehicle Advisory (TC-VIS) | 1 | 6 | 1 | 8 |
+| App, Portal, Integration (REG) | 6 | 1 | 0 | 1 |
+| Total | 24 | 55 | 22 | 152 |
+
+| File | Content |
+|---|---|
+| [review/Suites_before_trim_2026-12-01.tsv](review/Suites_before_trim_2026-12-01.tsv) | All 253 cases and their suite before the trim (to restore) |
+| [review/Trim_2026-12-01.tsv](review/Trim_2026-12-01.tsv) | Every case: old level, new level (S, C, F, R = removed), ID, title |
+| [review/trim_decisions.py](review/trim_decisions.py) | The decisions as lists of IDs |

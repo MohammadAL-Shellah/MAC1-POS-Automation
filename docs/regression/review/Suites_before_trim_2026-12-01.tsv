@@ -1,0 +1,253 @@
+﻿2181	1890	TC-POS-005 — Calculate Overview Daily Sales with discount and returns
+2181	1907	TC-POS-022 — Calculate expected cash for opening cash, cash sales, and cash refund
+2181	1926	TC-POS-031 — Calculate Gross Profit from net sales and COGS
+2181	1929	TC-POS-034 — Calculate Output VAT net of sales-return VAT
+2181	1931	TC-POS-036 — Calculate Net VAT Payable
+2181	1991	TC-SST-013 — Print a manual sticker with mileage and date reminder
+2181	2016	TC-SST-038 — Print stickers automatically after the invoice is confirmed
+2181	2071	TC-SOC-036 — Print a document with the configured printer, layout and print count
+2181	2198	TC-WO-001 — Open a new WO for an existing vehicle
+2181	2199	TC-WO-002 — Search a vehicle by plate returns all matching vehicles
+2181	2206	TC-WO-010 — Add a service to the cart
+2181	2215	TC-WO-020 — Price comes from the branch default price list
+2181	2217	TC-WO-022 — Apply an invoice discount
+2181	2221	TC-WO-031 — Totals for a service and a product
+2181	2225	TC-WO-040 — Pay the full amount in Cash
+2181	2226	TC-WO-041 — Pay with Mada
+2181	2234	TC-WO-050 — Invoice is created with a new number
+2181	2235	TC-WO-051 — Print the invoice
+2181	2236	TC-WO-052 — Printed invoice header and details
+2181	2237	TC-WO-053 — Printed invoice lines and totals
+2181	2238	TC-WO-054 — QR code on the invoice
+2181	2242	TC-WO-060 — Void a WO
+2181	2247	TC-WO-065 — Return an invoice made from a WO
+2181	2248	TC-WO-070 — Selling a product reduces the stock
+2181	2254	TC-WO-080 — Paid WO and invoice appear in the portal
+2181	2263	REG-APP-001 — Log in to the company
+2181	2264	REG-APP-002 — Open the business day with an opening balance
+2181	2265	REG-APP-003 — Sync brings a Portal change to the app
+2181	2266	REG-APP-010 — Full return with Cash refund and print the return invoice
+2181	2267	REG-PRT-001 — Portal opens and the Item list loads
+2181	2268	REG-PRT-002 — Invoice report layout and QR code
+2181	2269	REG-PRT-003 — Return invoice report layout
+2181	2270	REG-INT-001 — New customer and vehicle reach the app
+2181	2322	TC-VIS-001 — Show the Vehicle Advisory (VIS) icon on the Work Order
+2181	2324	TC-VIS-003 — Open VIS directly for a vehicle that has full details
+2181	2335	TC-VIS-014 — Add a compatible customer item to the Work Order
+2182	1887	TC-POS-002 — Navigate among all dashboard tabs
+2182	1892	TC-POS-007 — Exclude ineligible documents from Overview Daily Sales
+2182	1898	TC-POS-013 — Count today's confirmed invoices and fully paid invoices
+2182	1902	TC-POS-017 — Count today's Work Orders by current status
+2182	1904	TC-POS-019 — Classify Overview inventory stock states
+2182	1908	TC-POS-023 — Exclude electronic sales and electronic refunds from physical cash
+2182	1912	TC-POS-027 — Calculate payment-method distribution from actual confirmed collections
+2182	1913	TC-POS-028 — Exclude failed, cancelled, and inapplicable payment methods
+2182	1915	TC-POS-068 — Calculate Daily Sales for the mixed-payment-method example
+2182	1918	TC-POS-071 — Count Work Orders by creation date and current status
+2182	1919	TC-POS-072 — Keep Overview inventory counts consistent with the Inventory tab
+2182	1921	TC-POS-074 — Calculate Cash Sales Balance and Cash Refunds Balance, including split payments
+2182	1922	TC-POS-075 — Reduce Expected Cash Balance by a confirmed cash deposit
+2182	1923	TC-POS-076 — Refresh dashboard figures after new transactions
+2182	1927	TC-POS-032 — Calculate Gross Margin excluding tax
+2182	1930	TC-POS-035 — Calculate Input VAT net of purchase-return VAT
+2182	1932	TC-POS-077 — Show Daily Sales including VAT and Daily Net Sales excluding VAT in the Executive Summary
+2182	1936	TC-POS-040 — Reject an invalid custom Sales date range
+2182	1939	TC-POS-043 — Calculate Sales Total Sales, Net Sales, and invoice count
+2182	1953	TC-POS-052 — Apply WO Info period and custom date filters
+2182	1960	TC-POS-084 — Complete a pending WO from the WO Info action
+2182	1961	TC-POS-058 — Calculate Total Payment Received and payment-method breakdown
+2182	1966	TC-POS-086 — Apply Cash tab period controls and reject an invalid range
+2182	1968	TC-POS-063 — Classify Inventory stock at minimum, zero, negative, and normal levels
+2182	1981	TC-SST-003 — Save an item with mileage and period reminders
+2182	1989	TC-SST-011 — Show the Service Reminder Sticker action in the Work Order menu
+2182	1990	TC-SST-012 — List only configured items from the Work Order cart
+2182	1992	TC-SST-014 — Print a manual sticker for a product item
+2182	2007	TC-SST-029 — Calculate the next date for a period in days
+2182	2009	TC-SST-031 — Calculate the next date for a period in months across the year end
+2182	2010	TC-SST-032 — Print a mileage-only sticker without inventing a date
+2182	2011	TC-SST-033 — Print a date-only sticker without inventing a mileage
+2182	2012	TC-SST-034 — Request the current mileage when it is missing
+2182	2013	TC-SST-035 — Use the latest mileage recorded on the Work Order
+2182	2015	TC-SST-037 — Fit a long service name on the sticker
+2182	2017	TC-SST-039 — Do not print automatically for items with Auto Print set to No
+2182	2025	TC-SST-047 — Use the product value over the service value in a package
+2182	2026	TC-SST-048 — Fall back to the service value when the product has no value
+2182	2027	TC-SST-049 — Apply the minimum interval in a package
+2182	2028	TC-SST-050 — Evaluate the mileage and period intervals separately
+2182	2029	TC-SST-051 — Allow sticker printing only with the Print Service Sticker permission
+2182	2030	TC-SST-052 — Allow configuration changes only with the Edit Service Sticker Configuration permission
+2182	2031	TC-SST-053 — Prevent item definition changes without item-maintenance permission
+2182	2045	TC-SOC-010 — Register a printer with a MAC One Printer Name
+2182	2056	TC-SOC-021 — Add a document to the share configuration
+2182	2061	TC-SOC-026 — Configure Hard Copy for a document
+2182	2067	TC-SOC-032 — Assign a default printer per document
+2182	2073	TC-SOC-038 — Each document prints on its own printer
+2182	2074	TC-SOC-039 — Documents are not printed automatically
+2182	2082	TC-SOC-047 — Message when the default printer is unavailable
+2182	2084	TC-SOC-049 — Select Another Printer prints on the chosen printer
+2182	2201	TC-WO-004 — Add a new vehicle and start a WO for it
+2182	2202	TC-WO-005 — Enter mileage when starting a WO
+2182	2204	TC-WO-007 — Assign a bay increases its count
+2182	2207	TC-WO-011 — Add a product to the cart
+2182	2208	TC-WO-012 — Change the quantity of a line
+2182	2216	TC-WO-021 — Price comes from the customer price list
+2182	2218	TC-WO-023 — Apply a discount on one line
+2182	2219	TC-WO-024 — Discount above Max Discount is refused
+2182	2220	TC-WO-030 — Totals for one taxable service
+2182	2222	TC-WO-032 — Totals with quantity 2
+2182	2223	TC-WO-033 — Totals after a discount
+2182	2224	TC-WO-034 — Payment screen breakdown equals the cart
+2182	2227	TC-WO-042 — Pay with Master
+2182	2228	TC-WO-043 — Pay one invoice with Cash and Mada
+2182	2230	TC-WO-045 — Partial payment is refused when the customer has no credit
+2182	2231	TC-WO-046 — Remove a payment line before confirming
+2182	2239	TC-WO-055 — Reprint the last invoice
+2182	2243	TC-WO-061 — Leave a WO pending and continue it
+2182	2245	TC-WO-063 — Pending WO is completed on the next day
+2182	2249	TC-WO-071 — Selling a service does not move stock
+2182	2250	TC-WO-072 — Voided WO does not move stock
+2182	2251	TC-WO-073 — Returning a product puts it back in stock
+2182	2253	TC-WO-075 — Invoice cost is saved
+2182	2255	TC-WO-081 — Voided WO shows Cancelled in the portal
+2182	2256	TC-WO-082 — New item from the portal reaches the WO catalog
+2182	2257	TC-WO-083 — Cancelled item leaves the WO catalog
+2182	2258	TC-WO-084 — Return made in the app appears in the portal
+2182	2333	TC-VIS-012 — Show the Add button only beside matching customer items
+2182	2342	TC-VIS-021 — Do not create or change customer items from VIS results
+2182	2344	TC-VIS-023 — Close VIS without adding items
+2182	2350	TC-VIS-029 — Show the Compatible with the vehicle filter in Work Order item selection
+2182	2351	TC-VIS-030 — Show only compatible items when the filter is enabled
+2182	2352	TC-VIS-031 — Show the normal list when the filter is disabled
+2182	2353	TC-VIS-032 — Combine Compatible with the vehicle with the other filters
+2182	2357	TC-VIS-036 — Show the Compatible tag on compatible item cards
+2182	2358	TC-VIS-037 — Show the same compatibility in VIS results and the item list
+2182	2367	TC-VIS-046 — Show Added to Current WO in green for services in this Work Order
+2182	2371	TC-VIS-050 — Show the completed Work Order in Vehicle History on the next visit
+2183	1886	TC-POS-001 — Open Overview by default
+2183	1891	TC-POS-006 — Include confirmed sales regardless of payment method or collection
+2183	1893	TC-POS-008 — Calculate Overview sales growth for non-zero yesterday sales
+2183	1894	TC-POS-009 — Show New Sales when yesterday is zero and today is positive
+2183	1895	TC-POS-010 — Show zero growth when both days have zero sales
+2183	1896	TC-POS-011 — Open Daily Sales report filtered to the business date
+2183	1897	TC-POS-012 — Open Sales Return List filtered to the business date
+2183	1899	TC-POS-014 — Open the total invoice list from Overview
+2183	1900	TC-POS-015 — Open fully paid invoices from Overview
+2183	1901	TC-POS-016 — Open fully refunded invoices from Overview
+2183	1903	TC-POS-018 — Open each Overview Work Order status list
+2183	1905	TC-POS-020 — Open Overview inventory detail lists
+2183	1906	TC-POS-021 — Display the current cash-register and session details on Overview
+2183	1909	TC-POS-024 — Include only confirmed cash movements from the selected session
+2183	1910	TC-POS-025 — Show the five top-selling products/services for today
+2183	1911	TC-POS-026 — Open the Today Top Selling Report
+2183	1914	TC-POS-067 — Show negative sales growth and a full drop to zero
+2183	1916	TC-POS-069 — Count Fully Refunded invoices on Overview
+2183	1917	TC-POS-070 — Hide invoice KPIs marked as not supported
+2183	1920	TC-POS-073 — Show Top Selling when fewer than five items, or no items, were sold
+2183	1924	TC-POS-029 — Calculate current Inventory Value
+2183	1925	TC-POS-030 — Keep Inventory Value current rather than tied to the sales date
+2183	1928	TC-POS-033 — Handle zero net sales in Gross Margin
+2183	1933	TC-POS-037 — Use Daily as the default Sales period
+2183	1934	TC-POS-038 — Populate MTD, QTD, and YTD date ranges
+2183	1935	TC-POS-039 — Apply a valid custom Sales date range
+2183	1937	TC-POS-041 — Refresh date range when changing period or manually editing dates
+2183	1938	TC-POS-042 — Preserve Sales date range across All, Refunds, and Invoices
+2183	1940	TC-POS-044 — Include eligible invoices once and exclude ineligible Sales documents
+2183	1941	TC-POS-045 — Calculate Average Invoice and handle zero invoices
+2183	1942	TC-POS-046 — Calculate Refund Amount and Return Rate using return date
+2183	1943	TC-POS-047 — Handle zero gross sales in Return Rate
+2183	1944	TC-POS-048 — Show Sales transaction categories and document counts
+2183	1945	TC-POS-049 — Verify Sales transaction table columns and values
+2183	1946	TC-POS-050 — Search Sales transactions using supported fields
+2183	1947	TC-POS-051 — Export the currently displayed Sales transaction list
+2183	1948	TC-POS-078 — Include documents on the boundary dates of a custom range
+2183	1949	TC-POS-079 — Verify Items and Method values for multi-quantity, multi-line, and split-paid documents
+2183	1950	TC-POS-080 — Keep Sales KPIs consistent with active search or filters
+2183	1951	TC-POS-081 — Verify export file format, columns, and empty-list export
+2183	1952	TC-POS-082 — Show a refunds-only period with zero gross sales
+2183	1954	TC-POS-053 — Calculate Total WOs and distinct Total Customers Served
+2183	1955	TC-POS-054 — Calculate Pending, Completed, and Voided rates
+2183	1956	TC-POS-055 — Preserve WO Info range and category counts
+2183	1957	TC-POS-056 — Verify WO transaction table, status action, and search
+2183	1958	TC-POS-057 — Export the currently displayed WO list
+2183	1959	TC-POS-083 — Show WO Info for a range with no work orders
+2183	1962	TC-POS-059 — Apply Cash tab selected day or date range
+2183	1964	TC-POS-061 — Keep Cash tab register details consistent with Overview
+2183	1965	TC-POS-085 — Calculate Cash Sales % and Other Payments %
+2183	1967	TC-POS-062 — Show Inventory Value and In Stock item count
+2183	1969	TC-POS-064 — Filter Inventory by All, In Stock, Low Stock, and Out of Stock
+2183	1970	TC-POS-065 — Verify Inventory grid columns and values
+2183	1971	TC-POS-066 — Search Inventory by Item Name and Item Number
+2183	1972	TC-POS-087 — Exclude inactive items from Inventory counts, value, and grid
+2183	1978	TC-SST-001 — Show the service reminder fields on the Service item form
+2183	1980	TC-SST-002 — Show the service reminder fields on the Product item form
+2183	1982	TC-SST-004 — Save an item with a mileage reminder only
+2183	1983	TC-SST-005 — Save an item with a period reminder only
+2183	1984	TC-SST-006 — Save an item without reminder configuration
+2183	1985	TC-SST-007 — Reject a zero or negative reminder period
+2183	1986	TC-SST-008 — Reject a zero or negative reminder mileage
+2183	1987	TC-SST-009 — Require the period unit when a reminder period is entered
+2183	1988	TC-SST-010 — Offer the supported period and mileage units
+2183	1993	TC-SST-015 — Print only the selected items when several are eligible
+2183	1994	TC-SST-016 — Show a print preview that matches the sticker values
+2183	1995	TC-SST-017 — Cancel sticker printing before confirmation
+2183	1996	TC-SST-018 — Show a message when the Work Order has no eligible items
+2183	1999	TC-SST-021 — Block printing when no active template is available
+2183	2000	TC-SST-022 — Show a clear message when the printer is unavailable
+2183	2001	TC-SST-023 — Edit sticker values before printing when manual entry is allowed
+2183	2002	TC-SST-024 — Keep manual edits on the current sticker only
+2183	2003	TC-SST-025 — Notify that configuration is required when manual entry is allowed
+2183	2004	TC-SST-026 — Show sticker values as read-only when manual entry is not allowed
+2183	2005	TC-SST-027 — Block printing of an unconfigured item when manual entry is not allowed
+2183	2006	TC-SST-028 — Configure missing values from the item definition and retry printing
+2183	2008	TC-SST-030 — Calculate the next date for a period in weeks
+2183	2018	TC-SST-040 — Do not print automatically before the invoice is confirmed
+2183	2019	TC-SST-041 — Print all eligible stickers automatically from one invoice
+2183	2020	TC-SST-042 — Use the default template for automatic printing
+2183	2021	TC-SST-043 — Report missing data during automatic printing
+2183	2023	TC-SST-045 — Reprint a sticker
+2183	2037	TC-SOC-002 — No manual IP entry is required to register a printer
+2183	2038	TC-SOC-003 — Add Printer shows the printers installed on the terminal
+2183	2039	TC-SOC-004 — A printer installed in Windows later appears in the detected list
+2183	2040	TC-SOC-005 — Select a detected printer
+2183	2041	TC-SOC-006 — Show the detected printer details
+2183	2042	TC-SOC-007 — Operating system fields are read only
+2183	2043	TC-SOC-008 — Printer Type values
+2183	2044	TC-SOC-009 — Printer Type is suggested and can be changed
+2183	2046	TC-SOC-011 — Printer Name is required
+2183	2047	TC-SOC-012 — Printer Name must be unique within the terminal
+2183	2048	TC-SOC-013 — Duplicate name validation on Edit Printer
+2183	2051	TC-SOC-016 — Test Print from Add Printer succeeds
+2183	2052	TC-SOC-017 — Test Print from Edit Printer succeeds
+2183	2053	TC-SOC-018 — Test Print fails when the printer is unavailable
+2183	2054	TC-SOC-019 — Edit printer name, type and status
+2183	2055	TC-SOC-020 — System printer cannot be changed on Edit Printer
+2183	2058	TC-SOC-023 — Select multiple share options for one document
+2183	2059	TC-SOC-024 — Select a different layout for each share option
+2183	2060	TC-SOC-025 — Layout list shows only the layouts of the selected document
+2183	2062	TC-SOC-027 — Select multiple printers for Hard Copy
+2183	2063	TC-SOC-028 — Hard Copy can be saved without a printer
+2183	2064	TC-SOC-029 — Print Count can be empty
+2183	2065	TC-SOC-030 — Print Count rejects invalid values
+2183	2066	TC-SOC-031 — Select an export type for a share option
+2183	2070	TC-SOC-035 — Change and remove a document configuration
+2183	2075	TC-SOC-040 — Share a document by Email
+2183	2077	TC-SOC-042 — Share a document by SMS
+2183	2078	TC-SOC-043 — Message when a document has no share option
+2183	2079	TC-SOC-044 — Set Share Configurations opens the configuration screen
+2183	2080	TC-SOC-045 — Cancel closes the no share option message
+2183	2088	TC-SOC-053 — Inactive printers are not offered in the Hard Copy printer list
+2183	2089	TC-SOC-054 — Reactivate an inactive printer
+2183	2091	TC-SOC-056 — Cancel keeps the assigned printer active
+2183	2093	TC-SOC-058 — Register the same printer again after deleting it
+2183	2200	TC-WO-003 — Search a vehicle by VIN
+2183	2209	TC-WO-013 — Remove a line
+2183	2210	TC-WO-014 — Search an item in the catalog
+2183	2211	TC-WO-015 — Filter the catalog by group
+2183	2232	TC-WO-047 — Switching method fills the remaining amount
+2183	2233	TC-WO-048 — Card payment keeps the card reference
+2183	2240	TC-WO-056 — Print the current cart before paying
+2183	2241	TC-WO-057 — Invoice appears in the Sales list
+2183	2244	TC-WO-062 — Complete a pending WO from WO Info
+2183	2246	TC-WO-064 — Two WOs open at the same time
+2183	2349	TC-VIS-028 — Click VIS repeatedly
+2183	2359	TC-VIS-038 — Do not show the tag on items without confirmed compatibility

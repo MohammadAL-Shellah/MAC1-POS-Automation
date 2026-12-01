@@ -1,0 +1,447 @@
+{
+  "date": "2026-12-01",
+  "entries": [
+    {
+      "type": "story",
+      "devopsId": 1726,
+      "storyId": 1726,
+      "title": "myShop POS - Document Sharing Options in POS",
+      "status": "Resolved",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-01T09:00:22+03:00",
+      "notes": "Assigned to me",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1726",
+      "id": "e-20261201-001",
+      "assignedTo": "Rahaf Abudelleh",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-10-21T11:26:16.48Z",
+          "by": "Banan H. Al Rahamneh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-10-25T06:31:04.42Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-02T06:15:51.957Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-02T08:40:30.777Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-02T08:46:38.407Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-02T11:49:43.373Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-03T09:00:26.04Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-09T11:59:04.267Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-09T12:21:33.983Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "New",
+          "at": "2026-11-16T07:56:05.133Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-17T11:03:52.497Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-17T11:04:34.677Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-22T12:39:32.647Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "New",
+          "at": "2026-11-30T08:02:51.857Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-30T13:41:01.543Z",
+          "by": "Saif Aladwan"
+        }
+      ],
+      "refreshedAt": "2026-12-01T16:45:27+03:00"
+    },
+    {
+      "type": "bug_closed",
+      "devopsId": 2300,
+      "storyId": null,
+      "title": "MAC1 - Portal - Store Form | The system should prevent the user from delete any item from the store if the item have a transaction",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-01T11:38:14+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2300",
+      "bug": {
+        "issueType": "Feature Request",
+        "qaBugType": "",
+        "severity": "3 - Medium",
+        "screen": "Store"
+      },
+      "id": "e-20261201-002",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-11-25T08:36:10.607Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-26T09:38:51.523Z",
+          "by": "Mohammad Zaini"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-26T13:30:24.507Z",
+          "by": "Mohammad Zaini"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-01T08:38:14.95Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-01T16:45:27+03:00"
+    },
+    {
+      "type": "bug_opened",
+      "devopsId": 2376,
+      "storyId": null,
+      "title": "MAC1 - POS - Item Definition | Should be add localize language to the item name  field",
+      "status": "Resolved",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-01T12:48:09+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2376",
+      "bug": {
+        "issueType": "Feature Request",
+        "qaBugType": "",
+        "severity": "3 - Medium",
+        "screen": "My Items"
+      },
+      "id": "e-20261201-003",
+      "assignedTo": "Haitham Tarakhan",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-01T09:48:09.76Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-01T12:29:07.703Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-01T13:25:57.2Z",
+          "by": "Haitham Tarakhan"
+        }
+      ],
+      "reopened": false,
+      "closedNow": false,
+      "refreshedAt": "2026-12-01T16:45:27+03:00"
+    }
+  ],
+  "team": [
+    {
+      "name": "Rahaf Abdullah",
+      "stories": [
+        {
+          "id": 431,
+          "title": "myShop POS - Opening Day",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/431"
+        },
+        {
+          "id": 1011,
+          "title": "myShop POS - Sales Return - Full Return",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1011"
+        },
+        {
+          "id": 1726,
+          "title": "myShop POS - Document Sharing Options in POS",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1726"
+        },
+        {
+          "id": 1041,
+          "title": "myShop POS -  Share option Configurations & document assignment ",
+          "state": "Active",
+          "storyId": null,
+          "reason": "linked work",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1041"
+        }
+      ],
+      "testcases": [],
+      "bugsOpened": [
+        {
+          "id": 2378,
+          "title": "MAC-ONE POS - Share option configuration - Test print button is not display a file in add printer",
+          "state": "New",
+          "storyId": 1041,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2378",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "",
+            "severity": "2 - High",
+            "screen": "Share option configuration"
+          }
+        }
+      ],
+      "bugsClosed": [
+        {
+          "id": 1839,
+          "title": "MAC-ONE POS - Share Option Configurations - Print count is not allow null value",
+          "state": "Closed",
+          "storyId": 1041,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1839",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "2 - High",
+            "screen": "Share Option Configurations"
+          }
+        },
+        {
+          "id": 2276,
+          "title": "MAC-ONE POS - Share Option Configuration - The same layout can be added more than once",
+          "state": "Closed",
+          "storyId": 1041,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2276",
+          "bug": {
+            "issueType": "Feature Request",
+            "qaBugType": "Other",
+            "severity": "2 - High",
+            "screen": "Share Option Configuration"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ahmad Hayajneh",
+      "stories": [],
+      "testcases": [],
+      "bugsOpened": [],
+      "bugsClosed": []
+    }
+  ],
+  "teamSyncedAt": "2026-12-01T16:45:27+03:00",
+  "mySyncedAt": "2026-12-01T16:45:27+03:00",
+  "storyRefs": {
+    "42": {
+      "title": "Master App Configurations and settings",
+      "state": "New"
+    },
+    "216": {
+      "title": "Master - Setup - Static WF (Default system Document WF)",
+      "state": "New"
+    },
+    "230": {
+      "title": "MiCAM - Camera",
+      "state": "New"
+    },
+    "246": {
+      "title": "MiCAM - Manage DVR Devices",
+      "state": "New"
+    },
+    "261": {
+      "title": "MiCAM - Service ",
+      "state": "New"
+    },
+    "268": {
+      "title": "MiCAM - User Management ",
+      "state": "New"
+    },
+    "289": {
+      "title": "MiCAM - Notification Rule",
+      "state": "Resolved"
+    },
+    "300": {
+      "title": "Master - Generate Subscription and Invoice After License Confirmation",
+      "state": "New"
+    },
+    "398": {
+      "title": "Master - Deployment Service",
+      "state": "Active"
+    },
+    "431": {
+      "title": "myShop POS - Opening Day",
+      "state": "Resolved"
+    },
+    "432": {
+      "title": "myShop POS - Closing Day",
+      "state": "Active"
+    },
+    "611": {
+      "title": "MiCAM - Enhancment on Incident managment",
+      "state": "Resolved"
+    },
+    "647": {
+      "title": "MiCAM - AI - Human Smoking Incident ",
+      "state": "Active"
+    },
+    "659": {
+      "title": "Master - Sign in ",
+      "state": "New"
+    },
+    "660": {
+      "title": "Master - Sign up ",
+      "state": "Removed"
+    },
+    "758": {
+      "title": "myShop POS - WO integrated with Camera System",
+      "state": "New"
+    },
+    "816": {
+      "title": "MiCAM - App - Join a Company",
+      "state": "New"
+    },
+    "830": {
+      "title": "MiCAM - Company Incident Types Configuration",
+      "state": "Resolved"
+    },
+    "1011": {
+      "title": "myShop POS - Sales Return - Full Return",
+      "state": "Resolved"
+    },
+    "1041": {
+      "title": "myShop POS -  Share option Configurations & document assignment ",
+      "state": "Active"
+    },
+    "1073": {
+      "title": "MiCAM - AI - Missing Gloves",
+      "state": "Resolved"
+    },
+    "1075": {
+      "title": "MiCAM - AI - Missing Face Mask",
+      "state": "Resolved"
+    },
+    "1306": {
+      "title": "myShop POS - Company Version Management for Production and Test App",
+      "state": "Active"
+    },
+    "1326": {
+      "title": "MiCAM - AI - Food Dropped and Reused",
+      "state": "Resolved"
+    },
+    "1337": {
+      "title": "MiCAM - AI - Fire/Smoke Incident",
+      "state": "New"
+    },
+    "1471": {
+      "title": "MiCAM - User ",
+      "state": "New"
+    },
+    "1587": {
+      "title": "MiCAM - AI - Virtual DVR and Camera Test Environment",
+      "state": "New"
+    },
+    "1603": {
+      "title": "MiCAM – Grandma Recipe – Test Environment Preparation",
+      "state": "Active"
+    },
+    "1609": {
+      "title": "MiCAM - AI - Object Counting Incident ",
+      "state": "New"
+    },
+    "1618": {
+      "title": "myShop POS - Enhancements on Reports",
+      "state": "Closed"
+    },
+    "1718": {
+      "title": "myShop POS - Vehicle Advisory (VIS) in Work Order",
+      "state": "New"
+    },
+    "1726": {
+      "title": "myShop POS - Document Sharing Options in POS",
+      "state": "Resolved"
+    },
+    "1842": {
+      "title": "MiCAM - AI - Sandwich Counting Incident",
+      "state": "New"
+    },
+    "2176": {
+      "title": "myShop Portal - Schedule ",
+      "state": "New"
+    },
+    "2262": {
+      "title": "myShop POS - Assign technician(s) to WO ",
+      "state": "New"
+    },
+    "2273": {
+      "title": "myShop - Support Remote control to POS (Hub)",
+      "state": "Active"
+    },
+    "2282": {
+      "title": "myShop Portal - Enhancement on terminal (Remote Popup)",
+      "state": "New"
+    },
+    "2310": {
+      "title": "myShop - Support all screens in POS, Tablet, Mobile [Design & Functionality]",
+      "state": "New"
+    },
+    "2316": {
+      "title": "myShop POS - Closing Day (Phase II)",
+      "state": "New"
+    },
+    "2319": {
+      "title": "MiCAM - Portal - Terms and Conditions",
+      "state": "New"
+    },
+    "2375": {
+      "title": "myShop Portal - Working Days/Hours",
+      "state": "New"
+    },
+    "2377": {
+      "title": "myShop Portal - Remote Developer Mode & POS Diagnostics",
+      "state": "New"
+    }
+  }
+}

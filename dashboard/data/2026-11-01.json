@@ -19,7 +19,7 @@
       "devopsId": 1618,
       "storyId": 1618,
       "title": "myShop POS - Enhancements on Reports",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-11-15T22:38:33+03:00",
@@ -167,9 +167,39 @@
           "state": "Resolved",
           "at": "2026-11-29T11:39:04.493Z",
           "by": "Mohammad Zaini"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-01T06:36:03.867Z",
+          "by": "Qusai Al Barahmeh"
+        },
+        {
+          "state": "New",
+          "at": "2026-12-01T06:55:34.827Z",
+          "by": "Mohammad Zaini"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-01T07:40:39.093Z",
+          "by": "Mohammad Zaini"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-01T07:41:25.987Z",
+          "by": "Qusai Al Barahmeh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-01T08:24:39.317Z",
+          "by": "Raneen Al Abdalah"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-01T08:27:39.65Z",
+          "by": "Qusai Al Barahmeh"
         }
       ],
-      "refreshedAt": "2026-11-30T16:45:26+03:00"
+      "refreshedAt": "2026-12-01T11:30:26+03:00"
     },
     {
       "type": "bug_opened",
