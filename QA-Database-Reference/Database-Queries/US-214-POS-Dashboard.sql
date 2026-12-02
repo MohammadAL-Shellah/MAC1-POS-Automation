@@ -1,4 +1,4 @@
--- =====================================================================
+﻿-- =====================================================================
 -- Story US-214  POS Dashboard (MacOne app)
 -- Environment: QA/Test database, read only (SELECT queries only)
 -- Branch Alshellah = 'ff31fb19-e1c3-4f75-834b-7341cfe74817'
@@ -2947,3 +2947,81 @@ SELECT CONVERT(varchar(16), OpenDate, 120) AS Day_Opened, IsClosed AS Is_Closed,
        SUM(Cash_In - Cash_Out) OVER (ORDER BY OpenDate DESC ROWS UNBOUNDED PRECEDING) AS Net_From_Newest
 FROM   Flow
 ORDER BY OpenDate DESC;
+
+-- =====================================================================
+-- Section R: Release Regression Run 84   |   2026-12-02   |   Build 1.2.554, Portal 2026.12.2.7
+-- =====================================================================
+
+-- Test case: Regression Run 84 baseline (runbook 13.1.6)
+-- Purpose  : Today's invoices and returns before the run starts.
+-- Expected : Invoices 3, total 257.25, net 236.74, VAT 20.51; returns 0 (Executive Summary at 16:27).
+-- Status   : Verified (Run 84 baseline, 16:27, matches the Executive Summary)
+SELECT 'Invoices' AS Document_Type, COUNT(*) AS Documents_Count,
+       SUM(InvoiceTotalAmount) AS Total_Incl_VAT, SUM(InvoiceBeforeTaxAmount) AS Net_Excl_VAT,
+       SUM(InvoiceTaxAmount) AS VAT_Amount, SUM(InvoiceDiscountAmount) AS Discount_Amount
+FROM   SalInvoice
+WHERE  BranchID = 'ff31fb19-e1c3-4f75-834b-7341cfe74817' AND InvoiceDate >= '2026-12-02'
+UNION ALL
+SELECT 'Returns', COUNT(*), SUM(ReturnTotalAmount), SUM(ReturnBeforeTaxAmount), SUM(ReturnTaxAmount), SUM(ReturnDiscountAmount)
+FROM   SalReturn
+WHERE  BranchID = 'ff31fb19-e1c3-4f75-834b-7341cfe74817' AND ReturnDate >= '2026-12-02';
+
+-- Test case: Regression Run 84 baseline (runbook 13.1.6)
+-- Purpose  : Today's working day and payments per method before the run.
+-- Expected : Opening cash 100.00; Master 157.25, Mada 100.00.
+-- Status   : Verified (Run 84 baseline, 16:27, matches the Executive Summary)
+SELECT WorkDay.WorkingDayNumber, WorkDay.OpenDate, WorkDay.OpenBalanceCashAmount AS Opening_Cash, WorkDay.IsClosed
+FROM   SalWorkingDay WorkDay
+WHERE  WorkDay.BranchID = 'ff31fb19-e1c3-4f75-834b-7341cfe74817' AND WorkDay.OpenDate >= '2026-12-02';
+
+SELECT Method.PaymentMethodName AS Payment_Method, SUM(Payment.PaymentAmount) AS Received_Amount
+FROM   SalInvoiceReceiptPayment Payment
+JOIN   SalInvoiceReceipt   Receipt ON Receipt.ID = Payment.InvoiceReceiptID
+JOIN   GenLkpPaymentMethod Method  ON Method.ID  = Payment.PaymentMethodID
+WHERE  Receipt.BranchID = 'ff31fb19-e1c3-4f75-834b-7341cfe74817' AND Receipt.InvoiceReceiptDate >= '2026-12-02'
+GROUP BY Method.PaymentMethodName;
+
+-- [R3] start
+-- Test case: TC-WO-001, TC-WO-010, TC-WO-020, TC-WO-031 (Regression Run 84)
+-- Purpose  : WO TO_11000267 header and lines after Car Wash and Tire were added.
+-- Expected : WO on 5281DRB, Bay - 01, no price list (branch default); Car Wash 1 x 86.96 + Tire 1 x 434.78; before tax 521.74, tax 78.26, total 600.00.
+-- Status   : Executed
+SELECT wo.WorkOrderNumber, wo.DocumentStatusID, v.VehiclePlate, wo.PriceListID,
+       wo.WorkOrderBeforeTaxAmount, wo.WorkOrderTaxAmount, wo.WorkOrderTotalAmount
+FROM   SalWorkOrder wo JOIN AutVehicle v ON v.ID = wo.VehicleID
+WHERE  wo.WorkOrderNumber LIKE '%TO_11000267';
+SELECT i.ItemName, li.ItemQuantity, li.ItemPrice, li.DefinitionItemPrice, li.ItemBeforeTaxAmount, li.ItemTaxAmount, li.ItemTotalAmount
+FROM   SalWorkOrderItem li JOIN SalWorkOrder wo ON wo.ID = li.WorkOrderID JOIN InvItem i ON i.ID = li.ItemID
+WHERE  wo.WorkOrderNumber LIKE '%TO_11000267';
+-- [R3] end
+
+-- [R4] start
+-- Test case: TC-WO-040, TC-WO-050 (Regression Run 84)
+-- Purpose  : Invoice created from WO TO_11000267, its number, totals and payment method.
+-- Expected : One new invoice, total 600.00, net 521.74, VAT 78.26, paid 600.00 Cash; WO status changes from Open.
+-- Status   : Executed
+SELECT inv.InvoiceNumber, inv.InvoiceDate, inv.InvoiceBeforeTaxAmount, inv.InvoiceTaxAmount, inv.InvoiceTotalAmount, wo.WorkOrderNumber, wo.DocumentStatusID AS WO_Status
+FROM   SalInvoice inv JOIN SalWorkOrderInvoice link ON link.InvoiceID = inv.ID JOIN SalWorkOrder wo ON wo.ID = link.WorkOrderID   -- linking table (FK metadata)
+WHERE  wo.WorkOrderNumber LIKE '%TO_11000267';
+SELECT m.PaymentMethodName, p.PaymentAmount, r.InvoiceReceiptDate
+FROM   SalInvoiceReceiptPayment p JOIN SalInvoiceReceipt r ON r.ID = p.InvoiceReceiptID
+JOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE  r.BranchID = 'ff31fb19-e1c3-4f75-834b-7341cfe74817' AND r.InvoiceReceiptDate >= '2026-12-02 16:30';
+-- [R4] end
+
+-- [R5] start
+-- Test case: TC-WO-070 (Regression Run 84), stock quantity check
+-- Purpose  : Store transactions of INV - TO_11000178 and the Tire balance per branch store after the sale.
+-- Expected : One Tire row, quantity -1, cost 55.00, DocumentID = invoice ID; store balance before - 1 (before: 8 and 30). Car Wash (service) has no row.
+-- Status   : Executed
+SELECT i.ItemName, t.StoreID, t.BaseItemQuantity, t.ItemCost, t.DocumentDate, dt.ID AS DocumentTypeID
+FROM   InvStoreTransaction t JOIN InvItem i ON i.ID = t.ItemID
+JOIN   SalInvoice inv ON inv.ID = t.DocumentID
+LEFT JOIN GenLkpDocumentType dt ON dt.ID = t.DocumentTypeID
+WHERE  inv.InvoiceNumber = 'INV - TO_11000178';
+SELECT t.StoreID, SUM(t.BaseItemQuantity) AS Qty_Now
+FROM   InvStoreTransaction t
+WHERE  t.ItemID = '420DF5D9-376F-405C-BA38-9D4C53C6A883'   -- Tire - Item
+  AND  t.StoreID IN ('621d731d-a397-43a7-aa4d-6dc8be591db7','f833caab-dc19-43e6-8c0e-f36b80763596')
+GROUP BY t.StoreID;
+-- [R5] end

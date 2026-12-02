@@ -91,7 +91,7 @@
           "by": "Saif Aladwan"
         }
       ],
-      "refreshedAt": "2026-12-01T16:45:27+03:00"
+      "refreshedAt": "2026-12-02T16:45:28+03:00"
     },
     {
       "type": "bug_closed",
@@ -136,14 +136,14 @@
       ],
       "reopened": false,
       "closedNow": true,
-      "refreshedAt": "2026-12-01T16:45:27+03:00"
+      "refreshedAt": "2026-12-01T23:45:27+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 2376,
       "storyId": null,
       "title": "MAC1 - POS - Item Definition | Should be add localize language to the item name  field",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-01T12:48:09+03:00",
@@ -156,7 +156,7 @@
         "screen": "My Items"
       },
       "id": "e-20261201-003",
-      "assignedTo": "Haitham Tarakhan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
@@ -172,11 +172,16 @@
           "state": "Resolved",
           "at": "2026-12-01T13:25:57.2Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-02T07:25:13.103Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
       "reopened": false,
-      "closedNow": false,
-      "refreshedAt": "2026-12-01T16:45:27+03:00"
+      "closedNow": true,
+      "refreshedAt": "2026-12-02T10:30:28+03:00"
     }
   ],
   "team": [
@@ -272,8 +277,8 @@
       "bugsClosed": []
     }
   ],
-  "teamSyncedAt": "2026-12-01T16:45:27+03:00",
-  "mySyncedAt": "2026-12-01T16:45:27+03:00",
+  "teamSyncedAt": "2026-12-01T23:45:27+03:00",
+  "mySyncedAt": "2026-12-01T23:45:27+03:00",
   "storyRefs": {
     "42": {
       "title": "Master App Configurations and settings",
@@ -301,7 +306,7 @@
     },
     "289": {
       "title": "MiCAM - Notification Rule",
-      "state": "Resolved"
+      "state": "Closed"
     },
     "300": {
       "title": "Master - Generate Subscription and Invoice After License Confirmation",

@@ -183,7 +183,7 @@
           "by": "Saif Aladwan"
         }
       ],
-      "refreshedAt": "2026-12-01T16:45:27+03:00"
+      "refreshedAt": "2026-12-02T16:45:28+03:00"
     },
     {
       "type": "story",
@@ -280,7 +280,7 @@
           "by": "Saif Aladwan"
         }
       ],
-      "refreshedAt": "2026-12-01T16:45:27+03:00"
+      "refreshedAt": "2026-12-02T16:45:28+03:00"
     },
     {
       "type": "story",
@@ -439,14 +439,14 @@
       "devopsId": 1041,
       "storyId": 1041,
       "title": "myShop POS -  Share option Configurations & document assignment",
-      "status": "Active",
+      "status": "Resolved",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-11-17T17:02:09+03:00",
       "notes": "Assigned to me",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1041",
       "id": "e-20261117-006",
-      "assignedTo": "Alaa Ashour",
+      "assignedTo": "Rahaf Abudelleh",
       "statusLog": [
         {
           "state": "New",
@@ -567,9 +567,14 @@
           "state": "Active",
           "at": "2026-12-01T12:53:23.367Z",
           "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-02T05:41:56.78Z",
+          "by": "Alaa Ashour"
         }
       ],
-      "refreshedAt": "2026-12-01T16:45:27+03:00"
+      "refreshedAt": "2026-12-02T16:45:28+03:00"
     },
     {
       "type": "bug_opened",

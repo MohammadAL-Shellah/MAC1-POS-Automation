@@ -1,0 +1,9 @@
+﻿Case	TCID	Outcome	Comment
+REG-APP-001	2263	Passed	Logged out and in with the QA user; company card QA - Company shown; one click opened the company (Overview, day TO_11000043, same figures as before). Bug 1863 not reproduced. No DB impact.
+TC-WO-001	2198	Pending	WO opened on 5281DRB, Bay - 01, customer Mohammad Al-Khatib, empty cart. Header showed 'WO No. #' with no number until the first item was added (then WO - TO_11000267). Needs Investigation: confirm whether the number must show on an empty cart.
+TC-WO-010	2206	Passed	Car Wash added: qty 1, 100.00 / Box, card 'Added 1', Total 100.00 (86.96 + 13.04). DB R3: SalWorkOrderItem Car Wash 1 x 86.956522.
+TC-WO-020	2215	Passed	Customer has no price list (SalCustomer.PriceListID NULL); price 100.00 incl. VAT = 86.956522 on default list B6A66973 used by the WO (DB R3).
+TC-WO-031	2221	Passed	Car Wash + Tire: Sub-total 521.74, Tax 78.26, Total 600.00. DB R3: 521.736522 / 78.260478 / 599.997 (rounds to 600.00).
+TC-WO-040	2225	Passed	Paid 600.00 Cash; INV - TO_11000178. Overview: Daily Sales 257.25 to 857.25 (+600), Cash 0 to 600, Expected Cash 17,545.85 to 18,145.85 (+600). DB R4: receipt Cash 600.00.
+TC-WO-050	2234	Pending	Invoice INV - TO_11000178 created (DB R4) but no print question appeared: the Share Options panel opened directly after Confirm Payment. Needs Investigation: flow changed by Share Options (story 1041)?
+TC-WO-070	2248	Passed	DB R5: InvStoreTransaction Tire -1 at cost 55.00, DocumentID = INV - TO_11000178, store Branch Store 30 to 29; Inventory tab shows 29 In Stock. Gross Profit +466.74 = 521.74 - 55.00.

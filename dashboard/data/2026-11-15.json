@@ -14,7 +14,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/431",
       "id": "e-20261115-001",
       "assignedTo": "Rahaf Abudelleh",
-      "refreshedAt": "2026-12-01T16:45:27+03:00",
+      "refreshedAt": "2026-12-02T16:45:28+03:00",
       "statusLog": [
         {
           "state": "New",
@@ -2176,20 +2176,6 @@
     },
     {
       "source": "claude",
-      "type": "blocker",
-      "storyId": 1041,
-      "title": "TC-SOC-014 and 015 need a second POS terminal of the same company",
-      "notes": "Needs a second POS terminal for the QA company.",
-      "devopsId": null,
-      "owner": "Mohammad Alshellah",
-      "timestamp": "2026-11-15T19:24:17+03:00",
-      "url": null,
-      "status": "open",
-      "resolvedOn": null,
-      "id": "e-20261115-128"
-    },
-    {
-      "source": "claude",
       "type": "bug_draft",
       "storyId": 214,
       "title": "MAC1 - Dashboard | Sales list and export don't have ZATCA Rejection Reason column",
@@ -2689,7 +2675,7 @@
       ],
       "reopened": true,
       "closedNow": false,
-      "refreshedAt": "2026-12-01T16:45:27+03:00"
+      "refreshedAt": "2026-12-02T16:45:28+03:00"
     },
     {
       "type": "story",
@@ -2798,15 +2784,15 @@
       "devopsId": 1041,
       "storyId": 1041,
       "title": "myShop POS -  Share option Configurations & document assignment",
-      "status": "Active",
+      "status": "Resolved",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-11-16T14:56:10+03:00",
       "notes": "Test cases or bugs logged under it",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1041",
       "id": "e-20261115-163",
-      "assignedTo": "Alaa Ashour",
-      "refreshedAt": "2026-12-01T16:45:27+03:00",
+      "assignedTo": "Rahaf Abudelleh",
+      "refreshedAt": "2026-12-02T16:45:28+03:00",
       "statusLog": [
         {
           "state": "New",
@@ -2927,6 +2913,11 @@
           "state": "Active",
           "at": "2026-12-01T12:53:23.367Z",
           "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-02T05:41:56.78Z",
+          "by": "Alaa Ashour"
         }
       ]
     }
