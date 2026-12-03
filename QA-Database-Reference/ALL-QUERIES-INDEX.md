@@ -170,3 +170,4 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 | SalBankDeposit, SalBankDepositWorkingDay, SalWorkingDay (close, deposit, open), SalWorkOrder (WorkingDayID, ShiftedFromWorkingDayID) | 214 |
 | SyncUpload, SyncDelete, SalWorkOrder (local SQLite) | General |
 | AutVehicle, AutVehicleMake, AutVehicleModel, SalWorkOrder, SalWorkOrderItem, SalWorkOrderInvoice, InvItem, InvItemService, InvItemBatch(Cost), InvStoreTransaction (VIS) | 1718 |
+| Regression Run 84 (02/12/2026, build 1.2.554): R3-R18 in US-214 Section R (WO lines, invoice/receipt via SalWorkOrderInvoice, return, stock InvStoreTransaction, InvItemService interval, Overview/VAT totals incl. ProInvoice/ProReturn, stock status), R19-R20 in US-1718 (item count, vehicle history) | 214, 1718, Regression |

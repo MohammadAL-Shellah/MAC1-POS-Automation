@@ -44,7 +44,7 @@
       ],
       "reopened": false,
       "closedNow": true,
-      "refreshedAt": "2026-12-02T16:45:28+03:00"
+      "refreshedAt": "2026-12-02T23:45:28+03:00"
     },
     {
       "type": "story",
@@ -96,7 +96,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-02T16:45:28+03:00"
+      "refreshedAt": "2026-12-03T16:45:30+03:00"
     },
     {
       "type": "bug_opened",
@@ -126,7 +126,7 @@
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-02T16:45:28+03:00"
+      "refreshedAt": "2026-12-03T16:45:30+03:00"
     },
     {
       "type": "bug_opened",
@@ -156,20 +156,20 @@
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-02T16:45:28+03:00"
+      "refreshedAt": "2026-12-03T16:45:30+03:00"
     },
     {
       "source": "claude",
       "type": "test_run",
       "storyId": 431,
       "title": "Regression Run 84",
-      "notes": "Release Regression Run 84 (Plan 2115, Full level), build 1.2.554, Portal 2026.12.2.7. In progress.",
+      "notes": "Release Regression Run 84 (DevOps Test Run 84, Plan 2115), build 1.2.554, Portal 2026.12.2.7: 3 cases, 2 pass, 0 fail, 1 blocked, 0 other (inconclusive / not run / paper check pending). Results and screenshots on DevOps; details docs/regression/runs/Run84_results.tsv.",
       "run": {
-        "build": "1.2.554",
-        "pass": 0,
+        "build": "",
+        "pass": 2,
         "fail": 0,
-        "blocked": 0,
-        "notRun": 3
+        "blocked": 1,
+        "notRun": 0
       },
       "devopsId": null,
       "owner": "Mohammad Alshellah",
@@ -183,13 +183,13 @@
       "type": "test_run",
       "storyId": 493,
       "title": "Regression Run 84",
-      "notes": "Release Regression Run 84 (Plan 2115, Full level), build 1.2.554, Portal 2026.12.2.7. In progress.",
+      "notes": "Release Regression Run 84 (DevOps Test Run 84, Plan 2115), build 1.2.554, Portal 2026.12.2.7: 35 cases, 32 pass, 0 fail, 1 blocked. QA Task 2385 holds the full run summary and report.",
       "run": {
-        "build": "1.2.554",
-        "pass": 0,
+        "build": "",
+        "pass": 32,
         "fail": 0,
-        "blocked": 0,
-        "notRun": 35
+        "blocked": 1,
+        "notRun": 2
       },
       "devopsId": null,
       "owner": "Mohammad Alshellah",
@@ -203,13 +203,13 @@
       "type": "test_run",
       "storyId": 1041,
       "title": "Regression Run 84",
-      "notes": "Release Regression Run 84 (Plan 2115, Full level), build 1.2.554, Portal 2026.12.2.7. In progress.",
+      "notes": "Release Regression Run 84 (DevOps Test Run 84, Plan 2115), build 1.2.554, Portal 2026.12.2.7: 9 cases, 7 pass, 0 fail, 1 blocked, 1 other (inconclusive / not run / paper check pending). Results and screenshots on DevOps; details docs/regression/runs/Run84_results.tsv.",
       "run": {
-        "build": "1.2.554",
-        "pass": 0,
+        "build": "",
+        "pass": 7,
         "fail": 0,
-        "blocked": 0,
-        "notRun": 9
+        "blocked": 1,
+        "notRun": 1
       },
       "devopsId": null,
       "owner": "Mohammad Alshellah",
@@ -223,13 +223,13 @@
       "type": "test_run",
       "storyId": 1624,
       "title": "Regression Run 84",
-      "notes": "Release Regression Run 84 (Plan 2115, Full level), build 1.2.554, Portal 2026.12.2.7. In progress.",
+      "notes": "Release Regression Run 84 (DevOps Test Run 84, Plan 2115), build 1.2.554, Portal 2026.12.2.7: 18 cases, 8 pass, 1 fail, 3 blocked, 6 other (inconclusive / not run / paper check pending). Results and screenshots on DevOps; details docs/regression/runs/Run84_results.tsv.",
       "run": {
-        "build": "1.2.554",
-        "pass": 0,
-        "fail": 0,
-        "blocked": 0,
-        "notRun": 18
+        "build": "",
+        "pass": 8,
+        "fail": 1,
+        "blocked": 3,
+        "notRun": 6
       },
       "devopsId": null,
       "owner": "Mohammad Alshellah",
@@ -243,13 +243,13 @@
       "type": "test_run",
       "storyId": 214,
       "title": "Regression Run 84",
-      "notes": "Release Regression Run 84 (Plan 2115, Full level), build 1.2.554, Portal 2026.12.2.7. In progress.",
+      "notes": "Release Regression Run 84 (DevOps Test Run 84, Plan 2115), build 1.2.554, Portal 2026.12.2.7: 25 cases, 17 pass, 2 fail, 1 blocked, 5 other (inconclusive / not run / paper check pending). Results and screenshots on DevOps; details docs/regression/runs/Run84_results.tsv.",
       "run": {
-        "build": "1.2.554",
-        "pass": 0,
-        "fail": 0,
-        "blocked": 0,
-        "notRun": 25
+        "build": "",
+        "pass": 17,
+        "fail": 2,
+        "blocked": 1,
+        "notRun": 5
       },
       "devopsId": null,
       "owner": "Mohammad Alshellah",
@@ -263,13 +263,13 @@
       "type": "test_run",
       "storyId": 1718,
       "title": "Regression Run 84",
-      "notes": "Release Regression Run 84 (Plan 2115, Full level), build 1.2.554, Portal 2026.12.2.7. In progress.",
+      "notes": "Release Regression Run 84 (DevOps Test Run 84, Plan 2115), build 1.2.554, Portal 2026.12.2.7: 8 cases, 8 pass, 0 fail, 0 blocked, 0 other (inconclusive / not run / paper check pending). Results and screenshots on DevOps; details docs/regression/runs/Run84_results.tsv.",
       "run": {
-        "build": "1.2.554",
-        "pass": 0,
+        "build": "",
+        "pass": 8,
         "fail": 0,
         "blocked": 0,
-        "notRun": 8
+        "notRun": 0
       },
       "devopsId": null,
       "owner": "Mohammad Alshellah",
@@ -283,13 +283,13 @@
       "type": "test_run",
       "storyId": 1632,
       "title": "Regression Run 84",
-      "notes": "Release Regression Run 84 (Plan 2115, Full level), build 1.2.554, Portal 2026.12.2.7. In progress.",
+      "notes": "Release Regression Run 84 (DevOps Test Run 84, Plan 2115), build 1.2.554, Portal 2026.12.2.7: 3 cases, 2 pass, 0 fail, 1 blocked, 0 other (inconclusive / not run / paper check pending). Results and screenshots on DevOps; details docs/regression/runs/Run84_results.tsv.",
       "run": {
-        "build": "1.2.554",
-        "pass": 0,
+        "build": "",
+        "pass": 2,
         "fail": 0,
-        "blocked": 0,
-        "notRun": 3
+        "blocked": 1,
+        "notRun": 0
       },
       "devopsId": null,
       "owner": "Mohammad Alshellah",
@@ -297,6 +297,151 @@
       "url": null,
       "status": "",
       "id": "e-20261202-011"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "title": "MAC1 - Workorder | Paying the shown total (50.00) leaves 0.002 due: first Confirm Payment does not finish the invoice",
+      "notes": "Build 1.2.554, Run 84. Seen twice. (1) WO TO_11000268, 43.48 + VAT 6.522 = 50.002: Cash 50 + Confirm leaves 0.002 due, second Confirm completes INV - TO_11000179 with Cash 50.002. (2) WO TO_11000272, Car Wash 100 - 10 percent = 90.000001: Cash 90 + Confirm leaves 0.000001 due, needs two more Confirm clicks to create INV - TO_11000182. Screen always shows Remaining 0.00; keypad shows the residue. Evidence TC-SST-038_ui_1/3, TC-WO-033_ui_2/3, queries R8 and R13. Related question e-20261122-005.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "3 - Medium",
+        "screen": "Payment"
+      },
+      "devopsId": null,
+      "storyId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-02T17:09:53+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261202-012"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "title": "MAC1 - Workorder | Overview stays on Loading after Share Done on a paid WO; app has to be restarted",
+      "notes": "Build 1.2.554, Run 84, seen once (not yet repeated). INV - TO_11000179 (WO TO_11000268): Hard Copy POS-80C, Done; back on Overview at 17:09:38 the Loading dialog never closed, clock stopped at 05:09 PM, Escape did nothing, restart at 17:13 needed. Log app-20261202.log: perf.nav.back_to_home 17:09:38 then print.no_assigned_printer documentTypeId=40007 (also at 17:08:58), no error. Evidence HANG_ui_overview_loading_1709_to_1712.png.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "2 - High",
+        "screen": "POS Dashboard"
+      },
+      "devopsId": null,
+      "storyId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-02T17:13:46+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261202-013"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "title": "MAC1 - Workorder | After payment, closing Share Options with X leaves the paid WO as an open cart that accepts a second payment on screen",
+      "notes": "Build 1.2.554, Run 84. WO TO_11000270 paid Cash 40 + Mada 60, INV - TO_11000180 (DB R11). Share Options closed with X: screen stayed on Payment; Back showed WO tab 2 with Car Wash 100 and Payment enabled; Cash 100 accepted on screen, no second invoice in DB. Evidence FINDING_ui_1..3. RETEST 2026-12-03 (same build): NOT reproduced twice. WO 280 (5281DRB, Cash 100) and WO 281 (8484RGB, Cash 40 + Mada 60, email dialog Cancel): X on Share Options triggered auto WhatsApp send, Shared successfully panel, X returned to Overview; no open cart. DB R23: one invoice each (INV 185, 186), payments 100. Evidence REPRO-014/. Intermittent: keep as draft only with yesterday's evidence, or drop.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "2 - High",
+        "screen": "Workorder / Payment"
+      },
+      "devopsId": null,
+      "storyId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-02T17:37:28+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261202-014"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "title": "Discount display on the WO cart: with 10 percent on Car Wash 100.00 the cart shows Sub-total 86.96, Discount 8.70 (net), Tax 11.74, Total 90.00. Test cases TC-WO-022/033 expect Discount 10.00 and Sub-total 78.26. Which display is intended (discount incl. or excl. VAT, sub-total before or after discount)?",
+      "notes": "Run 84, build 1.2.554, WO TO_11000272 / INV - TO_11000182 (DB R13: before discount 86.956522, discount 8.695652, before tax 78.26087, tax 11.739131, total 90.000001).",
+      "devopsId": null,
+      "storyId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-02T17:43:32+03:00",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261202-015"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "title": "MAC1 - Workorder | Add a new vehicle: Create does nothing and shows no message when Engine is empty",
+      "notes": "Build 1.2.554, Run 84. Plate 8585RGB, Passenger Car, KIA, SPORTAGE, customer QA_REG84 Customer, year 2026, with and without VIN: Create clicked 3 times, nothing happens, no validation text, nothing saved (DB AutVehicle no row). After selecting Engine '4 cyl. 2.5L Smartstream G2.5 GDi' Create saves at once. Engine has no required mark. Evidence TC-WO-004_ui_1/2.",
+      "bug": {
+        "issueType": "Usability",
+        "qaBugType": "Other",
+        "severity": "3 - Medium",
+        "screen": "Add a new vehicle"
+      },
+      "devopsId": null,
+      "storyId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-02T17:56:01+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261202-016"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "title": "MAC1 - Workorder | Customer price list is lost after deleting another WO tab: catalog and new lines use the branch price",
+      "notes": "Build 1.2.554, Run 84. WO TO_11000273 on 4114BDR (QA Auto Customer 1114, own price list FBA206B6): when opened, catalog shows QA_INT Service 1114 75.00 and Car Wash 0.00 (customer list). After opening WO TO_11000274 in a second tab and choosing 'Delete it' on leaving it, the app returns to WO 273 and the catalog shows branch prices (Car Wash 100.00, QA_INT Service 0.00); adding Car Wash puts 100.00 in the cart (Total 175.00). Existing line keeps 75.00. Evidence TC-WO-021_ui_1, FINDING_ui_4/5. Expected price source for items missing from the customer list to be confirmed.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "2 - High",
+        "screen": "Workorder"
+      },
+      "devopsId": null,
+      "storyId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-02T17:57:31+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261202-017"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 1624,
+      "title": "MAC1 - Service Reminder Sticker | When the WO has no mileage, the sticker screen only says 'Enter the current mileage' and gives no place to enter it",
+      "notes": "Build 1.2.554, Run 84 (TC-SST-034). WO TO_11000277 on 8484RGB, mileage skipped, QA_SST Oil Change Service in cart. Other Actions > Service Reminder Stickers: dialog 'Enter the current mileage before opening service reminder stickers.' with only a close button; after closing, no mileage panel opens and the WO header/menu offers no mileage entry. Expected per the case: the system asks for the mileage and gives a place to enter it, then calculates Next Mileage. Evidence TC-SST-034_ui_1/2.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "3 - Medium",
+        "screen": "Workorder / Service Reminder Stickers"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-02T18:29:38+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261202-018"
+    },
+    {
+      "source": "claude",
+      "type": "blocker",
+      "storyId": 493,
+      "title": "Regression Run 84: Close Day of TO_11000043 needs the Admin PIN",
+      "notes": "Needs: Admin PIN to close day TO_11000043, then REG-APP-002 (Open Day), TC-WO-063 (pay pending WO TO_11000273 next day), TC-POS-075.",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-02T21:51:48+03:00",
+      "url": null,
+      "status": "open",
+      "resolvedOn": null,
+      "id": "e-20261202-019"
     }
   ],
   "team": [
@@ -333,8 +478,8 @@
       "bugsClosed": []
     }
   ],
-  "teamSyncedAt": "2026-12-02T16:45:28+03:00",
-  "mySyncedAt": "2026-12-02T16:45:28+03:00",
+  "teamSyncedAt": "2026-12-02T23:45:28+03:00",
+  "mySyncedAt": "2026-12-02T23:45:28+03:00",
   "storyRefs": {
     "216": {
       "title": "Master - Setup - Static WF (Default system Document WF)",
@@ -450,6 +595,10 @@
     },
     "1618": {
       "title": "myShop POS - Enhancements on Reports",
+      "state": "Closed"
+    },
+    "1624": {
+      "title": "myShop POS - Vehicle Service Reminder (Sticker Printing)",
       "state": "Closed"
     },
     "1718": {

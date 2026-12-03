@@ -140,7 +140,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-02T16:45:28+03:00"
+      "refreshedAt": "2026-12-03T16:45:30+03:00"
     },
     {
       "type": "bug_opened",
@@ -187,7 +187,7 @@
       "devopsId": 1299,
       "storyId": 1299,
       "title": "myShop POS - Pemission Screen",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-11-24T12:11:40+03:00",
@@ -270,9 +270,14 @@
           "state": "Resolved",
           "at": "2026-11-26T08:45:32.493Z",
           "by": "Alaa Ashour"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-03T07:35:29.237Z",
+          "by": "Ahmad Hayajneh"
         }
       ],
-      "refreshedAt": "2026-12-02T16:45:28+03:00"
+      "refreshedAt": "2026-12-03T10:45:29+03:00"
     },
     {
       "type": "bug_opened",

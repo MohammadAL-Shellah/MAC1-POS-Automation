@@ -193,3 +193,23 @@ FROM AutVehicle Vehicle
 LEFT JOIN AutVehicleMake  Make  ON Make.ID  = Vehicle.VehicleMakeID
 LEFT JOIN AutVehicleModel Model ON Model.ID = Vehicle.VehicleModelID
 WHERE Vehicle.VehiclePlate = '1111BBB';
+
+-- [R19] start
+-- Test case: TC-VIS-021 (Regression Run 84)
+-- Purpose  : InvItem count and the VIS item rows, before and after a VIS session with Add.
+-- Expected : Same count and same values before and after (VIS creates or changes no item).
+-- Status   : Executed
+SELECT COUNT(*) AS Item_Count, MAX(ModifiedOn) AS Last_Modified FROM InvItem;
+SELECT ItemName, ModifiedOn FROM InvItem WHERE ItemName IN ('Battery 70Ah', 'engine oil - f');
+-- [R19] end
+
+-- [R20] start
+-- Test case: TC-VIS-050 (Regression Run 84)
+-- Purpose  : Submitted Work Orders of 1111BBB, newest first (Vehicle History list).
+-- Expected : Same order as Vehicle History: WO TO_11000263 (02/12, 100.00) on top; voided WO TO_11000269 not listed.
+-- Status   : Executed
+SELECT TOP 6 wo.WorkOrderNumber, wo.DocumentStatusID, wo.WorkOrderTotalAmount, wo.ModifiedOn
+FROM   SalWorkOrder wo JOIN AutVehicle v ON v.ID = wo.VehicleID
+WHERE  v.VehiclePlate = '1111BBB' AND wo.DocumentStatusID = 2
+ORDER BY wo.ModifiedOn DESC;
+-- [R20] end

@@ -1,4 +1,4 @@
-# Release Regression Plan (MacOne App and Portal)
+﻿# Release Regression Plan (MacOne App and Portal)
 
 | Item | Value |
 |---|---|
@@ -305,7 +305,7 @@ These join the plan when the bug is fixed, the feature is complete, or the busin
 
 | Run | Date | App build | Portal version | Level | Pass | Fail | Blocked | Not run | Decision |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | | |
+| 84 | 02/12/2026 | 1.2.554 | 2026.12.2.7 | Full (Smoke + Core + Full, 101) | 76 | 3 | 8 | 14 (5 inconclusive, 5 not run, 4 paper check pending) | Go with conditions: Smoke passed; see Run84_Report.md |
 
 ## 10. Suggestions
 
