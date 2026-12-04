@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-04",
+  "entries": [],
+  "team": [
+    {
+      "name": "Rahaf Abdullah",
+      "stories": [],
+      "testcases": [],
+      "bugsOpened": [],
+      "bugsClosed": []
+    },
+    {
+      "name": "Ahmad Hayajneh",
+      "stories": [],
+      "testcases": [],
+      "bugsOpened": [],
+      "bugsClosed": []
+    }
+  ],
+  "teamSyncedAt": "2026-12-04T16:45:31+03:00",
+  "mySyncedAt": "2026-12-04T16:45:31+03:00",
+  "storyRefs": {
+    "432": {
+      "title": "myShop POS - Closing Day",
+      "state": "Resolved"
+    },
+    "450": {
+      "title": "myShop POS - Add a customer",
+      "state": "New"
+    },
+    "497": {
+      "title": "myShop POS - WO - Item Details (Normal)",
+      "state": "Resolved"
+    },
+    "667": {
+      "title": "Master - Purchased Items (Plan, Package)",
+      "state": "New"
+    },
+    "819": {
+      "title": "MiCAM - App - Dashboard",
+      "state": "New"
+    },
+    "1002": {
+      "title": "MiCAM - Cockpit Incident Control Center",
+      "state": "Closed"
+    },
+    "1041": {
+      "title": "myShop POS -  Share option Configurations & document assignment ",
+      "state": "Resolved"
+    },
+    "1299": {
+      "title": "myShop POS - Pemission Screen",
+      "state": "Closed"
+    },
+    "1586": {
+      "title": "myShop POS - About Screen",
+      "state": "Resolved"
+    },
+    "1618": {
+      "title": "myShop POS - Enhancements on Reports",
+      "state": "Closed"
+    },
+    "1726": {
+      "title": "myShop POS - Document Sharing Options in POS",
+      "state": "Resolved"
+    },
+    "2313": {
+      "title": "myShop POS - Update Product feature",
+      "state": "Active"
+    },
+    "2388": {
+      "title": "Issue With Price",
+      "state": "New"
+    }
+  }
+}
