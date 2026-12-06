@@ -183,7 +183,7 @@
           "by": "Saif Aladwan"
         }
       ],
-      "refreshedAt": "2026-12-05T16:45:31+03:00"
+      "refreshedAt": "2026-12-06T16:45:34+03:00"
     },
     {
       "type": "story",
@@ -280,7 +280,7 @@
           "by": "Saif Aladwan"
         }
       ],
-      "refreshedAt": "2026-12-05T16:45:31+03:00"
+      "refreshedAt": "2026-12-06T16:45:34+03:00"
     },
     {
       "type": "story",
@@ -439,7 +439,7 @@
       "devopsId": 1041,
       "storyId": 1041,
       "title": "myShop POS -  Share option Configurations & document assignment",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-11-17T17:02:09+03:00",
@@ -572,9 +572,14 @@
           "state": "Resolved",
           "at": "2026-12-02T05:41:56.78Z",
           "by": "Alaa Ashour"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-06T12:00:56.35Z",
+          "by": "Rahaf Abudelleh"
         }
       ],
-      "refreshedAt": "2026-12-05T16:45:31+03:00"
+      "refreshedAt": "2026-12-06T15:15:33+03:00"
     },
     {
       "type": "bug_opened",

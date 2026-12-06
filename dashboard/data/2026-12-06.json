@@ -1,0 +1,361 @@
+{
+  "date": "2026-12-06",
+  "entries": [
+    {
+      "type": "bug_opened",
+      "devopsId": 2391,
+      "storyId": null,
+      "title": "MAC1 - Tablet | Sometimes occurs crashing when the user scan the VIN/Plate number",
+      "status": "Resolved",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-06T10:44:38+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2391",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "",
+        "severity": "3 - Medium",
+        "screen": "Scan VIN/Plate"
+      },
+      "id": "e-20261206-001",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-06T07:44:38.58Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-06T12:13:33.567Z",
+          "by": "Alaa Ashour"
+        }
+      ],
+      "reopened": false,
+      "closedNow": false,
+      "refreshedAt": "2026-12-06T16:45:34+03:00"
+    },
+    {
+      "type": "bug_opened",
+      "devopsId": 2392,
+      "storyId": null,
+      "title": "MAC1 - Tablet - Scan VIN/Plate number | The system does not scanning the all images",
+      "status": "New",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-06T11:22:46+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2392",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "",
+        "severity": "3 - Medium",
+        "screen": "Scan VIN/Plate"
+      },
+      "id": "e-20261206-002",
+      "assignedTo": "Mohammad Jameel",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-06T08:22:46.68Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": false,
+      "refreshedAt": "2026-12-06T16:45:34+03:00"
+    }
+  ],
+  "team": [
+    {
+      "name": "Rahaf Abdullah",
+      "stories": [
+        {
+          "id": 1041,
+          "title": "myShop POS -  Share option Configurations & document assignment ",
+          "state": "Closed",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1041"
+        },
+        {
+          "id": 1726,
+          "title": "myShop POS - Document Sharing Options in POS",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1726"
+        },
+        {
+          "id": 431,
+          "title": "myShop POS - Opening Day",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "linked work",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/431"
+        }
+      ],
+      "testcases": [],
+      "bugsOpened": [],
+      "bugsClosed": [
+        {
+          "id": 1408,
+          "title": "MAC-ONE POS - Opening Day -  Permission \"Edit start balance\" is not implemented",
+          "state": "Closed",
+          "storyId": 431,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1408",
+          "bug": {
+            "issueType": "Code",
+            "qaBugType": "Other",
+            "severity": "2 - High",
+            "screen": "Permission"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ahmad Hayajneh",
+      "stories": [
+        {
+          "id": 167,
+          "title": "myShop Portal - Item",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/167"
+        },
+        {
+          "id": 306,
+          "title": "Master - Product Version ",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/306"
+        },
+        {
+          "id": 1586,
+          "title": "myShop POS - About Screen",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1586"
+        }
+      ],
+      "testcases": [],
+      "bugsOpened": [
+        {
+          "id": 2389,
+          "title": "MAC ONE - POS About – Build number always shows 0",
+          "state": "Closed",
+          "storyId": 1586,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2389",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "About"
+          }
+        }
+      ],
+      "bugsClosed": [
+        {
+          "id": 2389,
+          "title": "MAC ONE - POS About – Build number always shows 0",
+          "state": "Closed",
+          "storyId": 1586,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2389",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "About"
+          }
+        }
+      ]
+    }
+  ],
+  "teamSyncedAt": "2026-12-06T16:45:34+03:00",
+  "mySyncedAt": "2026-12-06T16:45:34+03:00",
+  "storyRefs": {
+    "80": {
+      "title": "Fleet App - General Dashboard",
+      "state": "New"
+    },
+    "167": {
+      "title": "myShop Portal - Item",
+      "state": "Resolved"
+    },
+    "216": {
+      "title": "Master - Setup - Static WF (Default system Document WF)",
+      "state": "Active"
+    },
+    "230": {
+      "title": "MiCAM - Camera",
+      "state": "New"
+    },
+    "245": {
+      "title": "MiCAM - Manage Persons",
+      "state": "New"
+    },
+    "246": {
+      "title": "MiCAM - Manage DVR Devices",
+      "state": "New"
+    },
+    "247": {
+      "title": "MiCAM - Support the following incident ",
+      "state": "Resolved"
+    },
+    "249": {
+      "title": "MiCAM - Incident management & Correction",
+      "state": "New"
+    },
+    "254": {
+      "title": "MiCAM - Zone ",
+      "state": "Closed"
+    },
+    "256": {
+      "title": "MiCAM - Branch",
+      "state": "Closed"
+    },
+    "268": {
+      "title": "MiCAM - User Management ",
+      "state": "New"
+    },
+    "295": {
+      "title": "Fleet Portal - User Management",
+      "state": "New"
+    },
+    "305": {
+      "title": "Master - Manage Cloud Configuration for Company Product",
+      "state": "Resolved"
+    },
+    "306": {
+      "title": "Master - Product Version ",
+      "state": "Resolved"
+    },
+    "431": {
+      "title": "myShop POS - Opening Day",
+      "state": "Resolved"
+    },
+    "450": {
+      "title": "myShop POS - Add a customer",
+      "state": "New"
+    },
+    "647": {
+      "title": "MiCAM - AI - Human Smoking Incident ",
+      "state": "Active"
+    },
+    "648": {
+      "title": "MiCAM - AI - Using Mobile Phone During Service Work",
+      "state": "Active"
+    },
+    "758": {
+      "title": "myShop POS - WO integrated with Camera System",
+      "state": "New"
+    },
+    "809": {
+      "title": "MiCAM - App - Login",
+      "state": "Closed"
+    },
+    "811": {
+      "title": "MiCAM - App - Signup (Create User)",
+      "state": "Closed"
+    },
+    "813": {
+      "title": "MiCAM - App - Create Company",
+      "state": "Closed"
+    },
+    "818": {
+      "title": "MiCAM - App - Installation Configuration Wizard",
+      "state": "Closed"
+    },
+    "819": {
+      "title": "MiCAM - App - Dashboard",
+      "state": "New"
+    },
+    "822": {
+      "title": "MiCAM - App - Create Terminal ",
+      "state": "Resolved"
+    },
+    "830": {
+      "title": "MiCAM - Company Incident Types Configuration",
+      "state": "Resolved"
+    },
+    "928": {
+      "title": "Master - Product Version Management and Update Distribution",
+      "state": "Resolved"
+    },
+    "1001": {
+      "title": "MiCAM - Workflow",
+      "state": "Resolved"
+    },
+    "1002": {
+      "title": "MiCAM - Cockpit Incident Control Center",
+      "state": "Closed"
+    },
+    "1005": {
+      "title": "MiCAM - User Group",
+      "state": "Closed"
+    },
+    "1014": {
+      "title": "MiCAM - App - Invite New User with Role-Based Permissions",
+      "state": "Resolved"
+    },
+    "1041": {
+      "title": "myShop POS -  Share option Configurations & document assignment ",
+      "state": "Closed"
+    },
+    "1306": {
+      "title": "myShop POS - Company Version Management for Production and Test App",
+      "state": "New"
+    },
+    "1330": {
+      "title": "myShop POS - Portal - Delete Tracker & Cross-Platform Data Synchronization",
+      "state": "New"
+    },
+    "1512": {
+      "title": "Master - Notification Rule",
+      "state": "Resolved"
+    },
+    "1514": {
+      "title": "Master - Default Notification Templet type",
+      "state": "Resolved"
+    },
+    "1586": {
+      "title": "myShop POS - About Screen",
+      "state": "Resolved"
+    },
+    "1726": {
+      "title": "myShop POS - Document Sharing Options in POS",
+      "state": "Resolved"
+    },
+    "2273": {
+      "title": "myShop - Support Remote control to POS (Hub)",
+      "state": "Resolved"
+    },
+    "2282": {
+      "title": "myShop Portal - Enhancement on terminal (Remote Popup) (Non developer Mode)",
+      "state": "Active"
+    },
+    "2313": {
+      "title": "myShop POS - Update Product feature",
+      "state": "Active"
+    },
+    "2377": {
+      "title": "myShop Portal - Remote Developer Mode & POS Diagnostics",
+      "state": "New"
+    },
+    "2388": {
+      "title": "Issue With Price",
+      "state": "New"
+    },
+    "2393": {
+      "title": "myShop - POS - Notification Service Configuration",
+      "state": "New"
+    }
+  }
+}
