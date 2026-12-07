@@ -6,14 +6,14 @@
       "devopsId": 432,
       "storyId": 432,
       "title": "myShop POS - Closing Day",
-      "status": "Resolved",
+      "status": "Active",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-03T15:00:24+03:00",
       "notes": "Assigned to me",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/432",
       "id": "e-20261203-001",
-      "assignedTo": "Mohammad Al Shellah",
+      "assignedTo": "Haitham Tarakhan",
       "statusLog": [
         {
           "state": "New",
@@ -131,7 +131,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-06T16:45:34+03:00"
+      "refreshedAt": "2026-12-07T16:45:36+03:00"
     }
   ],
   "team": [

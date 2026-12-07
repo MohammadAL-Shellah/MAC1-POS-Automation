@@ -129,6 +129,26 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 | C1b | Make and Model names of 1111BBB | AutVehicle, AutVehicleMake, AutVehicleModel | SELECT | TC-VIS-003 | W E V | 2026-11-30 |
 | C8 | Work Orders of 1111BBB newest first | SalWorkOrder, AutVehicle | SELECT | TC-VIS-050 | W E V | 2026-11-30 |
 
+## US-432 Closing Day ([file](Database-Queries/US-432-Closing-Day.sql))
+
+| # | Query purpose | Tables | Operation | Verifies | Status | Added |
+|---|---|---|---|---|---|---|
+| A1 | Columns of working day, cash counted, drawer log, deposit and denomination tables | INFORMATION_SCHEMA | SELECT | Mapping | W E | 2026-12-07 |
+| A2 | Columns with Shifted or WorkingDay (Keep feature) | INFORMATION_SCHEMA | SELECT | Mapping | W E | 2026-12-07 |
+| A3 | FKs around SalWorkingDay and SalCashDrawerLog | sys.foreign_keys | SELECT | Mapping | W E | 2026-12-07 |
+| A4 | EOD settings and options | GenLkpSetting, GenLkpSettingOption | SELECT | Settings | W E | 2026-12-07 |
+| A5 | Story permissions | SecLkpSystemPermission | SELECT | Permissions | W E | 2026-12-07 |
+| A6 | Cash drawer reasons | SalLkpCashDrawerReason | SELECT | Section 7 | W E | 2026-12-07 |
+| A7 | Tables holding setting values per level | INFORMATION_SCHEMA | SELECT | Settings | W E | 2026-12-07 |
+| A8 | Company currency denominations | GenCompanyCurrencyDenomination, GenLkpCurrencyDenomination | SELECT | Cash calculator | W E (0 rows) | 2026-12-07 |
+| A9 | Open working days per branch with document counts | SalWorkingDay, GenBranch, SalInvoice, SalWorkOrder, SalReturn | SELECT | Open days list | W E | 2026-12-07 |
+| A10 | EOD setting values at company and branch level | GenSettingValueCompany, GenSettingValueBranch, GenLkpSetting, GenBranch | SELECT | Settings | W E | 2026-12-07 |
+| B1 | Oldest open day state after leaving the screen | SalWorkingDay, SalWorkingDayCashCounted, SalCashDrawerLog, GenBranch | SELECT | TC-CD-051 | W E V | 2026-12-07 |
+| B2 | Payments per method of a working day | SalInvoiceReceiptPayment, SalInvoiceReceipt, SalInvoiceReceiptInvoice, SalInvoice, SalWorkingDay, GenLkpPaymentMethod | SELECT | TC-CD-026, 033 | W E (Cash 528 vs screen 628) | 2026-12-07 |
+| B3 | Opening user of open days 17 to 19 Nov | SalWorkingDay, SecSystemUser, GenBranch | SELECT | TC-CD-009 | W E V | 2026-12-07 |
+| B4 | Opening amounts of a working day | SalWorkingDay | SELECT | TC-CD-033 | W E | 2026-12-07 |
+| B5 | Cash per open day with running total vs Expected Cash Balance | SalWorkingDay, SalInvoiceReceiptPayment, SalInvoiceReceiptInvoice, SalInvoice, SalReturnReceiptPayment, SalReturnReceiptReturn, SalReturn, SalBankDepositWorkingDay, GenLkpPaymentMethod, GenBranch | SELECT | TC-CD-032, 047 to 049 | W E (16,171.16 vs 18,625.05) | 2026-12-07 |
+
 ## General: MAC1 local Sync storage, SQLite copy ([file](Database-Queries/General-Queries.sql))
 
 | # | Query purpose | Tables | Operation | Verifies | Status | Added |
@@ -171,3 +191,4 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 | SyncUpload, SyncDelete, SalWorkOrder (local SQLite) | General |
 | AutVehicle, AutVehicleMake, AutVehicleModel, SalWorkOrder, SalWorkOrderItem, SalWorkOrderInvoice, InvItem, InvItemService, InvItemBatch(Cost), InvStoreTransaction (VIS) | 1718 |
 | Regression Run 84 (02/12/2026, build 1.2.554): R3-R18 in US-214 Section R (WO lines, invoice/receipt via SalWorkOrderInvoice, return, stock InvStoreTransaction, InvItemService interval, Overview/VAT totals incl. ProInvoice/ProReturn, stock status), R19-R20 in US-1718 (item count, vehicle history) | 214, 1718, Regression |
+| SalWorkingDay, SalWorkingDayCashCounted, SalCashDrawerLog(Reason), SalLkpCashDrawerReason, SalBankDeposit(WorkingDay), GenLkpSetting(Option), GenSettingValueCompany/Branch, SecLkpSystemPermission, GenLkpCurrencyDenomination | 432 |

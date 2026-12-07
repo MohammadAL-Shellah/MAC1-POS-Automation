@@ -51,7 +51,7 @@
       "devopsId": 1718,
       "storyId": 1718,
       "title": "myShop POS - Vehicle Advisory (VIS) in Work Order",
-      "status": "New",
+      "status": "Active",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-02T12:45:23+03:00",
@@ -94,16 +94,21 @@
           "state": "New",
           "at": "2026-11-30T12:27:33.163Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-07T05:30:13.33Z",
+          "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-06T16:45:34+03:00"
+      "refreshedAt": "2026-12-07T16:45:36+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 2383,
       "storyId": 1718,
       "title": "MAC1 - VIS | Vehicle History Displays Only Records Related to the Current Branch Instead of All Branches",
-      "status": "New",
+      "status": "Active",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-02T12:38:52+03:00",
@@ -122,18 +127,23 @@
           "state": "New",
           "at": "2026-12-02T09:38:52Z",
           "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-07T05:30:23.437Z",
+          "by": "Haitham Tarakhan"
         }
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-06T16:45:34+03:00"
+      "refreshedAt": "2026-12-07T16:45:36+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 2384,
       "storyId": 1718,
       "title": "MAC1 - VIS | The system does not The service name / number in the maintenance tab",
-      "status": "New",
+      "status": "Active",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-02T12:44:46+03:00",
@@ -152,11 +162,16 @@
           "state": "New",
           "at": "2026-12-02T09:44:46.51Z",
           "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-07T05:30:34.29Z",
+          "by": "Haitham Tarakhan"
         }
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-06T16:45:34+03:00"
+      "refreshedAt": "2026-12-07T16:45:36+03:00"
     },
     {
       "source": "claude",

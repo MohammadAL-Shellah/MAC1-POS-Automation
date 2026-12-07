@@ -132,7 +132,7 @@
       "notes": "Assigned to me",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1011",
       "id": "e-20261122-003",
-      "assignedTo": "Rahaf Abudelleh",
+      "assignedTo": "Ahmad Hayajneh",
       "statusLog": [
         {
           "state": "New",
@@ -180,7 +180,7 @@
           "by": "Alaa Ashour"
         }
       ],
-      "refreshedAt": "2026-12-06T16:45:34+03:00"
+      "refreshedAt": "2026-12-07T16:45:36+03:00"
     },
     {
       "source": "claude",

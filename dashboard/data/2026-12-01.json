@@ -6,7 +6,7 @@
       "devopsId": 1726,
       "storyId": 1726,
       "title": "myShop POS - Document Sharing Options in POS",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-01T09:00:22+03:00",
@@ -89,9 +89,14 @@
           "state": "Resolved",
           "at": "2026-11-30T13:41:01.543Z",
           "by": "Saif Aladwan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-07T07:34:05.623Z",
+          "by": "Rahaf Abudelleh"
         }
       ],
-      "refreshedAt": "2026-12-06T16:45:34+03:00"
+      "refreshedAt": "2026-12-07T10:45:35+03:00"
     },
     {
       "type": "bug_closed",

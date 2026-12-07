@@ -34,7 +34,7 @@
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-06T16:45:34+03:00"
+      "refreshedAt": "2026-12-07T16:45:36+03:00"
     },
     {
       "type": "bug_opened",
@@ -64,7 +64,7 @@
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-06T16:45:34+03:00"
+      "refreshedAt": "2026-12-07T16:45:36+03:00"
     }
   ],
   "team": [
@@ -178,8 +178,8 @@
       ]
     }
   ],
-  "teamSyncedAt": "2026-12-06T16:45:34+03:00",
-  "mySyncedAt": "2026-12-06T16:45:34+03:00",
+  "teamSyncedAt": "2026-12-06T23:45:34+03:00",
+  "mySyncedAt": "2026-12-06T23:45:34+03:00",
   "storyRefs": {
     "80": {
       "title": "Fleet App - General Dashboard",
