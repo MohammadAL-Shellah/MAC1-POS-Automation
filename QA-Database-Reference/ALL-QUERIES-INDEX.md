@@ -149,6 +149,18 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 | B4 | Opening amounts of a working day | SalWorkingDay | SELECT | TC-CD-033 | W E | 2026-12-07 |
 | B5 | Cash per open day with running total vs Expected Cash Balance | SalWorkingDay, SalInvoiceReceiptPayment, SalInvoiceReceiptInvoice, SalInvoice, SalReturnReceiptPayment, SalReturnReceiptReturn, SalReturn, SalBankDepositWorkingDay, GenLkpPaymentMethod, GenBranch | SELECT | TC-CD-032, 047 to 049 | W E (16,171.16 vs 18,625.05) | 2026-12-07 |
 
+## US-2469 Manual payment methods ([file](Database-Queries/US-2469-Manual-Payment-Methods.sql))
+
+| # | Query purpose | Tables | Operation | Verifies | Status | Added |
+|---|---|---|---|---|---|---|
+| Q1 | Payment method lookup, new IDs 6 to 11 | GenLkpPaymentMethod | SELECT | Task 2479 line 1 (methods list) | W E V | 2026-12-08 |
+| Q2 | Columns of the payment line table (PaymentInfoJson) | INFORMATION_SCHEMA.COLUMNS | SELECT | Mapping | W E V | 2026-12-08 |
+| Q3 | Invoice, receipt and payment lines with method and saved JSON for INV - TO_11000197 to 201 | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceipt, SalInvoiceReceiptPayment, GenLkpPaymentMethod | SELECT | Task 2479 lines A to F (Tabby, Tamara, MISPay, stc Qitaf, Al Rajhi Mokafaa, Tasheel, split payments) | W E V | 2026-12-08 |
+| Q4 | Received amount per payment method for the day and branch | SalInvoiceReceiptPayment, SalInvoiceReceipt, GenLkpPaymentMethod | SELECT | Task 2479 line G (POS Dashboard Cash tab, Payment Methods) | W E V | 2026-12-08 |
+| Q5 | Compact Q3: totals chain per invoice and payment line (no JSON), for SSMS screenshot | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceipt, SalInvoiceReceiptPayment, GenLkpPaymentMethod | SELECT | Task 2479 lines A to F | W E V | 2026-12-08 |
+| Q6 | Saved PaymentInfoJson per payment line of the test invoices | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceiptPayment, GenLkpPaymentMethod | SELECT | Task 2479 line 1 (storage format) | W E V | 2026-12-08 |
+| Q7 | PaymentInfoJson split into one row per field (OPENJSON) | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceiptPayment, GenLkpPaymentMethod | SELECT | Task 2479 lines A to F (fields saved per method) | W E V | 2026-12-08 |
+
 ## General: MAC1 local Sync storage, SQLite copy ([file](Database-Queries/General-Queries.sql))
 
 | # | Query purpose | Tables | Operation | Verifies | Status | Added |
@@ -192,3 +204,4 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 | AutVehicle, AutVehicleMake, AutVehicleModel, SalWorkOrder, SalWorkOrderItem, SalWorkOrderInvoice, InvItem, InvItemService, InvItemBatch(Cost), InvStoreTransaction (VIS) | 1718 |
 | Regression Run 84 (02/12/2026, build 1.2.554): R3-R18 in US-214 Section R (WO lines, invoice/receipt via SalWorkOrderInvoice, return, stock InvStoreTransaction, InvItemService interval, Overview/VAT totals incl. ProInvoice/ProReturn, stock status), R19-R20 in US-1718 (item count, vehicle history) | 214, 1718, Regression |
 | SalWorkingDay, SalWorkingDayCashCounted, SalCashDrawerLog(Reason), SalLkpCashDrawerReason, SalBankDeposit(WorkingDay), GenLkpSetting(Option), GenSettingValueCompany/Branch, SecLkpSystemPermission, GenLkpCurrencyDenomination | 432 |
+| SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceipt, SalInvoiceReceiptPayment (PaymentMethodID, PaymentAmount, PaymentInfoJson), GenLkpPaymentMethod (IDs 6 to 11) | 2469 |

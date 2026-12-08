@@ -1,0 +1,665 @@
+[
+ {
+  "id": "TC-PM-001",
+  "title": "Payment screen lists the six new payment methods",
+  "group": "A. Payment methods list",
+  "sec": "Methods list",
+  "cat": "Positive",
+  "db": "No DB impact",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Look at the payment method cards and scroll the grid to its last row."
+  ],
+  "exp": "Tabby, Tamara, MISPay, stc Qitaf, Al Rajhi Mokafaa and Tasheel are shown as payment method cards together with Hala, Credit Card, Mada Pay, Master and Cash."
+ },
+ {
+  "id": "TC-PM-002",
+  "title": "Each new payment method card shows its icon",
+  "group": "A. Payment methods list",
+  "sec": "Methods list (with their icons)",
+  "cat": "Positive / UI",
+  "db": "No DB impact",
+  "q": "",
+  "bug": "2483",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Look at the cards of the six new methods (scroll for the last row)."
+  ],
+  "exp": "Each of the six new cards shows its own icon above its name."
+ },
+ {
+  "id": "TC-PM-003",
+  "title": "Every payment method card can be reached when the grid has more rows",
+  "group": "A. Payment methods list",
+  "sec": "Methods list",
+  "cat": "Alternative / UI",
+  "db": "No DB impact",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Scroll the payment methods grid down and up.",
+   "Select Al Rajhi Mokafaa on the last row."
+  ],
+  "exp": "The grid scrolls, all eleven cards can be reached, and Al Rajhi Mokafaa can be selected and shows its fields."
+ },
+ {
+  "id": "TC-PM-004",
+  "title": "The six new methods exist in the payment method lookup",
+  "group": "A. Payment methods list",
+  "sec": "Methods list",
+  "cat": "Data",
+  "db": "Q1",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "SSMS access to the QA database."
+  ],
+  "steps": [
+   "In SSMS open US-2469-Manual-Payment-Methods.sql on the QA - Company database and run Q1."
+  ],
+  "exp": "Rows ID 6 Tabby, 7 Tamara, 8 MISPay, 9 Qitaf (stc Qitaf), 10 Mokafaa (Al Rajhi Mokafaa) and 11 Tasheel exist; IDs 1 to 5 (Cash, Mada, Visa, Master, Hala) are unchanged."
+ },
+ {
+  "id": "TC-PM-005",
+  "title": "Tabby shows its detail fields with the required marks",
+  "group": "B. Fields per method",
+  "sec": "A. Tabby",
+  "cat": "Positive / UI",
+  "db": "No DB impact",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select Tabby."
+  ],
+  "exp": "The fields shown are: Holder Name *, Holder Mobile Number *, Holder Email, Tabby Payment No., Reference No., Approval Code, Cashier Notes. Only Holder Name and Holder Mobile Number carry *. The amount defaults to the remaining amount."
+ },
+ {
+  "id": "TC-PM-006",
+  "title": "Tamara shows its detail fields with the required marks",
+  "group": "B. Fields per method",
+  "sec": "B. Tamara",
+  "cat": "Positive / UI",
+  "db": "No DB impact",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select Tamara."
+  ],
+  "exp": "The fields shown are: Holder Name *, Holder Mobile Number *, Holder Email, Tamara Order No., Reference No., Approval Code, Cashier Notes. Only Holder Name and Holder Mobile Number carry *. The amount defaults to the remaining amount."
+ },
+ {
+  "id": "TC-PM-007",
+  "title": "MISPay shows its detail fields with the required marks",
+  "group": "B. Fields per method",
+  "sec": "C. MISPay",
+  "cat": "Positive / UI",
+  "db": "No DB impact",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select MISPay."
+  ],
+  "exp": "The fields shown are: Holder Name *, Holder Mobile Number *, MISPay Transaction No., Approval Code, Reference No., Cashier Notes. There is no email field. The amount defaults to the remaining amount."
+ },
+ {
+  "id": "TC-PM-008",
+  "title": "stc Qitaf shows its detail fields with the required marks",
+  "group": "B. Fields per method",
+  "sec": "D. stc Qitaf",
+  "cat": "Positive / UI",
+  "db": "No DB impact",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select stc Qitaf."
+  ],
+  "exp": "The fields shown are: Holder Mobile Number *, Qitaf Member Number, Holder Name, Transaction Reference No., Approval Code, Redeemed Points, Cashier Notes. Only Holder Mobile Number carries *. The amount defaults to the remaining amount."
+ },
+ {
+  "id": "TC-PM-009",
+  "title": "Al Rajhi Mokafaa shows its detail fields with the required marks",
+  "group": "B. Fields per method",
+  "sec": "E. Al Rajhi Mokafaa",
+  "cat": "Positive / UI",
+  "db": "No DB impact",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select Al Rajhi Mokafaa."
+  ],
+  "exp": "The fields shown are: Holder Name, Holder Mobile Number *, Mokafaa Member Number, Transaction Reference No., Approval Code, Cashier Notes. Only Holder Mobile Number carries *. The amount defaults to the remaining amount."
+ },
+ {
+  "id": "TC-PM-010",
+  "title": "Tasheel shows its detail fields with the required marks",
+  "group": "B. Fields per method",
+  "sec": "F. Tasheel",
+  "cat": "Positive / UI",
+  "db": "No DB impact",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select Tasheel."
+  ],
+  "exp": "The fields shown are: Holder Name *, Holder Mobile Number *, National ID / Iqama, Contract Number, Approval Code, Cashier Notes. Only Holder Name and Holder Mobile Number carry *. The amount defaults to the remaining amount."
+ },
+ {
+  "id": "TC-PM-011",
+  "title": "Pay a Work Order in full with Tabby, all fields filled",
+  "group": "C. Pay with each method",
+  "sec": "A. Tabby",
+  "cat": "Positive / Data",
+  "db": "Q5, Q7 (Q3 full chain)",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select Tabby.",
+   "Fill Holder Name, Holder Mobile Number (05xxxxxxxx), Holder Email, Tabby Payment No., Reference No., Approval Code and Cashier Notes.",
+   "Keep the amount 100.00 and press Confirm Payment.",
+   "Close Share Options."
+  ],
+  "exp": "The payment line shows Tabby with the holder name and mobile and 100.00, Remaining is 0, the invoice is created and Share Options opens. In the database (Q5, Q7) the invoice has Paid = Total and Remaining 0, the receipt has one SalInvoiceReceiptPayment line with PaymentMethodID 6 and amount 100, and PaymentInfoJson holds HolderName, HolderMobileNumber, HolderEmail, TabbyPaymentNo, ReferenceNo, ApprovalCode and CashierNotes with the typed values."
+ },
+ {
+  "id": "TC-PM-012",
+  "title": "Pay a Work Order in full with Tamara, all fields filled",
+  "group": "C. Pay with each method",
+  "sec": "B. Tamara",
+  "cat": "Positive / Data",
+  "db": "Q5, Q7 (Q3 full chain)",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select Tamara.",
+   "Fill Holder Name, Holder Mobile Number (05xxxxxxxx), Holder Email, Tamara Order No., Reference No., Approval Code and Cashier Notes.",
+   "Keep the amount 100.00 and press Confirm Payment.",
+   "Close Share Options."
+  ],
+  "exp": "The payment line shows Tamara with the holder name and mobile and 100.00, Remaining is 0, the invoice is created and Share Options opens. In the database (Q5, Q7) the invoice has Paid = Total and Remaining 0, the receipt has one SalInvoiceReceiptPayment line with PaymentMethodID 7 and amount 100, and PaymentInfoJson holds HolderName, HolderMobileNumber, HolderEmail, ReferenceNo, ApprovalCode, CashierNotes and a key for Tamara Order No. with the typed values."
+ },
+ {
+  "id": "TC-PM-013",
+  "title": "Pay a Work Order in full with MISPay, all fields filled",
+  "group": "C. Pay with each method",
+  "sec": "C. MISPay",
+  "cat": "Positive / Data",
+  "db": "Q5, Q7 (Q3 full chain)",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select MISPay.",
+   "Fill Holder Name, Holder Mobile Number (05xxxxxxxx), MISPay Transaction No., Approval Code, Reference No. and Cashier Notes.",
+   "Keep the amount 100.00 and press Confirm Payment.",
+   "Close Share Options."
+  ],
+  "exp": "The payment line shows MISPay with the holder name and mobile and 100.00, Remaining is 0, the invoice is created and Share Options opens. In the database (Q5, Q7) the invoice has Paid = Total and Remaining 0, the receipt has one SalInvoiceReceiptPayment line with PaymentMethodID 8 and amount 100, and PaymentInfoJson holds HolderName, HolderMobileNumber, MISPayTransactionNo, ApprovalCode, ReferenceNo and CashierNotes with the typed values."
+ },
+ {
+  "id": "TC-PM-014",
+  "title": "Pay a Work Order in full with stc Qitaf, all fields filled",
+  "group": "C. Pay with each method",
+  "sec": "D. stc Qitaf",
+  "cat": "Positive / Data",
+  "db": "Q5, Q7 (Q3 full chain)",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select stc Qitaf.",
+   "Fill Holder Mobile Number (05xxxxxxxx), Qitaf Member Number, Holder Name, Transaction Reference No., Approval Code, Redeemed Points (whole number, e.g. 7000) and Cashier Notes.",
+   "Keep the amount 100.00 and press Confirm Payment.",
+   "Close Share Options."
+  ],
+  "exp": "The payment line shows stc Qitaf with the holder name and mobile and 100.00, Remaining is 0, the invoice is created and Share Options opens. In the database (Q5, Q7) the invoice has Paid = Total and Remaining 0, the receipt has one SalInvoiceReceiptPayment line with PaymentMethodID 9 and amount 100, and PaymentInfoJson holds HolderMobileNumber, QitafMemberNumber, HolderName, TransactionReferenceNo, ApprovalCode, RedeemedPoints and CashierNotes with the typed values."
+ },
+ {
+  "id": "TC-PM-015",
+  "title": "Pay a Work Order in full with Al Rajhi Mokafaa, all fields filled",
+  "group": "C. Pay with each method",
+  "sec": "E. Al Rajhi Mokafaa",
+  "cat": "Positive / Data",
+  "db": "Q5, Q7 (Q3 full chain)",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select Al Rajhi Mokafaa.",
+   "Fill Holder Name, Holder Mobile Number (05xxxxxxxx), Mokafaa Member Number, Transaction Reference No., Approval Code and Cashier Notes.",
+   "Keep the amount 100.00 and press Confirm Payment.",
+   "Close Share Options."
+  ],
+  "exp": "The payment line shows Al Rajhi Mokafaa with the holder name and mobile and 100.00, Remaining is 0, the invoice is created and Share Options opens. In the database (Q5, Q7) the invoice has Paid = Total and Remaining 0, the receipt has one SalInvoiceReceiptPayment line with PaymentMethodID 10 and amount 100, and PaymentInfoJson holds HolderName, HolderMobileNumber, MokafaaMemberNumber, TransactionReferenceNo, ApprovalCode and CashierNotes with the typed values."
+ },
+ {
+  "id": "TC-PM-016",
+  "title": "Pay a Work Order in full with Tasheel, all fields filled",
+  "group": "C. Pay with each method",
+  "sec": "F. Tasheel",
+  "cat": "Positive / Data",
+  "db": "Q5, Q7 (Q3 full chain)",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select Tasheel.",
+   "Fill Holder Name, Holder Mobile Number (05xxxxxxxx), National ID / Iqama, Contract Number, Approval Code and Cashier Notes.",
+   "Keep the amount 100.00 and press Confirm Payment.",
+   "Close Share Options."
+  ],
+  "exp": "The payment line shows Tasheel with the holder name and mobile and 100.00, Remaining is 0, the invoice is created and Share Options opens. In the database (Q5, Q7) the invoice has Paid = Total and Remaining 0, the receipt has one SalInvoiceReceiptPayment line with PaymentMethodID 11 and amount 100, and PaymentInfoJson holds HolderName, HolderMobileNumber, NationalIdIqama, ContractNumber, ApprovalCode and CashierNotes with the typed values."
+ },
+ {
+  "id": "TC-PM-017",
+  "title": "Pay with each new method using the required fields only",
+  "group": "C. Pay with each method",
+  "sec": "A to F",
+  "cat": "Positive / Alternative",
+  "db": "Q7",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select Tamara, fill only Holder Name and Holder Mobile Number, press Confirm Payment.",
+   "With a new Work Order each time, repeat for Tabby, MISPay and Tasheel (Name and Mobile only), then stc Qitaf and Al Rajhi Mokafaa (Mobile only, Holder Name empty)."
+  ],
+  "exp": "Every payment is accepted without the optional fields. In the database (Q7) PaymentInfoJson holds only the keys of the filled fields; empty optional fields are not saved."
+ },
+ {
+  "id": "TC-PM-018",
+  "title": "Holder Name is required for Tabby, Tamara, MISPay and Tasheel",
+  "group": "D. Validation",
+  "sec": "A, B, C, F",
+  "cat": "Negative",
+  "db": "Q5 (no new receipt line)",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select Tabby, fill Holder Mobile Number only and press Confirm Payment.",
+   "Close the message and repeat with Tamara, MISPay and Tasheel."
+  ],
+  "exp": "Each time the message 'Holder name is required' appears, no payment line is added and nothing is saved in the database."
+ },
+ {
+  "id": "TC-PM-019",
+  "title": "Holder Mobile Number is required for all six methods",
+  "group": "D. Validation",
+  "sec": "A to F",
+  "cat": "Negative",
+  "db": "Q5 (no new receipt line)",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select Tabby, fill Holder Name only and press Confirm Payment.",
+   "Close the message and repeat with Tamara, MISPay, stc Qitaf, Al Rajhi Mokafaa and Tasheel (fill Holder Name where shown)."
+  ],
+  "exp": "Each time the message 'Holder mobile number is required' appears, no payment line is added and nothing is saved in the database."
+ },
+ {
+  "id": "TC-PM-020",
+  "title": "Holder Mobile Number rejects letters and a too short number",
+  "group": "D. Validation",
+  "sec": "A to F (Holder Mobile Number)",
+  "cat": "Negative / Boundary",
+  "db": "Q5, Q7",
+  "q": "Q PM-1",
+  "bug": "2484",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select Tamara, Holder Name 'Test', Holder Mobile Number 'abcd', press Confirm Payment.",
+   "Change Holder Mobile Number to '5' and press Confirm Payment."
+  ],
+  "exp": "Both values are rejected with a validation message and no payment is saved. The exact mobile format and message are to be confirmed by the business."
+ },
+ {
+  "id": "TC-PM-021",
+  "title": "Redeemed Points accepts whole numbers only",
+  "group": "D. Validation",
+  "sec": "D. stc Qitaf (Redeemed Points)",
+  "cat": "Negative / Boundary",
+  "db": "Q7",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select stc Qitaf, fill Holder Mobile Number, Redeemed Points 'abc', press Confirm Payment.",
+   "Change Redeemed Points to '10.5' and press Confirm Payment.",
+   "Change Redeemed Points to '7000' and press Confirm Payment."
+  ],
+  "exp": "'abc' and '10.5' show 'Redeemed points must be a whole number' and nothing is saved; '7000' is accepted and saved as RedeemedPoints 7000 (Q7)."
+ },
+ {
+  "id": "TC-PM-022",
+  "title": "Arabic text and special characters in the detail fields are saved as typed",
+  "group": "D. Validation",
+  "sec": "A to F",
+  "cat": "Positive / Boundary",
+  "db": "Q7",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select Tasheel, type the Holder Name in Arabic, fill Holder Mobile Number, Cashier Notes 'Test #1 / A-B & C'.",
+   "Press Confirm Payment."
+  ],
+  "exp": "The payment line shows the Arabic name; in the database (Q7) HolderName and CashierNotes read back exactly as typed."
+ },
+ {
+  "id": "TC-PM-023",
+  "title": "Split one invoice between two new methods",
+  "group": "E. Split and remove",
+  "sec": "C, E",
+  "cat": "Positive / Alternative",
+  "db": "Q5, Q7",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select MISPay, fill Holder Name and Mobile, change the amount to 60.00, press Confirm Payment.",
+   "Select Al Rajhi Mokafaa, fill Holder Mobile Number, keep 40.00, press Confirm Payment."
+  ],
+  "exp": "After MISPay Remaining is 40.00 and the next method defaults to 40.00; after Al Rajhi Mokafaa Remaining is 0 and the invoice is created. In the database (Q5) one receipt holds two lines, ID 8 (60) and ID 10 (40), and the receipt total equals the sum of the lines (100); Q7 shows each line with its own details."
+ },
+ {
+  "id": "TC-PM-024",
+  "title": "Split one invoice between a new method and Cash",
+  "group": "E. Split and remove",
+  "sec": "D",
+  "cat": "Positive / Alternative",
+  "db": "Q5, Q7",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select stc Qitaf, fill Holder Mobile Number, change the amount to 70.00, press Confirm Payment.",
+   "Select Cash, keep 30.00, press Confirm Payment."
+  ],
+  "exp": "The invoice is created with Remaining 0. In the database (Q5) one receipt holds a stc Qitaf line (ID 9, 70) and a Cash line (ID 1, 30); the Cash line PaymentInfoJson is {}."
+ },
+ {
+  "id": "TC-PM-025",
+  "title": "Remove a new-method payment line before the invoice is completed",
+  "group": "E. Split and remove",
+  "sec": "A",
+  "cat": "Alternative / Cancel",
+  "db": "Q5, Q7",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Select Tabby, fill Holder Name and Mobile, change the amount to 60.00, press Confirm Payment.",
+   "Press the delete icon on the Tabby payment line.",
+   "Select Cash, pay 100.00, press Confirm Payment."
+  ],
+  "exp": "The Tabby line is removed and Remaining goes back to 100.00. The invoice is saved with one Cash line only; the database has no Tabby line or Tabby details for this invoice (Q5, Q7)."
+ },
+ {
+  "id": "TC-PM-026",
+  "title": "POS Dashboard Cash tab lists the new methods with their amounts",
+  "group": "F. Integration",
+  "sec": "Integration",
+  "cat": "Integration",
+  "db": "Q4",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Dashboard > Cash > Daily: note the Tamara row and Net Electronic Payments Received.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Pay 100.00 with Tamara (Name and Mobile) and close Share Options.",
+   "Back on Dashboard > Cash > Daily, read the same values."
+  ],
+  "exp": "Tamara Received and Net increase by 100.00, Net Electronic Payments Received increases by 100.00, and every row matches Q4 for the day."
+ },
+ {
+  "id": "TC-PM-027",
+  "title": "Payments with a new method are not counted as cash",
+  "group": "F. Integration",
+  "sec": "Integration",
+  "cat": "Integration",
+  "db": "Q4",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Dashboard > Cash: note Cash Sales Balance and Expected Cash Balance.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Pay 100.00 with MISPay and close Share Options.",
+   "Read Cash Sales Balance and Expected Cash Balance again."
+  ],
+  "exp": "Cash Sales Balance and Expected Cash Balance do not change; only the MISPay row and the electronic totals increase (the screen states that electronic payments are excluded from the physical cash balance)."
+ },
+ {
+  "id": "TC-PM-028",
+  "title": "Executive Summary after an invoice paid with a new method",
+  "group": "F. Integration",
+  "sec": "Integration",
+  "cat": "Integration",
+  "db": "Invoice totals (Q5) and Executive Summary queries at execution",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Dashboard > Overview: capture the Executive Summary values.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Pay 100.00 with Tasheel and close Share Options.",
+   "Capture the Executive Summary values again."
+  ],
+  "exp": "Daily Sales (Incl. VAT) increases by 100.00, Daily Net Sales (Excl. VAT) by 86.96 and Output VAT by 13.04; Gross Profit and Gross Margin change by the invoice net minus its cost; the changes match the invoice in the database."
+ },
+ {
+  "id": "TC-PM-029",
+  "title": "Return of an invoice paid with a new method is refunded in Cash only",
+  "group": "F. Integration",
+  "sec": "Integration (return)",
+  "cat": "Integration / Business rule",
+  "db": "Return receipt query to be added to the SQL file at execution",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "An invoice paid 100.00 with Tabby exists (for example from TC-PM-011)."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Open the invoice return for that invoice and return Car Wash.",
+   "Look at the refund methods and confirm the return."
+  ],
+  "exp": "Only Cash is offered as refund method (business rule confirmed 2026-11-13); the return is saved with a Cash refund line (SalReturnReceiptPayment, PaymentMethodID 1); on Dashboard > Cash the refund shows under Cash and Tabby Refunds stay 0.00."
+ },
+ {
+  "id": "TC-PM-030",
+  "title": "Payment with a new method made offline is uploaded with its details",
+  "group": "F. Integration",
+  "sec": "Failure / Recovery",
+  "cat": "Failure / Recovery",
+  "db": "Q5, Q7 after sync",
+  "q": "",
+  "bug": "",
+  "pre": [
+   "Working day open on terminal TO_11.",
+   "Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Disconnect the network.",
+   "Menu > Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+   "Add Car Wash (100.00) and press Payment.",
+   "Pay 100.00 with MISPay, all fields filled, and close Share Options.",
+   "Reconnect the network, Menu > System & Devices > Sync."
+  ],
+  "exp": "The payment is accepted offline; after the sync the invoice exists in the QA database with one MISPay line (ID 8, 100) and the same PaymentInfoJson values (Q5, Q7), with no duplicate receipt."
+ }
+]

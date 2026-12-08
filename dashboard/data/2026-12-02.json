@@ -51,7 +51,7 @@
       "devopsId": 1718,
       "storyId": 1718,
       "title": "myShop POS - Vehicle Advisory (VIS) in Work Order",
-      "status": "Active",
+      "status": "New",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-02T12:45:23+03:00",
@@ -99,16 +99,21 @@
           "state": "Active",
           "at": "2026-12-07T05:30:13.33Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "New",
+          "at": "2026-12-08T08:14:08.73Z",
+          "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-07T16:45:36+03:00"
+      "refreshedAt": "2026-12-08T16:45:38+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 2383,
       "storyId": 1718,
       "title": "MAC1 - VIS | Vehicle History Displays Only Records Related to the Current Branch Instead of All Branches",
-      "status": "Active",
+      "status": "New",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-02T12:38:52+03:00",
@@ -132,18 +137,23 @@
           "state": "Active",
           "at": "2026-12-07T05:30:23.437Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "New",
+          "at": "2026-12-08T08:14:13.807Z",
+          "by": "Haitham Tarakhan"
         }
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-07T16:45:36+03:00"
+      "refreshedAt": "2026-12-08T16:45:38+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 2384,
       "storyId": 1718,
       "title": "MAC1 - VIS | The system does not The service name / number in the maintenance tab",
-      "status": "Active",
+      "status": "Resolved",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-02T12:44:46+03:00",
@@ -156,7 +166,7 @@
         "screen": "WO | VIS"
       },
       "id": "e-20261202-004",
-      "assignedTo": "Haitham Tarakhan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
@@ -167,11 +177,16 @@
           "state": "Active",
           "at": "2026-12-07T05:30:34.29Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-08T05:06:25.433Z",
+          "by": "Haitham Tarakhan"
         }
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-07T16:45:36+03:00"
+      "refreshedAt": "2026-12-08T16:45:38+03:00"
     },
     {
       "source": "claude",

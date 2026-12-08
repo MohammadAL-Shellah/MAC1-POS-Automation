@@ -46,7 +46,7 @@
       "devopsId": 1718,
       "storyId": 1718,
       "title": "myShop POS - Vehicle Advisory (VIS) in Work Order",
-      "status": "Active",
+      "status": "New",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-11-30T14:17:33+03:00",
@@ -94,9 +94,14 @@
           "state": "Active",
           "at": "2026-12-07T05:30:13.33Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "New",
+          "at": "2026-12-08T08:14:08.73Z",
+          "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-07T16:45:36+03:00"
+      "refreshedAt": "2026-12-08T16:45:38+03:00"
     },
     {
       "type": "testcase",

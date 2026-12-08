@@ -195,7 +195,7 @@
       "devopsId": 431,
       "storyId": 431,
       "title": "myShop POS - Opening Day",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-11-17T15:17:09+03:00",
@@ -283,9 +283,14 @@
           "state": "Resolved",
           "at": "2026-11-15T13:55:31.077Z",
           "by": "Saif Aladwan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-08T12:06:04.71Z",
+          "by": "Rahaf Abudelleh"
         }
       ],
-      "refreshedAt": "2026-12-07T16:45:36+03:00"
+      "refreshedAt": "2026-12-08T15:08:21+03:00"
     },
     {
       "type": "story",

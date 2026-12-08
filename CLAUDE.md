@@ -1,5 +1,14 @@
 # Project instructions
 
+## MAIN RULE: never save a Bug on Azure DevOps (added 2026-12-08)
+
+I never create or save a Bug work item on Azure DevOps, under any wording ("open", "raise", "put on DevOps", "draft"). Only the user saves bugs.
+1. A bug I find is logged as `bug_draft` on the dashboard and prepared for the user: title, fields, repro steps and annotated screenshots, in a local file or in an unsaved new-bug form opened in a visible browser.
+2. The user reviews, edits and presses Save. Only then do I run `log.js logged` with the real ID.
+3. Editing an existing bug's fields or text also needs the user's explicit request for that bug.
+
+Why: on 2026-12-08 the user asked for the two bugs of story 2469 as drafts and I saved them (Bugs 2483 and 2484) with my own text and assigned them to the developer.
+
 ## QA daily dashboard (top priority)
 
 A local dashboard in `dashboard/` logs every day's work against Azure DevOps (project Shop on devops2.minerets.com). Data is one JSON file per day in `dashboard/data/YYYY-MM-DD.json`, with dates in Asia/Amman time. Start it with `npm run dashboard` (http://localhost:4180).
@@ -31,7 +40,7 @@ Also log, in the same step:
 
 ### Rule 2: never invent IDs, never create DevOps items without approval
 1. Never invent or guess an Azure DevOps ID.
-2. Never create a work item in Azure DevOps without the user's explicit approval. The user writes bug text themselves.
+2. Never create a work item in Azure DevOps without the user's explicit approval. The user writes bug text themselves. Bugs: never saved by me at all, see the MAIN RULE at the top.
 3. A bug that is not on DevOps yet is logged as `bug_draft` (no ID). Once the user opens it, run `log.js logged <draftEntryId> --date <draft date> --id <real bug ID>`.
 4. A bug goes under a user story only when DevOps links it to that story (parent link), or when the user says so. Otherwise it stays in "Bugs without a user story".
 

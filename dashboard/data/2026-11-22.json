@@ -125,14 +125,14 @@
       "devopsId": 1011,
       "storyId": 1011,
       "title": "myShop POS - Sales Return - Full Return",
-      "status": "Resolved",
+      "status": "Active",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-11-22T10:39:16+03:00",
       "notes": "Assigned to me",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1011",
       "id": "e-20261122-003",
-      "assignedTo": "Ahmad Hayajneh",
+      "assignedTo": "Alaa Ashour",
       "statusLog": [
         {
           "state": "New",
@@ -178,9 +178,14 @@
           "state": "Resolved",
           "at": "2026-11-18T09:02:49.58Z",
           "by": "Alaa Ashour"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-08T07:31:23.09Z",
+          "by": "Ahmad Hayajneh"
         }
       ],
-      "refreshedAt": "2026-12-07T16:45:36+03:00"
+      "refreshedAt": "2026-12-08T16:45:38+03:00"
     },
     {
       "source": "claude",
