@@ -119,7 +119,7 @@ $st = @{ 'Pass' = '#107c10'; 'Fail' = '#c5221f'; 'Finding' = '#c5221f'; 'Not tes
 # ---------- test cases (plan 1882, suite 2482) and their result from the 08/12/2026 check ----------
 $tcCases = @{}; (Get-Content (Join-Path $PSScriptRoot 'US-2469_Test_Cases.json') -Raw -Encoding UTF8 | ConvertFrom-Json) | % { $tcCases[$_.id] = $_ }
 $tcIds = Get-Content (Join-Path $PSScriptRoot 'US-2469_Test_Cases_DevOps_IDs.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-$tcRes = [ordered]@{}; $rj = Get-Content (Join-Path $PSScriptRoot 'Run1_results.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$tcRes = [ordered]@{}; $rj = Get-Content (Join-Path $PSScriptRoot 'Latest_results.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 foreach ($pr in $rj.PSObject.Properties) { $tcRes[$pr.Name] = @($pr.Value.outcome, $pr.Value.note) }
 $tcShown = @{}
 function TcTable($ids) {
@@ -265,11 +265,11 @@ $head = @"
 <tr><td $tdh>Tester</td><td $td>Mohammad Al Shellah</td></tr>
 <tr><td $tdh>Environment</td><td $td>QA - Company, branch Alshellah, terminal TO_11; customer Mohammad Alshellah; vehicle 1111AAA (BMW M5), Bay QA_INT; service Car Wash 100.00</td></tr>
 <tr><td $tdh>Test cases</td><td $td>Plan 1882 "MAC1 - POS", suite 2482: 30 cases TC-PM-001 to TC-PM-030 (work items 2485 to 2514)</td></tr>
-<tr><td $tdh>Test Run</td><td $td><a href="https://devops2.minerets.com/DefaultCollection/Shop/_TestManagement/Runs?_a=runCharts&amp;runId=85">Run 85</a>: the check of 08/12/2026 (14:27 to 14:52) mapped to the test cases, with UI and SSMS screenshots on each result</td></tr>
+<tr><td $tdh>Test Runs</td><td $td><a href="https://devops2.minerets.com/DefaultCollection/Shop/_TestManagement/Runs?_a=runCharts&amp;runId=85">Run 85</a>: the check of 08/12/2026 (14:27 to 14:52) mapped to the test cases (14 Passed, 2 Failed, 14 Not run).<br><a href="https://devops2.minerets.com/DefaultCollection/Shop/_TestManagement/Runs?_a=runCharts&amp;runId=86">Run 86</a>: the 14 cases not run, executed 08/12/2026 16:15 to 17:35 (13 Passed, 1 Not run). UI and SSMS screenshots on each result.</td></tr>
 <tr><td $tdh>Type of check</td><td $td>Quick check first (5 invoices), test cases written afterwards. A case is Passed or Failed only when it was done as written; cases done only in part are Not run, with what was covered in the note.</td></tr>
 <tr><td $tdh>Database</td><td $td>SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceipt, SalInvoiceReceiptPayment (PaymentMethodID, PaymentAmount, PaymentInfoJson), GenLkpPaymentMethod. Queries Q1 to Q7 in US-2469-Manual-Payment-Methods.sql, executed in SSMS (screenshots under each line) and as text tables</td></tr>
 </table>
-<br><b>2. Results (Run 85, 30 cases)</b>
+<br><b>2. Results (latest of Run 85 and Run 86, 30 cases)</b>
 <table style="border-collapse:collapse;">
 <tr><td $th>Group</td><td $th>Cases</td><td $th>Passed</td><td $th>Failed</td><td $th>Not run</td></tr>
 $(foreach ($grp in @(@('A. Payment methods list', 1, 4), @('B. Fields per method', 5, 10), @('C. Pay with each method', 11, 17), @('D. Validation', 18, 22), @('E. Split and remove', 23, 25), @('F. Integration', 26, 30))) {
@@ -277,7 +277,7 @@ $(foreach ($grp in @(@('A. Payment methods list', 1, 4), @('B. Fields per method
   "<tr><td $td>$($grp[0])</td><td $td>$($ks.Count)</td><td $td>$(& $cnt 'Passed')</td><td $td>$(& $cnt 'Failed')</td><td $td>$(& $cnt 'Not run')</td></tr>" })
 <tr style="background:#eef2f7;font-weight:bold;"><td $td>Total</td><td $td>30</td><td $td>$(@($tcRes.Keys | ? { $tcRes[$_][0] -eq 'Passed' }).Count)</td><td $td>$(@($tcRes.Keys | ? { $tcRes[$_][0] -eq 'Failed' }).Count)</td><td $td>$(@($tcRes.Keys | ? { $tcRes[$_][0] -eq 'Not run' }).Count)</td></tr>
 </table>
-<p>Invoices of the check: INV - TO_11000197 (Tabby 500), 198 (Tamara 100), 199 (MISPay 60 + Al Rajhi Mokafaa 40), 200 (stc Qitaf 70 + Cash 30), 201 (Tasheel 100).</p>
+<p>Invoices: run 85 INV - TO_11000197 to 201; run 86 INV - TO_11000202 to 211 and return RTN - TO_11000028 (queries Q8 to Q10).</p>
 <br><b>3. Findings (bugs opened on DevOps 08/12/2026, assigned to Haitham Tarakhan)</b>
 <table style="border-collapse:collapse;">
 <tr><td $th>Bug</td><td $th>Finding</td><td $th>Severity</td></tr>
@@ -289,14 +289,16 @@ $(foreach ($grp in @(@('A. Payment methods list', 1, 4), @('B. Fields per method
 <tr><td $td>4.1</td><td $td>Al Rajhi Mokafaa is on a third row of the methods grid and is visible only after scrolling. Is that acceptable?</td></tr>
 <tr><td $td>4.2</td><td $td>PaymentInfoJson keeps only the fields that were filled; empty optional fields are not saved. Redeemed Points is saved as text ("7000"), not as a number. Cash lines save {}.</td></tr>
 <tr><td $td>4.3</td><td $td>Earlier payment (13:50, not part of this check): Mada line of 499.997 with PaymentInfoJson {"CardType":"Tabby"}. To be explained.</td></tr>
+<tr><td $td>4.5</td><td $td>Holder Email is validated ("Please enter a valid email address."), while Holder Mobile Number is not (Bug 2484). Answers part of question PM-2.</td></tr>
+<tr><td $td>4.6</td><td $td>Outside this story (bug drafts on the QA dashboard, not on DevOps): closing Share Options after a payment with X or the back arrow shows "Shared successfully via email" (invoices of WO-TO_11000313 to 322 were e-mailed to the test customer); and the dashboard stayed on Loading after that panel twice, MAC1 had to be restarted.</td></tr>
 <tr><td $td>4.4</td><td $td>Business questions open on the QA dashboard: PM-1 mobile format, PM-2 email format, PM-3 Redeemed Points 0 / negative / maximum, PM-4 maximum field length, PM-5 amount above the remaining, PM-6 method details on the printed invoice, PM-7 Close Day and Portal reports.</td></tr>
 </table>
-<br><b>5. Not run yet (14 cases)</b>
+<br><b>5. Not run yet</b>
 <table style="border-collapse:collapse;">
 <tr><td $th>Test case</td><td $th>What is missing</td></tr>
 $(foreach ($k in @($tcRes.Keys | ? { $tcRes[$_][0] -eq 'Not run' })) { "<tr><td $td><a href=`"$u/$($tcIds.$k)`">$k</a></td><td $td>$(& $H $tcRes[$k][1])</td></tr>" })
 </table>
-<br><b>Recommendation:</b> <span style="background:#fef3e0;color:#b06000;padding:2px 6px;font-weight:bold;">Partially Verified</span>. Payments with all six methods are saved correctly with their details (14 cases passed); 2 cases failed (Bugs 2483, 2484) and 14 cases are still to run, among them the return, Executive Summary and offline cases. Not ready to close.
+<br><b>Recommendation:</b> <span style="background:#fef3e0;color:#b06000;padding:2px 6px;font-weight:bold;">Failed (2 bugs open)</span>. 27 of 30 cases passed: all six methods save their details correctly, validations work, split payments, removal, Cash tab, Executive Summary and the Cash-only refund behave as expected. Not ready to close until Bugs 2483 (icons) and 2484 (mobile format) are fixed and retested; TC-PM-030 (offline) is left for the tester.
 <br><br><b>6. Details per story line</b> (each line: its test cases with the Run 85 result, what was tested per field, screenshots, database rows)
 </div>
 "@

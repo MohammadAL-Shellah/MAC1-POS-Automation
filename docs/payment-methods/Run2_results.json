@@ -1,0 +1,136 @@
+{
+ "TC-PM-012": {
+  "outcome": "Passed",
+  "note": "WO-TO_11000313, INV - TO_11000202: Tamara 100 with all 7 fields; Q8 ID 7, Q9 all keys incl. TamaraOrderNo. Found on the way: Holder Email is validated (\"Please enter a valid email address.\").",
+  "files": [
+   "TC-PM-012_ui_1_all_fields_filled",
+   "TC-PM-012_ui_2_payment_saved",
+   "NOTE_email_validation_message",
+   "DB_Q8_run2_chain",
+   "DB_Q9_run2_fields_1"
+  ]
+ },
+ "TC-PM-013": {
+  "outcome": "Passed",
+  "note": "WO-TO_11000314, INV - TO_11000203: MISPay 100 with all 6 fields; Q8 ID 8, Q9 all keys.",
+  "files": [
+   "TC-PM-013_ui_1_all_fields_filled",
+   "TC-PM-013_ui_2_payment_saved",
+   "DB_Q8_run2_chain",
+   "DB_Q9_run2_fields_1"
+  ]
+ },
+ "TC-PM-014": {
+  "outcome": "Passed",
+  "note": "WO-TO_11000316, INV - TO_11000205: stc Qitaf 100 with all 7 fields, RedeemedPoints 8000; Q8 ID 9, Q9 all keys. CashierNotes starts with an extra \"a\" typed by the test tool (keyboard layout), saved as typed.",
+  "files": [
+   "TC-PM-014_ui_1_filled",
+   "TC-PM-014_ui_2_payment_saved",
+   "DB_Q8_run2_chain",
+   "DB_Q9_run2_fields_1"
+  ]
+ },
+ "TC-PM-015": {
+  "outcome": "Passed",
+  "note": "WO-TO_11000317, INV - TO_11000206: Al Rajhi Mokafaa 100 with all 6 fields; Q8 ID 10, Q9 all keys.",
+  "files": [
+   "TC-PM-015_ui_1_filled",
+   "TC-PM-015_ui_2_payment_saved",
+   "DB_Q8_run2_chain",
+   "DB_Q9_run2_fields_1"
+  ]
+ },
+ "TC-PM-017": {
+  "outcome": "Passed",
+  "note": "Required fields only: Tabby INV - TO_11000207, MISPay 208, Tasheel 209 (Name and Mobile), stc Qitaf 210 (Mobile only); Tamara 198 and Al Rajhi Mokafaa 199 from run 85. Q9: only the filled keys saved.",
+  "files": [
+   "TC-PM-017-Tabby_ui_2_payment_saved",
+   "TC-PM-017-MISPay_ui_2_payment_saved",
+   "TC-PM-017-Tasheel_ui_2_payment_saved",
+   "TC-PM-017-Qitaf_ui_2_payment_saved",
+   "DB_Q9_run2_fields_2"
+  ]
+ },
+ "TC-PM-018": {
+  "outcome": "Passed",
+  "note": "WO-TO_11000313: Mobile only on Tabby, Tamara, MISPay and Tasheel gives \"Holder name is required\"; nothing saved.",
+  "files": [
+   "TC-PM-018_ui_Tabby",
+   "TC-PM-018_ui_Tamara",
+   "TC-PM-018_ui_MISPay",
+   "TC-PM-018_ui_Tasheel"
+  ]
+ },
+ "TC-PM-019": {
+  "outcome": "Passed",
+  "note": "WO-TO_11000313: Name only (or empty mobile) on all six methods gives \"Holder mobile number is required\"; nothing saved.",
+  "files": [
+   "TC-PM-019_ui_Tabby",
+   "TC-PM-019_ui_Tamara",
+   "TC-PM-019_ui_MISPay",
+   "TC-PM-019_ui_Tasheel",
+   "TC-PM-019_ui_stc_Qitaf",
+   "TC-PM-019_ui_Al_Rajhi_Mokafaa"
+  ]
+ },
+ "TC-PM-021": {
+  "outcome": "Passed",
+  "note": "\"10.5\" gives \"Redeemed points must be a whole number.\"; \"abc\" rejected and \"7000\" saved in run 85.",
+  "files": [
+   "TC-PM-021_ui_points_10.5"
+  ]
+ },
+ "TC-PM-022": {
+  "outcome": "Passed",
+  "note": "WO-TO_11000315, INV - TO_11000204: Arabic Holder Name and Cashier Notes \"Test #1 / A-B & C, 50\" read back as typed (Q9). The \"%\" of the planned text was not typed by the test tool.",
+  "files": [
+   "TC-PM-022_ui_1_arabic_and_symbols_filled",
+   "TC-PM-022_ui_2_payment_saved",
+   "DB_Q9_run2_fields_1"
+  ]
+ },
+ "TC-PM-025": {
+  "outcome": "Passed",
+  "note": "WO-TO_11000322: Tabby 60 line added, delete icon removed it (no confirmation asked), Cash 100 paid; INV - TO_11000211 has one Cash line only (Q8).",
+  "files": [
+   "TC-PM-025_ui_2_tabby_line_added",
+   "TC-PM-025_ui_3_after_delete",
+   "TC-PM-025_ui_4_cash_100_filled",
+   "DB_Q8_run2_chain"
+  ]
+ },
+ "TC-PM-027": {
+  "outcome": "Passed",
+  "note": "MISPay 100 (INV - TO_11000203): Cash Received stayed 130.00, Expected Cash Balance stayed 16,027.64 (read before at 16:30, screenshot overwritten; after in Overview), MISPay 60 to 160, Net Electronic 1,970 to 2,070.",
+  "files": [
+   "TC-PM-027_ui_1_cash_before",
+   "TC-PM-027_ui_2_cash_after",
+   "TC-PM-027_ui_3_overview_after"
+  ]
+ },
+ "TC-PM-028": {
+  "outcome": "Passed",
+  "note": "Tasheel 100 (INV - TO_11000204): Daily Sales 290.59 to 390.59 (+100), Net 252.70 to 339.66 (+86.96), Gross Profit 143.70 to 230.66 (+86.96, service), Output VAT 37.89 to 50.93 (+13.04); Inventory Value and Expected Cash Balance unchanged.",
+  "files": [
+   "TC-PM-028_ui_1_overview_before",
+   "TC-PM-028_ui_2_overview_after"
+  ]
+ },
+ "TC-PM-029": {
+  "outcome": "Passed",
+  "note": "Full Return of INV - TO_11000207 (Tabby): refund methods list Cash, Mada \"Not supported\", Tabby \"Not supported\"; RTN - TO_11000028 refunded 100 Cash (Q10 PaymentMethodID 1); Cash tab Cash Refunds 1,909.41 to 2,009.41, electronic refunds 0.",
+  "files": [
+   "TC-PM-029_ui_2_refund_methods",
+   "TC-PM-029_ui_3_invoice_selected",
+   "TC-PM-029_ui_5_after_submit",
+   "TC-PM-029_ui_6_after_confirm",
+   "TC-PM-029_ui_7_cash_tab_after_return",
+   "DB_Q10_return_refund"
+  ]
+ },
+ "TC-PM-030": {
+  "outcome": "Not run",
+  "note": "Needs the network off on the test PC; that also cuts the remote test session, so it is left for the tester to run by hand.",
+  "files": []
+ }
+}

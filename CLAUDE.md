@@ -107,6 +107,14 @@ After every transaction that moves stock (invoice, WO, invoice return, stock adj
 3. Compare it with CURRENT Qty on the POS Dashboard Inventory tab for the same item and store, and check that the Status (In Stock, Low Stock, Out of Stock, Negative) and the top counters (Stock Value, In Stock, Low, Out of Stock, Negative) changed accordingly.
 4. Capture annotated UI and SSMS screenshots, before and after. Any mismatch is a bug draft.
 
+## QA Task layout (fixed, agreed 2026-12-08)
+
+Every QA Task (child of the story) is written in English in this order, always:
+1. Summary box with tables at the top ("QA Summary: Story ..."): 1. Execution info (story, build, date, tester, environment, test cases, Test Runs with links, type of check, database, regression), 2. Results table per test case group (cases, passed, failed, not run, total), 3. Findings (bug links with the failed case and severity), 4. Notes and questions, 5. Not run yet (case and what is missing), Recommendation, 6. Details per story line.
+2. Then the story text line by line (every field row of a story table becomes its own line). Under every line: a block `QA: TC-xx (ID) Title: Result (colour), build, run. note`, followed directly by that line's own screenshots, "System (UI): name" and "Database (SSMS): name" (the test case attachments). A repeated case says "(details above)" but still shows the screenshot of that line.
+3. Integration checks that are not story lines go in a last section in the same QA block format.
+Reference: Task 2479 (rev 10), builder docs/payment-methods/Task2479_Build_v2.py plus the summary of Task2479_Build.ps1.
+
 ## New story workflow (agreed 2026-11-21)
 
 When the user gives a new story ID, follow in order: 1) read it on DevOps, log it on the dashboard, read the knowledge base, raise business questions; 2) create its SQL file, screenshot folder and Story-Index row, map screens to tables, analyse regression impact; 3) write test cases in a logical flow, covering for every operation the happy path plus negative and boundary cases (empty or invalid data, minimum and maximum limits, duplicates and existing data, permissions and blocking an unauthorised user, cancel and undo, failure while saving or on connection loss) and integration cases (when the operation affects another screen, module or external service, test the data transfer and the resulting effect, not only the main screen); upload only after approval; 4) execute with the build from About, including the negative, boundary and integration cases, UI + DB evidence per case (query written in the story SQL file, readable style, run from that file), results per standard 7, bugs as drafts; 5) Test Run with screenshots, Test Case reference images, QA Task annotated, dashboard and query indexes updated; 6) add to the regression plan and write the final report.

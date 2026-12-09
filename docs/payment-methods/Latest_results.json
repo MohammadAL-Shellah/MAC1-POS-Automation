@@ -1,0 +1,201 @@
+{
+ "TC-PM-001": {
+  "outcome": "Passed",
+  "note": "Run 85: Six new cards shown with the existing methods.",
+  "files": [
+   "L0_ui_1_payment_methods_icons",
+   "L0_ui_2_mokafaa_after_scroll"
+  ]
+ },
+ "TC-PM-002": {
+  "outcome": "Failed",
+  "note": "Run 85: Tabby, Tamara, Tasheel and stc Qitaf show no icon. Bug 2483.",
+  "files": [
+   "L0_ui_1_payment_methods_icons"
+  ]
+ },
+ "TC-PM-003": {
+  "outcome": "Passed",
+  "note": "Run 85: Grid scrolls; Al Rajhi Mokafaa on the third row selected and used (INV - TO_11000199).",
+  "files": [
+   "L0_ui_2_mokafaa_after_scroll",
+   "E_Mokafaa_ui_1_fields_after_mispay_60"
+  ]
+ },
+ "TC-PM-004": {
+  "outcome": "Passed",
+  "note": "Run 85: Q1 in SSMS: IDs 6 to 11 added 2026-12-08 13:34, IDs 1 to 5 unchanged.",
+  "files": [
+   "L0_db_Q1"
+  ]
+ },
+ "TC-PM-005": {
+  "outcome": "Passed",
+  "note": "Run 85: 7 fields; Holder Name and Holder Mobile Number marked *.",
+  "files": [
+   "A_Tabby_ui_1_fields"
+  ]
+ },
+ "TC-PM-006": {
+  "outcome": "Passed",
+  "note": "Run 85: 7 fields incl. Tamara Order No.; Name and Mobile marked *.",
+  "files": [
+   "B_Tamara_ui_1_fields"
+  ]
+ },
+ "TC-PM-007": {
+  "outcome": "Passed",
+  "note": "Run 85: 6 fields, no email; Name and Mobile marked *.",
+  "files": [
+   "C_MISPay_ui_1_fields"
+  ]
+ },
+ "TC-PM-008": {
+  "outcome": "Passed",
+  "note": "Run 85: 7 fields incl. Redeemed Points; only Mobile marked *.",
+  "files": [
+   "D_Qitaf_ui_1_fields"
+  ]
+ },
+ "TC-PM-009": {
+  "outcome": "Passed",
+  "note": "Run 85: 6 fields; only Mobile marked *.",
+  "files": [
+   "E_Mokafaa_ui_1_fields_after_mispay_60"
+  ]
+ },
+ "TC-PM-010": {
+  "outcome": "Passed",
+  "note": "Run 85: 6 fields incl. National ID / Iqama and Contract Number; Name and Mobile marked *.",
+  "files": [
+   "F_Tasheel_ui_1_fields"
+  ]
+ },
+ "TC-PM-011": {
+  "outcome": "Passed",
+  "note": "Run 85: Done on WO-TO_11000307 with 500.00 (case uses 100.00): INV - TO_11000197, PaymentMethodID 6, all 7 keys saved (Q5, Q7).",
+  "files": [
+   "A_Tabby_ui_3_all_fields_filled",
+   "A_Tabby_ui_4_payment_line_added",
+   "A_Tabby_db_Q5",
+   "A_Tabby_db_Q7"
+  ]
+ },
+ "TC-PM-012": {
+  "outcome": "Passed",
+  "note": "Run 86: WO-TO_11000313, INV - TO_11000202: Tamara 100 with all 7 fields; Q8 ID 7, Q9 all keys incl. TamaraOrderNo. Found on the way: Holder Email is validated (\"Please enter a valid email address.\").",
+  "files": []
+ },
+ "TC-PM-013": {
+  "outcome": "Passed",
+  "note": "Run 86: WO-TO_11000314, INV - TO_11000203: MISPay 100 with all 6 fields; Q8 ID 8, Q9 all keys.",
+  "files": []
+ },
+ "TC-PM-014": {
+  "outcome": "Passed",
+  "note": "Run 86: WO-TO_11000316, INV - TO_11000205: stc Qitaf 100 with all 7 fields, RedeemedPoints 8000; Q8 ID 9, Q9 all keys. CashierNotes starts with an extra \"a\" typed by the test tool (keyboard layout), saved as typed.",
+  "files": []
+ },
+ "TC-PM-015": {
+  "outcome": "Passed",
+  "note": "Run 86: WO-TO_11000317, INV - TO_11000206: Al Rajhi Mokafaa 100 with all 6 fields; Q8 ID 10, Q9 all keys.",
+  "files": []
+ },
+ "TC-PM-016": {
+  "outcome": "Passed",
+  "note": "Run 85: INV - TO_11000201, PaymentMethodID 11, all 6 keys saved, Arabic holder name (Q5, Q7).",
+  "files": [
+   "F_Tasheel_ui_2_arabic_name_filled",
+   "F_Tasheel_db_Q5",
+   "F_Tasheel_db_Q7"
+  ]
+ },
+ "TC-PM-017": {
+  "outcome": "Passed",
+  "note": "Run 86: Required fields only: Tabby INV - TO_11000207, MISPay 208, Tasheel 209 (Name and Mobile), stc Qitaf 210 (Mobile only); Tamara 198 and Al Rajhi Mokafaa 199 from run 85. Q9: only the filled keys saved.",
+  "files": []
+ },
+ "TC-PM-018": {
+  "outcome": "Passed",
+  "note": "Run 86: WO-TO_11000313: Mobile only on Tabby, Tamara, MISPay and Tasheel gives \"Holder name is required\"; nothing saved.",
+  "files": []
+ },
+ "TC-PM-019": {
+  "outcome": "Passed",
+  "note": "Run 86: WO-TO_11000313: Name only (or empty mobile) on all six methods gives \"Holder mobile number is required\"; nothing saved.",
+  "files": []
+ },
+ "TC-PM-020": {
+  "outcome": "Failed",
+  "note": "Run 85: \"abcd\" accepted on Tamara (INV - TO_11000198) and \"5\" on Tabby (INV - TO_11000196). Bug 2484; format question PM-1.",
+  "files": [
+   "B_Tamara_ui_3_mobile_letters_entered",
+   "B_Tamara_ui_4_saved_with_letters",
+   "B_Tamara_db_Q7"
+  ]
+ },
+ "TC-PM-021": {
+  "outcome": "Passed",
+  "note": "Run 86: \"10.5\" gives \"Redeemed points must be a whole number.\"; \"abc\" rejected and \"7000\" saved in run 85.",
+  "files": []
+ },
+ "TC-PM-022": {
+  "outcome": "Passed",
+  "note": "Run 86: WO-TO_11000315, INV - TO_11000204: Arabic Holder Name and Cashier Notes \"Test #1 / A-B & C, 50\" read back as typed (Q9). The \"%\" of the planned text was not typed by the test tool.",
+  "files": []
+ },
+ "TC-PM-023": {
+  "outcome": "Passed",
+  "note": "Run 85: INV - TO_11000199: MISPay 60 (ID 8) + Al Rajhi Mokafaa 40 (ID 10), receipt 100 = sum of lines (Q5, Q7).",
+  "files": [
+   "C_MISPay_ui_2_split_60_filled",
+   "E_Mokafaa_ui_2_mobile_only_no_name",
+   "E_Mokafaa_ui_3_split_saved",
+   "C_MISPay_db_Q5",
+   "C_MISPay_db_Q7"
+  ]
+ },
+ "TC-PM-024": {
+  "outcome": "Passed",
+  "note": "Run 85: INV - TO_11000200: stc Qitaf 70 (ID 9) + Cash 30 (ID 1, PaymentInfoJson {}) (Q5, Q7).",
+  "files": [
+   "D_Qitaf_ui_4_cash_30_after_qitaf_70",
+   "D_Qitaf_db_Q5",
+   "D_Qitaf_db_Q7"
+  ]
+ },
+ "TC-PM-025": {
+  "outcome": "Passed",
+  "note": "Run 86: WO-TO_11000322: Tabby 60 line added, delete icon removed it (no confirmation asked), Cash 100 paid; INV - TO_11000211 has one Cash line only (Q8).",
+  "files": []
+ },
+ "TC-PM-026": {
+  "outcome": "Passed",
+  "note": "Run 85: Cash tab rows match Q4 (Tamara 100 from its only payment of the day, Net Electronic 1,870.00); the before value was not captured.",
+  "files": [
+   "G_CashTab_ui_1_totals",
+   "G_CashTab_ui_2_payment_methods_table",
+   "G_CashTab_db_Q4"
+  ]
+ },
+ "TC-PM-027": {
+  "outcome": "Passed",
+  "note": "Run 86: MISPay 100 (INV - TO_11000203): Cash Received stayed 130.00, Expected Cash Balance stayed 16,027.64 (read before at 16:30, screenshot overwritten; after in Overview), MISPay 60 to 160, Net Electronic 1,970 to 2,070.",
+  "files": []
+ },
+ "TC-PM-028": {
+  "outcome": "Passed",
+  "note": "Run 86: Tasheel 100 (INV - TO_11000204): Daily Sales 290.59 to 390.59 (+100), Net 252.70 to 339.66 (+86.96), Gross Profit 143.70 to 230.66 (+86.96, service), Output VAT 37.89 to 50.93 (+13.04); Inventory Value and Expected Cash Balance unchanged.",
+  "files": []
+ },
+ "TC-PM-029": {
+  "outcome": "Passed",
+  "note": "Run 86: Full Return of INV - TO_11000207 (Tabby): refund methods list Cash, Mada \"Not supported\", Tabby \"Not supported\"; RTN - TO_11000028 refunded 100 Cash (Q10 PaymentMethodID 1); Cash tab Cash Refunds 1,909.41 to 2,009.41, electronic refunds 0.",
+  "files": []
+ },
+ "TC-PM-030": {
+  "outcome": "Not run",
+  "note": "Needs the network off on the test PC; that also cuts the remote test session, so it is left for the tester to run by hand.",
+  "files": []
+ }
+}

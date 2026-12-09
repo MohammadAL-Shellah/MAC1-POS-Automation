@@ -131,7 +131,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-09T16:45:38+03:00"
     },
     {
       "type": "bug_opened",
@@ -161,7 +161,7 @@
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-09T16:45:38+03:00"
     },
     {
       "type": "story",
@@ -196,9 +196,29 @@
           "state": "Active",
           "at": "2026-12-08T12:27:32.777Z",
           "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-08T13:58:09.8Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-09T06:14:20.67Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "New",
+          "at": "2026-12-09T09:36:32.997Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-09T11:05:27.62Z",
+          "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-09T16:45:38+03:00"
     },
     {
       "source": "claude",
@@ -233,9 +253,29 @@
           "state": "Active",
           "at": "2026-12-08T12:27:32.777Z",
           "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-08T13:58:09.8Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-09T06:14:20.67Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "New",
+          "at": "2026-12-09T09:36:32.997Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-09T11:05:27.62Z",
+          "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-09T16:45:38+03:00"
     },
     {
       "source": "claude",
@@ -282,7 +322,7 @@
       "devopsId": 2483,
       "storyId": 2469,
       "title": "MAC1 - Payment | Tabby, Tamara, Tasheel and stc Qitaf payment methods are displayed without icons",
-      "status": "New",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "claude",
       "notes": "",
@@ -296,24 +336,34 @@
         "severity": "3 - Medium",
         "screen": "Payment"
       },
-      "assignedTo": "Haitham Tarakhan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
           "at": "2026-12-08T12:23:03.697Z",
           "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-08T13:58:29.703Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-09T06:14:40.567Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
       "reopened": false,
-      "closedNow": false,
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "closedNow": true,
+      "refreshedAt": "2026-12-09T09:15:37+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 2484,
       "storyId": 2469,
       "title": "MAC1 - Payment - New Payment Methods | Holder Mobile Number accepts letters and a single digit",
-      "status": "New",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "claude",
       "notes": "",
@@ -327,17 +377,27 @@
         "severity": "3 - Medium",
         "screen": "Payment"
       },
-      "assignedTo": "Haitham Tarakhan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
           "at": "2026-12-08T12:23:05.08Z",
           "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-08T13:59:39.377Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-09T06:15:40.55Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
       "reopened": false,
-      "closedNow": false,
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "closedNow": true,
+      "refreshedAt": "2026-12-09T09:30:38+03:00"
     },
     {
       "source": "claude",
@@ -364,7 +424,7 @@
       "devopsId": null,
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-12-08T15:31:39+03:00",
-      "notes": "",
+      "notes": "Seen on build 1.2.577 (TC-PM-012, 08/12): Holder Email is validated, an invalid email gives 'Please enter a valid email address.' and blocks the payment. Still to confirm with the business that this is the wanted rule.",
       "url": null,
       "status": "open",
       "question": {
@@ -471,7 +531,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2485",
       "id": "e-20261208-016",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -486,7 +546,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2486",
       "id": "e-20261208-017",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -501,7 +561,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2487",
       "id": "e-20261208-018",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -516,7 +576,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2488",
       "id": "e-20261208-019",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -531,7 +591,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2489",
       "id": "e-20261208-020",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -546,7 +606,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2490",
       "id": "e-20261208-021",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -561,7 +621,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2491",
       "id": "e-20261208-022",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -576,7 +636,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2492",
       "id": "e-20261208-023",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -591,7 +651,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2493",
       "id": "e-20261208-024",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -606,7 +666,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2494",
       "id": "e-20261208-025",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -621,7 +681,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2495",
       "id": "e-20261208-026",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -636,7 +696,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2496",
       "id": "e-20261208-027",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -651,7 +711,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2497",
       "id": "e-20261208-028",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -666,7 +726,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2498",
       "id": "e-20261208-029",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -681,7 +741,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2499",
       "id": "e-20261208-030",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -696,7 +756,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2500",
       "id": "e-20261208-031",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -711,7 +771,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2501",
       "id": "e-20261208-032",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -726,7 +786,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2502",
       "id": "e-20261208-033",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -741,7 +801,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2503",
       "id": "e-20261208-034",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -756,7 +816,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2504",
       "id": "e-20261208-035",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -771,7 +831,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2505",
       "id": "e-20261208-036",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -786,7 +846,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2506",
       "id": "e-20261208-037",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -801,7 +861,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2507",
       "id": "e-20261208-038",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -816,7 +876,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2508",
       "id": "e-20261208-039",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -831,7 +891,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2509",
       "id": "e-20261208-040",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -846,7 +906,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2510",
       "id": "e-20261208-041",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -861,7 +921,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2511",
       "id": "e-20261208-042",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -876,7 +936,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2512",
       "id": "e-20261208-043",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -891,7 +951,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2513",
       "id": "e-20261208-044",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "type": "testcase",
@@ -906,7 +966,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2514",
       "id": "e-20261208-045",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-08T23:45:37+03:00"
     },
     {
       "source": "claude",
@@ -946,6 +1006,45 @@
       "url": null,
       "status": "draft",
       "id": "e-20261208-047"
+    },
+    {
+      "source": "claude",
+      "type": "test_run",
+      "storyId": 2469,
+      "notes": "DevOps Test Run 86: the 14 cases not run in run 85; TC-PM-030 offline left for the tester. Totals over both runs: 27 Passed, 2 Failed (Bugs 2483, 2484), 1 Not run",
+      "run": {
+        "build": "1.2.577",
+        "pass": 13,
+        "fail": 0,
+        "blocked": 0,
+        "notRun": 1
+      },
+      "devopsId": null,
+      "title": "",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-08T17:38:23+03:00",
+      "url": null,
+      "status": "",
+      "id": "e-20261208-048"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "title": "MAC1 - Dashboard | Overview stays on Loading after closing the Shared successfully panel; the app must be restarted",
+      "notes": "Build 1.2.577, 2026-12-08 17:07 and 17:21: after payment, Share Options closed, Shared successfully > Done, the dashboard showed Loading for more than 4 minutes; restarting MAC1 fixed it. Evidence: run2 NOTE_dashboard_stuck_loading*.png. Same symptom as Regression Run 84 finding 4.3.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "2 - High",
+        "screen": "POS Dashboard"
+      },
+      "devopsId": null,
+      "storyId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-08T17:38:23+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261208-049"
     }
   ],
   "team": [
@@ -1033,8 +1132,8 @@
       "bugsClosed": []
     }
   ],
-  "teamSyncedAt": "2026-12-08T16:45:38+03:00",
-  "mySyncedAt": "2026-12-08T16:45:38+03:00",
+  "teamSyncedAt": "2026-12-08T23:45:37+03:00",
+  "mySyncedAt": "2026-12-08T23:45:37+03:00",
   "storyRefs": {
     "216": {
       "title": "Master - Setup - Static WF (Default system Document WF)",
@@ -1154,7 +1253,7 @@
     },
     "2469": {
       "title": "myShop POS - Add a new payment method (Manual)",
-      "state": "Active"
+      "state": "Resolved"
     }
   }
 }

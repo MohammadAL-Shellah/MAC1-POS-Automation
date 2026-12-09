@@ -1,0 +1,545 @@
+{
+  "date": "2026-12-09",
+  "entries": [
+    {
+      "type": "story",
+      "devopsId": 2469,
+      "storyId": 2469,
+      "title": "myShop POS - Add a new payment method (Manual)",
+      "status": "Active",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-09T08:45:32+03:00",
+      "notes": "Test cases or bugs logged under it",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2469",
+      "id": "e-20261209-001",
+      "assignedTo": "Haitham Tarakhan",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-07T10:47:30.427Z",
+          "by": "Banan H. Al Rahamneh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-08T08:13:51.053Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-08T10:12:30.23Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-08T12:27:32.777Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-08T13:58:09.8Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-09T06:14:20.67Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "New",
+          "at": "2026-12-09T09:36:32.997Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-09T11:05:27.62Z",
+          "by": "Haitham Tarakhan"
+        }
+      ],
+      "refreshedAt": "2026-12-09T16:45:38+03:00"
+    },
+    {
+      "type": "bug_opened",
+      "devopsId": 2516,
+      "storyId": 2469,
+      "title": "MAC1 -  Should be add a hint in the top for field after enter the data in the field",
+      "status": "Resolved",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-09T08:44:03+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2516",
+      "bug": {
+        "issueType": "Feature Request",
+        "qaBugType": "",
+        "severity": "3 - Medium",
+        "screen": "Payment Method"
+      },
+      "id": "e-20261209-002",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-09T05:44:03.64Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-09T09:15:23.78Z",
+          "by": "Haitham Tarakhan"
+        }
+      ],
+      "reopened": false,
+      "closedNow": false,
+      "refreshedAt": "2026-12-09T16:45:38+03:00"
+    },
+    {
+      "type": "bug_opened",
+      "devopsId": 2517,
+      "storyId": 2469,
+      "title": "MAC1 - Payment Method | When the user select a payment method 'tabby, tamara, ...' cant enter a characters in the fields",
+      "status": "Resolved",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-09T09:12:41+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2517",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "",
+        "severity": "3 - Medium",
+        "screen": "Payment Method"
+      },
+      "id": "e-20261209-003",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-09T06:12:41.693Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-09T06:20:28.2Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-09T06:30:02.87Z",
+          "by": "Haitham Tarakhan"
+        }
+      ],
+      "reopened": false,
+      "closedNow": false,
+      "refreshedAt": "2026-12-09T16:45:38+03:00"
+    },
+    {
+      "type": "bug_closed",
+      "devopsId": 2483,
+      "storyId": 2469,
+      "title": "MAC1 - Payment | Tabby, Tamara, Tasheel and stc Qitaf payment methods are displayed without icons",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-09T09:14:40+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2483",
+      "bug": {
+        "issueType": "Cosmetic",
+        "qaBugType": "Happy Scenario",
+        "severity": "3 - Medium",
+        "screen": "Payment"
+      },
+      "id": "e-20261209-004",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-08T12:23:03.697Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-08T13:58:29.703Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-09T06:14:40.567Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-09T16:45:38+03:00"
+    },
+    {
+      "type": "bug_closed",
+      "devopsId": 2484,
+      "storyId": 2469,
+      "title": "MAC1 - Payment - New Payment Methods | Holder Mobile Number accepts letters and a single digit",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-09T09:15:40+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2484",
+      "bug": {
+        "issueType": "Feature Request",
+        "qaBugType": "Other",
+        "severity": "3 - Medium",
+        "screen": "Payment"
+      },
+      "id": "e-20261209-005",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-08T12:23:05.08Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-08T13:59:39.377Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-09T06:15:40.55Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-09T16:45:38+03:00"
+    }
+  ],
+  "team": [
+    {
+      "name": "Rahaf Abdullah",
+      "stories": [
+        {
+          "id": 213,
+          "title": "myShop POS - User List ",
+          "state": "Closed",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/213"
+        },
+        {
+          "id": 435,
+          "title": "myShop POS - WO - Service Package Selection",
+          "state": "Closed",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/435"
+        },
+        {
+          "id": 497,
+          "title": "myShop POS - WO - Item Details (Normal)",
+          "state": "Closed",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/497"
+        },
+        {
+          "id": 2469,
+          "title": "myShop POS - Add a new payment method (Manual)",
+          "state": "Active",
+          "storyId": null,
+          "reason": "linked work",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2469"
+        },
+        {
+          "id": 1011,
+          "title": "myShop POS - Sales Return - Full Return",
+          "state": "Active",
+          "storyId": null,
+          "reason": "linked work",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1011"
+        }
+      ],
+      "testcases": [],
+      "bugsOpened": [
+        {
+          "id": 2520,
+          "title": "MAC ONE - POS - Close day - Pictures of new payment methods are not reflected",
+          "state": "New",
+          "storyId": 2469,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2520",
+          "bug": {
+            "issueType": "Feature Request",
+            "qaBugType": "",
+            "severity": "3 - Medium",
+            "screen": "Close day"
+          }
+        }
+      ],
+      "bugsClosed": [
+        {
+          "id": 1440,
+          "title": "MAC-ONE POS - My items[Product]- Edit and View item - Broken image display inside the item name",
+          "state": "Closed",
+          "storyId": 497,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1440",
+          "bug": {
+            "issueType": "Feature Request",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "My items"
+          }
+        },
+        {
+          "id": 1527,
+          "title": "MAC-ONE POS - Users - Design issues in the warning messages",
+          "state": "Closed",
+          "storyId": 213,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1527",
+          "bug": {
+            "issueType": "Code",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "Users"
+          }
+        },
+        {
+          "id": 1588,
+          "title": "MAC ONE - POS Item More Details screen becomes unresponsive after changing the Unit",
+          "state": "Closed",
+          "storyId": 497,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1588",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "Item Details"
+          }
+        },
+        {
+          "id": 1702,
+          "title": "MAC-ONE POS - WO - Service Package Selection - Search and Filters are not implemented in item screen",
+          "state": "Closed",
+          "storyId": 435,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1702",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "2 - High",
+            "screen": "Service Package Selection"
+          }
+        },
+        {
+          "id": 1705,
+          "title": "MAC-ONE POS - Sales Return - Payment method return zero in full return",
+          "state": "Closed",
+          "storyId": 1011,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1705",
+          "bug": {
+            "issueType": "Cosmetic",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "Full return"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ahmad Hayajneh",
+      "stories": [
+        {
+          "id": 167,
+          "title": "myShop Portal - Item",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/167"
+        },
+        {
+          "id": 173,
+          "title": "myShop Portal - Discount",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/173"
+        },
+        {
+          "id": 180,
+          "title": "myShop POS - Purchase Invoice",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/180"
+        }
+      ],
+      "testcases": [],
+      "bugsOpened": [],
+      "bugsClosed": []
+    }
+  ],
+  "teamSyncedAt": "2026-12-09T16:45:38+03:00",
+  "mySyncedAt": "2026-12-09T16:45:38+03:00",
+  "storyRefs": {
+    "167": {
+      "title": "myShop Portal - Item",
+      "state": "Resolved"
+    },
+    "173": {
+      "title": "myShop Portal - Discount",
+      "state": "Resolved"
+    },
+    "180": {
+      "title": "myShop POS - Purchase Invoice",
+      "state": "Resolved"
+    },
+    "213": {
+      "title": "myShop POS - User List ",
+      "state": "Closed"
+    },
+    "216": {
+      "title": "Master - Setup - Static WF (Default system Document WF)",
+      "state": "Resolved"
+    },
+    "223": {
+      "title": "Master - Feedback Workflow",
+      "state": "New"
+    },
+    "256": {
+      "title": "MiCAM - Branch",
+      "state": "Closed"
+    },
+    "286": {
+      "title": "MiCAM - AI - Vehicle Entry Incident",
+      "state": "Active"
+    },
+    "325": {
+      "title": "MiCAM - AI - Vehicle Exit Incident",
+      "state": "Active"
+    },
+    "327": {
+      "title": "MiCAM - AI - Freon Start Service Incident",
+      "state": "Active"
+    },
+    "330": {
+      "title": "MiCAM - AI - Flush Engine Start Service Incident",
+      "state": "Active"
+    },
+    "331": {
+      "title": "MiCAM - AI - Flush Engine End Service Incident",
+      "state": "Active"
+    },
+    "408": {
+      "title": "myShop POS - WO - Oil Service",
+      "state": "New"
+    },
+    "431": {
+      "title": "myShop POS - Opening Day",
+      "state": "Closed"
+    },
+    "432": {
+      "title": "myShop POS - Closing Day",
+      "state": "New"
+    },
+    "435": {
+      "title": "myShop POS - WO - Service Package Selection",
+      "state": "Closed"
+    },
+    "450": {
+      "title": "myShop POS - Add a customer",
+      "state": "Active"
+    },
+    "497": {
+      "title": "myShop POS - WO - Item Details (Normal)",
+      "state": "Closed"
+    },
+    "528": {
+      "title": "myShop POS - WO - Promotion screen",
+      "state": "New"
+    },
+    "647": {
+      "title": "MiCAM - AI - Human Smoking Incident ",
+      "state": "Active"
+    },
+    "648": {
+      "title": "MiCAM - AI - Using Mobile Phone During Service Work",
+      "state": "Active"
+    },
+    "664": {
+      "title": "myShop POS - KSA E invoice Vouchers",
+      "state": "Resolved"
+    },
+    "746": {
+      "title": "MiCAM - AI - Oil Service Incident",
+      "state": "Active"
+    },
+    "758": {
+      "title": "myShop POS - WO integrated with Camera System",
+      "state": "New"
+    },
+    "819": {
+      "title": "MiCAM - App - Dashboard",
+      "state": "New"
+    },
+    "822": {
+      "title": "MiCAM - App - Create Terminal ",
+      "state": "Resolved"
+    },
+    "1002": {
+      "title": "MiCAM - Cockpit Incident Control Center",
+      "state": "Closed"
+    },
+    "1009": {
+      "title": "myShop POS - Cash Deposit",
+      "state": "New"
+    },
+    "1011": {
+      "title": "myShop POS - Sales Return - Full Return",
+      "state": "Active"
+    },
+    "1014": {
+      "title": "MiCAM - App - Invite New User with Role-Based Permissions",
+      "state": "Resolved"
+    },
+    "1073": {
+      "title": "MiCAM - AI - Missing Gloves",
+      "state": "Resolved"
+    },
+    "1075": {
+      "title": "MiCAM - AI - Missing Face Mask",
+      "state": "Resolved"
+    },
+    "1326": {
+      "title": "MiCAM - AI - Food Dropped and Reused",
+      "state": "Active"
+    },
+    "1471": {
+      "title": "MiCAM - User ",
+      "state": "Active"
+    },
+    "1718": {
+      "title": "myShop POS - Vehicle Advisory (VIS) in Work Order",
+      "state": "New"
+    },
+    "1842": {
+      "title": "MiCAM - AI - Sandwich Counting Incident",
+      "state": "Active"
+    },
+    "2377": {
+      "title": "myShop Portal - Remote Developer Mode & POS Diagnostics",
+      "state": "Active"
+    },
+    "2380": {
+      "title": "MAC1-Report (Portal and POS): \"Inventory Item Movement\"- New Report",
+      "state": "New"
+    },
+    "2469": {
+      "title": "myShop POS - Add a new payment method (Manual)",
+      "state": "Active"
+    }
+  }
+}

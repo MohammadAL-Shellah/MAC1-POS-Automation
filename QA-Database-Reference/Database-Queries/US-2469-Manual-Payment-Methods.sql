@@ -161,3 +161,83 @@ WHERE i.InvoiceNumber IN ('INV - TO_11000197', 'INV - TO_11000198', 'INV - TO_11
                           'INV - TO_11000200', 'INV - TO_11000201')
 ORDER BY i.InvoiceNumber, p.PaymentMethodID;
 GO
+
+-- =====================================================================
+-- Section D: Run 2 of the test cases (WO-TO_11000313 onwards)   |   2026-12-08
+-- =====================================================================
+
+-- Q8
+-- Test case: TC-PM-012 to 017, 022, 025, 027, 028 (invoices of run 2)
+-- Purpose  : Totals chain per invoice and payment line for every invoice created from 16:00 on 2026-12-08.
+-- Expected : Paid = Total, Remaining 0, ReceiptTotal = SumOfPaymentLines; one line per method with its ID.
+-- Status   : Verified 2026-12-08 (SSMS 17:35): INV - TO_11000202 to 211 Paid = Total, Remaining 0, one line each, IDs as paid
+SELECT i.InvoiceNumber,
+       i.InvoiceDate,
+       i.InvoiceTotalAmount        AS TotalAmount,
+       ri.InvoicePaidAmount        AS PaidAmount,
+       ri.InvoiceRemainingAmount   AS RemainingAmount,
+       r.InvoiceReceiptTotalAmount AS ReceiptTotal,
+       (SELECT SUM(p2.PaymentAmount)
+          FROM SalInvoiceReceiptPayment p2
+         WHERE p2.InvoiceReceiptID = r.ID) AS SumOfPaymentLines,
+       p.PaymentMethodID,
+       m.PaymentMethodName,
+       p.PaymentAmount
+FROM SalInvoice i
+JOIN SalInvoiceReceiptInvoice ri ON ri.InvoiceID = i.ID
+JOIN SalInvoiceReceipt r         ON r.ID = ri.InvoiceReceiptID
+JOIN SalInvoiceReceiptPayment p  ON p.InvoiceReceiptID = r.ID
+JOIN GenLkpPaymentMethod m       ON m.ID = p.PaymentMethodID
+WHERE i.BranchID = 'FF31FB19-E1C3-4F75-834B-7341CFE74817'
+  AND i.InvoiceDate >= '20261208 16:00'
+ORDER BY i.InvoiceDate, p.PaymentMethodID;
+GO
+
+-- Q9
+-- Test case: TC-PM-012 to 017, 022 (fields saved per payment line, run 2)
+-- Purpose  : PaymentInfoJson split into one row per field for the run 2 invoices.
+-- Expected : The keys and values typed on the Payment screen; empty optional fields absent.
+-- Status   : Verified 2026-12-08 (SSMS 17:35): 36 rows, values as typed on the screen
+SELECT i.InvoiceNumber,
+       m.PaymentMethodName,
+       j.[key]   AS FieldKey,
+       j.[value] AS FieldValue
+FROM SalInvoice i
+JOIN SalInvoiceReceiptInvoice ri ON ri.InvoiceID = i.ID
+JOIN SalInvoiceReceiptPayment p  ON p.InvoiceReceiptID = ri.InvoiceReceiptID
+JOIN GenLkpPaymentMethod m       ON m.ID = p.PaymentMethodID
+CROSS APPLY OPENJSON(p.PaymentInfoJson) j
+WHERE i.BranchID = 'FF31FB19-E1C3-4F75-834B-7341CFE74817'
+  AND i.InvoiceDate >= '20261208 16:00'
+ORDER BY i.InvoiceDate, p.PaymentMethodID;
+GO
+
+-- Q10
+-- Test case: TC-PM-029 (return of an invoice paid with a new method)
+-- Purpose  : Refund lines of the returns made on 2026-12-08 in the branch, with their method.
+-- Expected : The return of the Tabby invoice has one refund line with PaymentMethodID 1 (Cash).
+-- Status   : Verified 2026-12-08 (SSMS 17:35): RTN - TO_11000028 for INV - TO_11000207 (Tabby) refunded with PaymentMethodID 1 Cash 100
+SELECT rt.ReturnNumber,
+       rt.ReturnDate,
+       i.InvoiceNumber            AS OriginalInvoice,
+       rt.ReturnTotalAmount,
+       rr.ReturnReceiptNumber,
+       rp.PaymentMethodID         AS RefundMethodID,
+       m.PaymentMethodName        AS RefundMethod,
+       rp.PaymentAmount           AS RefundAmount,
+       rp.PaymentInfoJson,
+       (SELECT TOP 1 m2.PaymentMethodName
+          FROM SalInvoiceReceiptInvoice ri2
+          JOIN SalInvoiceReceiptPayment p2 ON p2.InvoiceReceiptID = ri2.InvoiceReceiptID
+          JOIN GenLkpPaymentMethod m2      ON m2.ID = p2.PaymentMethodID
+         WHERE ri2.InvoiceID = i.ID) AS OriginalPaymentMethod
+FROM SalReturn rt
+JOIN SalInvoice i                    ON i.ID = rt.InvoiceID
+JOIN SalReturnReceiptReturn rrr      ON rrr.ReturnID = rt.ID
+JOIN SalReturnReceipt rr             ON rr.ID = rrr.ReturnReceiptID
+JOIN SalReturnReceiptPayment rp      ON rp.ReturnReceiptID = rr.ID
+JOIN GenLkpPaymentMethod m           ON m.ID = rp.PaymentMethodID
+WHERE rt.BranchID = 'FF31FB19-E1C3-4F75-834B-7341CFE74817'
+  AND rt.ReturnDate >= '20261208'
+ORDER BY rt.ReturnDate;
+GO

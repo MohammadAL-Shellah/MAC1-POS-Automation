@@ -2,11 +2,11 @@
 
 | Item | Value |
 |---|---|
-| Version | Draft 5, 1 December 2026 (plan trimmed from 253 to 101 cases, see section 14) |
+| Version | Draft 6, 8 December 2026: story 2469 (manual payment methods) added in 6.9: 21 cases, 13 of them in the DevOps suites. Draft 5, 1 December 2026: plan trimmed from 253 to 101 cases, see section 14 |
 | Owner | QA, myShop (Azure DevOps project Shop) |
 | Applies to | Every MacOne app build and every Portal release in QA |
 | Detailed WO cases | [WO_Smoke_Regression.md](WO_Smoke_Regression.md) |
-| Azure DevOps | Test Plan 2115 "Release Regression", root suite 2116. Each case sits in one level only: Smoke 2181 (24), Core 2182 (55), Full 2183 (22) since the trim of 1 December 2026 (section 14). The other REG cases marked local are not on DevOps |
+| Azure DevOps | Test Plan 2115 "Release Regression", root suite 2116. Each case sits in one level only: Smoke 2181 (25), Core 2182 (66), Full 2183 (23) since 8 December 2026 (13 cases of story 2469 added; trim of 1 December 2026 in section 14). The other REG cases marked local are not on DevOps |
 
 ## 1. How to use this plan
 
@@ -50,6 +50,7 @@
 | 4.5 | Branch bays, payment methods (Cash, Mada, Visa) | Portal, Branch |
 | 4.6 | Two printers registered (one receipt, one A4 or PDF) | MacOne, Share Option Configurations |
 | 4.7 | Open business day with opening balance | MacOne |
+| 4.8 | Payment methods Tabby, Tamara, MISPay, stc Qitaf, Al Rajhi Mokafaa and Tasheel enabled for the branch (lookup IDs 6 to 11) | Portal, Branch |
 
 The current QA values are in [WO_Smoke_Regression.md](WO_Smoke_Regression.md), section 2.
 
@@ -67,9 +68,10 @@ Updated 1 December 2026 after the trim (section 14). Smoke, Core and Full count 
 | 5.6 | Service Reminder Sticker | 1624 | 2 | 10 | 6 | 0 | 30 | 6 |
 | 5.7 | POS Dashboard | 214 | 3 | 16 | 6 | 1 | 59 | 3 |
 | 5.7a | Vehicle Advisory (VIS) | 1718 | 1 | 6 | 1 | 0 | 8 | 35 |
+| 5.7b | Manual Payment Methods | 2469 | 1 | 11 | 1 | 8 | 0 | 3 |
 | 5.8 | Portal | 1632 and others | 2 | 1 | 0 | 4 | 0 | 0 |
 | 5.9 | Portal and MacOne Integration | none | 1 | 0 | 0 | 8 | 0 | 0 |
-| | Total | | 24 | 55 | 22 | 24 | 152 | 66 |
+| | Total | | 25 | 66 | 23 | 32 | 152 | 69 |
 
 ## 6. MacOne App
 
@@ -245,6 +247,36 @@ Added after Run 83 (30/11/2026, build 1.2.532, vehicle 1111BBB). License is out 
 
 Removed from the regression suites on 1 December 2026 (still in the story plan): 001 (2322), 003 (2324), 012 (2333), 023 (2344), 029 (2350), 031 (2352), 036 (2357), 028 (2349).
 
+### 6.9 Manual Payment Methods (Story 2469, plan 1882 suite 2482, cases TC-PM)
+
+Added after Runs 85 and 86 (08/12/2026, build 1.2.577, vehicle 1111AAA, service Car Wash). Six manual methods (Tabby, Tamara, MISPay, stc Qitaf, Al Rajhi Mokafaa, Tasheel); details saved in SalInvoiceReceiptPayment.PaymentInfoJson, checks Q1 to Q10 in QA-Database-Reference/Database-Queries/US-2469-Manual-Payment-Methods.sql. On DevOps since 08/12/2026 (user approval, top 13 only): Smoke 2181 TC-PM-011; Core 2182 TC-PM-001, 012 to 016, 023, 024, 026, 028, 029; Full 2183 TC-PM-019. The other 8 cases (marked local) stay in this plan only.
+
+| Level | Case | DevOps ID | Test |
+|---|---|---|---|
+| Smoke | TC-PM-011 | 2495 | Pay a Work Order in full with Tabby, all fields filled; details saved in PaymentInfoJson |
+| Core | TC-PM-001 | 2485 | Payment screen lists the six new payment methods |
+| Core | TC-PM-012 | 2496 | Pay in full with Tamara, all fields filled |
+| Core | TC-PM-013 | 2497 | Pay in full with MISPay, all fields filled |
+| Core | TC-PM-014 | 2498 | Pay in full with stc Qitaf, all fields filled |
+| Core | TC-PM-015 | 2499 | Pay in full with Al Rajhi Mokafaa, all fields filled |
+| Core | TC-PM-016 | 2500 | Pay in full with Tasheel, all fields filled |
+| Core | TC-PM-023 | 2507 | Split one invoice between two new methods |
+| Core | TC-PM-024 | 2508 | Split one invoice between a new method and Cash |
+| Core | TC-PM-026 | 2510 | POS Dashboard Cash tab lists the new methods with their amounts |
+| Core (local) | TC-PM-027 | 2511 | Payments with a new method are not counted as cash |
+| Core | TC-PM-028 | 2512 | Executive Summary after an invoice paid with a new method |
+| Core | TC-PM-029 | 2513 | Return of an invoice paid with a new method is refunded in Cash only |
+| Full (local) | TC-PM-003 | 2487 | Every payment method card can be reached when the grid has more rows |
+| Full (local) | TC-PM-004 | 2488 | The six new methods exist in the payment method lookup (DB) |
+| Full (local) | TC-PM-017 | 2501 | Pay with each new method using the required fields only |
+| Full (local) | TC-PM-018 | 2502 | Holder Name is required for Tabby, Tamara, MISPay and Tasheel |
+| Full | TC-PM-019 | 2503 | Holder Mobile Number is required for all six methods |
+| Full (local) | TC-PM-021 | 2505 | Redeemed Points accepts whole numbers only |
+| Full (local) | TC-PM-022 | 2506 | Arabic text and special characters in the detail fields are saved as typed |
+| Full (local) | TC-PM-025 | 2509 | Remove a new-method payment line before the invoice is completed |
+
+Not added: TC-PM-005 to 010 (fields of each method, covered by TC-PM-011 to 016, which open every method's form).
+
 ## 7. Portal
 
 ### 7.1 Portal screens and reports
@@ -300,6 +332,9 @@ These join the plan when the bug is fixed, the feature is complete, or the busin
 | 8.15 | Vehicle Advisory | TC-VIS 015 (2336), 049 (2370) | Needs Investigation in Run 83: add twice and Remove behaviour (business question), Stock Value drop vs sale cost after paying a WO with a VIS item (story 214 formula, question e-20261130-055) |
 | 8.16 | Vehicle Advisory | TC-VIS 016 (2337), 018 (2339), 027 (2348), 042 (2363) | Not run: Portal data preparation (016, 018), approval to disconnect the network (027), a vehicle without history (042) |
 | 8.17 | Vehicle Advisory | TC-VIS 002, 004 to 011, 013, 017, 019, 020, 022, 024 to 026, 033 to 035, 039 to 041, 043 to 045, 047, 048, 051 | Wait for business answers (dashboard questions e-20261126-006 to 018, e-20261130-054); 010 and the license lines out of scope |
+| 8.18 | Payment Methods | TC-PM-002 (2486), TC-PM-020 (2504) | Fail in Run 85: Bug 2483 (Tabby, Tamara, Tasheel and stc Qitaf without icon), Bug 2484 (Holder Mobile Number accepts letters) |
+| 8.19 | Payment Methods | TC-PM-030 (2514) | Not run: the network must be switched off on the test PC by the tester |
+| 8.20 | Share Options, POS Dashboard | No case excluded; watch during the run | Bug drafts of 08/12/2026: closing Share Options after a payment (X or back arrow) e-mails the invoice (e-20261208-047); Overview stays on Loading after the Shared successfully panel, restart needed (e-20261208-049) |
 
 ## 9. Run record
 

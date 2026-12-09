@@ -2482,23 +2482,6 @@
     {
       "source": "claude",
       "type": "question",
-      "storyId": 1041,
-      "title": "Work Order set to several printers: should it print on all of them, or let the user pick one?",
-      "notes": "Finding 3, TC-SOC-037 (Fail, behaviour differs). The app asks the user to pick one printer; the story wording is unclear. Share Options run 2026-11-15, build 1.2.488. US-1041_Share_Option_Config_Execution_Log.md.",
-      "devopsId": null,
-      "owner": "Mohammad Alshellah",
-      "timestamp": "2026-11-15T19:33:14+03:00",
-      "url": null,
-      "status": "open",
-      "question": {
-        "answer": "",
-        "answeredOn": null
-      },
-      "id": "e-20261115-152"
-    },
-    {
-      "source": "claude",
-      "type": "question",
       "storyId": 214,
       "title": "Inventory Value: how should negative stock be handled, and which unit cost method is used?",
       "notes": "POS Dashboard. Asked 2026-11-13, resent 2026-11-14 as question 4 (old 17). Linked to POS-D06.",
@@ -2680,7 +2663,7 @@
       ],
       "reopened": true,
       "closedNow": false,
-      "refreshedAt": "2026-12-08T16:45:38+03:00"
+      "refreshedAt": "2026-12-09T16:45:38+03:00"
     },
     {
       "type": "story",
