@@ -12,7 +12,7 @@
 
 1. Run Smoke first. **One failed Smoke case rejects the build.** Stop and report it.
 2. Run Core only when Smoke has passed.
-3. Prepare the data before you start: a customer with a price list and vehicle (5281DRB or 5282GZT), a service and a product on the price list, a discount, bays, payment methods (Cash, Mada, Visa), two printers, and an open business day.
+3. Prepare the data before you start: a customer with a price list and vehicle (5281DRB or 5282GZT), a service and a product on the price list, a discount, bays, payment methods (Cash, Credit Card with card types Visa, MasterCard, Mada), two printers, and an open business day.
 4. Run Sync on the MacOne app before you start and after every Portal change.
 5. Record every case as Pass, Fail or Blocked. A Pass needs evidence: a UI screenshot, plus a DB check for figures.
 6. Log the run on the QA dashboard. Each failure becomes a bug draft.
@@ -26,7 +26,7 @@
 | S3 | Login and day | REG-APP-003 (2265) | Sync: a Portal change appears in the app | |
 | S4 | Workorder | TC-WO 001, 002, 007, 010 | Open a WO, find the vehicle, assign a bay, add an item at the branch price | |
 | S5 | Workorder | TC-WO 020, 022 | Invoice discount, totals and VAT | |
-| S6 | Workorder | TC-WO 031, 040, 041 | Cash and Mada payment, invoice number created | |
+| S6 | Workorder | TC-WO 031, 040, 041 | Cash and Credit Card payment, invoice number created | |
 | S7 | Workorder | TC-WO 050 to 055 | Print the invoice with header, lines, totals and QR; reprint | |
 | S8 | Workorder | TC-WO 060 | Void a WO | |
 | S9 | Workorder | TC-WO 080, 081 | WO and invoice in the Portal; a voided WO is Cancelled in the Portal | |
@@ -45,7 +45,7 @@
 | # | Area | Cases | What to confirm | Result |
 |---|---|---|---|---|
 | C1 | Login and day | REG-APP-004, 005 | Close the day and print End of Day; log in again after a company clean | |
-| C2 | Workorder | TC-WO 004, 011, 012, 021, 023, 030, 032 to 034, 042, 043, 045, 046 | New vehicle, product line, price list, line discount, totals, payment breakdown, Cash and Mada together, partial payment refused | |
+| C2 | Workorder | TC-WO 004, 011, 012, 021, 023, 030, 032 to 034, 042, 043, 045, 046 | New vehicle, product line, price list, line discount, totals, payment breakdown, Cash and Credit Card together, partial payment refused | |
 | C3 | Workorder | TC-WO 061 to 063, 065, 070 to 073, 075, 082 to 084 | Pending WO completed (also the next day), return, stock out for a product, no stock for a service or a voided WO, invoice cost, Portal sync | |
 | C4 | Return | REG-APP-011, 012 | Returnable item list; a card return updates Daily Sales | |
 | C5 | Reports | REG-APP-021 to 024 | WO voucher, Opening Balance report, Return Invoice report, no automatic print unless configured | |

@@ -2,11 +2,11 @@
 
 | Item | Value |
 |---|---|
-| Version | Draft 6, 8 December 2026: story 2469 (manual payment methods) added in 6.9: 21 cases, 13 of them in the DevOps suites. Draft 5, 1 December 2026: plan trimmed from 253 to 101 cases, see section 14 |
+| Version | Draft 7, 10 December 2026: story 2469 scope change (Credit Card with card types, Redeemed Points removed, no second digital method), 6.9 updated, Bugs 2483 and 2484 closed so TC-PM-002 and 020 added to Core suite 2182 (now 68 cases). Draft 6, 8 December 2026: story 2469 (manual payment methods) added in 6.9: 21 cases, 13 of them in the DevOps suites. Draft 5, 1 December 2026: plan trimmed from 253 to 101 cases, see section 14 |
 | Owner | QA, myShop (Azure DevOps project Shop) |
 | Applies to | Every MacOne app build and every Portal release in QA |
 | Detailed WO cases | [WO_Smoke_Regression.md](WO_Smoke_Regression.md) |
-| Azure DevOps | Test Plan 2115 "Release Regression", root suite 2116. Each case sits in one level only: Smoke 2181 (25), Core 2182 (66), Full 2183 (23) since 8 December 2026 (13 cases of story 2469 added; trim of 1 December 2026 in section 14). The other REG cases marked local are not on DevOps |
+| Azure DevOps | Test Plan 2115 "Release Regression", root suite 2116. Each case sits in one level only: Smoke 2181 (25), Core 2182 (68), Full 2183 (23) since 10 December 2026 (13 cases of story 2469 added on 8 December, TC-PM-002 and 020 on 10 December; trim of 1 December 2026 in section 14). The other REG cases marked local are not on DevOps |
 
 ## 1. How to use this plan
 
@@ -47,7 +47,7 @@
 | 4.2 | Service item and product in a Business Category, on the price list, with service reminder settings | Portal |
 | 4.3 | Service package with a Submitted Service Item Group | Portal |
 | 4.4 | Discount with Reason and Tax Procedure | Portal |
-| 4.5 | Branch bays, payment methods (Cash, Mada, Visa) | Portal, Branch |
+| 4.5 | Branch bays, payment methods (Cash, Credit Card with card types Visa, MasterCard, Mada from Portal Finance > Credit Card Type) | Portal, Branch |
 | 4.6 | Two printers registered (one receipt, one A4 or PDF) | MacOne, Share Option Configurations |
 | 4.7 | Open business day with opening balance | MacOne |
 | 4.8 | Payment methods Tabby, Tamara, MISPay, stc Qitaf, Al Rajhi Mokafaa and Tasheel enabled for the branch (lookup IDs 6 to 11) | Portal, Branch |
@@ -68,10 +68,10 @@ Updated 1 December 2026 after the trim (section 14). Smoke, Core and Full count 
 | 5.6 | Service Reminder Sticker | 1624 | 2 | 10 | 6 | 0 | 30 | 6 |
 | 5.7 | POS Dashboard | 214 | 3 | 16 | 6 | 1 | 59 | 3 |
 | 5.7a | Vehicle Advisory (VIS) | 1718 | 1 | 6 | 1 | 0 | 8 | 35 |
-| 5.7b | Manual Payment Methods | 2469 | 1 | 11 | 1 | 8 | 0 | 3 |
+| 5.7b | Manual Payment Methods | 2469 | 1 | 13 | 1 | 14 | 0 | 2 |
 | 5.8 | Portal | 1632 and others | 2 | 1 | 0 | 4 | 0 | 0 |
 | 5.9 | Portal and MacOne Integration | none | 1 | 0 | 0 | 8 | 0 | 0 |
-| | Total | | 25 | 66 | 23 | 32 | 152 | 69 |
+| | Total | | 25 | 68 | 23 | 38 | 152 | 68 |
 
 ## 6. MacOne App
 
@@ -104,7 +104,7 @@ Cases come from QA's own Workorder test plan on DevOps, "MAC1 - Workorder (QA)" 
 | Smoke | TC-WO-070 | 2248 | Selling a product reduces the stock |
 | Smoke | TC-WO-080 | 2254 | Paid WO and invoice appear in the portal |
 | Core | TC-WO-022 | 2217 | Apply an invoice discount |
-| Core | TC-WO-041 | 2226 | Pay with Mada |
+| Core | TC-WO-041 | 2226 | Pay with Credit Card, type Mada |
 | Core | TC-WO-060 | 2242 | Void a WO |
 | Core | TC-WO-004 | 2201 | Add a new vehicle and start a WO for it |
 | Core | TC-WO-011 | 2207 | Add a product to the cart |
@@ -112,7 +112,7 @@ Cases come from QA's own Workorder test plan on DevOps, "MAC1 - Workorder (QA)" 
 | Core | TC-WO-021 | 2216 | Price comes from the customer price list |
 | Core | TC-WO-024 | 2219 | Discount above Max Discount is refused |
 | Core | TC-WO-033 | 2223 | Totals after a discount |
-| Core | TC-WO-043 | 2228 | Pay one invoice with Cash and Mada |
+| Core | TC-WO-043 | 2228 | Pay one invoice with Cash and Credit Card |
 | Core | TC-WO-061 | 2243 | Leave a WO pending and continue it |
 | Core | TC-WO-063 | 2245 | Pending WO is completed on the next day |
 | Core | TC-WO-071 | 2249 | Selling a service does not move stock |
@@ -251,6 +251,8 @@ Removed from the regression suites on 1 December 2026 (still in the story plan):
 
 Added after Runs 85 and 86 (08/12/2026, build 1.2.577, vehicle 1111AAA, service Car Wash). Six manual methods (Tabby, Tamara, MISPay, stc Qitaf, Al Rajhi Mokafaa, Tasheel); details saved in SalInvoiceReceiptPayment.PaymentInfoJson, checks Q1 to Q10 in QA-Database-Reference/Database-Queries/US-2469-Manual-Payment-Methods.sql. On DevOps since 08/12/2026 (user approval, top 13 only): Smoke 2181 TC-PM-011; Core 2182 TC-PM-001, 012 to 016, 023, 024, 026, 028, 029; Full 2183 TC-PM-019. The other 8 cases (marked local) stay in this plan only.
 
+Updated 10/12/2026 (story rev 14 and 15 of 09/12, MAC1 1.2.584): Mada, Visa and Master are now card types of one Credit Card method (types from the Portal form Credit Card Type List, saved as PaymentInfoJson.CreditCardTypeID, checks Q11 to Q15); stc Qitaf has no Redeemed Points; two digital methods, or the same digital method twice, on one invoice are not allowed. TC-PM-023 now checks that a second digital method is rejected, TC-PM-021 that Redeemed Points is gone. Bugs 2483 and 2484 are Closed (09/12): their retest cases TC-PM-002 and 020 were added to Core suite 2182 on 10/12/2026 (user approval). New Credit Card cases TC-PM-031 to 038 are on DevOps in suite 2482 (2523 to 2530) and stay local in this plan.
+
 | Level | Case | DevOps ID | Test |
 |---|---|---|---|
 | Smoke | TC-PM-011 | 2495 | Pay a Work Order in full with Tabby, all fields filled; details saved in PaymentInfoJson |
@@ -260,22 +262,30 @@ Added after Runs 85 and 86 (08/12/2026, build 1.2.577, vehicle 1111AAA, service 
 | Core | TC-PM-014 | 2498 | Pay in full with stc Qitaf, all fields filled |
 | Core | TC-PM-015 | 2499 | Pay in full with Al Rajhi Mokafaa, all fields filled |
 | Core | TC-PM-016 | 2500 | Pay in full with Tasheel, all fields filled |
-| Core | TC-PM-023 | 2507 | Split one invoice between two new methods |
+| Core | TC-PM-023 | 2507 | Two different digital methods on one invoice are not allowed (rev 14) |
 | Core | TC-PM-024 | 2508 | Split one invoice between a new method and Cash |
 | Core | TC-PM-026 | 2510 | POS Dashboard Cash tab lists the new methods with their amounts |
 | Core (local) | TC-PM-027 | 2511 | Payments with a new method are not counted as cash |
 | Core | TC-PM-028 | 2512 | Executive Summary after an invoice paid with a new method |
 | Core | TC-PM-029 | 2513 | Return of an invoice paid with a new method is refunded in Cash only |
+| Core | TC-PM-002 | 2486 | Retest of Bug 2483 (closed 09/12): each payment method card shows its icon |
+| Core | TC-PM-020 | 2504 | Retest of Bug 2484 (closed 09/12): Holder Mobile Number format |
+| Core (local) | TC-PM-032 | 2524 | Credit Card Type list shows the Submitted types of the Portal |
+| Core (local) | TC-PM-034 | 2526 | Pay in full with Credit Card, type Visa; CreditCardTypeID, masked CardNumber, TransactionNo saved |
 | Full (local) | TC-PM-003 | 2487 | Every payment method card can be reached when the grid has more rows |
-| Full (local) | TC-PM-004 | 2488 | The six new methods exist in the payment method lookup (DB) |
+| Full (local) | TC-PM-004 | 2488 | The payment method lookup holds the new methods and one Credit Card method (DB, Q11) |
 | Full (local) | TC-PM-017 | 2501 | Pay with each new method using the required fields only |
 | Full (local) | TC-PM-018 | 2502 | Holder Name is required for Tabby, Tamara, MISPay and Tasheel |
 | Full | TC-PM-019 | 2503 | Holder Mobile Number is required for all six methods |
-| Full (local) | TC-PM-021 | 2505 | Redeemed Points accepts whole numbers only |
+| Full (local) | TC-PM-021 | 2505 | stc Qitaf has no Redeemed Points field (rev 15) |
 | Full (local) | TC-PM-022 | 2506 | Arabic text and special characters in the detail fields are saved as typed |
 | Full (local) | TC-PM-025 | 2509 | Remove a new-method payment line before the invoice is completed |
+| Full (local) | TC-PM-031 | 2523 | Credit Card shows Credit Number, Type and Transaction Number with the required marks |
+| Full (local) | TC-PM-033 | 2525 | Credit Card cannot be confirmed with a required field empty |
+| Full (local) | TC-PM-035 | 2527 | Each card type (MasterCard, Mada) is saved with its own type ID |
+| Full (local) | TC-PM-036 | 2528 | A card type added or cancelled on the Portal reaches MAC1 after sync (needs approval to change Portal data) |
 
-Not added: TC-PM-005 to 010 (fields of each method, covered by TC-PM-011 to 016, which open every method's form).
+Not added: TC-PM-005 to 010 (fields of each method, covered by TC-PM-011 to 016, which open every method's form); TC-PM-038 (one-time check of the 10/12 data migration).
 
 ## 7. Portal
 
@@ -332,7 +342,7 @@ These join the plan when the bug is fixed, the feature is complete, or the busin
 | 8.15 | Vehicle Advisory | TC-VIS 015 (2336), 049 (2370) | Needs Investigation in Run 83: add twice and Remove behaviour (business question), Stock Value drop vs sale cost after paying a WO with a VIS item (story 214 formula, question e-20261130-055) |
 | 8.16 | Vehicle Advisory | TC-VIS 016 (2337), 018 (2339), 027 (2348), 042 (2363) | Not run: Portal data preparation (016, 018), approval to disconnect the network (027), a vehicle without history (042) |
 | 8.17 | Vehicle Advisory | TC-VIS 002, 004 to 011, 013, 017, 019, 020, 022, 024 to 026, 033 to 035, 039 to 041, 043 to 045, 047, 048, 051 | Wait for business answers (dashboard questions e-20261126-006 to 018, e-20261130-054); 010 and the license lines out of scope |
-| 8.18 | Payment Methods | TC-PM-002 (2486), TC-PM-020 (2504) | Fail in Run 85: Bug 2483 (Tabby, Tamara, Tasheel and stc Qitaf without icon), Bug 2484 (Holder Mobile Number accepts letters) |
+| 8.18 | Payment Methods | TC-PM-037 (2529) | The same digital method twice: expected behaviour (message or merge like Cash) waits for question PM-8. TC-PM-002 and 020 left this section on 10/12/2026 (Bugs 2483 and 2484 closed, now Core) |
 | 8.19 | Payment Methods | TC-PM-030 (2514) | Not run: the network must be switched off on the test PC by the tester |
 | 8.20 | Share Options, POS Dashboard | No case excluded; watch during the run | Bug drafts of 08/12/2026: closing Share Options after a payment (X or back arrow) e-mails the invoice (e-20261208-047); Overview stays on Loading after the Shared successfully panel, restart needed (e-20261208-049) |
 
@@ -407,7 +417,7 @@ Trigger: the user says "run regression" (or "run the regression test"). Follow t
 
 | No | Level | Order | Stop rule |
 |---|---|---|---|
-| 13.2.1 | Smoke 2181 | Business flow order of the review page, section 3: Login, Open Day, Sync, Work Order, pricing and discount, totals and VAT, Cash and Mada, invoice with print and QR, void, return, stock, Portal and reports, dashboard figures | Any failure: stop, report the build as rejected, do not start Core |
+| 13.2.1 | Smoke 2181 | Business flow order of the review page, section 3: Login, Open Day, Sync, Work Order, pricing and discount, totals and VAT, Cash and Credit Card, invoice with print and QR, void, return, stock, Portal and reports, dashboard figures | Any failure: stop, report the build as rejected, do not start Core |
 | 13.2.2 | Core 2182 | Same flow order with more detail, then the stock DB check (Stock_chain_check.sql), then Close Day | Continue on failure; report any P1 failure to the user at once |
 | 13.2.3 | Full 2183 | Only when the user asks (major release or go live) | |
 

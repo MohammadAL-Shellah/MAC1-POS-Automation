@@ -2,6 +2,8 @@
 -- Story US-432  myShop POS - Closing Day (MacOne app)
 -- Environment: QA/Test database on qadb.minerets.com,55009 (ReadUser), read only (SELECT queries only)
 -- Pick the company database in SSMS before running (no database prefix in queries).
+-- Note 2026-12-10: Mada, Visa and Master are now card types of one Credit Card method (ID 2); results written before
+--   that date name the old methods. See US-2469 Q11 to Q15.
 -- Scope notes: Development field: SalWorkingDay, SalCashDrawerLog (new), SalWorkOrder/SalInvoice IsShiftedEOD +
 --   ShiftedFromWorkingDayID, EOD settings in GenLkpSetting/GenLkpSettingOption, permissions in SecLkpSystemPermission.
 --   Return Voucher and Transfer Voucher not implemented. Section 6 (reopen) in scope (user, 2026-12-07).

@@ -450,7 +450,7 @@ Section 2, 2.1. Category Positive. DB check: GenLkpPaymentMethod.
 | 1 | Open MAC1, confirm company QA - Company and branch Alshellah on the header. |  |
 | 2 | Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day. |  |
 | 3 | On Close a Working Day click the oldest day in the list (arrow on the right). |  |
-| 4 | Click Next to step 2 Counted Payment. | All payment types appear in the system sequence (Cash, Mada Pay, Visa, Mastercard, Hala on 1.2.566) with No. of Vouchers, Calculated, Counted value and Variance. |
+| 4 | Click Next to step 2 Counted Payment. | All payment types appear in the system sequence (on 1.2.566: Cash, Mada Pay, Visa, Mastercard, Hala; since 2026-12-10 the lookup is Cash, Credit Card, Al Rajhi Mokafaa, Tasheel, Hala, Tabby, Tamara, MISPay, stc Qitaf; whether Close Day lists Credit Card once or per card type is open, question PM-9) with No. of Vouchers, Calculated, Counted value and Variance. |
 
 #### TC-CD-026: Count cash with the calculator
 

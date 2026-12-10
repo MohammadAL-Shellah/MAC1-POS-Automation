@@ -27,7 +27,7 @@
 | 2.4 | Service package (Submitted Service Item Group) | Portal, Item | QAINT1114P |
 | 2.5 | Discount with Reason and Tax Procedure | Portal, Discount | QA_INT Disc 10 |
 | 2.6 | Bay with free capacity | Portal, Branch, Bays | Bay - QA_INT (capacity 3) |
-| 2.7 | Payment methods on the branch | Portal, Branch, Payment Methods | Cash, Mada, Visa |
+| 2.7 | Payment methods on the branch | Portal, Branch, Payment Methods | Cash, Credit Card (card types Visa, MasterCard, Mada on the Portal Credit Card Type List) |
 | 2.8 | Open day and a connected printer | MacOne app | Branch Alshellah, terminal M-ALSHELLAH |
 
 ## 3. Test cases
@@ -42,7 +42,7 @@
 | REG-WO-006 | Apply a discount | 1. Discount, choose QA_INT Disc 10 | Discount is selectable, shows its reason, and deducts 10 percent of the correct base |
 | REG-WO-007 | Totals and VAT | 1. Review the cart totals | Subtotal, discount, VAT 15 percent on taxable items and Total are correct to 2 decimals |
 | REG-WO-008 | Pay with Cash | 1. Pay, Cash, amount above total | Payment accepted. Change is correct |
-| REG-WO-009 | Pay with a card method | 1. New WO. 2. Pay with Mada or Visa | Payment accepted with the chosen method |
+| REG-WO-009 | Pay with a card method | 1. New WO. 2. Pay with Credit Card, Type Mada or Visa, Credit Number and Transaction Number | Payment accepted with the chosen card type |
 | REG-WO-010 | Create invoice | 1. Complete the WO | WO becomes an Invoice with a new INV number. Bay is released |
 | REG-WO-011 | Invoice prints | 1. Print after payment | Invoice prints once, with no error |
 | REG-WO-012 | Printed invoice header | 1. Check the printed invoice | Company name, branch, VAT registration number and address are correct |

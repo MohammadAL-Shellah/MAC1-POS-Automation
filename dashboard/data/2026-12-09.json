@@ -6,14 +6,14 @@
       "devopsId": 2469,
       "storyId": 2469,
       "title": "myShop POS - Add a new payment method (Manual)",
-      "status": "Active",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-09T08:45:32+03:00",
       "notes": "Test cases or bugs logged under it",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2469",
       "id": "e-20261209-001",
-      "assignedTo": "Haitham Tarakhan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
@@ -54,16 +54,26 @@
           "state": "Active",
           "at": "2026-12-09T11:05:27.62Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-10T11:04:14.9Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-10T12:18:30.67Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
-      "refreshedAt": "2026-12-09T16:45:38+03:00"
+      "refreshedAt": "2026-12-10T15:30:43+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 2516,
       "storyId": 2469,
       "title": "MAC1 -  Should be add a hint in the top for field after enter the data in the field",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-09T08:44:03+03:00",
@@ -71,7 +81,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2516",
       "bug": {
         "issueType": "Feature Request",
-        "qaBugType": "",
+        "qaBugType": "Other",
         "severity": "3 - Medium",
         "screen": "Payment Method"
       },
@@ -87,18 +97,23 @@
           "state": "Resolved",
           "at": "2026-12-09T09:15:23.78Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-10T12:19:13.467Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
       "reopened": false,
-      "closedNow": false,
-      "refreshedAt": "2026-12-09T16:45:38+03:00"
+      "closedNow": true,
+      "refreshedAt": "2026-12-10T15:30:43+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 2517,
       "storyId": 2469,
       "title": "MAC1 - Payment Method | When the user select a payment method 'tabby, tamara, ...' cant enter a characters in the fields",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-09T09:12:41+03:00",
@@ -127,11 +142,16 @@
           "state": "Resolved",
           "at": "2026-12-09T06:30:02.87Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-10T12:19:01.61Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
       "reopened": false,
-      "closedNow": false,
-      "refreshedAt": "2026-12-09T16:45:38+03:00"
+      "closedNow": true,
+      "refreshedAt": "2026-12-10T15:30:43+03:00"
     },
     {
       "type": "bug_closed",
@@ -171,7 +191,7 @@
       ],
       "reopened": false,
       "closedNow": true,
-      "refreshedAt": "2026-12-09T16:45:38+03:00"
+      "refreshedAt": "2026-12-09T23:45:39+03:00"
     },
     {
       "type": "bug_closed",
@@ -211,7 +231,7 @@
       ],
       "reopened": false,
       "closedNow": true,
-      "refreshedAt": "2026-12-09T16:45:38+03:00"
+      "refreshedAt": "2026-12-09T23:45:39+03:00"
     }
   ],
   "team": [
@@ -382,8 +402,8 @@
       "bugsClosed": []
     }
   ],
-  "teamSyncedAt": "2026-12-09T16:45:38+03:00",
-  "mySyncedAt": "2026-12-09T16:45:38+03:00",
+  "teamSyncedAt": "2026-12-09T23:45:39+03:00",
+  "mySyncedAt": "2026-12-09T23:45:39+03:00",
   "storyRefs": {
     "167": {
       "title": "myShop Portal - Item",

@@ -464,7 +464,7 @@
    "On Close a Working Day click the oldest day in the list (arrow on the right).",
    "Click Next to step 2 Counted Payment."
   ],
-  "exp": "All payment types appear in the system sequence (Cash, Mada Pay, Visa, Mastercard, Hala on 1.2.566) with No. of Vouchers, Calculated, Counted value and Variance."
+  "exp": "All payment types appear in the system sequence (on 1.2.566: Cash, Mada Pay, Visa, Mastercard, Hala; since 2026-12-10 the lookup is Cash, Credit Card, Al Rajhi Mokafaa, Tasheel, Hala, Tabby, Tamara, MISPay, stc Qitaf; whether Close Day lists Credit Card once or per card type is open, question PM-9) with No. of Vouchers, Calculated, Counted value and Variance."
  },
  {
   "id": "TC-CD-026",

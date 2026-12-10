@@ -1,0 +1,829 @@
+{
+  "date": "2026-12-10",
+  "entries": [
+    {
+      "source": "claude",
+      "type": "story",
+      "devopsId": 2469,
+      "title": "myShop POS - Add a new payment method (Manual)",
+      "notes": "Scope change 09/12 (rev 14, 15): Visa, Mada, Master replaced by Credit Card with card types from Portal Credit Card Type List (FinCreditCardType); Redeemed Points removed; no second digital method. Checked 10/12 on 1.2.584 (INV - TO_11000224, Q11 to Q15). DevOps 10/12 (approved): 16 test cases updated, TC-PM-031 to 038 uploaded (2523 to 2530), TC-PM-002 and 020 added to Core suite 2182, Test Run 87 (8 Passed, 1 Not run), QA Task 2479 rev 13 (table summary + line by line, builder Task2479_Build_v4.py). QA Task 2479 closed by the user 10/12 15:21 (rev 14); text same as rev 13.",
+      "storyId": 2469,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:37:21+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2469",
+      "status": "Closed",
+      "id": "e-20261210-001",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-07T10:47:30.427Z",
+          "by": "Banan H. Al Rahamneh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-08T08:13:51.053Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-08T10:12:30.23Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-08T12:27:32.777Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-08T13:58:09.8Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-09T06:14:20.67Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "New",
+          "at": "2026-12-09T09:36:32.997Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-09T11:05:27.62Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-10T11:04:14.9Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-10T12:18:30.67Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 2469,
+      "title": "Q PM-8: Same digital method twice on one invoice ('Same as cash'): should the app show a message, or merge the amount into the existing line like Cash?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:37:22+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261210-002"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 2469,
+      "title": "Q PM-9: Should Close Day (counted payments) list Credit Card once, or one row per card type (Visa, MasterCard, Mada)?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:37:22+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261210-003"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 2469,
+      "title": "Q PM-10: Should the POS Dashboard (Overview chart, Cash tab) split Credit Card by card type, and should the Cash Register note still say 'Visa, Mada and other electronic payments'?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:37:22+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261210-004"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 2469,
+      "title": "Q PM-11: Which Credit Card fields are required and in what format? The story lists none; the app requires Credit Number, Type and Transaction Number and keeps only the last 4 digits of the card number.",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:37:23+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261210-005"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 1908,
+      "storyId": 214,
+      "title": "TC-POS-023 — Exclude electronic sales and electronic refunds from physical cash",
+      "notes": "Updated 2026-12-10 (approved): Credit Card with card types replaces Mada, Visa, Master (story 2469 rev 14)",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:41:59+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1908",
+      "status": "Design",
+      "id": "e-20261210-006",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 1949,
+      "storyId": 214,
+      "title": "TC-POS-079 — Verify Items and Method values for multi-quantity, multi-line, and split-paid documents",
+      "notes": "Updated 2026-12-10 (approved): Credit Card with card types replaces Mada, Visa, Master (story 2469 rev 14)",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:00+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1949",
+      "status": "Design",
+      "id": "e-20261210-007",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2226,
+      "title": "TC-WO-041 — Pay with Credit Card, type Mada",
+      "notes": "Updated 2026-12-10 (approved): Credit Card with card types replaces Mada, Visa, Master (story 2469 rev 14)",
+      "storyId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:01+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2226",
+      "status": "Design",
+      "id": "e-20261210-008",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2227,
+      "title": "TC-WO-042 — Pay with Credit Card, type MasterCard",
+      "notes": "Updated 2026-12-10 (approved): Credit Card with card types replaces Mada, Visa, Master (story 2469 rev 14)",
+      "storyId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:01+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2227",
+      "status": "Design",
+      "id": "e-20261210-009",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2228,
+      "title": "TC-WO-043 — Pay one invoice with Cash and Credit Card",
+      "notes": "Updated 2026-12-10 (approved): Credit Card with card types replaces Mada, Visa, Master (story 2469 rev 14)",
+      "storyId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:02+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2228",
+      "status": "Design",
+      "id": "e-20261210-010",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2232,
+      "title": "TC-WO-047 — Switching method fills the remaining amount",
+      "notes": "Updated 2026-12-10 (approved): Credit Card with card types replaces Mada, Visa, Master (story 2469 rev 14)",
+      "storyId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:03+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2232",
+      "status": "Design",
+      "id": "e-20261210-011",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2233,
+      "title": "TC-WO-048 — Card payment keeps the card reference",
+      "notes": "Updated 2026-12-10 (approved): Credit Card with card types replaces Mada, Visa, Master (story 2469 rev 14)",
+      "storyId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:04+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2233",
+      "status": "Design",
+      "id": "e-20261210-012",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2423,
+      "storyId": 432,
+      "title": "TC-CD-025 — All payment types in system order",
+      "notes": "Updated 2026-12-10 (approved): Credit Card with card types replaces Mada, Visa, Master (story 2469 rev 14)",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:04+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2423",
+      "status": "Design",
+      "id": "e-20261210-013",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2485,
+      "storyId": 2469,
+      "title": "TC-PM-001 — Payment screen lists the six new payment methods",
+      "notes": "Updated 2026-12-10 (approved): Credit Card with card types replaces Mada, Visa, Master (story 2469 rev 14)",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:05+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2485",
+      "status": "Design",
+      "id": "e-20261210-014",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2488,
+      "storyId": 2469,
+      "title": "TC-PM-004 — The payment method lookup holds the new methods and one Credit Card method",
+      "notes": "Updated 2026-12-10 (approved): Credit Card with card types replaces Mada, Visa, Master (story 2469 rev 14)",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:06+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2488",
+      "status": "Design",
+      "id": "e-20261210-015",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2492,
+      "storyId": 2469,
+      "title": "TC-PM-008 — stc Qitaf shows its detail fields with the required marks",
+      "notes": "Updated 2026-12-10 (approved): Credit Card with card types replaces Mada, Visa, Master (story 2469 rev 14)",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:06+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2492",
+      "status": "Design",
+      "id": "e-20261210-016",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2498,
+      "storyId": 2469,
+      "title": "TC-PM-014 — Pay a Work Order in full with stc Qitaf, all fields filled",
+      "notes": "Updated 2026-12-10 (approved): Credit Card with card types replaces Mada, Visa, Master (story 2469 rev 14)",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:07+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2498",
+      "status": "Design",
+      "id": "e-20261210-017",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2499,
+      "storyId": 2469,
+      "title": "TC-PM-015 — Pay a Work Order in full with Al Rajhi Mokafaa, all fields filled",
+      "notes": "Updated 2026-12-10 (approved): Credit Card with card types replaces Mada, Visa, Master (story 2469 rev 14)",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:08+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2499",
+      "status": "Design",
+      "id": "e-20261210-018",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2500,
+      "storyId": 2469,
+      "title": "TC-PM-016 — Pay a Work Order in full with Tasheel, all fields filled",
+      "notes": "Updated 2026-12-10 (approved): Credit Card with card types replaces Mada, Visa, Master (story 2469 rev 14)",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:08+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2500",
+      "status": "Design",
+      "id": "e-20261210-019",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2505,
+      "storyId": 2469,
+      "title": "TC-PM-021 — stc Qitaf has no Redeemed Points field",
+      "notes": "Updated 2026-12-10 (approved): Credit Card with card types replaces Mada, Visa, Master (story 2469 rev 14)",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:09+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2505",
+      "status": "Design",
+      "id": "e-20261210-020",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2507,
+      "storyId": 2469,
+      "title": "TC-PM-023 — Two different digital methods on one invoice are not allowed",
+      "notes": "Updated 2026-12-10 (approved): Credit Card with card types replaces Mada, Visa, Master (story 2469 rev 14)",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:09+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2507",
+      "status": "Design",
+      "id": "e-20261210-021",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2523,
+      "storyId": 2469,
+      "title": "TC-PM-031 — Credit Card shows its fields with the required marks",
+      "notes": "Written 2026-12-10 for the Credit Card scope change, uploaded to plan 1882 suite 2482 (approved)",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:10+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2523",
+      "status": "Design",
+      "id": "e-20261210-022",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2524,
+      "storyId": 2469,
+      "title": "TC-PM-032 — Credit Card Type list shows the Submitted types of the Portal",
+      "notes": "Written 2026-12-10 for the Credit Card scope change, uploaded to plan 1882 suite 2482 (approved)",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:11+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2524",
+      "status": "Design",
+      "id": "e-20261210-023",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2525,
+      "storyId": 2469,
+      "title": "TC-PM-033 — Credit Card cannot be confirmed with a required field empty",
+      "notes": "Written 2026-12-10 for the Credit Card scope change, uploaded to plan 1882 suite 2482 (approved)",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:12+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2525",
+      "status": "Design",
+      "id": "e-20261210-024",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2526,
+      "storyId": 2469,
+      "title": "TC-PM-034 — Pay a Work Order in full with Credit Card, type Visa",
+      "notes": "Written 2026-12-10 for the Credit Card scope change, uploaded to plan 1882 suite 2482 (approved)",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:13+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2526",
+      "status": "Design",
+      "id": "e-20261210-025",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2527,
+      "storyId": 2469,
+      "title": "TC-PM-035 — Each card type is saved with its own type ID",
+      "notes": "Written 2026-12-10 for the Credit Card scope change, uploaded to plan 1882 suite 2482 (approved)",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:14+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2527",
+      "status": "Design",
+      "id": "e-20261210-026",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2528,
+      "storyId": 2469,
+      "title": "TC-PM-036 — A card type added or cancelled on the Portal reaches MAC1 after sync",
+      "notes": "Written 2026-12-10 for the Credit Card scope change, uploaded to plan 1882 suite 2482 (approved)",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:14+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2528",
+      "status": "Design",
+      "id": "e-20261210-027",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2529,
+      "storyId": 2469,
+      "title": "TC-PM-037 — The same digital method twice on one invoice is not allowed",
+      "notes": "Written 2026-12-10 for the Credit Card scope change, uploaded to plan 1882 suite 2482 (approved)",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:15+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2529",
+      "status": "Design",
+      "id": "e-20261210-028",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2530,
+      "storyId": 2469,
+      "title": "TC-PM-038 — Old Mada, Visa and Master payments are kept as Credit Card with the matching type",
+      "notes": "Written 2026-12-10 for the Credit Card scope change, uploaded to plan 1882 suite 2482 (approved)",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:42:16+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2530",
+      "status": "Design",
+      "id": "e-20261210-029",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "test_run",
+      "storyId": 2469,
+      "title": "US-2469 run 3 (Test Run 87): Credit Card scope change",
+      "notes": "Test Run 87, 10/12: 001 to 004, 031, 032, 034, 038 Passed (002 = retest of Bug 2483, reference image replaced); 033 Not run (empty Type message not checked). Not run yet: 023, 037 (validations), 035, 036, 020 retest, 021, 008.",
+      "run": {
+        "build": "1.2.584",
+        "pass": 8,
+        "fail": 0,
+        "blocked": 0,
+        "notRun": 1
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T11:44:37+03:00",
+      "url": null,
+      "status": "",
+      "id": "e-20261210-030"
+    },
+    {
+      "type": "bug_closed",
+      "devopsId": 2516,
+      "storyId": 2469,
+      "title": "MAC1 -  Should be add a hint in the top for field after enter the data in the field",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-10T15:19:13+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2516",
+      "bug": {
+        "issueType": "Feature Request",
+        "qaBugType": "Other",
+        "severity": "3 - Medium",
+        "screen": "Payment Method"
+      },
+      "id": "e-20261210-031",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-09T05:44:03.64Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-09T09:15:23.78Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-10T12:19:13.467Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "type": "bug_closed",
+      "devopsId": 2517,
+      "storyId": 2469,
+      "title": "MAC1 - Payment Method | When the user select a payment method 'tabby, tamara, ...' cant enter a characters in the fields",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-10T15:19:01+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2517",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "",
+        "severity": "3 - Medium",
+        "screen": "Payment Method"
+      },
+      "id": "e-20261210-032",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-09T06:12:41.693Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-09T06:20:28.2Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-09T06:30:02.87Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-10T12:19:01.61Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "type": "bug_closed",
+      "devopsId": 2520,
+      "storyId": 2469,
+      "title": "MAC ONE - POS - Close day - Pictures of new payment methods are not reflected",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-10T15:18:47+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2520",
+      "bug": {
+        "issueType": "Feature Request",
+        "qaBugType": "",
+        "severity": "3 - Medium",
+        "screen": "Close day"
+      },
+      "id": "e-20261210-033",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-09T09:11:53.123Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-10T05:13:27.387Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-10T12:18:47.887Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    },
+    {
+      "type": "story",
+      "devopsId": 2381,
+      "storyId": 2381,
+      "title": "MAC1-Report: Sales Reports - New Summary and Details Sales Reports (Portal)",
+      "status": "Resolved",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-10T16:30:34+03:00",
+      "notes": "Assigned to me",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2381",
+      "id": "e-20261210-034",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-02T06:14:42.117Z",
+          "by": "Dania Abu Khamseh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-10T05:51:43.127Z",
+          "by": "Raneen Al Abdalah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-10T13:18:43.607Z",
+          "by": "Raneen Al Abdalah"
+        }
+      ],
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
+    }
+  ],
+  "team": [
+    {
+      "name": "Rahaf Abdullah",
+      "stories": [],
+      "testcases": [],
+      "bugsOpened": [],
+      "bugsClosed": []
+    },
+    {
+      "name": "Ahmad Hayajneh",
+      "stories": [],
+      "testcases": [],
+      "bugsOpened": [],
+      "bugsClosed": []
+    }
+  ],
+  "teamSyncedAt": "2026-12-10T16:45:40+03:00",
+  "mySyncedAt": "2026-12-10T16:45:40+03:00",
+  "storyRefs": {
+    "142": {
+      "title": "myShop POS - Create Company",
+      "state": "Resolved"
+    },
+    "167": {
+      "title": "myShop Portal - Item",
+      "state": "Resolved"
+    },
+    "173": {
+      "title": "myShop Portal - Discount",
+      "state": "Resolved"
+    },
+    "180": {
+      "title": "myShop POS - Purchase Invoice",
+      "state": "Resolved"
+    },
+    "213": {
+      "title": "myShop POS - User List ",
+      "state": "Closed"
+    },
+    "214": {
+      "title": "myShop POS - Company Dashboard",
+      "state": "Closed"
+    },
+    "223": {
+      "title": "Master - Feedback Workflow",
+      "state": "New"
+    },
+    "256": {
+      "title": "MiCAM - Branch",
+      "state": "Closed"
+    },
+    "286": {
+      "title": "MiCAM - AI - Vehicle Entry Incident",
+      "state": "Active"
+    },
+    "325": {
+      "title": "MiCAM - AI - Vehicle Exit Incident",
+      "state": "Active"
+    },
+    "327": {
+      "title": "MiCAM - AI - Freon Start Service Incident",
+      "state": "Active"
+    },
+    "330": {
+      "title": "MiCAM - AI - Flush Engine Start Service Incident",
+      "state": "Active"
+    },
+    "331": {
+      "title": "MiCAM - AI - Flush Engine End Service Incident",
+      "state": "Active"
+    },
+    "408": {
+      "title": "myShop POS - WO - Oil Service",
+      "state": "New"
+    },
+    "432": {
+      "title": "myShop POS - Closing Day",
+      "state": "New"
+    },
+    "435": {
+      "title": "myShop POS - WO - Service Package Selection",
+      "state": "Closed"
+    },
+    "497": {
+      "title": "myShop POS - WO - Item Details (Normal)",
+      "state": "Closed"
+    },
+    "528": {
+      "title": "myShop POS - WO - Promotion screen",
+      "state": "New"
+    },
+    "664": {
+      "title": "myShop POS - KSA E invoice Vouchers",
+      "state": "Resolved"
+    },
+    "746": {
+      "title": "MiCAM - AI - Oil Service Incident",
+      "state": "Active"
+    },
+    "758": {
+      "title": "myShop POS - WO integrated with Camera System",
+      "state": "New"
+    },
+    "819": {
+      "title": "MiCAM - App - Dashboard",
+      "state": "New"
+    },
+    "1009": {
+      "title": "myShop POS - Cash Deposit",
+      "state": "New"
+    },
+    "1011": {
+      "title": "myShop POS - Sales Return - Full Return",
+      "state": "Active"
+    },
+    "1306": {
+      "title": "myShop POS - Company Version Management for Production and Test App",
+      "state": "New"
+    },
+    "1326": {
+      "title": "MiCAM - AI - Food Dropped and Reused",
+      "state": "Active"
+    },
+    "1471": {
+      "title": "MiCAM - User ",
+      "state": "Active"
+    },
+    "1581": {
+      "title": "myShop POS - Database Reset & Cleanup Management",
+      "state": "New"
+    },
+    "2313": {
+      "title": "myShop POS - Update Product feature",
+      "state": "New"
+    },
+    "2377": {
+      "title": "myShop Portal - Remote Developer Mode & POS Diagnostics",
+      "state": "Active"
+    },
+    "2380": {
+      "title": "MAC1-Report (Portal and POS): \"Inventory Item Movement\"- New Report",
+      "state": "Active"
+    },
+    "2381": {
+      "title": "MAC1-Report: Sales Reports - New Summary and Details Sales Reports (Portal)",
+      "state": "Resolved"
+    },
+    "2469": {
+      "title": "myShop POS - Add a new payment method (Manual)",
+      "state": "Closed"
+    }
+  }
+}

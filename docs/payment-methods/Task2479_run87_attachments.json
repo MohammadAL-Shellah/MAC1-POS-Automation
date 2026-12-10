@@ -1,0 +1,30 @@
+﻿{
+    "TC-PM-001":  [
+                      {
+                          "name":  "TC-PM-001_ui_02_payment_methods_9.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/5e4b8fb1-c0a1-4654-abe1-eaa241ab1f43"
+                      },
+                      {
+                          "name":  "TC-PM-001_ui_00_about_1.2.584.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/fa6c5c2a-eda8-497e-bdb4-2e4e88ee6361?fileName=TC-PM-001_ui_00_about_1.2.584.jpg"
+                      }
+                  ],
+    "TC-PM-003":  [
+                      {
+                          "name":  "TC-PM-003_ui_02_payment_methods_9.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/b140dada-9698-492f-a21c-75909a5f8724?fileName=TC-PM-003_ui_02_payment_methods_9.jpg"
+                      }
+                  ],
+    "TC-PM-004":  [
+                      {
+                          "name":  "TC-PM-004_db_Q11.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/8127f63a-2f2f-404c-82e4-315480d25dc7?fileName=TC-PM-004_db_Q11.jpg"
+                      }
+                  ],
+    "TC-PM-033":  [
+                      {
+                          "name":  "TC-PM-033_ui_05_required_messages.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/2de8aa44-3677-470b-9af7-69cf872b8d7f?fileName=TC-PM-033_ui_05_required_messages.jpg"
+                      }
+                  ]
+}

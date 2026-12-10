@@ -1,0 +1,77 @@
+{
+ "TC-PM-001": {
+  "outcome": "Passed",
+  "note": "WO - TO_11000337 Payment screen on 1.2.584: nine cards Hala, Al Rajhi Mokafaa, Credit Card, Tasheel, Cash, Tabby, MISPay, Tamara, stc Qitaf; no Mada, Visa or Master card (now Credit Card types).",
+  "files": [
+   "CC_ui_00_about_1.2.584",
+   "CC_ui_02_payment_methods_9"
+  ]
+ },
+ "TC-PM-002": {
+  "outcome": "Passed",
+  "note": "Retest of Bug 2483 (closed 09/12/2026): every card shows its icon, including Tabby, Tamara, Tasheel and stc Qitaf.",
+  "files": [
+   "CC_ui_02_payment_methods_9"
+  ]
+ },
+ "TC-PM-003": {
+  "outcome": "Passed",
+  "note": "The nine cards fit in two rows; all reachable without scrolling; Al Rajhi Mokafaa selectable.",
+  "files": [
+   "CC_ui_02_payment_methods_9"
+  ]
+ },
+ "TC-PM-004": {
+  "outcome": "Passed",
+  "note": "Q11: 1 Cash, 2 Credit Card, 3 Al Rajhi Mokafaa, 4 Tasheel, 5 Hala, 6 Tabby, 7 Tamara, 8 MISPay, 9 stc Qitaf (IDs 2 to 4 changed 2026-12-10 10:12:34).",
+  "files": [
+   "CC_db_Q11"
+  ]
+ },
+ "TC-PM-031": {
+  "outcome": "Passed",
+  "note": "Credit Card form: Credit Number *, Type * (list), Transaction Number *; amount defaults to the remaining 100.00.",
+  "files": [
+   "CC_ui_03_credit_card_form"
+  ]
+ },
+ "TC-PM-032": {
+  "outcome": "Passed",
+  "note": "Portal Finance > Credit Card Type: Visa, MasterCard, Mada Submitted, Test Cancelled; MAC1 Type list = Visa, MasterCard, Mada (same order), Test not offered; Q12 same.",
+  "files": [
+   "CC_portal_01_credit_card_type_list",
+   "CC_portal_02_type_visa_submitted",
+   "CC_portal_03_type_test_cancelled",
+   "CC_ui_04_type_list_from_portal",
+   "CC_db_Q12"
+  ]
+ },
+ "TC-PM-033": {
+  "outcome": "Not run",
+  "note": "Partly done: Type Visa with empty numbers shows 'Credit number is required' and 'Transaction number is required', nothing saved. The empty Type message is still to be checked.",
+  "files": [
+   "CC_ui_05_required_messages"
+  ]
+ },
+ "TC-PM-034": {
+  "outcome": "Passed",
+  "note": "WO - TO_11000337, INV - TO_11000224: Credit Card, Visa, card 4111222233334444, TRX-CC-1001; line 'Visa - **** **** **** 4444 - Txn: TRX-CC-1001'; Q13 method 2, amount 100, CreditCardTypeID = Visa, CardNumber masked, Paid = Total. Executive Summary +100.00 sales, +86.96 net, +13.04 VAT, Expected Cash unchanged; Cash tab Credit Card 440.",
+  "files": [
+   "CC_ui_06_filled_visa",
+   "CC_ui_07_paid_share_options",
+   "CC_db_Q13",
+   "CC_ui_01_exec_summary_before",
+   "CC_ui_08_exec_summary_after",
+   "CC_ui_09_cash_tab_credit_card_row"
+  ]
+ },
+ "TC-PM-038": {
+  "outcome": "Passed",
+  "note": "Q14: Mada 73, MasterCard 75, Visa 55, Test 2 lines, none without a type, old lines carry only the type; Q15: Mokafaa ID 3 and Tasheel ID 4 with unchanged JSON; Sales list shows Credit Card for invoices of 02 and 03/12.",
+  "files": [
+   "CC_db_Q14",
+   "CC_db_Q15",
+   "CC_ui_10_sales_list_old_invoices_credit_card"
+  ]
+ }
+}

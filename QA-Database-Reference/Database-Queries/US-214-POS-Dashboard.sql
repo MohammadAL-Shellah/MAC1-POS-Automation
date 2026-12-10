@@ -4,6 +4,9 @@
 -- Branch Alshellah = 'ff31fb19-e1c3-4f75-834b-7341cfe74817'
 -- Stores = '621d731d-a397-43a7-aa4d-6dc8be591db7', 'f833caab-dc19-43e6-8c0e-f36b80763596'
 -- Format: every query has Test case, Purpose, Expected and Status (README.md, "Query block format").
+-- Note 2026-12-10: payment methods Mada (2), Visa (3) and Master (4) were merged into Credit Card (ID 2) with a card type in
+--   PaymentInfoJson.CreditCardTypeID (FinCreditCardType); Mokafaa and Tasheel moved to IDs 3 and 4. Expected results written
+--   before that date name the old methods; a re-run today shows Credit Card. See US-2469 Q11 to Q15.
 -- Status: Written = in the file, Executed = run in SSMS, Verified = result matched the screen.
 -- Reading tips: DocumentStatusID 2 = Submitted (confirmed). Returns are shown as negative amounts.
 -- Layout rewritten for readability on 2026-11-21; logic and results unchanged (checked by running the file before and after).

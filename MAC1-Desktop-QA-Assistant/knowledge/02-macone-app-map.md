@@ -15,7 +15,7 @@ The app is native Windows (.NET MAUI). It has no URLs. Navigation is only by cli
 5. Screen "Bay": click a bay such as "Bay - 01", then click "Assign Bay" (its text becomes "Assign to Bay - 01").
 6. Work order screen: item groups at the top ("All", "Services Group", ...); items as cards with name and price, for example "Car Wash", "RService", "Tire - Item". Click an item name to add it to the cart.
 7. Cart (right side): item lines with quantity, then "Total", "Sub-total", "Discount", "Tax", buttons "Promotion", "Discount", "Clear cart", "Payment". Read cart amounts with readValue ("Total", "Tax").
-8. Click "Payment". Screen "Payment" shows "WO No. #WO - TO_...", "Total With VAT", "Grand Total With Tax", "Total Paid", "Remaining", methods "Hala", "Credit Card", "Cash", "Mada Pay", "Master", a keypad with buttons "0" to "9" and ".", and "Confirm Payment".
+8. Click "Payment". Screen "Payment" shows "WO No. #WO - TO_...", "Total With VAT", "Grand Total With Tax", "Total Paid", "Remaining", methods "Hala", "Al Rajhi Mokafaa", "Credit Card", "Tasheel", "Cash", "Tabby", "MISPay", "Tamara", "stc Qitaf" (since 2026-12-10 there are no "Mada Pay" or "Master" cards: Credit Card has a "Type *" list with Visa, MasterCard, Mada from the Portal, plus "Credit Number *" and "Transaction Number *"), a keypad with buttons "0" to "9" and ".", and "Confirm Payment".
 9. To pay: click the method (for example "Cash"), click the keypad digits of the amount one by one (100 = "1", "0", "0"), check "Remaining" is 0, then click "Confirm Payment".
 10. A popup asks "Do you want to print invoice INV - TO_...?" with "Ok" and "Cancel". Click "Cancel" to skip printing. The app returns to the dashboard and the work order shows as Completed.
 
@@ -29,7 +29,7 @@ Cards and labels:
 3. "Total Work Orders" with Pending, Completed, Voided counts.
 4. "Total Inventory Items" with Low stock, Out of stock, Negative Stock counts.
 5. "Top Selling (Today) (Incl. VAT)" with "View All".
-6. "Value per payment method", "TRANSACTIONS NO", payment method names (Hala, Mada, Visa, Cash, Master).
+6. "Value per payment method", "TRANSACTIONS NO", payment method names (Credit Card, Cash, Hala and the manual methods; Credit Card is one entry, not split by card type).
 7. "Cash Register": "Opening Date and Time", "Opening Cash Balance", "Expected Cash Balance".
 8. "Executive Summary": "Inventory Value", "Daily Sales (Incl. VAT)", "Daily Net Sales (Excl. VAT)", "Gross Profit (Excl. VAT)", "Gross Margin", "Output VAT", "Input VAT", "Net VAT Payable".
 

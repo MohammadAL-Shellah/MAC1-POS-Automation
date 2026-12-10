@@ -23,7 +23,7 @@
 | 1.8 | Out of stock product | QA_SST Engine Oil (shows Out of Stock) |
 | 1.9 | Service package | QAINT1114P |
 | 1.10 | Discount | QA_INT Disc 10 (10 percent, has Reason and Tax Procedure) |
-| 1.11 | Payment methods | Cash, Hala, Master, Mada Pay, Credit Card |
+| 1.11 | Payment methods | Since 2026-12-10 (1.2.584): Cash, Credit Card (card type from the Portal Credit Card Type List: Visa, MasterCard, Mada), Hala, Al Rajhi Mokafaa, Tasheel, Tabby, Tamara, MISPay, stc Qitaf. Before: Cash, Hala, Master, Mada Pay, Credit Card |
 | 1.12 | Operational setting | Mileage entry = Optional |
 
 Prices in the catalog include VAT 15 percent. Net = price / 1.15, VAT = price - net, rounded to 2 decimals.
@@ -92,14 +92,14 @@ Priority: 1 = daily main flow (blocks a release), 2 = money, stock and important
 | ID | P | Title | Preconditions | Steps | Expected |
 |---|---|---|---|---|---|
 | TC-WO-040 | 1 | Pay the full amount in Cash | Car Wash and Tire (600.00) | SS-WO-02 | Invoice created. Overview: Daily Sales +600.00, Cash +600.00, Expected Cash +600.00 |
-| TC-WO-041 | 1 | Pay with Mada | Car Wash (100.00) | 1. Payment, Mada Pay. 2. Amount 100. 3. Confirm | Invoice created. Mada +100.00, Expected Cash unchanged |
-| TC-WO-042 | 2 | Pay with Master | Brake Check (25.00) | 1. Payment, Master. 2. Confirm | Invoice created. Master +25.00, Expected Cash unchanged |
-| TC-WO-043 | 1 | Pay one invoice with Cash and Mada | Car Wash (100.00) | 1. Payment, Cash 40, Confirm Payment. 2. Mada Pay, 60, Confirm Payment | First confirm adds a Cash 40.00 line and Remaining 60.00. Second creates the invoice. Method shows "Cash + Mada". Cash +40, Mada +60 |
+| TC-WO-041 | 1 | Pay with Credit Card, type Mada | Car Wash (100.00) | 1. Payment, Credit Card, Type Mada, fill Credit Number and Transaction Number. 2. Amount 100. 3. Confirm | Invoice created. Credit Card +100.00, Expected Cash unchanged |
+| TC-WO-042 | 2 | Pay with Credit Card, type MasterCard | Brake Check (25.00) | 1. Payment, Credit Card, Type MasterCard, fill Credit Number and Transaction Number. 2. Confirm | Invoice created. Credit Card +25.00, Expected Cash unchanged |
+| TC-WO-043 | 1 | Pay one invoice with Cash and Credit Card | Car Wash (100.00) | 1. Payment, Cash 40, Confirm Payment. 2. Credit Card, Type Mada, both numbers, 60, Confirm Payment | First confirm adds a Cash 40.00 line and Remaining 60.00. Second creates the invoice. Method shows "Cash + Credit Card". Cash +40, Credit Card +60 |
 | TC-WO-044 | 1 | Cash above the total gives change | Car Wash (100.00) | 1. Payment, Cash 150. 2. Confirm | Payment accepted, change 50.00 shown, cash drawer increases by 100.00 only |
 | TC-WO-045 | 1 | Partial payment is refused when the customer has no credit | Customer credit limit 0, Car Wash | 1. Payment, Cash 40, Confirm. 2. Confirm again with 0 | "Please enter a valid payment amount". No invoice is created |
 | TC-WO-046 | 2 | Remove a payment line before confirming | Car Wash, Cash 40 line added | 1. Delete the Cash 40 line. 2. Leave Payment | Line removed, Total Paid 0.00. Nothing is recorded in Cash or Overview |
-| TC-WO-047 | 2 | Switching method fills the remaining amount | Car Wash | 1. Payment, Cash. 2. Choose Mada Pay | The amount field shows the remaining amount for the new method |
-| TC-WO-048 | 2 | Card payment keeps the card reference | Car Wash | 1. Mada Pay. 2. Fill Credit Number and Transaction Number. 3. Confirm | Values saved on the receipt and shown in the portal invoice payment |
+| TC-WO-047 | 2 | Switching method fills the remaining amount | Car Wash | 1. Payment, Cash. 2. Choose Credit Card | The amount field shows the remaining amount for the new method |
+| TC-WO-048 | 2 | Card payment keeps the card reference | Car Wash | 1. Credit Card, Type Mada. 2. Fill Credit Number and Transaction Number. 3. Confirm | Values saved on the receipt (PaymentInfoJson: CreditCardTypeID, CardNumber masked to the last 4 digits, TransactionNo, see US-2469 Q13) and shown in the portal invoice payment |
 
 ### 3.6 Invoice and Print
 

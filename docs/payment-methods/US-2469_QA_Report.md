@@ -2,11 +2,11 @@
 
 | Item | Value |
 |---|---|
-| Story | 2469, myShop POS - Add a new payment method (Manual), state Resolved, developer Haitham Tarakhan |
+| Story | 2469, myShop POS - Add a new payment method (Manual), developer Haitham Tarakhan; Resolved on 08/12, back to Active on 09/12 with new scope (rev 14 and 15, see section 4) |
 | QA Task | 2479 (evidence line by line, rev 10) |
 | Test cases | Plan 1882 "MAC1 - POS", suite 2482: TC-PM-001 to TC-PM-030 (work items 2485 to 2514) |
 | Test Runs | 85 (08/12/2026 14:27 to 14:52, quick check mapped to the cases) and 86 (08/12/2026 16:15 to 17:35) |
-| Build | MAC1 1.2.577 (build 917), Portal / API / DB 2026.12.08.3 |
+| Build | MAC1 1.2.577 (build 917), Portal / API / DB 2026.12.08.3; scope change checked on MAC1 1.2.584, Portal / API / DB 2026.12.10.1 (10/12/2026) |
 | Environment | QA - Company, branch Alshellah, terminal TO_11, customer Mohammad Alshellah, vehicle 1111AAA (BMW M5), service Car Wash 100.00 |
 | SQL file | QA-Database-Reference/Database-Queries/US-2469-Manual-Payment-Methods.sql, Q1 to Q10, all Verified |
 | Screenshots | QA-Database-Reference/Screenshots/US-2469-Manual-Payment-Methods/ (run 85 at the top level, run 86 in run2/, annotated copies in annotated/) |
@@ -45,7 +45,7 @@
 | 1.3.2 | Cash tab, register | Cash Sales Balance and Expected Cash Balance do not change | TC-PM-027 |
 | 1.3.3 | Overview, Executive Summary | Daily Sales, Net Sales, Gross Profit and Output VAT go up by the invoice; Inventory Value unchanged (service) | TC-PM-028 |
 | 1.3.4 | Overview, Value per payment method | The method appears with its amount | screenshots of TC-PM-027 and 028 |
-| 1.3.5 | Full Return | Refund method list: Cash only; Mada and Tabby shown as Not supported | TC-PM-029 |
+| 1.3.5 | Full Return | Refund method list: Cash only; Mada and Tabby shown as Not supported (08/12, before Mada became a Credit Card type) | TC-PM-029 |
 | 1.3.6 | Stock | No stock movement (service item) | not applicable |
 | 1.3.7 | Printed or shared invoice, Close Day counted payments, Portal reports | Not checked | questions PM-6, PM-7 |
 
@@ -55,7 +55,7 @@ UI and database matched for all 15 invoices (INV - TO_11000197 to 211) and the r
 
 | No | Area | Impact | Regression choice |
 |---|---|---|---|
-| 2.1 | Payment screen (all methods) | New cards and forms on the same screen as Cash, Mada, Visa, Master, Hala | Smoke TC-PM-011, Core TC-PM-001, 012 to 016 |
+| 2.1 | Payment screen (all methods) | New cards and forms on the same screen as Cash, Credit Card (Mada, Visa and Master until 09/12, now its card types) and Hala | Smoke TC-PM-011, Core TC-PM-001, 012 to 016 |
 | 2.2 | Split payments and receipt totals | New methods mix with the old ones in one receipt | Core TC-PM-023, 024 |
 | 2.3 | POS Dashboard (Cash tab, Overview, Executive Summary) | New rows and electronic totals | Core TC-PM-026, 028 |
 | 2.4 | Return Invoice | Refund of new-method invoices goes to Cash | Core TC-PM-029 |
@@ -121,4 +121,50 @@ QA Task 2479 (line by line), Test Runs 85 and 86 (screenshots on every result), 
 | 3.8.3 | Al Rajhi Mokafaa sits on a third row of the methods grid and needs scrolling (question 4.1 in the Task) |
 
 ### 3.9 Recommendation
-**Failed (2 bugs open).** The core of the story works: all six methods are saved with their details, split, removal, dashboard figures and the Cash-only refund behave as expected. Close the story only after Bugs 2483 and 2484 are fixed and TC-PM-002 and TC-PM-020 pass on a new build; run TC-PM-030 when the network can be switched off.
+**Re-test needed (scope changed, see section 4).** Bugs 2483 and 2484 were Closed on 09/12/2026. Recommendation of 08/12, kept for the record: **Failed (2 bugs open).** The core of the story works: all six methods are saved with their details, split, removal, dashboard figures and the Cash-only refund behave as expected. Close the story only after Bugs 2483 and 2484 are fixed and TC-PM-002 and TC-PM-020 pass on a new build; run TC-PM-030 when the network can be switched off.
+
+## 4. Scope change of 09/12/2026 (story rev 14 and 15), checked 10/12/2026
+
+### 4.1 What changed in the story
+
+| No | Change | Source |
+|---|---|---|
+| 4.1.1 | "Replace Visa to be Credit card (Manual), this method will have Multi card type as visa, master, Mada." | Rev 14, Banan H. Al Rahamneh, 09/12 |
+| 4.1.2 | "Add validation on multi digital payment (not allowed)" | Rev 14 |
+| 4.1.3 | "Same digital payment multi time (not allowed / Same as cash)" | Rev 14 |
+| 4.1.4 | stc Qitaf: the Redeemed Points field is removed | Rev 15 |
+| 4.1.5 | Task 2522 (Mohammad Zaini, 10/12): "Update Reports to display Credit Card types in Payment Methods" | Child task of the story |
+
+### 4.2 What was seen on MAC1 1.2.584 and the Portal (10/12/2026)
+
+| No | Item | Result | Evidence |
+|---|---|---|---|
+| 4.2.1 | Portal form "Credit Card Type List": Finance > Credit Card Type (FinCreditCardType_ListView); fields Credit Card Type Name (required), Document Type, Document Status; Submitted types Visa, MasterCard, Mada; Test Cancelled | Verified | CC_portal_01 to 03, Q12 |
+| 4.2.2 | Payment screen: nine cards (Hala, Al Rajhi Mokafaa, Credit Card, Tasheel, Cash, Tabby, MISPay, Tamara, stc Qitaf), all with icons; no Mada, Visa or Master card | Verified | CC_ui_02 |
+| 4.2.3 | Credit Card form: Credit Number *, Type * (list), Transaction Number *; empty numbers show "Credit number is required" and "Transaction number is required" | Verified (empty Type message not checked) | CC_ui_03, CC_ui_05 |
+| 4.2.4 | Type list shows only the Submitted Portal types (Visa, MasterCard, Mada), same order; the Cancelled type is not offered | Verified | CC_ui_04 |
+| 4.2.5 | WO - TO_11000337 paid 100.00 with Credit Card, Visa, card 4111222233334444, TRX-CC-1001: line "Visa • **** **** **** 4444 • Txn: TRX-CC-1001", invoice INV - TO_11000224 | Verified (UI and DB) | CC_ui_06, CC_ui_07, Q13 |
+| 4.2.6 | Database: PaymentMethodID 2 (Credit Card), PaymentInfoJson {CreditCardTypeID (Visa ID), CardNumber "**** **** **** 4444", TransactionNo}; the full card number is not stored; no FK from the JSON to FinCreditCardType | Verified | Q13, KB row 14 |
+| 4.2.7 | Lookup now 1 Cash, 2 Credit Card, 3 Al Rajhi Mokafaa, 4 Tasheel, 5 Hala, 6 Tabby, 7 Tamara, 8 MISPay, 9 stc Qitaf (changed 10/12 10:12:34) | Verified | Q11 |
+| 4.2.8 | Old lines migrated: Mada 73, MasterCard 75, Visa 55, Test 2 under method 2 with their type; Mokafaa and Tasheel lines of 08/12 now under 3 and 4 | Partially Verified (line by line match with the old method not possible) | Q14, Q15 |
+| 4.2.9 | Executive Summary: Daily Sales +100.00, Net Sales and Gross Profit +86.96, Output VAT +13.04, Inventory Value and Expected Cash unchanged | Verified | CC_ui_01, CC_ui_08 |
+| 4.2.10 | Dashboard Overview and Cash tab show Credit Card as one method (440.00), not split by type; the Cash Register note still says "Visa, Mada and other electronic payments are excluded from physical cash balance." | Seen, expected behaviour unknown (question PM-10) | CC_ui_08, CC_ui_09 |
+| 4.2.11 | Validations 4.1.2 and 4.1.3 | Not tested yet (TC-PM-023, 037) | none |
+| 4.2.12 | Test Run 87 (10/12/2026, 1.2.584): TC-PM-001 to 004, 031, 032, 034, 038 Passed (002 = retest of Bug 2483, closed); 033 Not run (empty Type message). Totals over runs 85 to 87: 38 cases, 28 Passed, 1 Failed (020, Bug 2484 closed, retest pending), 9 Not run. QA Task 2479 rev 13 | Recorded | Run 87, Task 2479 |
+
+Screenshots: QA-Database-Reference/Screenshots/US-2469-Manual-Payment-Methods/run3-credit-card-2026-12-10/.
+
+### 4.3 Documents updated on 10/12/2026
+
+US-2469 test cases (TC-PM-001, 003, 004, 008, 014 to 016, 021, 023 changed; TC-PM-031 to 038 added, local only), SQL file Q11 to Q15, query index, Story-Index, Relationship Knowledge Base (rows 2, 12, 14, items 30 to 32), Regression plan 6.9, WO test cases (TC-WO-041 to 043, 047, 048), POS Dashboard test cases, Closing Day TC-CD-025, regression checklists, MAC1 QA assistant app map. Historical run records, exports and old screenshots were not changed.
+
+### 4.4 Open
+
+| No | Item |
+|---|---|
+| 4.4.1 | PM-8: exact behaviour when the same digital method is added twice ("same as Cash": message or merged line) |
+| 4.4.2 | PM-9: should Close Day list Credit Card once or per card type |
+| 4.4.3 | PM-10: should the dashboard split Credit Card by type, and should the Cash Register note say Credit Card |
+| 4.4.4 | PM-11: which Credit Card fields are required and their format (the story does not list Credit Number and Transaction Number; the app requires both and keeps only the last 4 digits) |
+| 4.4.5 | PM-3 (Redeemed Points limits) is obsolete: the field was removed in rev 15 |
+| 4.4.6 | Done 10/12/2026 with the user's approval: 16 test cases updated on DevOps (TC-POS-023, 079, TC-WO-041, 042, 043, 047, 048, TC-CD-025, TC-PM-001, 004, 008, 014 to 016, 021, 023), TC-PM-031 to 038 uploaded (2523 to 2530), TC-PM-002 and 020 added to Core suite 2182, QA Task 2479 updated |

@@ -241,3 +241,117 @@ WHERE rt.BranchID = 'FF31FB19-E1C3-4F75-834B-7341CFE74817'
   AND rt.ReturnDate >= '20261208'
 ORDER BY rt.ReturnDate;
 GO
+
+-- =====================================================================
+-- Section D: Scope change, Credit Card with card types   |   2026-12-10
+-- Story 2469 rev 14 and 15 (2026-12-09): Visa, Mada and Master are replaced by one manual method
+--   "Credit Card"; the card type (Visa, MasterCard, Mada) comes from the Portal form
+--   "Credit Card Type List" (Finance > Credit Card Type, table FinCreditCardType). stc Qitaf lost
+--   the Redeemed Points field. New rules: no more than one digital method per invoice, and the
+--   same digital method may not be used twice.
+-- Build 1.2.584 (10 Dec 2026), Portal / API / DB 2026.12.10.1.
+-- The card type is saved in PaymentInfoJson as CreditCardTypeID (no FK constraint, logical link
+--   to FinCreditCardType.ID). Payment method IDs changed on 2026-12-10 10:12:34:
+--   before: 1 Cash, 2 Mada, 3 Visa, 4 Master, 5 Hala, 6 Tabby, 7 Tamara, 8 MISPay, 9 Qitaf,
+--           10 Mokafaa, 11 Tasheel
+--   now   : 1 Cash, 2 CreditCard, 3 Mokafaa, 4 Tasheel, 5 Hala, 6 Tabby, 7 Tamara, 8 MISPay,
+--           9 Qitaf (10 and 11 removed). Q1 and its expected result describe the state of 2026-12-08.
+-- =====================================================================
+
+-- Q11
+-- Test case: L0 (payment methods list after the scope change)
+-- Purpose  : The lookup after the change: one Credit Card method, Mokafaa and Tasheel moved to 3 and 4.
+-- Expected : 9 rows: 1 Cash, 2 Credit Card, 3 Al Rajhi Mokafaa, 4 Tasheel, 5 Hala, 6 Tabby, 7 Tamara,
+--            8 MISPay, 9 stc Qitaf; no Mada, Visa or Master.
+-- Status   : Verified 2026-12-10 11:30 (SSMS care_qa, QA-Company DB): 9 rows as expected, IDs 2 to 4 changed 2026-12-10 10:12:34
+SELECT ID, PaymentMethodCode, PaymentMethodName, ModifiedOn
+FROM GenLkpPaymentMethod
+ORDER BY ID;
+GO
+
+-- Q12
+-- Test case: L0 (card types from the Portal)
+-- Purpose  : Card types defined on the Portal form "Credit Card Type List" with their status.
+-- Expected : Visa, MasterCard, Mada Submitted; Test Cancelled. Only Submitted types show in the
+--            MAC1 Type list.
+-- Status   : Verified 2026-12-10 11:29 (SSMS): Mada, MasterCard, Visa Submitted, Test Cancelled (10:23:36); MAC1 Type list = Visa, MasterCard, Mada
+SELECT ct.ID,
+       ct.CreditCardTypeName,
+       ds.DocumentStatusName,
+       ct.ModifiedOn
+FROM FinCreditCardType ct
+JOIN GenLkpDocumentStatus ds ON ds.ID = ct.DocumentStatusID
+ORDER BY ct.CreditCardTypeName;
+GO
+
+-- Q13
+-- Test case: Credit Card payment with a type (WO - TO_11000337, Visa, 100.00, 2026-12-10)
+-- Purpose  : Full chain of the invoice paid with Credit Card, with the card type name read from the JSON.
+-- Expected : One payment line, PaymentMethodID 2, amount 100, PaymentInfoJson with CreditCardTypeID of
+--            Visa, CardNumber masked to the last 4 digits, TransactionNo TRX-CC-1001; Paid = Total.
+-- Status   : Verified 2026-12-10 11:29 (SSMS): INV - TO_11000224 (WO - TO_11000337), Credit Card 100, Visa, CardNumber '**** **** **** 4444' (masked), TransactionNo TRX-CC-1001, Paid = Total, Remaining 0, receipt TO_11000220
+SELECT i.InvoiceNumber,
+       i.InvoiceDate,
+       i.InvoiceTotalAmount        AS TotalAmount,
+       ri.InvoicePaidAmount        AS PaidAmount,
+       ri.InvoiceRemainingAmount   AS RemainingAmount,
+       r.InvoiceReceiptNumber,
+       r.InvoiceReceiptTotalAmount AS ReceiptTotal,
+       p.PaymentMethodID,
+       m.PaymentMethodName,
+       p.PaymentAmount,
+       ct.CreditCardTypeName,
+       JSON_VALUE(p.PaymentInfoJson, '$.CardNumber')    AS CardNumber,
+       JSON_VALUE(p.PaymentInfoJson, '$.TransactionNo') AS TransactionNo,
+       p.PaymentInfoJson
+FROM SalInvoice i
+JOIN SalInvoiceReceiptInvoice ri ON ri.InvoiceID = i.ID
+JOIN SalInvoiceReceipt r         ON r.ID = ri.InvoiceReceiptID
+JOIN SalInvoiceReceiptPayment p  ON p.InvoiceReceiptID = r.ID
+JOIN GenLkpPaymentMethod m       ON m.ID = p.PaymentMethodID
+LEFT JOIN FinCreditCardType ct   ON ct.ID = TRY_CAST(JSON_VALUE(p.PaymentInfoJson, '$.CreditCardTypeID') AS uniqueidentifier)
+WHERE i.BranchID = 'FF31FB19-E1C3-4F75-834B-7341CFE74817'
+  AND i.InvoiceDate >= '20261210 11:20'
+ORDER BY i.InvoiceDate, p.PaymentMethodID;
+GO
+
+-- Q14
+-- Test case: data migration of the old Mada, Visa and Master lines
+-- Purpose  : All Credit Card lines (method 2) grouped by card type, with the invoice date range and
+--            how many carry the new fields (CardNumber or TransactionNo).
+-- Expected : Every line of method 2 has a CreditCardTypeID; lines made before 2026-12-10 carry only
+--            the type (old Mada, Visa, Master lines moved to Credit Card with the matching type).
+-- Status   : Verified 2026-12-10 11:29 (SSMS): Mada 73 lines (0 with new fields), MasterCard 75 (4), Test 2 (1), Visa 55 (2); no method 2 line without a type
+SELECT ct.CreditCardTypeName,
+       COUNT(*)                         AS PaymentLines,
+       SUM(CASE WHEN JSON_VALUE(p.PaymentInfoJson, '$.CardNumber') IS NOT NULL
+                  OR JSON_VALUE(p.PaymentInfoJson, '$.TransactionNo') IS NOT NULL THEN 1 ELSE 0 END) AS WithNewFields,
+       MIN(i.InvoiceDate)               AS FirstInvoice,
+       MAX(i.InvoiceDate)               AS LastInvoice
+FROM SalInvoiceReceiptPayment p
+JOIN SalInvoiceReceiptInvoice ri ON ri.InvoiceReceiptID = p.InvoiceReceiptID
+JOIN SalInvoice i                ON i.ID = ri.InvoiceID
+LEFT JOIN FinCreditCardType ct   ON ct.ID = TRY_CAST(JSON_VALUE(p.PaymentInfoJson, '$.CreditCardTypeID') AS uniqueidentifier)
+WHERE p.PaymentMethodID = 2
+GROUP BY ct.CreditCardTypeName
+ORDER BY ct.CreditCardTypeName;
+GO
+
+-- Q15
+-- Test case: data migration of Mokafaa and Tasheel (IDs 10 and 11 to 3 and 4)
+-- Purpose  : The invoices of 2026-12-08 paid with Mokafaa and Tasheel keep their method under the new IDs.
+-- Expected : INV - TO_11000199 Mokafaa 40 (ID 3) and MISPay 60, INV - TO_11000201 and 209 Tasheel (ID 4),
+--            JSON unchanged.
+-- Status   : Verified 2026-12-10 11:29 (SSMS): INV - TO_11000199 Al Rajhi Mokafaa ID 3 (40) and MISPay 8 (60), INV - TO_11000201 and 209 Tasheel ID 4, JSON unchanged
+SELECT i.InvoiceNumber,
+       p.PaymentMethodID,
+       m.PaymentMethodName,
+       p.PaymentAmount,
+       p.PaymentInfoJson
+FROM SalInvoice i
+JOIN SalInvoiceReceiptInvoice ri ON ri.InvoiceID = i.ID
+JOIN SalInvoiceReceiptPayment p  ON p.InvoiceReceiptID = ri.InvoiceReceiptID
+JOIN GenLkpPaymentMethod m       ON m.ID = p.PaymentMethodID
+WHERE i.InvoiceNumber IN ('INV - TO_11000199', 'INV - TO_11000201', 'INV - TO_11000209')
+ORDER BY i.InvoiceNumber, p.PaymentMethodID;
+GO

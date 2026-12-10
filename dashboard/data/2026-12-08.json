@@ -131,7 +131,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-09T16:45:38+03:00"
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
     },
     {
       "type": "bug_opened",
@@ -161,21 +161,21 @@
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-09T16:45:38+03:00"
+      "refreshedAt": "2026-12-10T16:45:40+03:00"
     },
     {
       "type": "story",
       "devopsId": 2469,
       "storyId": 2469,
       "title": "myShop POS - Add a new payment method (Manual)",
-      "status": "Active",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-08T13:15:31+03:00",
       "notes": "Assigned to me",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2469",
       "id": "e-20261208-003",
-      "assignedTo": "Haitham Tarakhan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
@@ -216,9 +216,19 @@
           "state": "Active",
           "at": "2026-12-09T11:05:27.62Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-10T11:04:14.9Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-10T12:18:30.67Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
-      "refreshedAt": "2026-12-09T16:45:38+03:00"
+      "refreshedAt": "2026-12-10T15:30:43+03:00"
     },
     {
       "source": "claude",
@@ -230,9 +240,9 @@
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-12-08T14:52:16+03:00",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2469",
-      "status": "Active",
+      "status": "Closed",
       "id": "e-20261208-004",
-      "assignedTo": "Haitham Tarakhan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
@@ -273,9 +283,19 @@
           "state": "Active",
           "at": "2026-12-09T11:05:27.62Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-10T11:04:14.9Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-10T12:18:30.67Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
-      "refreshedAt": "2026-12-09T16:45:38+03:00"
+      "refreshedAt": "2026-12-10T15:30:43+03:00"
     },
     {
       "source": "claude",
@@ -443,10 +463,10 @@
       "timestamp": "2026-12-08T15:31:39+03:00",
       "notes": "",
       "url": null,
-      "status": "open",
+      "status": "answered",
       "question": {
-        "answer": "",
-        "answeredOn": null
+        "answer": "Obsolete: the Redeemed Points field was removed from the story (rev 15, 09/12/2026); not shown on 1.2.584.",
+        "answeredOn": "2026-12-10"
       },
       "id": "e-20261208-011"
     },

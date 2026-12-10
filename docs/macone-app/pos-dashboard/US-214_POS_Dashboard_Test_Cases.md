@@ -1,5 +1,7 @@
 # MAC One POS Dashboard — Test Cases
 
+> Update 2026-12-10 (story 2469 rev 14, MAC1 1.2.584): Mada, Visa and MasterCard are no longer separate payment methods. They are card types of one method, Credit Card, defined on the Portal form Credit Card Type List (Finance > Credit Card Type). The dashboard (Overview chart, Cash tab, Sales Method column) shows Credit Card as one method. The cases below name the card type where the old text named the method.
+
 ## Document purpose
 
 This is the working manual test-case set for the complete POS Dashboard story supplied on 2026-11-11. It is intentionally kept separate from Gemini-generated plans so it can be reused and updated later.
@@ -86,7 +88,7 @@ Still open, no product decision yet: Inventory Value (negative stock and unit co
 
 #### TC-POS-006 — Include confirmed sales regardless of payment method or collection
 - **Category:** Positive
-- **Preconditions/data:** Confirmed invoices paid by Cash, Mada, Visa, MasterCard, configured alternative methods, Credit, and unpaid/partially paid examples. Include a 200 JOD confirmed credit invoice with no collection.
+- **Preconditions/data:** Confirmed invoices paid by Cash, Credit Card (card types Visa, Mada, MasterCard), configured alternative methods, Credit, and unpaid/partially paid examples. Include a 200 JOD confirmed credit invoice with no collection.
 - **Steps:** 1. Open Overview for the business date. 2. Compare Daily Sales with the sum of eligible invoice values, discounts, and returns.
 - **Expected:** Confirmed invoice value contributes once irrespective of payment method or amount collected; the 200 JOD credit invoice contributes 200 JOD. Sales are not calculated from payment collections.
 
@@ -188,9 +190,9 @@ Still open, no product decision yet: Inventory Value (negative stock and unit co
 
 #### TC-POS-023 — Exclude electronic sales and electronic refunds from physical cash
 - **Category:** Negative / calculation
-- **Preconditions/data:** Active session includes Visa sales = 200 JOD, Mada sales = 150 JOD, and a Mada refund = 30 JOD, with no cash movement from these transactions.
+- **Preconditions/data:** Active session includes Credit Card sales of type Visa = 200 JOD and of type Mada = 150 JOD, and a Credit Card refund = 30 JOD, with no cash movement from these transactions.
 - **Steps:** 1. Record expected cash before these transactions. 2. Open or refresh Overview.
-- **Expected:** Visa and Mada sales and electronic refunds do not change Expected Cash Balance; the note that electronic payments are excluded from physical cash is present.
+- **Expected:** Credit Card sales (any card type) and electronic refunds do not change Expected Cash Balance; the note that electronic payments are excluded from physical cash is present.
 
 #### TC-POS-024 — Include only confirmed cash movements from the selected session
 - **Category:** Negative / data isolation
@@ -212,7 +214,7 @@ Still open, no product decision yet: Inventory Value (negative stock and unit co
 
 #### TC-POS-027 — Calculate payment-method distribution from actual confirmed collections
 - **Category:** Positive / calculation
-- **Preconditions/data:** Confirmed payment records include a split-paid transaction across Cash and Visa and a confirmed refund.
+- **Preconditions/data:** Confirmed payment records include a split-paid transaction across Cash and Credit Card and a confirmed refund.
 - **Steps:** 1. Open Overview. 2. Compare each chart segment with actual confirmed payment records, including the refund deduction.
 - **Expected:** Split payments are allocated to their actual methods; confirmed refund values are deducted; chart totals and segments match eligible collection records.
 
@@ -230,7 +232,7 @@ Still open, no product decision yet: Inventory Value (negative stock and unit co
 
 #### TC-POS-068 — Calculate Daily Sales for the mixed-payment-method example
 - **Category:** Positive / calculation
-- **Preconditions/data:** Same-day confirmed invoices: Cash 500, Mada 300, Visa 150, MasterCard 50 JOD (total 1,000 JOD). Discounts 50 JOD. Confirmed sales returns 100 JOD.
+- **Preconditions/data:** Same-day confirmed invoices: Cash 500 and Credit Card 500 (card types Mada 300, Visa 150, MasterCard 50) JOD (total 1,000 JOD). Discounts 50 JOD. Confirmed sales returns 100 JOD.
 - **Steps:** 1. Open Overview. 2. Read Daily Sales and Refund Amount.
 - **Expected:** Daily Sales = 1,000 - 50 - 100 = 850 JOD. Refund Amount = 100 JOD. Every payment method contributes its invoice value.
 
@@ -266,7 +268,7 @@ Still open, no product decision yet: Inventory Value (negative stock and unit co
 
 #### TC-POS-074 — Calculate Cash Sales Balance and Cash Refunds Balance, including split payments
 - **Category:** Positive / calculation
-- **Preconditions/data:** Active session with: a cash invoice of 300 JOD; a split invoice of Cash 100 + Mada 100; a Mada invoice of 150; and a cash refund of 50 JOD for a Visa-paid invoice.
+- **Preconditions/data:** Active session with: a cash invoice of 300 JOD; a split invoice of Cash 100 + Credit Card (Mada) 100; a Credit Card (Mada) invoice of 150; and a cash refund of 50 JOD for a Credit Card (Visa) invoice.
 - **Steps:** 1. Open the Current Cash Register block. 2. Read Cash Sales Balance, Cash Refunds Balance, and Expected Cash Balance.
 - **Expected:** Cash Sales Balance = 400 JOD (only the cash portion of the split invoice counts). Cash Refunds Balance = 50 JOD. Expected Cash = Opening + 400 - 50.
 
@@ -438,11 +440,11 @@ Still open, no product decision yet: Inventory Value (negative stock and unit co
 
 #### TC-POS-079 — Verify Items and Method values for multi-quantity, multi-line, and split-paid documents
 - **Category:** Positive
-- **Preconditions/data:** INV-1 has one service with quantity 2. INV-2 has three different items. INV-3 is split-paid by Cash + Mada. A return of INV-3 is refunded in Cash.
+- **Preconditions/data:** INV-1 has one service with quantity 2. INV-2 has three different items. INV-3 is split-paid by Cash + Credit Card. A return of INV-3 is refunded in Cash.
 - **Steps:** 1. Open Sales → All for the range. 2. Inspect the Items, Method, Amount, and Status columns for each row.
 - **Expected:**
   - **Items:** shows the number of distinct lines (INV-1 = 1, INV-2 = 3), not the total quantity.
-  - **Method:** INV-3 lists both methods (Cash + Mada). The return row shows its refund method.
+  - **Method:** INV-3 lists both methods (Cash + Credit Card). The return row shows its refund method.
   - **Amount:** the return row shows the return document number and the return amount, visibly distinguished as a refund.
 
 #### TC-POS-080 — Keep Sales KPIs consistent with active search or filters
@@ -529,7 +531,7 @@ Still open, no product decision yet: Inventory Value (negative stock and unit co
 
 #### TC-POS-058 — Calculate Total Payment Received and payment-method breakdown
 - **Category:** Positive / calculation
-- **Preconditions/data:** During selected working day/range, confirmed receipts: Cash 500, Mada 300, Visa 150, MasterCard 50, Bank Transfer 100 JOD.
+- **Preconditions/data:** During selected working day/range, confirmed receipts: Cash 500, Credit Card 500 (card types Mada 300, Visa 150, MasterCard 50), Bank Transfer 100 JOD.
 - **Steps:** 1. Open Cash. 2. Read Total Payment Received, Cash Received, Electronic Payments Received, and method breakdown.
 - **Expected:** Total received is 1,100 JOD; Cash Received is 500 JOD; Electronic Payments Received is 600 JOD; each applicable method matches actual confirmed receipts.
 
@@ -553,7 +555,7 @@ Still open, no product decision yet: Inventory Value (negative stock and unit co
 
 #### TC-POS-085 — Calculate Cash Sales % and Other Payments %
 - **Category:** Positive / boundary
-- **Preconditions/data:** Receipts of Cash 500, Mada 300, Visa 150, MasterCard 50, and Bank Transfer 100 JOD (total 1,100). Also a range with no receipts.
+- **Preconditions/data:** Receipts of Cash 500, Credit Card 500 (card types Mada 300, Visa 150, MasterCard 50), and Bank Transfer 100 JOD (total 1,100). Also a range with no receipts.
 - **Steps:** 1. Open Cash for the range. 2. Read Cash Sales % and Other Payments %. 3. Apply the range with no receipts.
 - **Expected:** Cash Sales % = 500 / 1,100 = 45.5%. Other Payments % = 600 / 1,100 = 54.5%. The two add up to 100%. In the empty range both show 0% with no error.
 
@@ -624,7 +626,7 @@ Still open, no product decision yet: Inventory Value (negative stock and unit co
 15. **Items without a minimum stock level — resolved 2026-11-14: follows the Store form definition; positive stock with no Min Qty is In Stock.** Several items have no Min Qty ("--"). The story does not define how these are classified when stock is positive (Normal or In Stock), nor whether they can ever be Low Stock.
 16. **Inventory store scope — resolved 2026-11-13:** The branch has 2 stores, and the dashboard Inventory covers both. Still open (TC-POS-064): should the category tabs count item × store rows, or distinct items like "All" does?
 17. **Search box effect on KPIs:** It is unclear whether "based on used filters" means the Sales search box also filters the KPIs, or only the list (TC-POS-080).
-18. **Refund payment method — resolved 2026-11-13:** By current business rule, refunds are **Cash only**, whatever the original payment method. The Mada/Visa refund scenarios in TC-POS-023 and TC-POS-027 are out of scope until that changes. A cash refund also requires enough cash in the drawer.
+18. **Refund payment method — resolved 2026-11-13:** By current business rule, refunds are **Cash only**, whatever the original payment method. The Credit Card (formerly Mada/Visa) refund scenarios in TC-POS-023 and TC-POS-027 are out of scope until that changes. A cash refund also requires enough cash in the drawer.
 19. **Voided WO amount:** The story does not say whether a voided WO shows its original amount or 0 in the WO list and export.
 20. **Refunds-only period:** It is not defined whether Total Sales may be negative when returns exceed sales in the selected period (TC-POS-082).
 21. **Refresh behavior — resolved 2026-11-14: the dashboard must refresh automatically while open.** The objective says "real-time", but it is not stated whether the dashboard refreshes automatically or on navigation (TC-POS-076).

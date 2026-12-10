@@ -153,13 +153,21 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 
 | # | Query purpose | Tables | Operation | Verifies | Status | Added |
 |---|---|---|---|---|---|---|
-| Q1 | Payment method lookup, new IDs 6 to 11 | GenLkpPaymentMethod | SELECT | Task 2479 line 1 (methods list) | W E V | 2026-12-08 |
+| Q1 | Payment method lookup, new IDs 6 to 11 (state of 2026-12-08; IDs changed on 2026-12-10, see Q11) | GenLkpPaymentMethod | SELECT | Task 2479 line 1 (methods list) | W E V | 2026-12-08 |
 | Q2 | Columns of the payment line table (PaymentInfoJson) | INFORMATION_SCHEMA.COLUMNS | SELECT | Mapping | W E V | 2026-12-08 |
 | Q3 | Invoice, receipt and payment lines with method and saved JSON for INV - TO_11000197 to 201 | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceipt, SalInvoiceReceiptPayment, GenLkpPaymentMethod | SELECT | Task 2479 lines A to F (Tabby, Tamara, MISPay, stc Qitaf, Al Rajhi Mokafaa, Tasheel, split payments) | W E V | 2026-12-08 |
 | Q4 | Received amount per payment method for the day and branch | SalInvoiceReceiptPayment, SalInvoiceReceipt, GenLkpPaymentMethod | SELECT | Task 2479 line G (POS Dashboard Cash tab, Payment Methods) | W E V | 2026-12-08 |
 | Q5 | Compact Q3: totals chain per invoice and payment line (no JSON), for SSMS screenshot | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceipt, SalInvoiceReceiptPayment, GenLkpPaymentMethod | SELECT | Task 2479 lines A to F | W E V | 2026-12-08 |
 | Q6 | Saved PaymentInfoJson per payment line of the test invoices | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceiptPayment, GenLkpPaymentMethod | SELECT | Task 2479 line 1 (storage format) | W E V | 2026-12-08 |
 | Q7 | PaymentInfoJson split into one row per field (OPENJSON) | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceiptPayment, GenLkpPaymentMethod | SELECT | Task 2479 lines A to F (fields saved per method) | W E V | 2026-12-08 |
+| Q8 | Run 86 chain: invoices of 2026-12-08 from 16:00, totals and payment lines | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceipt, SalInvoiceReceiptPayment, GenLkpPaymentMethod | SELECT | TC-PM-012 to 029 (Run 86) | W E V | 2026-12-08 |
+| Q9 | Run 86 PaymentInfoJson fields (OPENJSON) | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceiptPayment, GenLkpPaymentMethod | SELECT | TC-PM-012 to 025 (Run 86) | W E V | 2026-12-08 |
+| Q10 | Returns of 2026-12-08 with refund method and original method | SalReturn, SalInvoice, SalReturnReceiptReturn, SalReturnReceipt, SalReturnReceiptPayment, GenLkpPaymentMethod | SELECT | TC-PM-029 | W E V | 2026-12-08 |
+| Q11 | Payment method lookup after the scope change: 1 Cash, 2 Credit Card, 3 Al Rajhi Mokafaa, 4 Tasheel, 5 Hala, 6 to 9 | GenLkpPaymentMethod | SELECT | TC-PM-004 | W E V | 2026-12-10 |
+| Q12 | Card types from the Portal form Credit Card Type List, with status | FinCreditCardType, GenLkpDocumentStatus | SELECT | TC-PM-032, 036 | W E V | 2026-12-10 |
+| Q13 | Invoice paid with Credit Card: chain, card type name from PaymentInfoJson.CreditCardTypeID, CardNumber, TransactionNo | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceipt, SalInvoiceReceiptPayment, GenLkpPaymentMethod, FinCreditCardType | SELECT | TC-PM-034, 035 | W E V | 2026-12-10 |
+| Q14 | Migration check: Credit Card lines per card type, with new fields and date range | SalInvoiceReceiptPayment, SalInvoiceReceiptInvoice, SalInvoice, FinCreditCardType | SELECT | TC-PM-038 | W E V | 2026-12-10 |
+| Q15 | Migration check: Mokafaa and Tasheel lines of 2026-12-08 under IDs 3 and 4 | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceiptPayment, GenLkpPaymentMethod | SELECT | TC-PM-015, 016, 038 | W E V | 2026-12-10 |
 
 ## General: MAC1 local Sync storage, SQLite copy ([file](Database-Queries/General-Queries.sql))
 
