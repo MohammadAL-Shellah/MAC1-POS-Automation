@@ -168,6 +168,10 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 | Q13 | Invoice paid with Credit Card: chain, card type name from PaymentInfoJson.CreditCardTypeID, CardNumber, TransactionNo | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceipt, SalInvoiceReceiptPayment, GenLkpPaymentMethod, FinCreditCardType | SELECT | TC-PM-034, 035 | W E V | 2026-12-10 |
 | Q14 | Migration check: Credit Card lines per card type, with new fields and date range | SalInvoiceReceiptPayment, SalInvoiceReceiptInvoice, SalInvoice, FinCreditCardType | SELECT | TC-PM-038 | W E V | 2026-12-10 |
 | Q15 | Migration check: Mokafaa and Tasheel lines of 2026-12-08 under IDs 3 and 4 | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceiptPayment, GenLkpPaymentMethod | SELECT | TC-PM-015, 016, 038 | W E V | 2026-12-10 |
+| Q16 | Run 88 chain: invoices of 2026-12-10 from 17:00 with method, amount and card type | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceipt, SalInvoiceReceiptPayment, GenLkpPaymentMethod, FinCreditCardType | SELECT | TC-PM-014, 023, 033, 035, 036, 037 (Run 88) | W E V | 2026-12-10 |
+| Q17 | Run 88 PaymentInfoJson fields (OPENJSON) | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceiptPayment, GenLkpPaymentMethod | SELECT | TC-PM-014, 020, 021 (Run 88) | W E V | 2026-12-10 |
+| Q18 | Per invoice of the day: payment lines, digital methods and most lines of one method | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceiptPayment, GenLkpPaymentMethod | SELECT | TC-PM-023, 037 (Run 88) | W E V | 2026-12-10 |
+| Q19 | Stock chain of the run 88 work orders: status, service item, Stock Out lines, store transactions | SalWorkOrder, SalWorkOrderItem, GenLkpDocumentStatus, InvItemService, InvStockOut, InvStockOutItem, InvStoreTransaction | SELECT | Stock check, Run 88 | W E V | 2026-12-10 |
 
 ## General: MAC1 local Sync storage, SQLite copy ([file](Database-Queries/General-Queries.sql))
 

@@ -243,16 +243,20 @@
                   ],
     "TC-PM-020":  [
                       {
-                          "name":  "TC-PM-020_ui_3_mobile_letters_entered.jpg",
-                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/043f2442-5aaa-4a6b-8a90-dc66aa6d744a"
+                          "name":  "TC-PM-020_db_Q17.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/de34ea58-7bd3-4aca-aead-d5a1245ffa5c"
                       },
                       {
-                          "name":  "TC-PM-020_db_Q7.jpg",
-                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/57acd94e-a9c7-4ddc-9915-c8b7307d1801"
+                          "name":  "TC-PM-020_ui_09_tamara_mobile_5_confirm.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/3886fec9-757d-490e-bfbf-56cf5a1f3b0d"
                       },
                       {
-                          "name":  "TC-PM-020_ui_4_saved_with_letters.jpg",
-                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/8bcf47c6-51ad-40d8-a43f-4fd257be7933"
+                          "name":  "TC-PM-020_ui_08_tamara_mobile_abcd_confirm.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/7ec6c39b-33ce-4dda-a151-44b380174fd6"
+                      },
+                      {
+                          "name":  "TC-PM-020_ui_07_tamara_mobile_abcd_typed.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/1c1cb4e8-b4f9-4816-bc31-da4e75ddc665"
                       }
                   ],
     "TC-PM-021":  [
@@ -425,7 +429,22 @@
                       }
                   ],
     "TC-PM-033":  [
-
+                      {
+                          "name":  "TC-PM-033_db_Q16.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/0d0cc6a0-0e19-41d8-bc19-cf83c65ec544"
+                      },
+                      {
+                          "name":  "TC-PM-033_ui_06_cc_numbers_required.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/cb6799fd-91f9-465b-a319-19dc7f8f4c0c"
+                      },
+                      {
+                          "name":  "TC-PM-033_ui_04_cc_no_type_message.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/7817288a-65a8-4b9d-a46f-d6a11b481dae"
+                      },
+                      {
+                          "name":  "TC-PM-033_ui_03_cc_no_type_filled.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/b48d5a64-2748-4513-8b04-271562b0aeb7"
+                      }
                   ],
     "TC-PM-034":  [
                       {
@@ -454,13 +473,94 @@
                       }
                   ],
     "TC-PM-035":  [
-
+                      {
+                          "name":  "TC-PM-035_ui_01_exec_summary_before.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/b618f545-3d9c-4eb1-93cf-c53f6b212852"
+                      },
+                      {
+                          "name":  "TC-PM-035_ui_27_035_mada_filled.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/7229ac31-9cb7-4f55-b567-0d5d2d48d244"
+                      },
+                      {
+                          "name":  "TC-PM-035_db_Q16.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/4e7cd092-12b5-498b-b2c7-9e0e5f19f0f7"
+                      },
+                      {
+                          "name":  "TC-PM-035_ui_28_035_mada_line.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/a6f19301-5979-4013-8cc1-8950a0f6b25e"
+                      },
+                      {
+                          "name":  "TC-PM-035_ui_29_exec_summary_after.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/4a45d5ec-199d-4b9f-a3e8-1a7c10a3a6e9"
+                      },
+                      {
+                          "name":  "TC-PM-035_ui_26_035_mastercard_filled.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/f260877e-a798-43ba-92a5-02cd9c4d71f1"
+                      }
                   ],
     "TC-PM-036":  [
-
+                      {
+                          "name":  "TC-PM-036_db_Q12.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/041e7ac0-2192-4427-b9c7-cc2e7f0b857e"
+                      },
+                      {
+                          "name":  "TC-PM-036_ui_20_sync_completed.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/ac44357d-1162-4b14-af0e-4be93a1828be"
+                      },
+                      {
+                          "name":  "TC-PM-036_portal_02_new_type_filled.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/85824102-0a79-49de-82f5-f50d25fe8203"
+                      },
+                      {
+                          "name":  "TC-PM-036_portal_05_list_after.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/7f4a8ed2-ae38-490d-aa3c-84311a5bb0a4"
+                      },
+                      {
+                          "name":  "TC-PM-036_ui_21_036_type_list_with_new.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/29e13dd5-b979-4dc6-8035-96eefc332013"
+                      },
+                      {
+                          "name":  "TC-PM-036_portal_04_new_type_cancelled.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/eb0ae2fd-ef3e-4e94-b3ce-688d2905cc6e"
+                      },
+                      {
+                          "name":  "TC-PM-036_portal_03_new_type_submitted.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/c45576e8-5d5b-4fba-8731-0dccf91cfc0f"
+                      },
+                      {
+                          "name":  "TC-PM-036_db_Q14.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/0de0cbc6-aece-491a-a714-4d1a7533ffa1"
+                      },
+                      {
+                          "name":  "TC-PM-036_ui_25_036_type_list_after_cancel.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/ad28fb1e-33d4-4c5b-9a50-07998d8a3a3d"
+                      },
+                      {
+                          "name":  "TC-PM-036_ui_22_036_new_type_filled.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/396d5aed-3ae3-48b1-b3e8-07cbba488b0b"
+                      }
                   ],
     "TC-PM-037":  [
-
+                      {
+                          "name":  "TC-PM-037_ui_17_037_mokafaa_60_filled.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/ecd4ed8a-f7f3-4ab0-ae6a-49ae88c1b9bd"
+                      },
+                      {
+                          "name":  "TC-PM-037_ui_19_037_mokafaa_again_confirm.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/fd9759ea-0fc6-490c-87e9-c8617b253a5f"
+                      },
+                      {
+                          "name":  "TC-PM-037_ui_18_037_mokafaa_again_selected.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/69baeaa4-f686-44cc-8abf-120f734b30db"
+                      },
+                      {
+                          "name":  "TC-PM-037_db_Q16.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/144dd6fd-9b70-48db-9840-da14ec02130b"
+                      },
+                      {
+                          "name":  "TC-PM-037_db_Q18.jpg",
+                          "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/c4106e33-eaa4-4125-ad24-cd371633e801"
+                      }
                   ],
     "TC-PM-038":  [
                       {

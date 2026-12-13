@@ -6,7 +6,7 @@
       "type": "story",
       "devopsId": 2469,
       "title": "myShop POS - Add a new payment method (Manual)",
-      "notes": "Scope change 09/12 (rev 14, 15): Visa, Mada, Master replaced by Credit Card with card types from Portal Credit Card Type List (FinCreditCardType); Redeemed Points removed; no second digital method. Checked 10/12 on 1.2.584 (INV - TO_11000224, Q11 to Q15). DevOps 10/12 (approved): 16 test cases updated, TC-PM-031 to 038 uploaded (2523 to 2530), TC-PM-002 and 020 added to Core suite 2182, Test Run 87 (8 Passed, 1 Not run), QA Task 2479 rev 13 (table summary + line by line, builder Task2479_Build_v4.py). QA Task 2479 closed by the user 10/12 15:21 (rev 14); text same as rev 13.",
+      "notes": "Scope change 09/12 (rev 14, 15): Visa, Mada, Master replaced by Credit Card with card types from Portal Credit Card Type List (FinCreditCardType); Redeemed Points removed; no second digital method. Checked 10/12 on 1.2.584 (INV - TO_11000224, Q11 to Q15). DevOps 10/12 (approved): 16 test cases updated, TC-PM-031 to 038 uploaded (2523 to 2530), TC-PM-002 and 020 added to Core suite 2182, Test Run 87 (8 Passed, 1 Not run), QA Task 2479 rev 13 (table summary + line by line, builder Task2479_Build_v4.py). QA Task 2479 closed by the user 10/12 15:21 (rev 14); text same as rev 13. Run 88 (17:03 to 17:47, 1.2.586, Test Run 88): the 9 cases left Passed; totals 37 Passed, 1 Not run (030 offline). Task 2479 rev 16 (summary and lines updated, 14 run 88 images attached to the Task). Story closed by the user 15:18.",
       "storyId": 2469,
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-12-10T11:37:21+03:00",
@@ -66,7 +66,7 @@
           "by": "Mohammad Al Shellah"
         }
       ],
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -76,7 +76,7 @@
       "devopsId": null,
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-12-10T11:37:22+03:00",
-      "notes": "",
+      "notes": "Run 88 on 1.2.586 (TC-PM-037, INV - TO_11000232): no message, the 40.00 is merged into the existing Mokafaa line (one line 100.00). Needs business confirmation.",
       "url": null,
       "status": "open",
       "question": {
@@ -110,7 +110,7 @@
       "devopsId": null,
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-12-10T11:37:22+03:00",
-      "notes": "",
+      "notes": "1.2.586: Cash Register note now reads Credit Card, Hala and other electronic payments are excluded from physical cash balance; the Overview chart still shows one Credit Card value (1,135.00).",
       "url": null,
       "status": "open",
       "question": {
@@ -149,7 +149,7 @@
       "status": "Design",
       "id": "e-20261210-006",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -164,7 +164,7 @@
       "status": "Design",
       "id": "e-20261210-007",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -179,7 +179,7 @@
       "status": "Design",
       "id": "e-20261210-008",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -194,7 +194,7 @@
       "status": "Design",
       "id": "e-20261210-009",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -209,7 +209,7 @@
       "status": "Design",
       "id": "e-20261210-010",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -224,7 +224,7 @@
       "status": "Design",
       "id": "e-20261210-011",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -239,7 +239,7 @@
       "status": "Design",
       "id": "e-20261210-012",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -254,7 +254,7 @@
       "status": "Design",
       "id": "e-20261210-013",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -269,7 +269,7 @@
       "status": "Design",
       "id": "e-20261210-014",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -284,7 +284,7 @@
       "status": "Design",
       "id": "e-20261210-015",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -299,7 +299,7 @@
       "status": "Design",
       "id": "e-20261210-016",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -314,7 +314,7 @@
       "status": "Design",
       "id": "e-20261210-017",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -329,7 +329,7 @@
       "status": "Design",
       "id": "e-20261210-018",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -344,7 +344,7 @@
       "status": "Design",
       "id": "e-20261210-019",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -359,7 +359,7 @@
       "status": "Design",
       "id": "e-20261210-020",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -374,7 +374,7 @@
       "status": "Design",
       "id": "e-20261210-021",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -389,7 +389,7 @@
       "status": "Design",
       "id": "e-20261210-022",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -404,7 +404,7 @@
       "status": "Design",
       "id": "e-20261210-023",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -419,7 +419,7 @@
       "status": "Design",
       "id": "e-20261210-024",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -434,7 +434,7 @@
       "status": "Design",
       "id": "e-20261210-025",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -449,7 +449,7 @@
       "status": "Design",
       "id": "e-20261210-026",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -464,7 +464,7 @@
       "status": "Design",
       "id": "e-20261210-027",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -479,7 +479,7 @@
       "status": "Design",
       "id": "e-20261210-028",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -494,7 +494,7 @@
       "status": "Design",
       "id": "e-20261210-029",
       "assignedTo": "Mohammad Al Shellah",
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "source": "claude",
@@ -554,7 +554,7 @@
       ],
       "reopened": false,
       "closedNow": true,
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "type": "bug_closed",
@@ -599,7 +599,7 @@
       ],
       "reopened": false,
       "closedNow": true,
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "type": "bug_closed",
@@ -639,7 +639,7 @@
       ],
       "reopened": false,
       "closedNow": true,
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-10T21:15:40+03:00"
     },
     {
       "type": "story",
@@ -671,7 +671,44 @@
           "by": "Raneen Al Abdalah"
         }
       ],
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-13T08:32:05+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "test_run",
+      "storyId": 2469,
+      "title": "US-2469 run 4 (Test Run 88): TC-PM-008, 014, 020, 021, 023, 033, 035, 036, 037",
+      "notes": "Test Run 88 on plan 1882 suite 2482, 9 Passed. MAC1 1.2.586 (build 926), Portal/API/DB 2026.12.10.6, vehicle 5281DRB, WO - TO_11000344 to 349, INV - TO_11000230 to 235. Bug 2484 retest passed (TC-PM-020 reference images replaced). Reference images added to 033, 035, 036, 037. Portal: card type QA_CARD_20261210 created, submitted, used once, cancelled (user approved). Pending WOs left on request: WO - TO_11000350 (5282GZT), 351 (5281DRB). Queries Q16 to Q19.",
+      "run": {
+        "build": "1.2.586",
+        "pass": 9,
+        "fail": 0,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T17:51:45+03:00",
+      "url": null,
+      "status": "",
+      "id": "e-20261210-035"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 2469,
+      "title": "Q PM-12: Can Credit Card be used more than once on one invoice (two cards or two card types)? Seen by others on 10/12: INV - TO_11000225, 226 and 229 hold Credit Card 2 or 3 times; the rule message names Cash and Credit Card as allowed next to one digital method.",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-10T17:57:15+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261210-036"
     }
   ],
   "team": [
@@ -690,8 +727,8 @@
       "bugsClosed": []
     }
   ],
-  "teamSyncedAt": "2026-12-10T16:45:40+03:00",
-  "mySyncedAt": "2026-12-10T16:45:40+03:00",
+  "teamSyncedAt": "2026-12-10T21:15:40+03:00",
+  "mySyncedAt": "2026-12-10T21:15:40+03:00",
   "storyRefs": {
     "142": {
       "title": "myShop POS - Create Company",

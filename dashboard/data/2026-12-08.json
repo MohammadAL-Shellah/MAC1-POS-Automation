@@ -131,7 +131,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-13T08:32:05+03:00"
     },
     {
       "type": "bug_opened",
@@ -161,7 +161,7 @@
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-10T16:45:40+03:00"
+      "refreshedAt": "2026-12-13T08:32:05+03:00"
     },
     {
       "type": "story",
@@ -427,7 +427,7 @@
       "devopsId": null,
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-12-08T15:31:39+03:00",
-      "notes": "",
+      "notes": "Run 88 on 1.2.586: the field has a country code picker (filled from the customer, +962), letters cannot be typed, 5 gets Invalid phone number format; saved as 962771367208. Format rule still to confirm.",
       "url": null,
       "status": "open",
       "question": {

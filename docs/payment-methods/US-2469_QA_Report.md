@@ -2,16 +2,16 @@
 
 | Item | Value |
 |---|---|
-| Story | 2469, myShop POS - Add a new payment method (Manual), developer Haitham Tarakhan; Resolved on 08/12, back to Active on 09/12 with new scope (rev 14 and 15, see section 4) |
-| QA Task | 2479 (evidence line by line, rev 10) |
-| Test cases | Plan 1882 "MAC1 - POS", suite 2482: TC-PM-001 to TC-PM-030 (work items 2485 to 2514) |
-| Test Runs | 85 (08/12/2026 14:27 to 14:52, quick check mapped to the cases) and 86 (08/12/2026 16:15 to 17:35) |
-| Build | MAC1 1.2.577 (build 917), Portal / API / DB 2026.12.08.3; scope change checked on MAC1 1.2.584, Portal / API / DB 2026.12.10.1 (10/12/2026) |
-| Environment | QA - Company, branch Alshellah, terminal TO_11, customer Mohammad Alshellah, vehicle 1111AAA (BMW M5), service Car Wash 100.00 |
-| SQL file | QA-Database-Reference/Database-Queries/US-2469-Manual-Payment-Methods.sql, Q1 to Q10, all Verified |
-| Screenshots | QA-Database-Reference/Screenshots/US-2469-Manual-Payment-Methods/ (run 85 at the top level, run 86 in run2/, annotated copies in annotated/) |
+| Story | 2469, myShop POS - Add a new payment method (Manual), developer Haitham Tarakhan; Resolved on 08/12, back to Active on 09/12 with new scope (rev 14 and 15, see section 4); Resolved again on 10/12 and Closed by the tester on 10/12/2026 15:18 |
+| QA Task | 2479 (evidence line by line, rev 16 after run 88, Closed) |
+| Test cases | Plan 1882 "MAC1 - POS", suite 2482: TC-PM-001 to TC-PM-030 (work items 2485 to 2514) and TC-PM-031 to 038 (2523 to 2530, added 10/12/2026) |
+| Test Runs | 85 (08/12/2026 14:27 to 14:52, quick check mapped to the cases), 86 (08/12/2026 16:15 to 17:35), 87 (10/12/2026 11:15 to 11:30, scope change) and 88 (10/12/2026 17:03 to 17:47, the 9 cases left) |
+| Build | MAC1 1.2.577 (build 917), Portal / API / DB 2026.12.08.3; scope change checked on MAC1 1.2.584, Portal / API / DB 2026.12.10.1 (10/12/2026); run 88 on MAC1 1.2.586 (build 926), Portal / API / DB 2026.12.10.6 |
+| Environment | QA - Company, branch Alshellah, terminal TO_11, customer Mohammad Alshellah, vehicle 1111AAA (BMW M5), service Car Wash 100.00; run 88: customer Mohammad Al-Khatib, vehicle 5281DRB (KIA SPORTAGE 2023) |
+| SQL file | QA-Database-Reference/Database-Queries/US-2469-Manual-Payment-Methods.sql, Q1 to Q19, all Verified |
+| Screenshots | QA-Database-Reference/Screenshots/US-2469-Manual-Payment-Methods/ (run 85 at the top level, run 86 in run2/, run 87 in run3-credit-card-2026-12-10/, run 88 in run4-2026-12-10/, annotated copies in each annotated/) |
 | Tester | Mohammad Al Shellah |
-| Date | 08/12/2026 (report written 09/12/2026) |
+| Date | 08/12/2026 to 10/12/2026 (report written 09/12/2026, updated 10/12/2026 after run 88) |
 
 ## 1. Screen to database mapping
 
@@ -121,7 +121,7 @@ QA Task 2479 (line by line), Test Runs 85 and 86 (screenshots on every result), 
 | 3.8.3 | Al Rajhi Mokafaa sits on a third row of the methods grid and needs scrolling (question 4.1 in the Task) |
 
 ### 3.9 Recommendation
-**Re-test needed (scope changed, see section 4).** Bugs 2483 and 2484 were Closed on 09/12/2026. Recommendation of 08/12, kept for the record: **Failed (2 bugs open).** The core of the story works: all six methods are saved with their details, split, removal, dashboard figures and the Cash-only refund behave as expected. Close the story only after Bugs 2483 and 2484 are fixed and TC-PM-002 and TC-PM-020 pass on a new build; run TC-PM-030 when the network can be switched off.
+**Final, 10/12/2026 after run 88: Needs Clarification (see section 5.6).** 37 of 38 cases passed, none failed. Earlier: **Re-test needed (scope changed, see section 4).** Bugs 2483 and 2484 were Closed on 09/12/2026. Recommendation of 08/12, kept for the record: **Failed (2 bugs open).** The core of the story works: all six methods are saved with their details, split, removal, dashboard figures and the Cash-only refund behave as expected. Close the story only after Bugs 2483 and 2484 are fixed and TC-PM-002 and TC-PM-020 pass on a new build; run TC-PM-030 when the network can be switched off.
 
 ## 4. Scope change of 09/12/2026 (story rev 14 and 15), checked 10/12/2026
 
@@ -168,3 +168,71 @@ US-2469 test cases (TC-PM-001, 003, 004, 008, 014 to 016, 021, 023 changed; TC-P
 | 4.4.4 | PM-11: which Credit Card fields are required and their format (the story does not list Credit Number and Transaction Number; the app requires both and keeps only the last 4 digits) |
 | 4.4.5 | PM-3 (Redeemed Points limits) is obsolete: the field was removed in rev 15 |
 | 4.4.6 | Done 10/12/2026 with the user's approval: 16 test cases updated on DevOps (TC-POS-023, 079, TC-WO-041, 042, 043, 047, 048, TC-CD-025, TC-PM-001, 004, 008, 014 to 016, 021, 023), TC-PM-031 to 038 uploaded (2523 to 2530), TC-PM-002 and 020 added to Core suite 2182, QA Task 2479 updated |
+
+## 5. Run 88 and final state (10/12/2026 evening, MAC1 1.2.586)
+
+### 5.1 Run 88 results (Test Run 88, 17:03 to 17:47, vehicle 5281DRB)
+
+| Case | Result | What was checked | Evidence |
+|---|---|---|---|
+| TC-PM-008 | Passed | stc Qitaf fields: Holder Name, Holder Mobile Number * (country code), Qitaf Member Number, Transaction Reference No., Approval Code, Cashier Notes; no Redeemed Points | R4_ui_02 |
+| TC-PM-014 | Passed | stc Qitaf 100.00 with all fields, INV - TO_11000230; method 9, Paid = Total; JSON values as typed | R4_ui_10, R4_ui_11, Q16, Q17 |
+| TC-PM-020 | Passed | Retest of Bug 2484: "abcd" cannot be typed, "5" gets "Invalid phone number format", nothing saved | R4_ui_07 to 09, Q17 |
+| TC-PM-021 | Passed | No Redeemed Points field; the new payment has no RedeemedPoints key. Old lines of 08/12 were not queried again | R4_ui_02, Q17 |
+| TC-PM-023 | Passed | MISPay 60 then Al Rajhi Mokafaa: "Only one payment method besides Cash and Credit Card is allowed per invoice"; 40 paid in Cash, INV - TO_11000231 | R4_ui_13 to 16, Q16, Q18 |
+| TC-PM-033 | Passed | No Type: "Card type is required"; empty numbers: "Credit number is required", "Transaction number is required"; nothing saved | R4_ui_03, 04, 06, Q16 |
+| TC-PM-035 | Passed | MasterCard (INV - TO_11000234) and Mada (INV - TO_11000235) saved with their CreditCardTypeID; line "Credit Card - Mada"; dashboard Credit Card 1,135.00 | R4_ui_26 to 28, Q16 |
+| TC-PM-036 | Passed | Portal type QA_CARD_20261210 added and Submitted, offered after Sync, used once (INV - TO_11000233), Cancelled, gone after Sync; the payment keeps its ID | R4_portal_02 to 05, R4_ui_20 to 25, Q12, Q14 |
+| TC-PM-037 | Passed | Al Rajhi Mokafaa 60 then again 40: no message, merged into one line of 100.00 (INV - TO_11000232) | R4_ui_17 to 19, Q16, Q18 |
+
+### 5.2 Totals over runs 85 to 88
+
+| Status | Cases |
+|---|---|
+| Passed | 37 |
+| Failed | 0 |
+| Blocked | 0 |
+| Not Tested | 1: TC-PM-030 (offline payment, needs the network switched off by the tester) |
+| Needs Clarification | Questions PM-1, PM-2, PM-4 to PM-12 (no case blocked by them) |
+
+### 5.3 Behaviour seen on 1.2.586 (Verified on screen and in the database)
+
+| No | Item |
+|---|---|
+| 5.3.1 | The digital method rule counts Cash and Credit Card apart: one digital method may sit next to Cash and Credit Card; a second one is stopped as soon as it is selected. |
+| 5.3.2 | The same digital method again is merged into the existing line (one SalInvoiceReceiptPayment row, amount added); the merged line keeps the fields of the first entry (Q17). |
+| 5.3.3 | Holder Mobile Number has a country code picker filled from the customer and is saved with the code (962771367208). |
+| 5.3.4 | The Type list shows the logo of each card type; a Portal type without a logo gets a plain card icon. The payment line reads "Credit Card - Mada". |
+| 5.3.5 | Card order on the Payment screen: Cash, Credit Card, Hala, Al Rajhi Mokafaa, Tasheel, Tabby, MISPay, Tamara, stc Qitaf. |
+| 5.3.6 | Cash Register note: "Credit Card, Hala and other electronic payments are excluded from physical cash balance." The Overview chart still shows one Credit Card value (PM-10). |
+| 5.3.7 | Before any payment line exists the summary shows Total Paid = the amount being entered and Remaining 0 (same on 1.2.584); after a line is added the figures are the real ones. Not raised as a bug. |
+
+### 5.4 Integration checks
+
+| No | Check | Result |
+|---|---|---|
+| 5.4.1 | Executive Summary, 6 invoices of 100.00 | Daily Sales 4,369.99 to 4,969.99 (+600.00); Net Sales 3,839.14 to 4,360.90 (+521.76 = 6 x 86.96); Gross Profit +521.76; Gross Margin 91.40% to 92.43%; Output VAT and Net VAT Payable 530.85 to 609.09 (+78.24 = 6 x 13.04); Input VAT 0; Inventory Value 694,469.24 unchanged |
+| 5.4.2 | Cash and payment chart | Expected Cash 17,121.64 to 17,161.64 (+40.00, Cash part of TC-PM-023); chart: Credit Card +300, MISPay +60, Cash +40, Al Rajhi Mokafaa +100, stc Qitaf +100; transactions 27 to 34 (7 lines) |
+| 5.4.3 | Stock chain (Q19) | Car Wash is a service: no Stock Out lines and no InvStoreTransaction rows for WO - TO_11000344 to 351; each WO, also the Pending ones, has one Stock Out header with no lines (known question e-20261120-009) |
+
+### 5.5 Bugs
+
+| Bug | Status |
+|---|---|
+| 2483 icons | Closed 09/12, retest Passed in run 87 |
+| 2484 mobile format | Closed 09/12, retest Passed in run 88 |
+| 2516 label above a filled field | Closed 10/12; seen working in run 88 |
+| 2517 letters in the text fields | Closed 10/12; seen working in run 88 |
+| 2520 Close Day pictures | Closed 10/12; not retested in run 88 (TC-CD-025 added to the regression plan as its retest) |
+| New bugs | None |
+
+### 5.6 Recommendation and open items
+**Needs Clarification.** The story works on 1.2.586 as written; nothing failed. Open before the story can be called fully verified:
+
+| No | Item |
+|---|---|
+| 5.6.1 | Business answers: PM-1 mobile format, PM-2 email format, PM-4 field length, PM-5 amount above the remaining, PM-6 printed invoice details, PM-7 Close Day and Portal reports, PM-8 merge of the same method (behaviour seen: merge), PM-9 Close Day per card type, PM-10 dashboard per card type, PM-11 Credit Card fields, PM-12 Credit Card more than once on one invoice |
+| 5.6.2 | TC-PM-030 (offline) Not Tested |
+| 5.6.3 | Bug 2520 not retested; old stc Qitaf lines with RedeemedPoints not queried again (last seen 08/12) |
+| 5.6.4 | The reference images of TC-PM-008, 014, 021 and 023 on DevOps still show the behaviour before the scope change (the rule keeps first images); the run 88 images are on Test Run 88 and on Task 2479 |
+| 5.6.5 | Data left on purpose: WO - TO_11000350 (5282GZT) and 351 (5281DRB) Pending at the user's request; Portal card type QA_CARD_20261210 Cancelled after the test |

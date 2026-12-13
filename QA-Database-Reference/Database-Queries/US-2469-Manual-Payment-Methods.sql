@@ -275,6 +275,7 @@ GO
 -- Expected : Visa, MasterCard, Mada Submitted; Test Cancelled. Only Submitted types show in the
 --            MAC1 Type list.
 -- Status   : Verified 2026-12-10 11:29 (SSMS): Mada, MasterCard, Visa Submitted, Test Cancelled (10:23:36); MAC1 Type list = Visa, MasterCard, Mada
+--            Verified again 2026-12-10 17:46 (run 88, TC-PM-036): QA_CARD_20261210 Cancelled (17:28:29) after it was added and used once; 5 rows
 SELECT ct.ID,
        ct.CreditCardTypeName,
        ds.DocumentStatusName,
@@ -322,6 +323,7 @@ GO
 -- Expected : Every line of method 2 has a CreditCardTypeID; lines made before 2026-12-10 carry only
 --            the type (old Mada, Visa, Master lines moved to Credit Card with the matching type).
 -- Status   : Verified 2026-12-10 11:29 (SSMS): Mada 73 lines (0 with new fields), MasterCard 75 (4), Test 2 (1), Visa 55 (2); no method 2 line without a type
+--            Verified again 2026-12-10 17:46 (run 88): Mada 77 (4), MasterCard 80 (9), QA_CARD_20261210 1 (1, kept after the type was cancelled), Test 2 (1), Visa 57 (4)
 SELECT ct.CreditCardTypeName,
        COUNT(*)                         AS PaymentLines,
        SUM(CASE WHEN JSON_VALUE(p.PaymentInfoJson, '$.CardNumber') IS NOT NULL
@@ -354,4 +356,119 @@ JOIN SalInvoiceReceiptPayment p  ON p.InvoiceReceiptID = ri.InvoiceReceiptID
 JOIN GenLkpPaymentMethod m       ON m.ID = p.PaymentMethodID
 WHERE i.InvoiceNumber IN ('INV - TO_11000199', 'INV - TO_11000201', 'INV - TO_11000209')
 ORDER BY i.InvoiceNumber, p.PaymentMethodID;
+GO
+
+-- =====================================================================
+-- Section E: Run 4 of the test cases (WO - TO_11000344 to 351)   |   2026-12-10
+-- Build 1.2.586 (build 926, 10 Dec 2026), Portal / API / DB 2026.12.10.6, terminal TO_11.
+-- Vehicles 5281DRB (WO 344 to 349 and 351) and 5282GZT (WO 350). WO 350 and 351 stay Pending.
+-- Cases: TC-PM-014, 020, 023, 033, 035, 036, 037 (and 008, 021 on screen only).
+-- =====================================================================
+
+-- Q16
+-- Test case: TC-PM-014, 023, 035, 036, 037 (invoices of run 4)
+-- Purpose  : Totals chain per invoice and payment line for the invoices made from 17:00 on 2026-12-10,
+--            with the card type read from the JSON.
+-- Expected : Paid = Total, Remaining 0, ReceiptTotal = SumOfPaymentLines. stc Qitaf 100 (ID 9);
+--            MISPay 60 (ID 8) + Cash 40; one Al Rajhi Mokafaa line of 100 (ID 3); Credit Card 100 (ID 2)
+--            with type QA_CARD_20261210, MasterCard and Mada.
+-- Status   : Verified 2026-12-10 17:46 (SSMS care_qa, QA-Company DB): 7 rows; INV - TO_11000230 stc Qitaf 9 100; 231 Cash 40 + MISPay 60; 232 one Al Rajhi Mokafaa line 3 100; 233 Credit Card QA_CARD_20261210 **** 3636 TRX-R4-036; 234 MasterCard **** 5100; 235 Mada **** 9090; all Paid = Total, Remaining 0, ReceiptTotal = SumOfPaymentLines
+SELECT i.InvoiceNumber,
+       i.InvoiceDate,
+       i.InvoiceTotalAmount        AS TotalAmount,
+       ri.InvoicePaidAmount        AS PaidAmount,
+       ri.InvoiceRemainingAmount   AS RemainingAmount,
+       r.InvoiceReceiptTotalAmount AS ReceiptTotal,
+       (SELECT SUM(p2.PaymentAmount)
+          FROM SalInvoiceReceiptPayment p2
+         WHERE p2.InvoiceReceiptID = r.ID) AS SumOfPaymentLines,
+       p.PaymentMethodID,
+       m.PaymentMethodName,
+       p.PaymentAmount,
+       ct.CreditCardTypeName,
+       JSON_VALUE(p.PaymentInfoJson, '$.CardNumber')    AS CardNumber,
+       JSON_VALUE(p.PaymentInfoJson, '$.TransactionNo') AS TransactionNo
+FROM SalInvoice i
+JOIN SalInvoiceReceiptInvoice ri ON ri.InvoiceID = i.ID
+JOIN SalInvoiceReceipt r         ON r.ID = ri.InvoiceReceiptID
+JOIN SalInvoiceReceiptPayment p  ON p.InvoiceReceiptID = r.ID
+JOIN GenLkpPaymentMethod m       ON m.ID = p.PaymentMethodID
+LEFT JOIN FinCreditCardType ct   ON ct.ID = TRY_CAST(JSON_VALUE(p.PaymentInfoJson, '$.CreditCardTypeID') AS uniqueidentifier)
+WHERE i.BranchID = 'FF31FB19-E1C3-4F75-834B-7341CFE74817'
+  AND i.InvoiceDate >= '20261210 17:00'
+ORDER BY i.InvoiceDate, p.PaymentMethodID;
+GO
+
+-- Q17
+-- Test case: TC-PM-014, 020, 023, 037 (fields saved per payment line, run 4)
+-- Purpose  : PaymentInfoJson split into one row per field for the run 4 invoices.
+-- Expected : stc Qitaf: HolderName, HolderMobileNumber (with country code), QitafMemberNumber QM5281014,
+--            TransactionReferenceNo TR-R4-014, ApprovalCode AP-R4-014, CashierNotes; no RedeemedPoints.
+--            No line holds the rejected mobile values 'abcd' or '5' (TC-PM-020).
+-- Status   : Verified 2026-12-10 17:46 (SSMS): 20 rows; stc Qitaf 6 keys with the typed values, HolderMobileNumber 962771367208, no RedeemedPoints; merged Mokafaa line keeps HolderMobileNumber and TransactionReferenceNo TR-R4-037; Credit Card lines CardNumber masked, CreditCardTypeID, TransactionNo; no 'abcd' or '5'
+SELECT i.InvoiceNumber,
+       m.PaymentMethodName,
+       p.PaymentAmount,
+       j.[key]   AS FieldKey,
+       j.[value] AS FieldValue
+FROM SalInvoice i
+JOIN SalInvoiceReceiptInvoice ri ON ri.InvoiceID = i.ID
+JOIN SalInvoiceReceiptPayment p  ON p.InvoiceReceiptID = ri.InvoiceReceiptID
+JOIN GenLkpPaymentMethod m       ON m.ID = p.PaymentMethodID
+CROSS APPLY OPENJSON(p.PaymentInfoJson) j
+WHERE i.BranchID = 'FF31FB19-E1C3-4F75-834B-7341CFE74817'
+  AND i.InvoiceDate >= '20261210 17:00'
+ORDER BY i.InvoiceDate, p.PaymentMethodID, j.[key];
+GO
+
+-- Q18
+-- Test case: TC-PM-023, 037 (no second digital method, no repeated method on one invoice)
+-- Purpose  : Per invoice of 2026-12-10: payment lines, digital methods (all except 1 Cash and 2 Credit Card)
+--            and the largest number of lines of one method.
+-- Expected : Run 4 invoices (from 17:00): DigitalMethods 0 or 1 and MaxLinesOfOneMethod 1.
+--            Earlier invoices of the day are listed for reference (made before build 1.2.586 or by others).
+-- Status   : Verified 2026-12-10 17:47 (SSMS): 16 invoices of the day; run 88 INV - TO_11000230 to 235 DigitalMethods 0 or 1, MaxLinesOfOneMethod 1. Earlier, by others: 221 two Mokafaa lines, 223 Tamara + MISPay, 225/226/229 Credit Card 2 or 3 times
+SELECT i.InvoiceNumber,
+       i.InvoiceDate,
+       COUNT(*)                                                         AS PaymentLines,
+       COUNT(DISTINCT CASE WHEN p.PaymentMethodID NOT IN (1, 2) THEN p.PaymentMethodID END) AS DigitalMethods,
+       (SELECT MAX(c.Lines)
+          FROM (SELECT COUNT(*) AS Lines
+                  FROM SalInvoiceReceiptPayment p3
+                 WHERE p3.InvoiceReceiptID = ri.InvoiceReceiptID
+                 GROUP BY p3.PaymentMethodID) c)                         AS MaxLinesOfOneMethod,
+       STRING_AGG(m.PaymentMethodName, ' + ')                           AS Methods
+FROM SalInvoice i
+JOIN SalInvoiceReceiptInvoice ri ON ri.InvoiceID = i.ID
+JOIN SalInvoiceReceiptPayment p  ON p.InvoiceReceiptID = ri.InvoiceReceiptID
+JOIN GenLkpPaymentMethod m       ON m.ID = p.PaymentMethodID
+WHERE i.BranchID = 'FF31FB19-E1C3-4F75-834B-7341CFE74817'
+  AND i.InvoiceDate >= '20261210'
+GROUP BY i.InvoiceNumber, i.InvoiceDate, ri.InvoiceReceiptID
+ORDER BY i.InvoiceDate;
+GO
+
+-- Q19
+-- Test case: stock chain check for run 4 (Car Wash only)
+-- Purpose  : Work orders of run 4 with their status, item, whether the item is a service, and the stock
+--            documents and store transactions they created.
+-- Expected : Every line is Car Wash, a service (IsService 1): no Stock Out lines and no InvStoreTransaction
+--            rows, so stock and Inventory Value do not change. WO 350 and 351 not completed (Pending).
+-- Status   : Verified 2026-12-10 17:47 (SSMS): 8 rows, all Car Wash (IsService 1), StockOutLines 0, StoreTransactions 0; WO 344 to 349 Submitted, 350 and 351 New (Pending); every WO has 1 Stock Out header with no lines
+SELECT w.WorkOrderNumber,
+       ds.DocumentStatusName,
+       w.WorkOrderTotalAmount,
+       wi.ItemID,
+       wi.ItemQuantity,
+       (SELECT COUNT(*) FROM InvItemService s WHERE s.ID = wi.ItemID)                     AS IsService,
+       (SELECT COUNT(*) FROM InvStockOut so WHERE so.RefDocumentID = w.ID)                AS StockOuts,
+       (SELECT COUNT(*) FROM InvStockOutItem l
+          JOIN InvStockOut so ON so.ID = l.StockOutID WHERE so.RefDocumentID = w.ID)      AS StockOutLines,
+       (SELECT COUNT(*) FROM InvStoreTransaction st WHERE st.DocumentID = w.ID)           AS StoreTransactions
+FROM SalWorkOrder w
+JOIN SalWorkOrderItem wi        ON wi.WorkOrderID = w.ID
+JOIN GenLkpDocumentStatus ds    ON ds.ID = w.DocumentStatusID
+WHERE w.BranchID = 'FF31FB19-E1C3-4F75-834B-7341CFE74817'
+  AND w.WorkOrderNumber BETWEEN 'WO - TO_11000344' AND 'WO - TO_11000351'
+ORDER BY w.WorkOrderNumber;
 GO
