@@ -19,13 +19,14 @@ Treat these as correct behaviour, not bugs.
 7. An item with positive stock and no Min Qty shows "In Stock".
 
 ## 3.3 Portal and MacOne link
-1. Portal changes reach the app only after Sync.
+1. Portal changes reach the app only after Sync, when the branch works offline (see rule 8).
 2. The store marked Is Default on the portal Branch form is the store the app uses for work orders.
 3. An item shows in the work order catalog only when it has a Business Category (or Is Apply To All Business Category is true).
 4. Work order prices come from the customer's default price list, otherwise from the branch default price list.
 5. A discount with Is Mandatory Reason needs a reason row; a transaction discount needs a Tax Procedure to be selectable in the app.
 6. Promotion is not finished yet. If the user asks, test it anyway and report what happens; do not log it as a bug.
 7. An item is deactivated from the portal with the Item "Cancel" action (status Cancelled).
+8. Online mode (user, 2026-12-14). The portal Branch form, Definition tab, has two flags: Is Local Database and Is Local Web Api. When both are false the branch works online, with no sync, and the Sync button is not shown in the app. Only one flag true is not allowed: a validation is planned on the Branch form (not confirmed as built yet; check before reporting). After a flag change the app shows a message and the user presses Refresh; no re-login or restart is needed. No story ID covers this feature.
 
 ## 3.4 Dashboard formulas (verified on QA data)
 Values read on the same business day and the same branch:

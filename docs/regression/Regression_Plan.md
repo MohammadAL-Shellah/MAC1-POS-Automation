@@ -2,11 +2,11 @@
 
 | Item | Value |
 |---|---|
-| Version | Draft 8, 10 December 2026 (evening): Bugs 2516, 2517 and 2520 closed, so TC-PM-017 and 022 moved to Core (local) and TC-CD-025 added as Core (local) for their retest; Run 88 results in 6.9. Draft 7, 10 December 2026: story 2469 scope change (Credit Card with card types, Redeemed Points removed, no second digital method), 6.9 updated, Bugs 2483 and 2484 closed so TC-PM-002 and 020 added to Core suite 2182 (now 68 cases). Draft 6, 8 December 2026: story 2469 (manual payment methods) added in 6.9: 21 cases, 13 of them in the DevOps suites. Draft 5, 1 December 2026: plan trimmed from 253 to 101 cases, see section 14 |
+| Version | Draft 9, 14 December 2026: TC-PM-017 (2501), TC-PM-022 (2506) and TC-CD-025 (2423), the retest cases of Bugs 2516, 2517 and 2520, added to Core suite 2182 on DevOps with the user's approval (now 71 cases). Draft 8, 10 December 2026 (evening): Bugs 2516, 2517 and 2520 closed, so TC-PM-017 and 022 moved to Core (local) and TC-CD-025 added as Core (local) for their retest; Run 88 results in 6.9. Draft 7, 10 December 2026: story 2469 scope change (Credit Card with card types, Redeemed Points removed, no second digital method), 6.9 updated, Bugs 2483 and 2484 closed so TC-PM-002 and 020 added to Core suite 2182 (now 68 cases). Draft 6, 8 December 2026: story 2469 (manual payment methods) added in 6.9: 21 cases, 13 of them in the DevOps suites. Draft 5, 1 December 2026: plan trimmed from 253 to 101 cases, see section 14 |
 | Owner | QA, myShop (Azure DevOps project Shop) |
 | Applies to | Every MacOne app build and every Portal release in QA |
 | Detailed WO cases | [WO_Smoke_Regression.md](WO_Smoke_Regression.md) |
-| Azure DevOps | Test Plan 2115 "Release Regression", root suite 2116. Each case sits in one level only: Smoke 2181 (25), Core 2182 (68), Full 2183 (23) since 10 December 2026 (13 cases of story 2469 added on 8 December, TC-PM-002 and 020 on 10 December; trim of 1 December 2026 in section 14). The other REG cases marked local are not on DevOps |
+| Azure DevOps | Test Plan 2115 "Release Regression", root suite 2116. Each case sits in one level only: Smoke 2181 (25), Core 2182 (71), Full 2183 (23) since 14 December 2026 (13 cases of story 2469 added on 8 December, TC-PM-002 and 020 on 10 December, TC-PM-017, 022 and TC-CD-025 on 14 December; trim of 1 December 2026 in section 14). The other REG cases marked local are not on DevOps |
 
 ## 1. How to use this plan
 
@@ -68,10 +68,10 @@ Updated 1 December 2026 after the trim (section 14). Smoke, Core and Full count 
 | 5.6 | Service Reminder Sticker | 1624 | 2 | 10 | 6 | 0 | 30 | 6 |
 | 5.7 | POS Dashboard | 214 | 3 | 16 | 6 | 1 | 59 | 3 |
 | 5.7a | Vehicle Advisory (VIS) | 1718 | 1 | 6 | 1 | 0 | 8 | 35 |
-| 5.7b | Manual Payment Methods | 2469 | 1 | 13 | 1 | 15 | 0 | 2 |
+| 5.7b | Manual Payment Methods | 2469 | 1 | 16 | 1 | 12 | 0 | 2 |
 | 5.8 | Portal | 1632 and others | 2 | 1 | 0 | 4 | 0 | 0 |
 | 5.9 | Portal and MacOne Integration | none | 1 | 0 | 0 | 8 | 0 | 0 |
-| | Total | | 25 | 68 | 23 | 39 | 152 | 68 |
+| | Total | | 25 | 71 | 23 | 36 | 152 | 68 |
 
 ## 6. MacOne App
 
@@ -253,7 +253,7 @@ Added after Runs 85 and 86 (08/12/2026, build 1.2.577, vehicle 1111AAA, service 
 
 Updated 10/12/2026 (story rev 14 and 15 of 09/12, MAC1 1.2.584): Mada, Visa and Master are now card types of one Credit Card method (types from the Portal form Credit Card Type List, saved as PaymentInfoJson.CreditCardTypeID, checks Q11 to Q15); stc Qitaf has no Redeemed Points; two digital methods, or the same digital method twice, on one invoice are not allowed. TC-PM-023 now checks that a second digital method is rejected, TC-PM-021 that Redeemed Points is gone. Bugs 2483 and 2484 are Closed (09/12): their retest cases TC-PM-002 and 020 were added to Core suite 2182 on 10/12/2026 (user approval). New Credit Card cases TC-PM-031 to 038 are on DevOps in suite 2482 (2523 to 2530) and stay local in this plan.
 
-Updated 10/12/2026 evening (Run 88, MAC1 1.2.586, vehicle 5281DRB, checks Q16 to Q19): all 9 cases left passed. A second digital method is stopped with "Only one payment method besides Cash and Credit Card is allowed per invoice" (TC-PM-023); the same digital method again is merged into one line, as with Cash (TC-PM-037); a card type added or cancelled on the Portal reaches MAC1 after Sync (TC-PM-036). Bugs 2516, 2517 and 2520 were closed on 10/12/2026: their retest rows are TC-PM-017 and TC-PM-022 (moved from Full to Core, local) and TC-CD-025 of Story 432 (added, local). Not on DevOps suites without approval.
+Updated 10/12/2026 evening (Run 88, MAC1 1.2.586, vehicle 5281DRB, checks Q16 to Q19): all 9 cases left passed. A second digital method is stopped with "Only one payment method besides Cash and Credit Card is allowed per invoice" (TC-PM-023); the same digital method again is merged into one line, as with Cash (TC-PM-037); a card type added or cancelled on the Portal reaches MAC1 after Sync (TC-PM-036). Bugs 2516, 2517 and 2520 were closed on 10/12/2026: their retest rows are TC-PM-017 and TC-PM-022 (moved from Full to Core) and TC-CD-025 of Story 432; all three were added to Core suite 2182 on DevOps on 14/12/2026 with the user's approval.
 
 | Level | Case | DevOps ID | Test |
 |---|---|---|---|
@@ -272,9 +272,9 @@ Updated 10/12/2026 evening (Run 88, MAC1 1.2.586, vehicle 5281DRB, checks Q16 to
 | Core | TC-PM-029 | 2513 | Return of an invoice paid with a new method is refunded in Cash only |
 | Core | TC-PM-002 | 2486 | Retest of Bug 2483 (closed 09/12): each payment method card shows its icon |
 | Core | TC-PM-020 | 2504 | Retest of Bug 2484 (closed 09/12): Holder Mobile Number format |
-| Core (local) | TC-PM-017 | 2501 | Pay with each new method using the required fields only; retest of Bug 2516 (closed 10/12): the label stays above each filled field |
-| Core (local) | TC-PM-022 | 2506 | Arabic text and special characters in the detail fields are saved as typed; retest of Bug 2517 (closed 10/12): letters can be typed in the text fields |
-| Core (local) | TC-CD-025 | 2423 | Retest of Bug 2520 (closed 10/12): Close Day lists every payment type with its picture (Story 432 case) |
+| Core | TC-PM-017 | 2501 | Pay with each new method using the required fields only; retest of Bug 2516 (closed 10/12): the label stays above each filled field |
+| Core | TC-PM-022 | 2506 | Arabic text and special characters in the detail fields are saved as typed; retest of Bug 2517 (closed 10/12): letters can be typed in the text fields |
+| Core | TC-CD-025 | 2423 | Retest of Bug 2520 (closed 10/12): Close Day lists every payment type with its picture (Story 432 case) |
 | Core (local) | TC-PM-032 | 2524 | Credit Card Type list shows the Submitted types of the Portal |
 | Core (local) | TC-PM-034 | 2526 | Pay in full with Credit Card, type Visa; CreditCardTypeID, masked CardNumber, TransactionNo saved |
 | Full (local) | TC-PM-003 | 2487 | Every payment method card can be reached when the grid has more rows |
@@ -399,6 +399,7 @@ The plan is also updated when:
 | 12.8 | After Run 80 of Story 214: 13 TC-POS cases added (Core 1922, 1927, 1968; Full 1891, 1914, 1952, 1924, 1925, 1967, 1969, 1942, 1965, 1950), 3 removed from Full (1936, 1953, 1966, Bug 2288). On hold now only 1904 (Bug 2286) and 2014. Approved by the user | 23/11/2026 |
 | 12.10 | TC-POS-009 (1894) added to Full 2183 after its pass in Demo Company on 24/11/2026 (Run 80). Approved by the user | 24/11/2026 |
 | 12.11 | Bugs 2286, 2288 and 2294 Closed: retest cases 1904, 1936, 1953, 1966, 1918 added to Core and removed from Excluded (8.12a, b, c). Passed in Run 82. Added to Core suite 2182 on DevOps with the user's approval (Core 78 cases) | 25/11/2026 |
+| 12.12 | Bugs 2516, 2517 and 2520 Closed (10/12): retest cases TC-PM-017 (2501), TC-PM-022 (2506) and TC-CD-025 (2423) added to Core suite 2182 on DevOps with the user's approval (Core 71 cases) | 14/12/2026 |
 | 12.9 | Executive Summary in Smoke: TC-POS 031 (1926), 034 (1929), 036 (1931) moved from Core to Smoke, Priority set to 1. Approved by the user | 23/11/2026 |
 
 ## 13. Release day runbook

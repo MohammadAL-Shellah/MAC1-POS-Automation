@@ -13,7 +13,9 @@ cl = json.load(open(os.path.join(D, "US-2469_Test_Cases.json"), encoding="utf-8-
 cases = {c["id"]: c for c in cl}
 res = json.load(open(os.path.join(D, "Latest_results.json"), encoding="utf-8-sig"))
 att = {}
-for fn in ("TC_attachments.json", "Task2479_run87_attachments.json", "Task2479_run88_attachments.json"):
+# run 88 Task attachments first (the uploaded rev 16 uses them); TC_attachments_before_run88.json keeps the older Test Case
+# images (removed from TC-PM-008, 014, 020, 021, 023 on 10/12 and 14/12; their attachment URLs still work) for qa_old lines.
+for fn in ("Task2479_run88_attachments.json", "TC_attachments.json", "Task2479_run87_attachments.json", "TC_attachments_before_run88.json"):
     for k, v in json.load(open(os.path.join(D, fn), encoding="utf-8-sig")).items():
         v = [v] if isinstance(v, dict) else (v or [])
         att.setdefault(k, []).extend(v)

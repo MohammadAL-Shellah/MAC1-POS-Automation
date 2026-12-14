@@ -11,7 +11,7 @@
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-12-07T08:58:29+03:00",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/432",
-      "status": "New",
+      "status": "Active",
       "id": "e-20261207-001",
       "assignedTo": "Haitham Tarakhan",
       "statusLog": [
@@ -131,7 +131,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-13T08:32:05+03:00"
+      "refreshedAt": "2026-12-14T16:37:56+03:00"
     },
     {
       "source": "claude",
@@ -1489,7 +1489,7 @@
       "devopsId": 2471,
       "storyId": 432,
       "title": "MAC1 - Close Day - Counted Payment | Should be display the counted value field from Two decimal",
-      "status": "New",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-07T16:38:45+03:00",
@@ -1497,12 +1497,12 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2471",
       "bug": {
         "issueType": "Incorrect Functionality",
-        "qaBugType": "",
+        "qaBugType": "Other",
         "severity": "3 - Medium",
         "screen": "Close Day"
       },
       "id": "e-20261207-089",
-      "assignedTo": "Haitham Tarakhan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
@@ -1518,18 +1518,33 @@
           "state": "New",
           "at": "2026-12-08T08:14:36.707Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-13T12:38:02.887Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-13T12:51:32.923Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-14T06:58:32.037Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
       "reopened": false,
-      "closedNow": false,
-      "refreshedAt": "2026-12-13T08:32:05+03:00"
+      "closedNow": true,
+      "refreshedAt": "2026-12-14T16:35:14+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 2472,
       "storyId": 432,
       "title": "MAC1 - Close day | The Allow Keep POS pending vouchers in EOD setting is not working",
-      "status": "New",
+      "status": "Resolved",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-07T16:38:51+03:00",
@@ -1542,24 +1557,34 @@
         "screen": "Close Day"
       },
       "id": "e-20261207-090",
-      "assignedTo": "Haitham Tarakhan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
           "at": "2026-12-07T13:38:51.453Z",
           "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-13T12:38:09.51Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-13T12:51:23.91Z",
+          "by": "Alaa Ashour"
         }
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-13T08:32:05+03:00"
+      "refreshedAt": "2026-12-14T16:37:56+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 2473,
       "storyId": 432,
       "title": "MAC1 - Close Day | The System Applies the \"Keep\" Action on Pending Transactions Before Confirming the Close Day Operation",
-      "status": "New",
+      "status": "Resolved",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-07T16:38:53+03:00",
@@ -1572,7 +1597,7 @@
         "screen": "Closing Day"
       },
       "id": "e-20261207-091",
-      "assignedTo": "Haitham Tarakhan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
@@ -1588,11 +1613,21 @@
           "state": "New",
           "at": "2026-12-08T08:14:44.06Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-13T12:38:16.153Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-13T12:51:11.797Z",
+          "by": "Alaa Ashour"
         }
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-13T08:32:05+03:00"
+      "refreshedAt": "2026-12-14T16:37:56+03:00"
     },
     {
       "type": "bug_closed",

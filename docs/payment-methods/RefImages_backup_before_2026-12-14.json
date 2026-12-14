@@ -1,0 +1,81 @@
+﻿{
+    "TC-PM-008":  {
+                      "id":  2492,
+                      "rev":  3,
+                      "attachments":  [
+                                          {
+                                              "name":  "TC-PM-008_ui_1_fields.jpg",
+                                              "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/153fc565-05d0-4573-8d34-b8ea9a8a51e1",
+                                              "comment":  "Reference image, first run with evidence: run 85, build 1.2.577, 2026-12-08"
+                                          }
+                                      ]
+                  },
+    "TC-PM-014":  {
+                      "id":  2498,
+                      "rev":  3,
+                      "attachments":  [
+                                          {
+                                              "name":  "TC-PM-014_ui_1_filled.jpg",
+                                              "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/8c08b7c3-f752-4e00-9e3c-388a9a245419",
+                                              "comment":  "Reference image, first run with evidence: run 86, build 1.2.577, 2026-12-08"
+                                          },
+                                          {
+                                              "name":  "TC-PM-014_ui_2_payment_saved.jpg",
+                                              "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/d0b45a90-c8c0-44aa-acd7-d75cf7d5dd3e",
+                                              "comment":  "Reference image, first run with evidence: run 86, build 1.2.577, 2026-12-08"
+                                          },
+                                          {
+                                              "name":  "TC-PM-014_db_Q8_run2_chain.jpg",
+                                              "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/f78b54b7-f1c9-4121-b504-3114f0a45cf4",
+                                              "comment":  "Reference image, first run with evidence: run 86, build 1.2.577, 2026-12-08"
+                                          },
+                                          {
+                                              "name":  "TC-PM-014_db_Q9_run2_fields_1.jpg",
+                                              "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/8cba6d98-8c41-4484-98ad-734b783de2e3",
+                                              "comment":  "Reference image, first run with evidence: run 86, build 1.2.577, 2026-12-08"
+                                          }
+                                      ]
+                  },
+    "TC-PM-021":  {
+                      "id":  2505,
+                      "rev":  3,
+                      "attachments":  [
+                                          {
+                                              "name":  "TC-PM-021_ui_points_10.5.jpg",
+                                              "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/0f458324-64c8-4cbd-a60c-787465f0a743",
+                                              "comment":  "Reference image, first run with evidence: run 86, build 1.2.577, 2026-12-08"
+                                          }
+                                      ]
+                  },
+    "TC-PM-023":  {
+                      "id":  2507,
+                      "rev":  3,
+                      "attachments":  [
+                                          {
+                                              "name":  "TC-PM-023_ui_2_split_60_filled.jpg",
+                                              "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/80dcbed6-0db7-40bf-9654-d6467c1beee2",
+                                              "comment":  "Reference image, first run with evidence: run 85, build 1.2.577, 2026-12-08"
+                                          },
+                                          {
+                                              "name":  "TC-PM-023_ui_3_split_saved.jpg",
+                                              "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/b5ea2347-3f10-4cd7-8b2d-db016c6089fe",
+                                              "comment":  "Reference image, first run with evidence: run 85, build 1.2.577, 2026-12-08"
+                                          },
+                                          {
+                                              "name":  "TC-PM-023_db_Q7.jpg",
+                                              "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/50c5030b-ea7a-42b6-be66-0b5962ab73a1",
+                                              "comment":  "Reference image, first run with evidence: run 85, build 1.2.577, 2026-12-08"
+                                          },
+                                          {
+                                              "name":  "TC-PM-023_db_Q5.jpg",
+                                              "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/5fb041b2-f22e-4a7e-8c67-d180c89c8c58",
+                                              "comment":  "Reference image, first run with evidence: run 85, build 1.2.577, 2026-12-08"
+                                          },
+                                          {
+                                              "name":  "TC-PM-023_ui_2_mobile_only_no_name.jpg",
+                                              "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/3667a2e4-e971-4b1f-bc0f-892d5be6a843",
+                                              "comment":  "Reference image, first run with evidence: run 85, build 1.2.577, 2026-12-08"
+                                          }
+                                      ]
+                  }
+}

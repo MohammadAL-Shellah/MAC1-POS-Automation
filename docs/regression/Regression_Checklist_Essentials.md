@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Source | [Regression_Plan.md](Regression_Plan.md) (Draft 3, updated 25/11/2026) |
-| Azure DevOps | Test Plan 2115: Smoke suite 2181 (33 cases), Core suite 2182 (78 cases) |
+| Azure DevOps | Test Plan 2115: Smoke suite 2181 (25 cases), Core suite 2182 (71 cases), Full suite 2183 (23 cases), counts of 14/12/2026 |
 | Build under test | ____________ (read from System & Devices > About) |
 | Company and branch | ____________ |
 | Tester and date | ____________ |

@@ -234,5 +234,5 @@ US-2469 test cases (TC-PM-001, 003, 004, 008, 014 to 016, 021, 023 changed; TC-P
 | 5.6.1 | Business answers: PM-1 mobile format, PM-2 email format, PM-4 field length, PM-5 amount above the remaining, PM-6 printed invoice details, PM-7 Close Day and Portal reports, PM-8 merge of the same method (behaviour seen: merge), PM-9 Close Day per card type, PM-10 dashboard per card type, PM-11 Credit Card fields, PM-12 Credit Card more than once on one invoice |
 | 5.6.2 | TC-PM-030 (offline) Not Tested |
 | 5.6.3 | Bug 2520 not retested; old stc Qitaf lines with RedeemedPoints not queried again (last seen 08/12) |
-| 5.6.4 | The reference images of TC-PM-008, 014, 021 and 023 on DevOps still show the behaviour before the scope change (the rule keeps first images); the run 88 images are on Test Run 88 and on Task 2479 |
+| 5.6.4 | Done 14/12/2026 with the user's approval: the reference images of TC-PM-008, 014, 021 and 023 (they showed the behaviour before the scope change) were replaced by the annotated run 88 images; old list in RefImages_backup_before_2026-12-14.json. Same day: TC-PM-017, 022 and TC-CD-025 (retests of Bugs 2516, 2517, 2520) added to Core suite 2182 (71 cases) |
 | 5.6.5 | Data left on purpose: WO - TO_11000350 (5282GZT) and 351 (5281DRB) Pending at the user's request; Portal card type QA_CARD_20261210 Cancelled after the test |

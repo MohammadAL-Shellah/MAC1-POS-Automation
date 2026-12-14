@@ -6,7 +6,7 @@
       "devopsId": 1875,
       "storyId": null,
       "title": "MAC1 - Inventory | The system not applies a validation on the current QTY greater than max or min QTY",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-11-12T09:27:02+03:00",
@@ -45,11 +45,16 @@
           "state": "Resolved",
           "at": "2026-11-15T18:26:22.167Z",
           "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-13T07:27:06.86Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
       "reopened": true,
-      "closedNow": false,
-      "refreshedAt": "2026-12-13T08:32:05+03:00"
+      "closedNow": true,
+      "refreshedAt": "2026-12-14T16:35:14+03:00"
     },
     {
       "type": "bug_opened",

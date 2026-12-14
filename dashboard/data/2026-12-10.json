@@ -653,7 +653,7 @@
       "notes": "Assigned to me",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2381",
       "id": "e-20261210-034",
-      "assignedTo": "Mohammad Al Shellah",
+      "assignedTo": "Qusai Al Barahmeh",
       "statusLog": [
         {
           "state": "New",
@@ -671,7 +671,7 @@
           "by": "Raneen Al Abdalah"
         }
       ],
-      "refreshedAt": "2026-12-13T08:32:05+03:00"
+      "refreshedAt": "2026-12-14T16:37:56+03:00"
     },
     {
       "source": "claude",

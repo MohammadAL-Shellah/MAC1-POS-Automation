@@ -1,0 +1,703 @@
+{
+  "date": "2026-12-14",
+  "entries": [
+    {
+      "type": "story",
+      "devopsId": 432,
+      "storyId": 432,
+      "title": "myShop POS - Closing Day",
+      "status": "Active",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-14T16:35:08+03:00",
+      "notes": "Test cases or bugs logged under it",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/432",
+      "id": "e-20261214-001",
+      "assignedTo": "Haitham Tarakhan",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2025-12-25T07:36:33.047Z",
+          "by": "Banan H. Al Rahamneh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-08-05T08:48:39.713Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-08-13T12:38:08.787Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-02T06:33:19.43Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-06T11:16:28.363Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-06T12:44:37.697Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "New",
+          "at": "2026-09-06T13:42:35.877Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-07T04:19:12.267Z",
+          "by": "Dania Al Hijazi"
+        },
+        {
+          "state": "New",
+          "at": "2026-09-07T07:24:44.993Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-07T07:25:17.54Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-09T05:06:55.16Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-10T08:39:12.997Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-16T05:15:00.2Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-20T11:48:53.52Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "New",
+          "at": "2026-09-22T13:37:21.04Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-10-04T08:30:32.87Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "New",
+          "at": "2026-10-08T13:19:07.55Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-18T09:01:11.71Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "New",
+          "at": "2026-11-23T08:00:55.873Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-24T06:17:44.34Z",
+          "by": "Ehab Younes"
+        },
+        {
+          "state": "New",
+          "at": "2026-11-24T06:41:30.99Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-26T05:38:45.01Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-02T13:29:19.727Z",
+          "by": "Haitham Tarakhan"
+        }
+      ],
+      "refreshedAt": "2026-12-14T16:37:56+03:00"
+    },
+    {
+      "type": "bug_opened",
+      "devopsId": 2534,
+      "storyId": null,
+      "title": "MAC1 - White screen when the user open the company profile",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-14T09:43:03+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2534",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "",
+        "severity": "3 - Medium",
+        "screen": "General"
+      },
+      "id": "e-20261214-002",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-14T06:43:03.95Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-14T07:57:04.593Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-14T12:36:23.273Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-14T13:18:04.993Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-14T16:37:56+03:00"
+    },
+    {
+      "type": "bug_opened",
+      "devopsId": 2538,
+      "storyId": null,
+      "title": "MAC1 - Online feature - General | The system shares some data across all branches when the branches are working online.",
+      "status": "Resolved",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-14T12:55:26+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2538",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "",
+        "severity": "3 - Medium",
+        "screen": "WO"
+      },
+      "id": "e-20261214-003",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-14T09:55:26.79Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-14T11:26:55.43Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-14T12:37:04.347Z",
+          "by": "Alaa Ashour"
+        }
+      ],
+      "reopened": false,
+      "closedNow": false,
+      "refreshedAt": "2026-12-14T16:37:56+03:00"
+    },
+    {
+      "type": "bug_closed",
+      "devopsId": 2471,
+      "storyId": 432,
+      "title": "MAC1 - Close Day - Counted Payment | Should be display the counted value field from Two decimal",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-14T09:58:32+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2471",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "3 - Medium",
+        "screen": "Close Day"
+      },
+      "id": "e-20261214-004",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-07T13:38:45.61Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-08T05:04:04.75Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "New",
+          "at": "2026-12-08T08:14:36.707Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-13T12:38:02.887Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-13T12:51:32.923Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-14T06:58:32.037Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-14T16:37:56+03:00"
+    },
+    {
+      "type": "bug_closed",
+      "devopsId": 2474,
+      "storyId": 432,
+      "title": "MAC1 - Close Day | Should be handle a messages appear based on the selected action \"Keep, Complete, Void\"",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-14T09:58:03+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2474",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "3 - Medium",
+        "screen": "Close Day"
+      },
+      "id": "e-20261214-005",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-08T06:34:08.317Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-13T12:38:23.52Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-13T12:51:00.867Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-14T06:58:03.347Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-14T16:37:56+03:00"
+    },
+    {
+      "type": "bug_closed",
+      "devopsId": 2534,
+      "storyId": null,
+      "title": "MAC1 - White screen when the user open the company profile",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-14T16:18:04+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2534",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "",
+        "severity": "3 - Medium",
+        "screen": "General"
+      },
+      "id": "e-20261214-006",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-14T06:43:03.95Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-14T07:57:04.593Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-14T12:36:23.273Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-14T13:18:04.993Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-14T16:37:56+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2501,
+      "storyId": 2469,
+      "title": "TC-PM-017 — Pay with each new method using the required fields only",
+      "notes": "Added to regression Core suite 2182 (plan 2115) on 14/12 with the user's approval: retest of Bug 2516 (closed 10/12). Suite now 71 cases.",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-14T16:36:23+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2501",
+      "status": "Design",
+      "id": "e-20261214-007",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-14T16:37:56+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2506,
+      "storyId": 2469,
+      "title": "TC-PM-022 — Arabic text and special characters in the detail fields are saved as typed",
+      "notes": "Added to regression Core suite 2182 (plan 2115) on 14/12 with the user's approval: retest of Bug 2517 (closed 10/12). Suite now 71 cases.",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-14T16:36:24+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2506",
+      "status": "Design",
+      "id": "e-20261214-008",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-14T16:37:56+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2423,
+      "storyId": 432,
+      "title": "TC-CD-025 — All payment types in system order",
+      "notes": "Added to regression Core suite 2182 (plan 2115) on 14/12 with the user's approval: retest of Bug 2520 (closed 10/12, Close Day pictures of the new payment methods). Suite now 71 cases.",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-14T16:36:24+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2423",
+      "status": "Design",
+      "id": "e-20261214-009",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-14T16:37:56+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2492,
+      "storyId": 2469,
+      "title": "TC-PM-008 stc Qitaf shows its detail fields with the required marks",
+      "notes": "Reference images replaced on 14/12 with the user's approval (scope change of 09/12): old run 85/86 images removed, annotated Test Run 88 images added (build 1.2.586). Old list in docs/payment-methods/RefImages_backup_before_2026-12-14.json. 2 images.",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-14T16:38:17+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2492",
+      "status": "",
+      "id": "e-20261214-010"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2498,
+      "storyId": 2469,
+      "title": "TC-PM-014 Pay a Work Order in full with stc Qitaf, all fields filled",
+      "notes": "Reference images replaced on 14/12 with the user's approval (scope change of 09/12): old run 85/86 images removed, annotated Test Run 88 images added (build 1.2.586). Old list in docs/payment-methods/RefImages_backup_before_2026-12-14.json. 4 images.",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-14T16:38:17+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2498",
+      "status": "",
+      "id": "e-20261214-011"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2505,
+      "storyId": 2469,
+      "title": "TC-PM-021 stc Qitaf has no Redeemed Points field",
+      "notes": "Reference images replaced on 14/12 with the user's approval (scope change of 09/12): old run 85/86 images removed, annotated Test Run 88 images added (build 1.2.586). Old list in docs/payment-methods/RefImages_backup_before_2026-12-14.json. 2 images.",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-14T16:38:17+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2505",
+      "status": "",
+      "id": "e-20261214-012"
+    },
+    {
+      "source": "claude",
+      "type": "testcase",
+      "devopsId": 2507,
+      "storyId": 2469,
+      "title": "TC-PM-023 Two different digital methods on one invoice are not allowed",
+      "notes": "Reference images replaced on 14/12 with the user's approval (scope change of 09/12): old run 85/86 images removed, annotated Test Run 88 images added (build 1.2.586). Old list in docs/payment-methods/RefImages_backup_before_2026-12-14.json. 6 images.",
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-14T16:38:18+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2507",
+      "status": "",
+      "id": "e-20261214-013"
+    }
+  ],
+  "team": [
+    {
+      "name": "Rahaf Abdullah",
+      "stories": [],
+      "testcases": [],
+      "bugsOpened": [],
+      "bugsClosed": []
+    },
+    {
+      "name": "Ahmad Hayajneh",
+      "stories": [
+        {
+          "id": 450,
+          "title": "myShop POS - Add a customer",
+          "state": "Closed",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/450"
+        },
+        {
+          "id": 1011,
+          "title": "myShop POS - Sales Return - Full Return",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1011"
+        },
+        {
+          "id": 658,
+          "title": "myShop POS - Voucher List",
+          "state": "Active",
+          "storyId": null,
+          "reason": "linked work",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/658"
+        }
+      ],
+      "testcases": [],
+      "bugsOpened": [
+        {
+          "id": 2536,
+          "title": "MAC ONE - POS Vouchers List – Print Log is not filled after printing a voucher",
+          "state": "New",
+          "storyId": 658,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2536",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "Vouchers List"
+          }
+        },
+        {
+          "id": 2537,
+          "title": "MAC ONE - POS Vouchers List – Raw text \"ResubmitToZatca\" is shown for ZATCA Rejected vouchers",
+          "state": "New",
+          "storyId": 658,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2537",
+          "bug": {
+            "issueType": "Cosmetic",
+            "qaBugType": "Other",
+            "severity": "4 - Low",
+            "screen": "Vouchers List"
+          }
+        },
+        {
+          "id": 2545,
+          "title": "MAC ONE - POS Vouchers List - wrong tax % in voucher details (14.94% / 15.03% instead of 15%)",
+          "state": "New",
+          "storyId": 658,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2545",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "Vouchers List"
+          }
+        }
+      ],
+      "bugsClosed": [
+        {
+          "id": 1877,
+          "title": "MAC ONE - POS Customers | Saudi Company customer can be created without VAT Number and address (ZATCA) ",
+          "state": "Closed",
+          "storyId": 450,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1877",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "add Customers"
+          }
+        },
+        {
+          "id": 2475,
+          "title": "MAC ONE - POS Edit Customer – Changing the mobile number fails with \"The SMS service rejected the request\" and the OTP screen is not shown",
+          "state": "Closed",
+          "storyId": 450,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2475",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "Edit Customer"
+          }
+        },
+        {
+          "id": 2476,
+          "title": "MAC ONE - POS Sales Return – Credit note (return) number duplicates an existing sales invoice number",
+          "state": "Closed",
+          "storyId": 1011,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2476",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "2 - High",
+            "screen": "Return Invoice"
+          }
+        }
+      ]
+    }
+  ],
+  "teamSyncedAt": "2026-12-14T16:37:56+03:00",
+  "mySyncedAt": "2026-12-14T16:37:56+03:00",
+  "storyRefs": {
+    "167": {
+      "title": "myShop Portal - Item",
+      "state": "Resolved"
+    },
+    "173": {
+      "title": "myShop Portal - Discount",
+      "state": "Resolved"
+    },
+    "247": {
+      "title": "MiCAM - Support the following incident ",
+      "state": "Closed"
+    },
+    "268": {
+      "title": "MiCAM - User Management ",
+      "state": "New"
+    },
+    "286": {
+      "title": "MiCAM - AI - Vehicle Entry Incident",
+      "state": "Active"
+    },
+    "325": {
+      "title": "MiCAM - AI - Vehicle Exit Incident",
+      "state": "Active"
+    },
+    "432": {
+      "title": "myShop POS - Closing Day",
+      "state": "Active"
+    },
+    "450": {
+      "title": "myShop POS - Add a customer",
+      "state": "Closed"
+    },
+    "658": {
+      "title": "myShop POS - Voucher List",
+      "state": "Active"
+    },
+    "758": {
+      "title": "myShop POS - WO integrated with Camera System",
+      "state": "New"
+    },
+    "819": {
+      "title": "MiCAM - App - Dashboard",
+      "state": "New"
+    },
+    "830": {
+      "title": "MiCAM - Company Incident Types Configuration",
+      "state": "Resolved"
+    },
+    "1001": {
+      "title": "MiCAM - Workflow",
+      "state": "Resolved"
+    },
+    "1011": {
+      "title": "myShop POS - Sales Return - Full Return",
+      "state": "Resolved"
+    },
+    "1014": {
+      "title": "MiCAM - App - Invite New User with Role-Based Permissions",
+      "state": "Closed"
+    },
+    "1065": {
+      "title": "myShop POS - Reports",
+      "state": "Closed"
+    },
+    "1471": {
+      "title": "MiCAM - User ",
+      "state": "Active"
+    },
+    "1718": {
+      "title": "myShop POS - Vehicle Advisory (VIS) in Work Order",
+      "state": "New"
+    },
+    "2169": {
+      "title": "myShop POS - Detected vehicles in check-in screen ",
+      "state": "New"
+    },
+    "2262": {
+      "title": "myShop POS - Assign technician(s) to WO ",
+      "state": "New"
+    },
+    "2313": {
+      "title": "myShop POS/Portal - Update Product feature",
+      "state": "Active"
+    },
+    "2377": {
+      "title": "myShop Portal - Remote Developer Mode & POS Diagnostics",
+      "state": "Active"
+    },
+    "2380": {
+      "title": "MAC1-Report (Portal and POS): \"Inventory Item Movement\"- New Report",
+      "state": "Resolved"
+    },
+    "2381": {
+      "title": "MAC1-Report: Sales Reports - New Summary and Details Sales Reports (Portal)",
+      "state": "Resolved"
+    },
+    "2388": {
+      "title": "Issue With Price",
+      "state": "Closed"
+    },
+    "2533": {
+      "title": "myShop Portal - Exception Management ",
+      "state": "New"
+    },
+    "2543": {
+      "title": "Transaction Number / Credit Card Number fields should be optional (Not Required).",
+      "state": "New"
+    }
+  }
+}

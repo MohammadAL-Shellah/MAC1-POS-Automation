@@ -6,7 +6,7 @@
       "devopsId": 432,
       "storyId": 432,
       "title": "myShop POS - Closing Day",
-      "status": "New",
+      "status": "Active",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-08T09:45:31+03:00",
@@ -131,14 +131,14 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-13T08:32:05+03:00"
+      "refreshedAt": "2026-12-14T16:37:56+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 2474,
       "storyId": 432,
       "title": "MAC1 - Close Day | Should be handle a messages appear based on the selected action \"Keep, Complete, Void\"",
-      "status": "New",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-08T09:34:08+03:00",
@@ -146,22 +146,37 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2474",
       "bug": {
         "issueType": "Incorrect Functionality",
-        "qaBugType": "",
+        "qaBugType": "Other",
         "severity": "3 - Medium",
         "screen": "Close Day"
       },
       "id": "e-20261208-002",
-      "assignedTo": "Haitham Tarakhan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
           "at": "2026-12-08T06:34:08.317Z",
           "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-13T12:38:23.52Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-13T12:51:00.867Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-14T06:58:03.347Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
       "reopened": false,
-      "closedNow": false,
-      "refreshedAt": "2026-12-13T08:32:05+03:00"
+      "closedNow": true,
+      "refreshedAt": "2026-12-14T16:35:14+03:00"
     },
     {
       "type": "story",
