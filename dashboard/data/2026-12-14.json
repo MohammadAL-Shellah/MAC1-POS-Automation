@@ -131,7 +131,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-14T16:37:56+03:00"
+      "refreshedAt": "2026-12-17T10:09:27+03:00"
     },
     {
       "type": "bug_opened",
@@ -212,11 +212,21 @@
           "state": "Resolved",
           "at": "2026-12-14T12:37:04.347Z",
           "by": "Alaa Ashour"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-14T13:47:10.28Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-16T09:26:27.273Z",
+          "by": "Alaa Ashour"
         }
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-14T16:37:56+03:00"
+      "refreshedAt": "2026-12-17T10:09:27+03:00"
     },
     {
       "type": "bug_closed",

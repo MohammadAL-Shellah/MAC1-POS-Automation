@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-17",
+  "entries": [
+    {
+      "type": "bug_closed",
+      "devopsId": 2559,
+      "storyId": null,
+      "title": "MAC1 - POS - WO | Incorrect Store Selection and Stock Deduction When Selling an Item Assigned to Multiple Stores",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-17T08:30:39+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2559",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "2 - High",
+        "screen": "WO"
+      },
+      "id": "e-20261217-001",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-16T08:22:34.737Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-16T13:39:50.63Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-17T05:30:39.353Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-17T10:09:27+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 1041,
+      "title": "Closing Share Options after Confirm Payment (X or back arrow) shows 'Shared successfully, your document details have been shared via email': is the invoice meant to be emailed when the cashier closes Share Options without choosing an option?",
+      "notes": "Seen 2026-12-17 on MAC1 1.2.602 (QA - Company, terminal TO_11) by the Regression Runner automatic run and by hand: WO TO_11000381 / INV - TO_11000257, the only click was the X of Share Options; same with the back arrow. Raw screenshots: QA-Database-Reference/Screenshots/US-1041-Share-Options/Q-20261217-002_ui_1 and _ui_2.",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-17T13:10:48+03:00",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261217-002"
+    }
+  ],
+  "team": [
+    {
+      "name": "Rahaf Abdullah",
+      "stories": [],
+      "testcases": [],
+      "bugsOpened": [],
+      "bugsClosed": []
+    },
+    {
+      "name": "Ahmad Hayajneh",
+      "stories": [],
+      "testcases": [],
+      "bugsOpened": [],
+      "bugsClosed": []
+    }
+  ],
+  "teamSyncedAt": "2026-12-17T10:09:27+03:00",
+  "mySyncedAt": "2026-12-17T10:09:27+03:00",
+  "storyRefs": {
+    "173": {
+      "title": "myShop Portal - Discount",
+      "state": "Resolved"
+    },
+    "180": {
+      "title": "myShop POS - Purchase Invoice",
+      "state": "Resolved"
+    },
+    "186": {
+      "title": "myShop Portal - UOM Form",
+      "state": "Closed"
+    },
+    "431": {
+      "title": "myShop POS - Opening Day",
+      "state": "Resolved"
+    },
+    "432": {
+      "title": "myShop POS - Closing Day",
+      "state": "Active"
+    },
+    "830": {
+      "title": "MiCAM - Company Incident Types Configuration",
+      "state": "Resolved"
+    },
+    "990": {
+      "title": "myShop POS - Manual Stock Adjustment",
+      "state": "Resolved"
+    },
+    "1011": {
+      "title": "myShop POS - Sales Return - Full Return",
+      "state": "Resolved"
+    },
+    "1306": {
+      "title": "myShop POS - Company Version Management for Production and Test App",
+      "state": "Active"
+    },
+    "2313": {
+      "title": "myShop POS/Portal - Update Product feature",
+      "state": "Active"
+    },
+    "2377": {
+      "title": "myShop Portal - Remote Developer Mode & POS Diagnostics",
+      "state": "Active"
+    },
+    "2380": {
+      "title": "MAC1-Report (Portal and POS): \"Inventory Item Movement\"- New Report",
+      "state": "Active"
+    },
+    "2381": {
+      "title": "MAC1-Report: Sales Reports - New Summary and Details Sales Reports (Portal)",
+      "state": "Resolved"
+    }
+  }
+}

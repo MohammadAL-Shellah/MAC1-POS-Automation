@@ -1,0 +1,594 @@
+{
+    "generatedAt":  "2026-12-17 10:37",
+    "planVersion":  "Draft 9",
+    "testData":  [
+                     {
+                         "no":  "4.1",
+                         "text":  "Customer with a Default Price List, vehicle with mileage",
+                         "where":  "Portal"
+                     },
+                     {
+                         "no":  "4.2",
+                         "text":  "Service item and product in a Business Category, on the price list, with service reminder settings",
+                         "where":  "Portal"
+                     },
+                     {
+                         "no":  "4.3",
+                         "text":  "Service package with a Submitted Service Item Group",
+                         "where":  "Portal"
+                     },
+                     {
+                         "no":  "4.4",
+                         "text":  "Discount with Reason and Tax Procedure",
+                         "where":  "Portal"
+                     },
+                     {
+                         "no":  "4.5",
+                         "text":  "Branch bays, payment methods (Cash, Credit Card with card types Visa, MasterCard, Mada from Portal Finance \u003e Credit Card Type)",
+                         "where":  "Portal, Branch"
+                     },
+                     {
+                         "no":  "4.6",
+                         "text":  "Two printers registered (one receipt, one A4 or PDF)",
+                         "where":  "MacOne, Share Option Configurations"
+                     },
+                     {
+                         "no":  "4.7",
+                         "text":  "Open business day with opening balance",
+                         "where":  "MacOne"
+                     },
+                     {
+                         "no":  "4.8",
+                         "text":  "Payment methods Tabby, Tamara, MISPay, stc Qitaf, Al Rajhi Mokafaa and Tasheel enabled for the branch (lookup IDs 6 to 11)",
+                         "where":  "Portal, Branch"
+                     }
+                 ],
+    "excluded":  [
+                     {
+                         "no":  "8.1",
+                         "area":  "Workorder",
+                         "cases":  "Discount label",
+                         "reason":  "Bug 1975 open"
+                     },
+                     {
+                         "no":  "8.2",
+                         "area":  "Workorder",
+                         "cases":  "TC-WO-017 (package added with qty 1), TC-WO-018 (Clear cart removes the discount); also package oil in Portal, package lines and Sync",
+                         "reason":  "Bug drafts not yet opened"
+                     },
+                     {
+                         "no":  "8.2a",
+                         "area":  "Workorder",
+                         "cases":  "TC-WO-006 (lower mileage), TC-WO-008 (full bay), TC-WO-016 (out of stock product), TC-WO-044 (change shown)",
+                         "reason":  "Expected result not confirmed by QA lead yet (open points in WO_Test_Cases.md section 5)"
+                     },
+                     {
+                         "no":  "8.2b",
+                         "area":  "Workorder",
+                         "cases":  "TC-WO-074 (return of a service adds no stock)",
+                         "reason":  "Fails: bug draft e-20261120-007"
+                     },
+                     {
+                         "no":  "8.3",
+                         "area":  "Workorder",
+                         "cases":  "Promotion, store item assignment",
+                         "reason":  "Feature not finished (6.12), finding 6.6"
+                     },
+                     {
+                         "no":  "8.4",
+                         "area":  "Share Options",
+                         "cases":  "TC-SOC 001, 022, 033, 034, 037, 052",
+                         "reason":  "Fail in the last run"
+                     },
+                     {
+                         "no":  "8.5",
+                         "area":  "Share Options",
+                         "cases":  "TC-SOC 041, 046, 048, 050, 051, 055, 057",
+                         "reason":  "Open bug drafts"
+                     },
+                     {
+                         "no":  "8.6",
+                         "area":  "Share Options",
+                         "cases":  "TC-SOC 014, 015",
+                         "reason":  "Need a second POS terminal"
+                     },
+                     {
+                         "no":  "8.8",
+                         "area":  "Service Sticker",
+                         "cases":  "TC-SST 019, 020",
+                         "reason":  "Not needed: the business dropped the template Active flag and Branch link (18/11/2026)"
+                     },
+                     {
+                         "no":  "8.9",
+                         "area":  "Service Sticker",
+                         "cases":  "TC-SST 044",
+                         "reason":  "Out of scope: \"Mark the sticker as printed\" struck out in the story (revision of 17/11/2026)"
+                     },
+                     {
+                         "no":  "8.10",
+                         "area":  "Service Sticker",
+                         "cases":  "TC-SST 046, 054, 055",
+                         "reason":  "Print History not supported yet"
+                     },
+                     {
+                         "no":  "8.11",
+                         "area":  "POS Dashboard",
+                         "cases":  "TC-POS 003 (1888), 004 (1889)",
+                         "reason":  "Blocked in Run 80: a second account with other permissions and a second branch, terminal and session are needed. Checked by the tester on 25/11/2026 (OK), kept here until evidence is attached"
+                     },
+                     {
+                         "no":  "8.11a",
+                         "area":  "POS Dashboard",
+                         "cases":  "TC-POS 060 (1963)",
+                         "reason":  "Not applicable: the Cash Deposit button was removed from the story"
+                     },
+                     {
+                         "no":  "8.12d",
+                         "area":  "Stock tables",
+                         "cases":  "Sales Return of a service item; duplicate Stock Out header (H25); duplicate Stock Adjustment number",
+                         "reason":  "Bug draft e-20261120-007, bug draft for H25, Bug 2287 (Story 990)"
+                     },
+                     {
+                         "no":  "8.13",
+                         "area":  "Version update",
+                         "cases":  "Update environment",
+                         "reason":  "Bug 1861 open (Story 928)"
+                     },
+                     {
+                         "no":  "8.14",
+                         "area":  "Company Profile",
+                         "cases":  "Story 1046",
+                         "reason":  "Story still active, no cases yet"
+                     },
+                     {
+                         "no":  "8.15",
+                         "area":  "Vehicle Advisory",
+                         "cases":  "TC-VIS 015 (2336), 049 (2370)",
+                         "reason":  "Needs Investigation in Run 83: add twice and Remove behaviour (business question), Stock Value drop vs sale cost after paying a WO with a VIS item (story 214 formula, question e-20261130-055)"
+                     },
+                     {
+                         "no":  "8.16",
+                         "area":  "Vehicle Advisory",
+                         "cases":  "TC-VIS 016 (2337), 018 (2339), 027 (2348), 042 (2363)",
+                         "reason":  "Not run: Portal data preparation (016, 018), approval to disconnect the network (027), a vehicle without history (042)"
+                     },
+                     {
+                         "no":  "8.17",
+                         "area":  "Vehicle Advisory",
+                         "cases":  "TC-VIS 002, 004 to 011, 013, 017, 019, 020, 022, 024 to 026, 033 to 035, 039 to 041, 043 to 045, 047, 048, 051",
+                         "reason":  "Wait for business answers (dashboard questions e-20261126-006 to 018, e-20261130-054); 010 and the license lines out of scope"
+                     },
+                     {
+                         "no":  "8.18",
+                         "area":  "Payment Methods",
+                         "cases":  "TC-PM-037 (2529)",
+                         "reason":  "The same digital method twice: expected behaviour (message or merge like Cash) waits for question PM-8. Run 88 on 1.2.586: the amount is merged into the existing line (case Passed, its expected result allows either); stays here until PM-8 is answered. TC-PM-002 and 020 left this section on 10/12/2026 (Bugs 2483 and 2484 closed, now Core)"
+                     },
+                     {
+                         "no":  "8.19",
+                         "area":  "Payment Methods",
+                         "cases":  "TC-PM-030 (2514)",
+                         "reason":  "Not run: the network must be switched off on the test PC by the tester"
+                     },
+                     {
+                         "no":  "8.20",
+                         "area":  "Share Options, POS Dashboard",
+                         "cases":  "No case excluded; watch during the run",
+                         "reason":  "Bug drafts of 08/12/2026: closing Share Options after a payment (X or back arrow) e-mails the invoice (e-20261208-047); Overview stays on Loading after the Shared successfully panel, restart needed (e-20261208-049)"
+                     }
+                 ],
+    "lastRun":  {
+                    "run":  "84",
+                    "date":  "02/12/2026",
+                    "build":  "1.2.554",
+                    "portal":  "2026.12.2.7",
+                    "level":  "Full (Smoke + Core + Full, 101)",
+                    "decision":  "Go with conditions: Smoke passed; see Run84_Report.md"
+                },
+    "lastResults":  {
+                        "2263":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Logged out and in with the QA user; company card QA - Company shown; one click opened the company (Overview, day TO_11000043, same figures as before). Bug 1863 not reproduced. No DB impact."
+                                 },
+                        "2198":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "WO WO - TO_11000267 on 5281DRB, Bay - 01, customer Mohammad Al-Khatib, empty cart. Number shows after the first item (\u0027WO No. #\u0027 before); confirmed by the user as the normal behaviour."
+                                 },
+                        "2206":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Car Wash added: qty 1, 100.00 / Box, card \u0027Added 1\u0027, Total 100.00 (86.96 + 13.04). DB R3: SalWorkOrderItem Car Wash 1 x 86.956522."
+                                 },
+                        "2215":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Customer has no price list (SalCustomer.PriceListID NULL); price 100.00 incl. VAT = 86.956522 on default list B6A66973 used by the WO (DB R3)."
+                                 },
+                        "2221":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Car Wash + Tire: Sub-total 521.74, Tax 78.26, Total 600.00. DB R3: 521.736522 / 78.260478 / 599.997 (rounds to 600.00)."
+                                 },
+                        "2225":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Paid 600.00 Cash; INV - TO_11000178. Overview: Daily Sales 257.25 to 857.25 (+600), Cash 0 to 600, Expected Cash 17,545.85 to 18,145.85 (+600). DB R4: receipt Cash 600.00."
+                                 },
+                        "2234":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "New number INV - TO_11000178 (DB R4). New flow confirmed by the user: Share Options opens after Confirm Payment instead of the print question. Expected result of the case to be updated (pending approval)."
+                                 },
+                        "2248":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "DB R5: InvStoreTransaction Tire -1 at cost 55.00, DocumentID = INV - TO_11000178, store Branch Store 30 to 29; Inventory tab shows 29 In Stock. Gross Profit +466.74 = 521.74 - 55.00."
+                                 },
+                        "2237":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "INV - TO_11000178 printed on POS-80C; lines, totals and VAT 15 percent checked on paper by the user (2026-12-02)."
+                                 },
+                        "2238":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "QR on the printed INV - TO_11000178 checked by the user (2026-12-02)."
+                                 },
+                        "2268":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Printed invoice layout and QR checked by the user on INV - TO_11000178 (2026-12-02)."
+                                 },
+                        "2071":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Hard Copy on POS-80C printed INV - TO_11000178. Panel then shows \u0027Shared successfully via WhatsApp\u0027: new Share Option auto print/send feature, confirmed by the user (not a bug)."
+                                 },
+                        "2247":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Full Return of INV - TO_11000178, Cash, Customer Return: RTN - TO_11000026, 600.00. Overview Refunds 0 to 600.00, Fully Refunded 1, Expected Cash 18,145.85 to 17,545.85 (-600). DB R6: SalReturn 599.997, refund Cash; Tire +1 at 55.00 (Inventory 29 to 30)."
+                                 },
+                        "1890":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Daily Sales 257.25 = invoices 857.25 - returns 600.00 (DB R6: 857.248 - 599.997); Refunds 600.00."
+                                 },
+                        "1907":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Expected Cash: 17,545.85 + cash sale 600.00 = 18,145.85, then - cash refund 600.00 = 17,545.85. DB R4/R6 cash 600 in and out."
+                                 },
+                        "1926":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Gross Profit 181.74 to 648.48 (+521.74 net - 55.00 COGS) after the sale, back to 181.74 after the return (DB R5/R6 cost 55.00 out and in). Note: Inventory Value 695,422.60 to 695,388.17 (-34.43) to 695,433.82 (+45.65), ends +11.22 above baseline with the same stock; open question e-20261130-055."
+                                 },
+                        "1991":  {
+                                     "outcome":  "Pending",
+                                     "comment":  "WO TO_11000268 on 5282GZT at 120,000 km, QA_SST Oil Change Service eligible; Next mileage 122,000 (120,000 + 2,000) and Next date 02 Jun 2027 (02 Dec 2026 + 6 months), matching the current item setup (DB R7: InvItemService 2000 km, 6 months; case text still says +5,000). Hard Copy sent with no error. Paper sticker to be checked by the user."
+                                 },
+                        "2016":  {
+                                     "outcome":  "Pending",
+                                     "comment":  "INV - TO_11000179 confirmed and printed on POS-80C; print dialog lists the invoice only. Automatic sticker on paper to be checked by the user. Found: first Confirm Payment with 50.00 left 0.002 due (bug draft logged)."
+                                 },
+                        "2335":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "WO TO_11000269 on 1111BBB: Vehicle Advisory listed in Cart Actions; Add + on Battery 70Ah (1520865F0E); cart qty 1, 97.75 (85.00 + 12.75). DB R9: one SalWorkOrderItem row qty 1, 85.00, tax 12.75."
+                                 },
+                        "2267":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Portal 2026.12.2.7 login with the QA user: no Application Error; Inventory \u003e Item list loads (20 rows per page, 26 pages)."
+                                 },
+                        "2254":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Without Sync: Portal Work Order list shows WO - TO_11000267 Submitted; Sales Invoice INV - TO_11000178 Submitted, customer Mohammad Al-Khatib, price list Default, before tax 521.736522, tax 78.260478, total 599.997, 2 item lines (same as DB R3/R4)."
+                                 },
+                        "2270":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Portal: customer QA_REG84 Customer (group Default, currency Dollar, billing address) and vehicle 8484RGB (Passenger Car, KIA SPORTAGE) created and submitted (DB R10: both status 2, vehicle linked). App: Sync completed, plate search finds 8484RGB KIA SPORTAGE, WO TO_11000270 header shows customer QA_REG84 Customer."
+                                 },
+                        "2265":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Portal change (new customer QA_REG84 Customer and vehicle 8484RGB) reached the app after Menu \u003e System \u0026 Devices \u003e Sync: Sync Completed with no error, vehicle and customer shown in the app."
+                                 },
+                        "2207":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "WO TO_11000270: Tire - Item added, qty 1, 500.00, Total 500.00 (434.78 + 65.22)."
+                                 },
+                        "2208":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Car Wash + gives qty 2, 200.00 (Total 700.00 with Tire); - gives qty 1, 100.00."
+                                 },
+                        "2209":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Car Wash line \u003e Remove Item \u003e confirm Delete: only Tire left, Total 500.00."
+                                 },
+                        "2210":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Search \u0027Brake\u0027: QA_SST Brake Check and other Brake items shown, items without \u0027Brake\u0027 hidden."
+                                 },
+                        "2246":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Two WOs open (tabs 1 and 2): tab 1 = WO TO_11000269 1111BBB with Battery 70Ah, tab 2 = WO TO_11000270 8484RGB with Tire; each keeps its own cart and bay."
+                                 },
+                        "2243":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Back to dashboard: Overview 2 Pending. Selecting 8484RGB reopens WO TO_11000270 with its Tire line; WO menu \u003e Pending WOs lists 1 (1111BBB, 1 item) and 2 (8484RGB, 1 item)."
+                                 },
+                        "2228":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Car Wash 100: Cash 40 Confirm adds Cash 40.00 line, Remaining 60.00; Mada 60 Confirm creates INV - TO_11000180. DB R11: Cash 40 + Mada 60 on one receipt. Overview Cash 50.01 to 90.01, Mada 100 to 160."
+                                 },
+                        "2232":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "After Cash 40, choosing Mada Pay fills the remaining 60. Note: keypad caption shows the raw value 60.000000."
+                                 },
+                        "2074":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "After Confirm Payment of INV - TO_11000180 nothing printed automatically; only the Share Options panel opened (closed with X)."
+                                 },
+                        "1908":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Mada 60 of INV - TO_11000180 did not change Expected Cash (17,595.85 to 17,635.85 = +40 cash only); note on electronic payments shown."
+                                 },
+                        "1921":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Split invoice INV - TO_11000180: only the cash portion (40) increased Expected Cash; refund RTN - TO_11000026 600 cash decreased it earlier (TC-WO-065)."
+                                 },
+                        "2249":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "DB R12: no InvStoreTransaction row for INV - TO_11000180 (Car Wash service); Inventory Value unchanged 695,433.82."
+                                 },
+                        "2226":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "WO TO_11000271 (5281DRB) Car Wash 100.00 paid Mada (amount prefilled 100): invoice created; Overview Mada 160 to 260, Expected Cash unchanged 17,635.85, Daily Sales 407.25 to 507.25."
+                                 },
+                        "2219":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Discount - Transaction (range 1 to 10 percent) set to 15: red message \u0027Discount value must be between 1 and 10.\u0027 and toast; discount not applied (Discounts Selected 0, Total 100.00). QA_INT Disc 10 no longer listed; the available transaction discount was used."
+                                 },
+                        "2217":  {
+                                     "outcome":  "Inconclusive",
+                                     "comment":  "Needs Investigation: 10 percent with reason \u0027QA Run 84\u0027 applied, Total 90.00; cart shows Discount 8.70 (10 percent of net 86.96), case expects Discount 10.00. DB R13: discount 8.695652. Business question logged on display (net vs gross)."
+                                 },
+                        "2223":  {
+                                     "outcome":  "Inconclusive",
+                                     "comment":  "Needs Investigation: Tax 11.74 and Total 90.00 match (VAT after discount, DB R13 before tax 78.26, tax 11.739131), but cart shows Sub-total 86.96 (before discount) where the case expects 78.26. Also total 90.000001 left 0.000001 due after Cash 90 (bug draft e-20261202-012)."
+                                 },
+                        "2242":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "WO TO_11000269 (1111BBB, Battery 70Ah): Cart Actions \u003e Void work order \u003e \u0027Are you sure you want to cancel the current WO?\u0027 \u003e Confirm. Overview Voided 12 to 13, Pending 1 to 0, Daily Sales unchanged 597.25. DB R14: status 3 Cancelled, no invoice."
+                                 },
+                        "2250":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "DB R14: no InvStoreTransaction row for voided WO TO_11000269; Battery 70Ah not moved."
+                                 },
+                        "2255":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Portal Work Order list: WO TO_11000269 Document Status Cancelled."
+                                 },
+                        "2258":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Portal Sales Return RTN - TO_11000026: Submitted, Return Reason Customer Return, before tax 521.736522, tax 78.260478, total 599.997000, customer Mohammad Al-Khatib, 2 lines (same as DB R6)."
+                                 },
+                        "2251":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "DB R6: return RTN - TO_11000026 added Tire +1 at cost 55.00 (same cost as the sale row) in Branch Store; Inventory tab 29 to 30."
+                                 },
+                        "2269":  {
+                                     "outcome":  "Blocked",
+                                     "comment":  "Portal 2026.12.2.7: Sales Return list and detail have no Show in Report action; the Reports \u003e Reports list did not open in automation (view not found). Report layout (bug 1865) not checked. Needs the report location from the user."
+                                 },
+                        "2200":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "VIN tab, keypad 12222223334H66888, Search: one result 1111AAA BMW, Vin: 12222223334H66888 (DB AutVehicle: only vehicle with this VIN)."
+                                 },
+                        "2216":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "WO TO_11000273 on 4114BDR (QA Auto Customer 1114, price list FBA206B6): QA_INT Service 1114 card and line 75.00 (65.22 + 9.78) from the customer list (DB R15: 65.22 = 75.00 incl. VAT); items not on that list show 0.00, not the branch Default price."
+                                 },
+                        "2201":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "New Vehicle 8585RGB, VIN KNDPU8585RGB84001, Passenger Car, KIA SPORTAGE 2026, customer QA_REG84 Customer: saved, listed, WO TO_11000274 opens for it. Finding: Create does nothing without Engine and shows no message (bug draft e-20261202-016)."
+                                 },
+                        "2256":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Item \u0027Item Price - 88\u0027 created in the Portal on 02/12/2026 15:08 (DB InvItem.CreatedOn) appears in the WO catalog search with 149.00 = Default list 129.565217 + VAT."
+                                 },
+                        "1892":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Daily Sales 597.25 = submitted invoices 1,197.25 - returns 600.00 (DB R16). Voided WO TO_11000269, deleted empty WO TO_11000274 and the pending WO TO_11000273 add nothing; no unsubmitted invoices today."
+                                 },
+                        "1898":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Invoices Today 8 = DB R16 8 submitted invoices; Fully Paid 8 (all paid in full, incl. split INV - TO_11000180); Fully Refunded 1 (INV - TO_11000178)."
+                                 },
+                        "1902":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Total Work Orders 23 = Pending 1 + Completed 8 + Voided 14; DB R16 by status on day TO_11000043: New 1, Submitted 8, Cancelled 14."
+                                 },
+                        "1918":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Counts by current status on today\u0027s business day: WO TO_11000269 counted as Voided after void, WO TO_11000273 as Pending, paid WOs as Completed; Total = 1 + 8 + 14 = 23 (DB R16)."
+                                 },
+                        "1912":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Chart: Cash 180.01, Mada 260.00, Master 157.25. DB R16: Cash 780.00 received - 600.00 refunded = 180.005; Mada 260.00 (incl. split 60); Master 157.25. Refund deducted from Cash."
+                                 },
+                        "1929":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Output VAT 64.86 = invoice VAT 143.12 - return VAT 78.26 (DB R16)."
+                                 },
+                        "1930":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Purchase invoice PR - TO_11000005 created and submitted in MAC1 (Air Filter 041, 100.00 + VAT 15.00): Input VAT 0.00 to 15.00. DB R16/R17: one submitted purchase invoice today, tax 15.00, no purchase returns."
+                                 },
+                        "1931":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Net VAT Payable 64.86 to 49.86 = Output VAT 64.86 - Input VAT 15.00."
+                                 },
+                        "1939":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Sales Daily: Total Sales 597.25, Net 532.39, Invoices No 8, Avg 74.66 = 597.25/8 (DB R16: 1,197.25 - 600.00; net 1,054.13 - 521.74)."
+                                 },
+                        "1949":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Sales All list: Items = number of lines (INV - TO_11000178 = 2, others 1); Method \u0027Cash + Mada\u0027 for INV - TO_11000180; return row RTN - TO_11000026 with -600.00 and status Refunded, method Cash."
+                                 },
+                        "1942":  {
+                                     "outcome":  "Inconclusive",
+                                     "comment":  "Needs Investigation: Refunds 600.00 correct (DB R16 599.997), Return Rate shows 49.7% but refunds / gross sales = 600/1,197.25 = 50.1% and net basis = 49.5%; formula not reproducible. Return-rate rule still open from story 214 (TC-046 Pending BA)."
+                                 },
+                        "1961":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Cash Daily: Total Net 597.26 (received 1,197.25 - refund 600.00), Net Cash 180.01 (780.00 - 600.00), Net Electronic 417.25 (Mada 260.00 + Master 157.25), per-method rows match DB R16. Note: 597.26 here vs 597.25 on Sales (rounding of 597.256)."
+                                 },
+                        "1966":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Cash default Daily 02/12-02/12; MTD 01/12-02/12 (597.26), QTD 01/10-02/12 and YTD 01/01-02/12 (86,060.23) refresh totals; the To calendar offers no date before From, so an invalid range cannot be entered; Current Cash Register block unchanged (TO_11000043)."
+                                 },
+                        "1922":  {
+                                     "outcome":  "Blocked",
+                                     "comment":  "Cash Deposit needs closed days and the Admin PIN on Close Day (same as Run 80); by design Expected Cash after Close Day follows a register setting (user 23/11). Not executed in this run."
+                                 },
+                        "1904":  {
+                                     "outcome":  "Failed",
+                                     "comment":  "Inventory card/tab: 379 rows, In Stock 362, Low 1, Out 16, Negative 0. DB R18: 25 negative item/store rows in the branch stores (e.g. Back Break -30 and Air Filter 046 -24 in Branch - 2); UI shows Back Break only in Branch Store (48), the Branch - 2 row is missing. Same as draft e-20261125-004 (marked \u0027logged as 2300\u0027, but DevOps 2300 is a different, closed bug: store item deletion)."
+                                 },
+                        "1968":  {
+                                     "outcome":  "Failed",
+                                     "comment":  "Low Stock rule correct for the visible row (Tire - Item Branch - 2: 8 \u003c= min 10, Low Stock) but negative rows are not shown, so the Negative category is 0 instead of the DB count (R18). Same issue as TC-POS-019 / draft e-20261125-004."
+                                 },
+                        "2342":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "DB R19 before and after a VIS session with Add on WO TO_11000275: InvItem count 511 both times, Battery 70Ah and engine oil - f ModifiedOn unchanged (29/11)."
+                                 },
+                        "2351":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Filter Items \u003e Compatible with the vehicle on \u003e Apply: only Battery 70Ah (1520865F0E) with the Compatible tag (same as VIS match)."
+                                 },
+                        "2353":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Compatible + Product + In Stock + price 90-100 + search \u0027Batt\u0027: Battery 70Ah listed; price 100-200: \u0027No items found\u0027."
+                                 },
+                        "2358":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "VIS Compatible Items: \u00271 Compatible items\u0027 Battery 70Ah = the only item tagged Compatible in the filtered list."
+                                 },
+                        "2367":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "RService added from the item list; VIS Maintenance shows RService \u0027Added to Current WO\u0027 in green (Battery Replacement Labor added by mistake also shows it)."
+                                 },
+                        "2371":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Vehicle History newest first: WO TO_11000263 (02 Dec, 100.00, RService, m.alshellah), 262, 249, 248, 237; DB R20 same order. Note: WO - TO_5000072 (02/12, 97.75, other terminal) is submitted in the DB but not listed."
+                                 },
+                        "2359":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Without the filter, item cards (Car Wash, Tire - Item, RService and others) show no Compatible tag; only Battery 70Ah gets it under the filter."
+                                 },
+                        "1990":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "WO TO_11000276 (5282GZT, 130,000 km): QA_SST Oil Change, Tire Rotation, AC Check and the long-name service listed and selected; unconfigured Battery Replacement Labor shown with \u0027Configuration required\u0027, not selected (Print 4 stickers). QA_SST Engine Oil could not be added (Out of Stock), so the product line was not covered."
+                                 },
+                        "2007":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "QA_SST AC Check: Next Date 02 Dec 2027 = 02 Dec 2026 + 12 Month, mileage \u0027Not configured\u0027. Item setup now 12 months (DB: period type 6, value 12); the case text (30 days, 15/12/2026) is outdated."
+                                 },
+                        "2010":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "QA_SST Tire Rotation: Next Mileage 140,000 km (130,000 + 10,000), Next Date \u0027Not configured - Printed without a date\u0027; no calculated date (DB: 10,000 km, no period)."
+                                 },
+                        "2015":  {
+                                     "outcome":  "Pending",
+                                     "comment":  "Long-name service \u0027QA_SST Full Synthetic Engine Oil Change With Filter And Multi Point Inspection Service\u0027 shown in full on two lines in the preview with 130,100 km and 02/12/2027 on the same sticker; printed on POS-80C. Paper to be checked by the user."
+                                 },
+                        "2017":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "After Confirm Payment of INV - TO_11000183 (WO TO_11000276, incl. Tire Rotation) no sticker prompt appeared; print dialog lists the invoice only."
+                                 },
+                        "2019":  {
+                                     "outcome":  "Pending",
+                                     "comment":  "INV - TO_11000183 with four configured services confirmed and printed: no sticker prompt and no sticker option in the print dialog; app log has no sticker print entry. Whether stickers printed automatically must be checked on paper by the user."
+                                 },
+                        "2005":  {
+                                     "outcome":  "Inconclusive",
+                                     "comment":  "Needs Investigation: unconfigured Battery Replacement Labor shows \u0027No reminder is set for this item. Enter values for this sticker, or set them on the item\u0027 with Configure item, i.e. manual entry is allowed in the current setting; the \u0027not allowed\u0027 setting of the case was not available to switch."
+                                 },
+                        "2067":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Sales Invoice Hard Copy record on POS-80C (receipt printer). Cash Deposit \u003e Hard Copy: layout Cash Deposit + printer Microsoft Print to PDF \u003e Save changes: \u0027Document assignments saved successfully.\u0027; Printers list: Microsoft Print to PDF \u00271 document\u0027, POS-80C \u00274 documents\u0027. (A first save without a layout was refused with \u0027Select a layout for every selected share option.\u0027)"
+                                 },
+                        "2053":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Printer QA FAKE X registered, then its Windows printer removed: Test Print shows \u0027Unable to print. Please check that the printer is connected, turned on, and available on this POS terminal.\u0027; after reopening Printers the status is Disconnected. Note: the Edit Printer screen and the open list keep \u0027Connected\u0027 until reopened (draft e-20261115-146)."
+                                 },
+                        "2047":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Second printer (QA_FAKE_RUN84) named \u0027QA PDF Printer\u0027 and \u0027qa pdf printer\u0027: toast \u0027This printer name already exists. Please enter a different name.\u0027, printer not saved."
+                                 },
+                        "2045":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Add Printer \u003e OneNote (Desktop) named \u0027QA PDF Printer\u0027 (Microsoft Print to PDF is already registered): saved with no error; list shows Printer Name \u0027QA PDF Printer\u0027, System Printer Name \u0027OneNote (Desktop)\u0027; document printer lists show printers by their MAC One name."
+                                 },
+                        "2065":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Cash Deposit Hard Copy Print Count: typing 0, -1, 1.5 and letters is ignored (value stays 1); the minus button does not go below 1."
+                                 },
+                        "2082":  {
+                                     "outcome":  "Blocked",
+                                     "comment":  "To make the default printer unavailable, QA FAKE X was set on the Sales Invoice Hard Copy record, but Save was refused: \u0027SMS can have only one layout. Remove the extra records.\u0027 (existing Sales Invoice setup has 2 SMS records). Change discarded to keep the setup; message on print not reached."
+                                 },
+                        "2075":  {
+                                     "outcome":  "Not run",
+                                     "comment":  "Sending the invoice by Email needs a customer with an email address and access to its inbox to check the PDF attachment; not available in this run."
+                                 },
+                        "2012":  {
+                                     "outcome":  "Failed",
+                                     "comment":  "WO TO_11000277 on 8484RGB with mileage skipped + QA_SST Oil Change Service: Service Reminder Stickers shows \u0027Enter the current mileage before opening service reminder stickers.\u0027 but offers no field; after closing, no mileage panel and no entry point in the WO. Mileage 90,000 could not be entered. Bug draft logged."
+                                 },
+                        "1981":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "QA_SST Oil Change Service \u003e Item Details \u003e edit: Next Reminder Mileage 5000, Period 6, Unit Month saved with no error (DB InvItemService 5000 / 6 at 18:31:50); values shown again on reopen. Test-data incident: during the negative tests the typed \u0027-5000\u0027 was saved into the Item Name; restored to \u0027QA_SST Oil Change Service\u0027 in the Portal at 18:34 (DB checked)."
+                                 },
+                        "1986":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Next Reminder Mileage 0 and -5000: red \u0027Must be \u003e 0\u0027 under the field, Save does not leave the screen."
+                                 },
+                        "1985":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "Next Reminder Period 0 and -3 (Month): red \u0027Must be \u003e 0\u0027, Save does not leave the screen."
+                                 },
+                        "1996":  {
+                                     "outcome":  "Passed",
+                                     "comment":  "WO TO_11000278 with only Battery Replacement Labor (no reminder): Service Reminder Stickers shows \u0027Configuration required - No reminder is set for this item...\u0027 and the preview \u0027Nothing to preview yet. Configure at least one item.\u0027; nothing to print."
+                                 },
+                        "2025":  {
+                                     "outcome":  "Blocked",
+                                     "comment":  "QA_SST Oil Package (item type package in DB) is not found in the WO catalog search (\u0027No items found\u0027), so the package could not be added. Needs the package in the branch catalog."
+                                 },
+                        "2027":  {
+                                     "outcome":  "Blocked",
+                                     "comment":  "\u0027Full Oil Package\u0027 does not exist in QA (only QA_SST Oil Package, not available in the catalog). Same blocker as TC-SST-047."
+                                 },
+                        "2000":  {
+                                     "outcome":  "Not run",
+                                     "comment":  "Sticker print with an unavailable printer needs the sticker document mapped to an unavailable printer; Share Option changes on shared documents were avoided in this run (see TC-SOC-047). Printer-unavailable message itself verified on Test Print (TC-SOC-018)."
+                                 },
+                        "2029":  {
+                                     "outcome":  "Blocked",
+                                     "comment":  "User \u0027usernot\u0027 (User not admin) cannot open Workorder at all (\u0027Sorry, you have not a privilege to access this form.\u0027), so the sticker permission alone could not be tested. Needs a user with Workorder access but without Print Service Sticker."
+                                 },
+                        "2264":  {
+                                     "outcome":  "Blocked",
+                                     "comment":  "Open Day needs Close Day of TO_11000043 first; Close Day asks for an Admin PIN (\u0027Closing this working day needs approval\u0027), which is not available. Day left open."
+                                 },
+                        "2245":  {
+                                     "outcome":  "Blocked",
+                                     "comment":  "Pending WO TO_11000273 (4114BDR, QA_INT Service 1114 75.00) left for the next day; Close Day blocked by the Admin PIN, so the next-day completion could not be run."
+                                 },
+                        "1924":  {
+                                     "outcome":  "Inconclusive",
+                                     "comment":  "Needs Investigation: Inventory Value moves differ from cost: sale of Tire (cost 55.00) -34.43, its return +45.65, purchase PR - TO_11000005 (cost 100.00) +95.64. Formula still open (question e-20261130-055)."
+                                 },
+                        "1894":  {
+                                     "outcome":  "Not run",
+                                     "comment":  "Needs a day with zero sales yesterday; 01/12 and 02/12 both have sales in QA - Company."
+                                 },
+                        "1948":  {
+                                     "outcome":  "Not run",
+                                     "comment":  "Only the single-day range (02/12-02/12) was used on Sales/Cash; multi-day boundary documents not prepared in this run."
+                                 },
+                        "1972":  {
+                                     "outcome":  "Not run",
+                                     "comment":  "Needs deactivating an item in the Portal and a Sync; not done to avoid changing shared item data during the run."
+                                 }
+                    }
+}

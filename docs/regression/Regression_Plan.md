@@ -1,4 +1,4 @@
-﻿# Release Regression Plan (MacOne App and Portal)
+# Release Regression Plan (MacOne App and Portal)
 
 | Item | Value |
 |---|---|
@@ -473,3 +473,25 @@ The plan had grown to 253 cases (Smoke 36, Core 89, Full 128). With the user's a
 | [review/Suites_before_trim_2026-12-01.tsv](review/Suites_before_trim_2026-12-01.tsv) | All 253 cases and their suite before the trim (to restore) |
 | [review/Trim_2026-12-01.tsv](review/Trim_2026-12-01.tsv) | Every case: old level, new level (S, C, F, R = removed), ID, title |
 | [review/trim_decisions.py](review/trim_decisions.py) | The decisions as lists of IDs |
+
+## 15. Regression Runner tool
+
+Added 17 December 2026. A local tool that guides a tester or the manager through this plan on their own PC and writes the report. It reads the suites of Test Plan 2115 and the QA database read only, and never writes to Azure DevOps or opens bugs.
+
+| No | Item | Value |
+|---|---|---|
+| 15.1 | Folder | `tools/regression-runner` (guide for the user of the tool: its README.md) |
+| 15.2 | Start | `Start-Regression.bat`, opens the tool in the browser on this PC only |
+| 15.3 | Flow | Prepare (section 13.1), Execute in business flow order (section 13.2.1) with steps, result, screenshots with caption band and highlight, DB checks; Executive Summary before and after; Finish with the suggested decision (Smoke failure rejects the build) |
+| 15.4 | Output | One folder per run: report.html, results.tsv (same columns as Run84_results.tsv), evidence (captioned and _raw), db (exact SQL and CSV) |
+| 15.5 | DB checks | 14 read only checks in `app/data/checks.json`, also in General-Queries.sql as G-RR1 to G-RR14 (G-RR14 finds the return of an invoice for the automatic run) |
+| 15.6 | Hand over | `build/Package.ps1` refreshes the cases from DevOps and this plan (sections 4, 8, 9), then builds `dist/MAC1-Regression-Runner_<date>.zip` without settings or runs |
+| 15.7 | After a manager run | QA reads the zip, writes and opens the bugs from the drafts, and records the run in section 9 |
+| 15.8 | Automatic cases | 13 Smoke cases run by themselves on MAC1 (UI Automation and the real mouse, `app/auto`): REG-APP-002 (partly: Open Day; Opening Balance Summary by hand), TC-WO-001, 010, 020, 031, 040, 050, 070, 065, TC-POS-022, 005, 031 (flow sale) and TC-PM-011 (Tabby). Each compares the screen with the expected result and with the QA database and takes screenshots with a red box on the checked value. Verified on build 1.2.602 on 2026-12-17: all 12 complete cases Passed |
+| 15.9 | Automatic run data | Per run: QA vehicle 5281DRB (Settings), Car Wash and Tire - Item (600.00 Cash), a 25.00 QA_SST Brake Check sale returned in Cash (QA limits Cash refunds to 50.00), a 100.00 Tabby payment. Cases of prepared data (TC-POS-005, 022, 031) check the same rule with the documents of the run |
+| 15.10 | Written, not tried yet | 47 more automatic cases (A? in the tool) written from the DevOps steps and the Run 84 notes on 2026-12-17, not run on MAC1 yet: TC-PM-001, 002, 012 to 017, 019, 020, 022 to 024, 026, 028, 029; TC-WO-003, 011 to 014, 021, 022, 033, 041, 043, 047, 060, 061, 071, 072; TC-POS-009, 013, 017, 019, 023, 027, 034, 035, 036, 071; TC-SOC-039; TC-VIS-014, 030, 037, 038, 046. Until a case is verified a mismatch gives Needs investigation, never Failed. First run to do when the PC is free; TC-VIS cases need WO TO_11000372 on 1111BBB closed |
+| 15.11 | Still manual | Printed paper, QR scan, stickers (TC-SST), printers (TC-SOC except 039), email received, Close Day (PIN), next day (TC-WO-063), discount above max (TC-WO-024), new vehicle (TC-WO-004), two WOs (TC-WO-064), product return (TC-WO-073, Cash refund limit 50.00), other user or terminal, Portal cases (REG-PRT, REG-INT, TC-WO-080 to 084), TC-VIS-021, 032, 050 |
+| 15.12 | Checks before a run | The tool finds MAC1 on the PC by itself (open app, settings, app package, shortcuts, installed programs, usual folders), saves its path and opens it; not found: message 'MAC1 is not installed on this PC', nothing runs. QA database not reachable: the run goes on with screen checks only, DB checks skipped, 16 cases that need the database marked Not run |
+| 15.13 | Recovery during a run | Business day not open (dashboard '--' or MAC1 message): opened with the Settings start cash and the step repeated; messages closed with safe buttons only and quoted in the comment; panels closed; company card opened; MAC1 restarted if closed; after a case that did not pass, back to the dashboard before the next case. Stops with a message only for: MAC1 not installed, sign-in screen, Arabic screen. Screen areas are mapped to the MAC1 window size (reference 1920 x 1032). Verified on 2026-12-17 with a read-only case (version read, day check, 1.00 mapping) |
+| 15.14 | Never stops by itself | Mouse or keyboard used: pause until the PC is free for 20 s, then go on (Stop button, 30 minutes in use, MAC1 not installed, sign-in without a saved MAC1 user, Arabic screen are the only ends). Vehicle busy or missing: second QA vehicle (autoPlate2 5282GZT), the busy work order is left untouched; missing bay: first available bay; missing return item: cheapest available item up to 45.00. Verified 2026-12-17: pause and resume with TC-POS-017 (now verified) and TC-POS-036 |
+| 15.15 | MAC1 sign-in before a run | After the precheck the tool asks for the MAC1 user name and password and signs in with them when MAC1 shows the sign-in screen: environment next to the version checked against Settings (5 taps on the version change it, repeated until it matches, else stop before signing in), then Login with username/Email, user name, password, Log In (screen layout given by the user 2026-12-17). Remember on this PC: saved in Settings with DPAPI; otherwise kept encrypted in auto\login.json, read and deleted by the runner at its start. Never sent back to the page, never logged |

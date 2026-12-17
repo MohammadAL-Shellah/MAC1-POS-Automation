@@ -669,9 +669,19 @@
           "state": "Resolved",
           "at": "2026-12-10T13:18:43.607Z",
           "by": "Raneen Al Abdalah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-16T07:56:32.15Z",
+          "by": "Qusai Al Barahmeh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-17T04:35:48.78Z",
+          "by": "Raneen Al Abdalah"
         }
       ],
-      "refreshedAt": "2026-12-14T16:37:56+03:00"
+      "refreshedAt": "2026-12-17T10:09:27+03:00"
     },
     {
       "source": "claude",

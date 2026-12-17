@@ -16,3 +16,9 @@ node_modules/
 dashboard/server.log
 .claude/settings.local.json
 scripts/auto-push.log
+
+# Regression Runner: local runs, settings (encrypted password) and built zips
+tools/regression-runner/runs/
+tools/regression-runner/config/
+tools/regression-runner/dist/
+tools/regression-runner/app/data/cases.previous.json

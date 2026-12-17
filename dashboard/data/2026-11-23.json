@@ -284,7 +284,7 @@
       "devopsId": 2287,
       "storyId": 990,
       "title": "MAC1 - Stock Adjustment | A new adjustment is saved with a number that already exists",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "claude",
       "notes": "Build 1.2.498, 22/11 22:52, QA - Company, branch Alshellah. New Stock In adjustment saved as ST Adjustment - TO_11000005, the number of the Submitted adjustment of 13/11. Two documents (68F90B7B..., F2844371...) with one number, stock and links of both are correct. After that save, a new form still proposes TO_11000005 for Stock In and Stock Out (not submitted). Evidence T9_ui_03, T9_ui_04, H28 to H30. Root cause not investigated. Found while preparing data for TC-063.",
@@ -309,11 +309,16 @@
           "state": "Resolved",
           "at": "2026-11-23T12:07:55.937Z",
           "by": "Saif Aladwan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-16T05:31:50.457Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
       "reopened": false,
-      "closedNow": false,
-      "refreshedAt": "2026-12-14T16:37:56+03:00"
+      "closedNow": true,
+      "refreshedAt": "2026-12-17T10:09:27+03:00"
     },
     {
       "type": "story",
@@ -385,7 +390,7 @@
           "by": "Saif Aladwan"
         }
       ],
-      "refreshedAt": "2026-12-14T16:37:56+03:00"
+      "refreshedAt": "2026-12-17T10:09:27+03:00"
     },
     {
       "type": "bug_opened",

@@ -464,3 +464,318 @@ LEFT JOIN InvStore         AS Store ON Store.ID = Trx.StoreID
 WHERE   Trx.ItemID = '79d096de-5880-4414-b445-c61ef7f10e48'
 GROUP BY Trx.StoreID, Store.StoreName
 ORDER BY Store_Name;
+
+-- =====================================================================
+-- Section: Regression Runner DB checks   |   2026-12-17   |   tool tools/regression-runner (app/data/checks.json is the source the tool runs)
+-- The tool runs these read only, with the values as SQL parameters, and saves the exact SQL and the CSV of every run in its run folder.
+-- Run the whole section as one batch in SSMS: the DECLARE values below are examples from Regression Run 84 (02/12/2026, build 1.2.554).
+-- =====================================================================
+DECLARE @BranchID uniqueidentifier = 'ff31fb19-e1c3-4f75-834b-7341cfe74817';   -- Alshellah
+DECLARE @StoreIDs nvarchar(4000) = N'621d731d-a397-43a7-aa4d-6dc8be591db7,f833caab-dc19-43e6-8c0e-f36b80763596';
+DECLARE @WoNo nvarchar(4000) = N'TO_11000267', @InvNo nvarchar(4000) = N'TO_11000178', @RtnNo nvarchar(4000) = N'TO_11000026';
+DECLARE @Day date = '2026-12-02', @Item nvarchar(4000) = N'Tire - Item', @Customer nvarchar(4000) = N'QA_REG84', @Plate nvarchar(4000) = N'8484RGB';
+
+-- For      : G-RR1 Regression Runner check 'wo': Work Order: header, lines, invoice and stock links
+-- Purpose  : Shows the Work Order as saved: vehicle, status, totals and every line. Compare with the WO screen.
+-- Expected : Header totals and lines equal the cart. A voided WO has no linked invoice and no store rows.
+-- Status   : Executed 17/12 (tool self-test): WO - TO_11000267 Car Wash + Tire, 521.74 + 78.26 = 600.00, same as R3
+-- Work Order header
+SELECT wo.WorkOrderNumber, ds.DocumentStatusName AS WO_Status, v.VehiclePlate, c.CustomerName AS Vehicle_Customer, wo.PriceListID,
+       wo.WorkOrderBeforeTaxAmount AS Before_Tax, wo.WorkOrderDiscountAmount AS Discount, wo.WorkOrderTaxAmount AS Tax, wo.WorkOrderTotalAmount AS Total,
+       wo.WorkOrderDate,
+       (SELECT COUNT(*) FROM SalWorkOrderInvoice l WHERE l.WorkOrderID = wo.ID) AS Linked_Invoices,
+       (SELECT COUNT(*) FROM InvStoreTransaction t WHERE t.DocumentID = wo.ID) AS Store_Rows_On_WO
+FROM   SalWorkOrder wo
+JOIN   AutVehicle v ON v.ID = wo.VehicleID
+LEFT JOIN SalCustomer c ON c.ID = v.CustomerID
+LEFT JOIN GenLkpDocumentStatus ds ON ds.ID = wo.DocumentStatusID
+WHERE  wo.BranchID = @BranchID AND wo.WorkOrderNumber LIKE '%' + @WoNo
+ORDER BY wo.WorkOrderDate DESC;
+-- Work Order lines
+SELECT i.ItemName,
+       CASE WHEN EXISTS (SELECT 1 FROM InvItemService s WHERE s.ID = i.ID) THEN 'Service' ELSE 'Stock item' END AS Item_Kind,
+       li.ItemQuantity, li.ItemPrice, li.ItemBeforeTaxAmount AS Before_Tax, li.ItemTaxAmount AS Tax, li.ItemTotalAmount AS Total
+FROM   SalWorkOrderItem li
+JOIN   SalWorkOrder wo ON wo.ID = li.WorkOrderID
+JOIN   InvItem i ON i.ID = li.ItemID
+WHERE  wo.BranchID = @BranchID AND wo.WorkOrderNumber LIKE '%' + @WoNo
+ORDER BY i.ItemName;
+
+-- For      : G-RR2 Regression Runner check 'wo-payment': Invoice and payments of a Work Order
+-- Purpose  : The Sales Invoice created when the WO was paid, its totals, and every payment line with its method and details.
+-- Expected : One invoice per paid WO. Payments add up to the invoice total. Card type, card number (masked) and the manual method details match what was typed.
+-- Status   : Executed 17/12 (tool self-test): WO TO_11000270 Cash 40 + Credit Card 60 type Mada, same as R11 after the 10/12 card type migration
+-- Invoice of the Work Order
+SELECT inv.InvoiceNumber, inv.InvoiceDate, inv.DocumentStatusID AS Invoice_Status,
+       inv.InvoiceBeforeDiscountAmount AS Before_Discount, inv.InvoiceDiscountAmount AS Discount,
+       inv.InvoiceBeforeTaxAmount AS Before_Tax, inv.InvoiceTaxAmount AS Tax, inv.InvoiceTotalAmount AS Total
+FROM   SalInvoice inv
+JOIN   SalWorkOrderInvoice link ON link.InvoiceID = inv.ID
+JOIN   SalWorkOrder wo ON wo.ID = link.WorkOrderID
+WHERE  wo.BranchID = @BranchID AND wo.WorkOrderNumber LIKE '%' + @WoNo;
+-- Payment lines
+SELECT inv.InvoiceNumber, r.InvoiceReceiptNumber, r.InvoiceReceiptDate, ri.InvoicePaidAmount AS Paid, ri.InvoiceRemainingAmount AS Remaining,
+       m.PaymentMethodName, p.PaymentAmount, ct.CreditCardTypeName AS Card_Type,
+       JSON_VALUE(p.PaymentInfoJson, '$.CardNumber') AS Card_Number, JSON_VALUE(p.PaymentInfoJson, '$.TransactionNo') AS Transaction_No,
+       p.PaymentInfoJson
+FROM   SalInvoice inv
+JOIN   SalWorkOrderInvoice link ON link.InvoiceID = inv.ID
+JOIN   SalWorkOrder wo ON wo.ID = link.WorkOrderID
+JOIN   SalInvoiceReceiptInvoice ri ON ri.InvoiceID = inv.ID
+JOIN   SalInvoiceReceipt r ON r.ID = ri.InvoiceReceiptID
+JOIN   SalInvoiceReceiptPayment p ON p.InvoiceReceiptID = r.ID
+JOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+LEFT JOIN FinCreditCardType ct ON ct.ID = TRY_CAST(JSON_VALUE(p.PaymentInfoJson, '$.CreditCardTypeID') AS uniqueidentifier)
+WHERE  wo.BranchID = @BranchID AND wo.WorkOrderNumber LIKE '%' + @WoNo
+ORDER BY r.InvoiceReceiptDate, m.PaymentMethodName;
+
+-- For      : G-RR3 Regression Runner check 'invoice-stock': Stock movements of an invoice
+-- Purpose  : Store transaction rows written for the invoice (sale rows are negative; a return of this invoice adds positive rows on the same invoice), and the current quantity of those items per store.
+-- Expected : One negative row per stock item sold, at the item cost. A service has no row. The current quantity equals CURRENT Qty on the POS Dashboard Inventory tab.
+-- Status   : Executed 17/12 (tool self-test): INV - TO_11000178 Tire -1 at 55.00 (R5) and the return rows +1 on the same invoice (KB section 5 item 3)
+-- Store transactions of the invoice
+SELECT inv.InvoiceNumber, i.ItemName, s.StoreName, t.BaseItemQuantity AS Quantity, t.ItemCost, t.BaseItemQuantity * t.ItemCost AS Value, t.DocumentDate, t.DocumentTypeID
+FROM   InvStoreTransaction t
+JOIN   SalInvoice inv ON inv.ID = t.DocumentID
+JOIN   InvItem i ON i.ID = t.ItemID
+LEFT JOIN InvStore s ON s.ID = t.StoreID
+WHERE  inv.BranchID = @BranchID AND inv.InvoiceNumber LIKE '%' + @InvNo
+ORDER BY t.DocumentDate, i.ItemName;
+-- Current quantity of these items per store
+SELECT i.ItemName, s.StoreName, SUM(t.BaseItemQuantity) AS Current_Quantity,
+       (SELECT MAX(si.ItemMinQuantity) FROM InvStoreItem si WHERE si.ItemID = t.ItemID AND si.StoreID = t.StoreID) AS Min_Quantity,
+       COUNT(*) AS Movements
+FROM   InvStoreTransaction t
+JOIN   InvItem i ON i.ID = t.ItemID
+LEFT JOIN InvStore s ON s.ID = t.StoreID
+WHERE  t.ItemID IN (SELECT t2.ItemID FROM InvStoreTransaction t2 JOIN SalInvoice inv ON inv.ID = t2.DocumentID
+                    WHERE inv.BranchID = @BranchID AND inv.InvoiceNumber LIKE '%' + @InvNo)
+GROUP BY i.ItemName, s.StoreName, t.ItemID, t.StoreID
+ORDER BY i.ItemName, s.StoreName;
+
+-- For      : G-RR4 Regression Runner check 'return': Return: header, original invoice and refund
+-- Purpose  : The Sales Return, the invoice it returns, how it was refunded, and the stock rows on the original invoice.
+-- Expected : Return total equals the returned amount. Refund is Cash (business rule). Stock items come back as positive rows at the same cost.
+-- Status   : Executed 17/12 (tool self-test): RTN - TO_11000026 599.997, refund Cash, same as R6
+-- Return and its original invoice
+SELECT r.ReturnNumber, r.ReturnDate, r.ReturnBeforeTaxAmount AS Before_Tax, r.ReturnTaxAmount AS Tax, r.ReturnTotalAmount AS Total,
+       inv.InvoiceNumber AS Original_Invoice, inv.InvoiceTotalAmount AS Invoice_Total
+FROM   SalReturn r
+LEFT JOIN SalInvoice inv ON inv.ID = r.InvoiceID
+WHERE  r.BranchID = @BranchID AND r.ReturnNumber LIKE '%' + @RtnNo;
+-- Refund lines
+SELECT r.ReturnNumber, rr.ReturnReceiptDate, m.PaymentMethodName, p.PaymentAmount
+FROM   SalReturn r
+JOIN   SalReturnReceiptReturn rrr ON rrr.ReturnID = r.ID
+JOIN   SalReturnReceipt rr ON rr.ID = rrr.ReturnReceiptID
+JOIN   SalReturnReceiptPayment p ON p.ReturnReceiptID = rr.ID
+JOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE  r.BranchID = @BranchID AND r.ReturnNumber LIKE '%' + @RtnNo;
+-- Stock rows on the original invoice (sale and return)
+SELECT i.ItemName, s.StoreName, t.BaseItemQuantity AS Quantity, t.ItemCost, t.DocumentDate, t.DocumentTypeID
+FROM   SalReturn r
+JOIN   InvStoreTransaction t ON t.DocumentID = r.InvoiceID
+JOIN   InvItem i ON i.ID = t.ItemID
+LEFT JOIN InvStore s ON s.ID = t.StoreID
+WHERE  r.BranchID = @BranchID AND r.ReturnNumber LIKE '%' + @RtnNo
+ORDER BY t.DocumentDate;
+
+-- For      : G-RR5 Regression Runner check 'day': Day figures: sales, VAT, Work Orders and payments
+-- Purpose  : The figures behind the POS Dashboard Overview and Executive Summary for one date in the branch.
+-- Expected : Daily Sales = invoice total minus return total. Output VAT = invoice VAT minus return VAT. Input VAT = purchase VAT minus purchase return VAT. Payment rows equal the Cash tab.
+-- Status   : Executed 17/12 (tool self-test) for 02/12: 9 invoices 1356.45, 1 return 600.00, day TO_11000043
+-- Invoices and returns of the day
+SELECT 'Invoices' AS Documents, COUNT(*) AS Count_, SUM(InvoiceTotalAmount) AS Total_Incl_VAT, SUM(InvoiceBeforeTaxAmount) AS Net_Excl_VAT, SUM(InvoiceTaxAmount) AS VAT
+FROM   SalInvoice WHERE BranchID = @BranchID AND CAST(InvoiceDate AS DATE) = @Day AND DocumentStatusID = 2
+UNION ALL
+SELECT 'Invoices not submitted', COUNT(*), SUM(InvoiceTotalAmount), NULL, NULL
+FROM   SalInvoice WHERE BranchID = @BranchID AND CAST(InvoiceDate AS DATE) = @Day AND DocumentStatusID <> 2
+UNION ALL
+SELECT 'Returns', COUNT(*), SUM(ReturnTotalAmount), SUM(ReturnBeforeTaxAmount), SUM(ReturnTaxAmount)
+FROM   SalReturn WHERE BranchID = @BranchID AND CAST(ReturnDate AS DATE) = @Day;
+-- Working days opened on that date
+SELECT WorkingDayNumber, OpenDate, OpenBalanceCashAmount AS Opening_Cash, IsClosed
+FROM   SalWorkingDay
+WHERE  BranchID = @BranchID AND CAST(OpenDate AS DATE) = @Day
+ORDER BY OpenDate;
+-- Work Orders of those working days by status
+SELECT ds.DocumentStatusName AS WO_Status, COUNT(*) AS Work_Orders, SUM(wo.WorkOrderTotalAmount) AS Total
+FROM   SalWorkOrder wo
+JOIN   SalWorkingDay wd ON wd.ID = wo.WorkingDayID
+LEFT JOIN GenLkpDocumentStatus ds ON ds.ID = wo.DocumentStatusID
+WHERE  wo.BranchID = @BranchID AND CAST(wd.OpenDate AS DATE) = @Day
+GROUP BY ds.DocumentStatusName
+ORDER BY ds.DocumentStatusName;
+-- Received and refunded per payment method
+SELECT m.PaymentMethodName, SUM(p.PaymentAmount) AS Received,
+       ISNULL((SELECT SUM(rp.PaymentAmount) FROM SalReturnReceiptPayment rp JOIN SalReturnReceipt rr ON rr.ID = rp.ReturnReceiptID
+               WHERE rr.BranchID = @BranchID AND CAST(rr.ReturnReceiptDate AS DATE) = @Day AND rp.PaymentMethodID = m.ID), 0) AS Refunded
+FROM   SalInvoiceReceiptPayment p
+JOIN   SalInvoiceReceipt r ON r.ID = p.InvoiceReceiptID
+JOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE  r.BranchID = @BranchID AND CAST(r.InvoiceReceiptDate AS DATE) = @Day
+GROUP BY m.PaymentMethodName, m.ID
+ORDER BY m.PaymentMethodName;
+-- Input VAT: purchase invoices and purchase returns
+SELECT 'Purchase invoices' AS Documents, COUNT(*) AS Count_, SUM(InvoiceTaxAmount) AS VAT
+FROM   ProInvoice WHERE BranchID = @BranchID AND CAST(InvoiceDate AS DATE) = @Day AND DocumentStatusID = 2
+UNION ALL
+SELECT 'Purchase returns', COUNT(*), SUM(ReturnTaxAmount)
+FROM   ProReturn WHERE BranchID = @BranchID AND CAST(ReturnDate AS DATE) = @Day AND DocumentStatusID = 2;
+
+-- For      : G-RR6 Regression Runner check 'day-invoices': Each invoice and return of the day (Executive Summary change)
+-- Purpose  : Every invoice of the date in time order with the change it makes when it is paid: Daily Sales = total, Net Sales = before tax, Output VAT = tax, Cost = cost of the items sold (negative store rows of the invoice), Gross Profit = net minus cost. Then the returns of the date with the cost they put back.
+-- Expected : Running totals give the Executive Summary after each invoice. A return reverses its part: Daily Sales and Output VAT go down by the return total and VAT; Gross Profit goes down by the return net minus Cost_Returned.
+-- Status   : Written 17/12 (sale cost split from returned cost after the self-test; first version executed)
+-- Invoices of the day with running totals
+WITH x AS (
+  SELECT inv.InvoiceNumber, wo.WorkOrderNumber, inv.InvoiceDate AS Invoice_Time, inv.DocumentStatusID AS Invoice_Status,
+         inv.InvoiceTotalAmount AS Total, inv.InvoiceBeforeTaxAmount AS Net, inv.InvoiceTaxAmount AS VAT,
+         ISNULL((SELECT SUM(-t.BaseItemQuantity * t.ItemCost) FROM InvStoreTransaction t WHERE t.DocumentID = inv.ID AND t.BaseItemQuantity < 0), 0) AS Cost
+  FROM   SalInvoice inv
+  LEFT JOIN SalWorkOrderInvoice link ON link.InvoiceID = inv.ID
+  LEFT JOIN SalWorkOrder wo ON wo.ID = link.WorkOrderID
+  WHERE  inv.BranchID = @BranchID AND CAST(inv.InvoiceDate AS DATE) = @Day)
+SELECT InvoiceNumber, WorkOrderNumber, CONVERT(varchar(8), Invoice_Time, 108) AS Time_, Invoice_Status, Total, Net, VAT, Cost, Net - Cost AS Gross_Profit,
+       SUM(Total) OVER (ORDER BY Invoice_Time ROWS UNBOUNDED PRECEDING) AS Running_Sales,
+       SUM(VAT) OVER (ORDER BY Invoice_Time ROWS UNBOUNDED PRECEDING) AS Running_VAT,
+       SUM(Net - Cost) OVER (ORDER BY Invoice_Time ROWS UNBOUNDED PRECEDING) AS Running_Gross_Profit
+FROM   x ORDER BY Invoice_Time;
+-- Returns of the day with the cost put back
+SELECT r.ReturnNumber, CONVERT(varchar(8), r.ReturnDate, 108) AS Time_, inv.InvoiceNumber AS Original_Invoice,
+       r.ReturnTotalAmount AS Total, r.ReturnBeforeTaxAmount AS Net, r.ReturnTaxAmount AS VAT,
+       ISNULL((SELECT SUM(t.BaseItemQuantity * t.ItemCost) FROM InvStoreTransaction t WHERE t.DocumentID = r.InvoiceID AND t.BaseItemQuantity > 0), 0) AS Cost_Returned_All_Returns_Of_Invoice
+FROM   SalReturn r
+LEFT JOIN SalInvoice inv ON inv.ID = r.InvoiceID
+WHERE  r.BranchID = @BranchID AND CAST(r.ReturnDate AS DATE) = @Day
+ORDER BY r.ReturnDate;
+
+-- For      : G-RR7 Regression Runner check 'item-stock': Quantity of one item per store
+-- Purpose  : Current quantity of an item in every store, from the store transactions, with total in, total out and the minimum quantity.
+-- Expected : Current quantity equals CURRENT Qty on the POS Dashboard Inventory tab for the same item and store. Expected quantity = quantity before + in - out.
+-- Status   : Executed 17/12 (tool self-test, rows returned)
+-- Quantity per item and store
+SELECT i.ItemName, i.ItemNumber, s.StoreName, SUM(t.BaseItemQuantity) AS Current_Quantity,
+       SUM(CASE WHEN t.BaseItemQuantity > 0 THEN t.BaseItemQuantity ELSE 0 END) AS Total_In,
+       SUM(CASE WHEN t.BaseItemQuantity < 0 THEN -t.BaseItemQuantity ELSE 0 END) AS Total_Out,
+       (SELECT MAX(si.ItemMinQuantity) FROM InvStoreItem si WHERE si.ItemID = t.ItemID AND si.StoreID = t.StoreID) AS Min_Quantity,
+       COUNT(*) AS Movements, MAX(t.DocumentDate) AS Last_Movement
+FROM   InvStoreTransaction t
+JOIN   InvItem i ON i.ID = t.ItemID
+LEFT JOIN InvStore s ON s.ID = t.StoreID
+WHERE  i.ItemName LIKE '%' + @Item + '%'
+GROUP BY i.ItemName, i.ItemNumber, s.StoreName, t.ItemID, t.StoreID
+ORDER BY i.ItemName, s.StoreName;
+
+-- For      : G-RR8 Regression Runner check 'stock-status': Stock status counts in the branch stores
+-- Purpose  : Every item and store pair of the branch stores (Settings, Store IDs) with its calculated status: below 0 Negative, 0 Out of Stock, above 0 and up to the minimum Low Stock, otherwise In Stock.
+-- Expected : Counts compare with the Inventory card and tab (In Stock, Low, Out of Stock, Negative). The second result lists the Negative, Out of Stock and Low rows by name.
+-- Status   : Executed 17/12 (tool self-test, rows returned)
+-- Count per status
+WITH Bal AS (
+  SELECT t.StoreID, t.ItemID, SUM(t.BaseItemQuantity) AS Qty
+  FROM   InvStoreTransaction t
+  WHERE  t.StoreID IN (SELECT TRY_CAST(LTRIM(RTRIM(value)) AS uniqueidentifier) FROM STRING_SPLIT(@StoreIDs, ','))
+  GROUP BY t.StoreID, t.ItemID),
+Cls AS (
+  SELECT b.*, si.ItemMinQuantity AS Min_Qty,
+         CASE WHEN b.Qty < 0 THEN 'Negative' WHEN b.Qty = 0 THEN 'Out of Stock'
+              WHEN si.ItemMinQuantity IS NOT NULL AND b.Qty <= si.ItemMinQuantity THEN 'Low Stock' ELSE 'In Stock' END AS Status_Calc
+  FROM   Bal b JOIN InvItem i ON i.ID = b.ItemID AND i.DocumentStatusID = 2
+  LEFT JOIN InvStoreItem si ON si.StoreID = b.StoreID AND si.ItemID = b.ItemID)
+SELECT Status_Calc, COUNT(*) AS Item_Store_Rows FROM Cls GROUP BY Status_Calc
+UNION ALL SELECT 'Total', COUNT(*) FROM Cls;
+-- Negative, Out of Stock and Low rows
+WITH Bal AS (
+  SELECT t.StoreID, t.ItemID, SUM(t.BaseItemQuantity) AS Qty
+  FROM   InvStoreTransaction t
+  WHERE  t.StoreID IN (SELECT TRY_CAST(LTRIM(RTRIM(value)) AS uniqueidentifier) FROM STRING_SPLIT(@StoreIDs, ','))
+  GROUP BY t.StoreID, t.ItemID)
+SELECT CASE WHEN b.Qty < 0 THEN 'Negative' WHEN b.Qty = 0 THEN 'Out of Stock' ELSE 'Low Stock' END AS Status_Calc,
+       i.ItemName, s.StoreName, b.Qty AS Quantity, si.ItemMinQuantity AS Min_Qty
+FROM   Bal b JOIN InvItem i ON i.ID = b.ItemID AND i.DocumentStatusID = 2
+LEFT JOIN InvStore s ON s.ID = b.StoreID
+LEFT JOIN InvStoreItem si ON si.StoreID = b.StoreID AND si.ItemID = b.ItemID
+WHERE  b.Qty <= 0 OR (si.ItemMinQuantity IS NOT NULL AND b.Qty <= si.ItemMinQuantity)
+ORDER BY Status_Calc, i.ItemName;
+
+-- For      : G-RR9 Regression Runner check 'customer': Customer and vehicle
+-- Purpose  : A customer created or changed in the Portal, its vehicles, and a vehicle by plate with its customer and price list.
+-- Expected : Submitted customer and vehicle (status 2) with the values entered in the Portal, and the vehicle linked to the customer, before checking that they reach the app after Sync.
+-- Status   : Executed 17/12 (tool self-test, rows returned)
+-- Customer and its vehicles
+SELECT c.CustomerName, c.DocumentStatusID AS Customer_Status, c.CurrencyID, c.CustomerMobileNumber, c.PriceListID,
+       v.VehiclePlate, v.DocumentStatusID AS Vehicle_Status
+FROM   SalCustomer c
+LEFT JOIN AutVehicle v ON v.CustomerID = c.ID
+WHERE  @Customer <> '' AND c.CustomerName LIKE '%' + @Customer + '%'
+ORDER BY c.CustomerName;
+-- Vehicle by plate
+SELECT v.VehiclePlate, v.DocumentStatusID AS Vehicle_Status, c.CustomerName, c.PriceListID AS Customer_Price_List
+FROM   AutVehicle v
+LEFT JOIN SalCustomer c ON c.ID = v.CustomerID
+WHERE  @Plate <> '' AND v.VehiclePlate LIKE '%' + @Plate + '%';
+
+-- For      : G-RR10 Regression Runner check 'item-setup': Item: status, prices and service reminder setup
+-- Purpose  : An item by name: its status and type, its price on every price list, and its service reminder interval (source of the sticker next mileage and next date).
+-- Expected : WO line price equals the price list price including VAT (ItemPrice x 1.15). Sticker next mileage = current mileage + ServiceEveryMiles.
+-- Status   : Executed 17/12 (tool self-test, rows returned)
+-- Item status and type
+SELECT i.ItemName, i.ItemNumber, i.DocumentStatusID AS Item_Status, i.ItemTypeID,
+       CASE WHEN EXISTS (SELECT 1 FROM InvItemService s WHERE s.ID = i.ID) THEN 'Service' ELSE 'Stock item' END AS Item_Kind
+FROM   InvItem i
+WHERE  i.ItemName LIKE '%' + @Item + '%'
+ORDER BY i.ItemName;
+-- Price on each price list
+SELECT i.ItemName, pli.PriceListID, pli.ItemPrice AS Price_Excl_VAT, ROUND(pli.ItemPrice * 1.15, 2) AS Price_Incl_VAT_15
+FROM   SalPriceListItem pli
+JOIN   InvItemUnit u ON u.ID = pli.ItemUnitID
+JOIN   InvItem i ON i.ID = u.ItemID
+WHERE  i.ItemName LIKE '%' + @Item + '%'
+ORDER BY i.ItemName, pli.PriceListID;
+-- Service reminder setup
+SELECT i.ItemName, s.ServiceEveryMiles, s.ServiceEveryPeriodTypeID, s.ServiceEveryPeriodTypeValue
+FROM   InvItemService s
+JOIN   InvItem i ON i.ID = s.ID
+WHERE  i.ItemName LIKE '%' + @Item + '%'
+ORDER BY i.ItemName;
+
+-- For      : G-RR11 Regression Runner check 'payment-setup': Payment methods and Credit Card types
+-- Purpose  : The payment method list and the card types defined on the Portal form Credit Card Type List with their status.
+-- Expected : Only Submitted card types are offered in the MAC1 Type list.
+-- Status   : Executed 17/12 (tool self-test, rows returned)
+-- Payment methods
+SELECT ID, PaymentMethodCode, PaymentMethodName, ModifiedOn
+FROM   GenLkpPaymentMethod
+ORDER BY ID;
+-- Credit Card types
+SELECT ct.CreditCardTypeName, ds.DocumentStatusName, ct.ModifiedOn
+FROM   FinCreditCardType ct
+JOIN   GenLkpDocumentStatus ds ON ds.ID = ct.DocumentStatusID
+ORDER BY ct.CreditCardTypeName;
+
+-- For      : G-RR12 Regression Runner check 'stores': Stores of the company (for Settings)
+-- Purpose  : Store names and IDs, to fill the branch store IDs in Settings.
+-- Expected : Lookup, no expected value.
+-- Status   : Executed 17/12 (tool self-test, rows returned)
+-- Stores
+SELECT ID, StoreName FROM InvStore ORDER BY StoreName;
+
+-- For      : G-RR13 Regression Runner check 'branches': Branches of the company (for Settings)
+-- Purpose  : Branch rows, to fill the branch ID in Settings.
+-- Expected : Lookup, no expected value.
+-- Status   : Executed 17/12 (tool self-test, rows returned)
+-- Branches
+SELECT TOP 50 * FROM GenBranch;
+-- For      : G-RR14 Regression Runner check 'return-by-invoice': Returns of an invoice (for the automatic run)
+-- Purpose  : Finds the credit note (RTN number) made from an invoice, so the automatic return case (TC-WO-065) can check it.
+-- Expected : One return of the invoice made by the run (17/12: INV - TO_11000260 gave RTN - TO_11000031, 25.00).
+-- Status   : Executed 17/12 (automatic run of TC-WO-065, row returned and matched the Return Completed dialog)
+-- Returns of the invoice
+DECLARE @InvNo NVARCHAR(50) = N'TO_11000260';
+SELECT TOP 10 r.ReturnNumber, r.ReturnDate, r.ReturnTotalAmount AS Total, inv.InvoiceNumber AS Original_Invoice
+FROM   SalReturn r
+JOIN   SalInvoice inv ON inv.ID = r.InvoiceID
+WHERE  r.BranchID = @BranchID AND inv.InvoiceNumber LIKE '%' + @InvNo
+ORDER BY r.ReturnDate DESC;
+

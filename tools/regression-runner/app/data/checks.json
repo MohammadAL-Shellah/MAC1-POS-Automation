@@ -1,0 +1,419 @@
+{
+  "note": "Read only checks. Columns and links come from queries already executed in QA-Database-Reference (US-214 Section R, US-2469 Q11 to Q13, General-Queries). Parameters are passed as SQL parameters, never pasted into the text.",
+  "checks": [
+    {
+      "id": "wo",
+      "title": "Work Order: header, lines, invoice and stock links",
+      "purpose": "Shows the Work Order as saved: vehicle, status, totals and every line. Compare with the WO screen.",
+      "compare": "Header totals and lines equal the cart. A voided WO has no linked invoice and no store rows.",
+      "params": [
+        {
+          "name": "WoNo",
+          "label": "WO number",
+          "placeholder": "TO_11000267",
+          "required": true
+        }
+      ],
+      "cases": [
+        "TC-WO-00*",
+        "TC-WO-01*",
+        "TC-WO-02*",
+        "TC-WO-03*",
+        "TC-WO-06*",
+        "TC-WO-072",
+        "TC-WO-081",
+        "TC-VIS-*",
+        "TC-SST-012",
+        "TC-SST-034"
+      ],
+      "queries": [
+        {
+          "title": "Work Order header",
+          "sql": "SELECT wo.WorkOrderNumber, ds.DocumentStatusName AS WO_Status, v.VehiclePlate, c.CustomerName AS Vehicle_Customer, wo.PriceListID,\n       wo.WorkOrderBeforeTaxAmount AS Before_Tax, wo.WorkOrderDiscountAmount AS Discount, wo.WorkOrderTaxAmount AS Tax, wo.WorkOrderTotalAmount AS Total,\n       wo.WorkOrderDate,\n       (SELECT COUNT(*) FROM SalWorkOrderInvoice l WHERE l.WorkOrderID = wo.ID) AS Linked_Invoices,\n       (SELECT COUNT(*) FROM InvStoreTransaction t WHERE t.DocumentID = wo.ID) AS Store_Rows_On_WO\nFROM   SalWorkOrder wo\nJOIN   AutVehicle v ON v.ID = wo.VehicleID\nLEFT JOIN SalCustomer c ON c.ID = v.CustomerID\nLEFT JOIN GenLkpDocumentStatus ds ON ds.ID = wo.DocumentStatusID\nWHERE  wo.BranchID = @BranchID AND wo.WorkOrderNumber LIKE '%' + @WoNo\nORDER BY wo.WorkOrderDate DESC;"
+        },
+        {
+          "title": "Work Order lines",
+          "sql": "SELECT i.ItemName,\n       CASE WHEN EXISTS (SELECT 1 FROM InvItemService s WHERE s.ID = i.ID) THEN 'Service' ELSE 'Stock item' END AS Item_Kind,\n       li.ItemQuantity, li.ItemPrice, li.ItemBeforeTaxAmount AS Before_Tax, li.ItemTaxAmount AS Tax, li.ItemTotalAmount AS Total\nFROM   SalWorkOrderItem li\nJOIN   SalWorkOrder wo ON wo.ID = li.WorkOrderID\nJOIN   InvItem i ON i.ID = li.ItemID\nWHERE  wo.BranchID = @BranchID AND wo.WorkOrderNumber LIKE '%' + @WoNo\nORDER BY i.ItemName;"
+        }
+      ]
+    },
+    {
+      "id": "wo-payment",
+      "title": "Invoice and payments of a Work Order",
+      "purpose": "The Sales Invoice created when the WO was paid, its totals, and every payment line with its method and details.",
+      "compare": "One invoice per paid WO. Payments add up to the invoice total. Card type, card number (masked) and the manual method details match what was typed.",
+      "params": [
+        {
+          "name": "WoNo",
+          "label": "WO number",
+          "placeholder": "TO_11000267",
+          "required": true
+        }
+      ],
+      "cases": [
+        "TC-WO-02*",
+        "TC-WO-03*",
+        "TC-WO-04*",
+        "TC-WO-05*",
+        "TC-WO-063",
+        "TC-PM-*",
+        "TC-SST-038",
+        "TC-POS-023",
+        "TC-POS-027",
+        "TC-POS-074",
+        "TC-SOC-039"
+      ],
+      "queries": [
+        {
+          "title": "Invoice of the Work Order",
+          "sql": "SELECT inv.InvoiceNumber, inv.InvoiceDate, inv.DocumentStatusID AS Invoice_Status,\n       inv.InvoiceBeforeDiscountAmount AS Before_Discount, inv.InvoiceDiscountAmount AS Discount,\n       inv.InvoiceBeforeTaxAmount AS Before_Tax, inv.InvoiceTaxAmount AS Tax, inv.InvoiceTotalAmount AS Total\nFROM   SalInvoice inv\nJOIN   SalWorkOrderInvoice link ON link.InvoiceID = inv.ID\nJOIN   SalWorkOrder wo ON wo.ID = link.WorkOrderID\nWHERE  wo.BranchID = @BranchID AND wo.WorkOrderNumber LIKE '%' + @WoNo;"
+        },
+        {
+          "title": "Payment lines",
+          "sql": "SELECT inv.InvoiceNumber, r.InvoiceReceiptNumber, r.InvoiceReceiptDate, ri.InvoicePaidAmount AS Paid, ri.InvoiceRemainingAmount AS Remaining,\n       m.PaymentMethodName, p.PaymentAmount, ct.CreditCardTypeName AS Card_Type,\n       JSON_VALUE(p.PaymentInfoJson, '$.CardNumber') AS Card_Number, JSON_VALUE(p.PaymentInfoJson, '$.TransactionNo') AS Transaction_No,\n       p.PaymentInfoJson\nFROM   SalInvoice inv\nJOIN   SalWorkOrderInvoice link ON link.InvoiceID = inv.ID\nJOIN   SalWorkOrder wo ON wo.ID = link.WorkOrderID\nJOIN   SalInvoiceReceiptInvoice ri ON ri.InvoiceID = inv.ID\nJOIN   SalInvoiceReceipt r ON r.ID = ri.InvoiceReceiptID\nJOIN   SalInvoiceReceiptPayment p ON p.InvoiceReceiptID = r.ID\nJOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID\nLEFT JOIN FinCreditCardType ct ON ct.ID = TRY_CAST(JSON_VALUE(p.PaymentInfoJson, '$.CreditCardTypeID') AS uniqueidentifier)\nWHERE  wo.BranchID = @BranchID AND wo.WorkOrderNumber LIKE '%' + @WoNo\nORDER BY r.InvoiceReceiptDate, m.PaymentMethodName;"
+        }
+      ]
+    },
+    {
+      "id": "invoice-stock",
+      "title": "Stock movements of an invoice",
+      "purpose": "Store transaction rows written for the invoice (sale rows are negative; a return of this invoice adds positive rows on the same invoice), and the current quantity of those items per store.",
+      "compare": "One negative row per stock item sold, at the item cost. A service has no row. The current quantity equals CURRENT Qty on the POS Dashboard Inventory tab.",
+      "params": [
+        {
+          "name": "InvNo",
+          "label": "Invoice number",
+          "placeholder": "TO_11000178",
+          "required": true
+        }
+      ],
+      "cases": [
+        "TC-WO-07*",
+        "TC-WO-065",
+        "TC-POS-031",
+        "TC-POS-029"
+      ],
+      "queries": [
+        {
+          "title": "Store transactions of the invoice",
+          "sql": "SELECT inv.InvoiceNumber, i.ItemName, s.StoreName, t.BaseItemQuantity AS Quantity, t.ItemCost, t.BaseItemQuantity * t.ItemCost AS Value, t.DocumentDate, t.DocumentTypeID\nFROM   InvStoreTransaction t\nJOIN   SalInvoice inv ON inv.ID = t.DocumentID\nJOIN   InvItem i ON i.ID = t.ItemID\nLEFT JOIN InvStore s ON s.ID = t.StoreID\nWHERE  inv.BranchID = @BranchID AND inv.InvoiceNumber LIKE '%' + @InvNo\nORDER BY t.DocumentDate, i.ItemName;"
+        },
+        {
+          "title": "Current quantity of these items per store",
+          "sql": "SELECT i.ItemName, s.StoreName, SUM(t.BaseItemQuantity) AS Current_Quantity,\n       (SELECT MAX(si.ItemMinQuantity) FROM InvStoreItem si WHERE si.ItemID = t.ItemID AND si.StoreID = t.StoreID) AS Min_Quantity,\n       COUNT(*) AS Movements\nFROM   InvStoreTransaction t\nJOIN   InvItem i ON i.ID = t.ItemID\nLEFT JOIN InvStore s ON s.ID = t.StoreID\nWHERE  t.ItemID IN (SELECT t2.ItemID FROM InvStoreTransaction t2 JOIN SalInvoice inv ON inv.ID = t2.DocumentID\n                    WHERE inv.BranchID = @BranchID AND inv.InvoiceNumber LIKE '%' + @InvNo)\nGROUP BY i.ItemName, s.StoreName, t.ItemID, t.StoreID\nORDER BY i.ItemName, s.StoreName;"
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Return: header, original invoice and refund",
+      "purpose": "The Sales Return, the invoice it returns, how it was refunded, and the stock rows on the original invoice.",
+      "compare": "Return total equals the returned amount. Refund is Cash (business rule). Stock items come back as positive rows at the same cost.",
+      "params": [
+        {
+          "name": "RtnNo",
+          "label": "Return number",
+          "placeholder": "TO_11000026",
+          "required": true
+        }
+      ],
+      "cases": [
+        "TC-WO-065",
+        "TC-WO-073",
+        "TC-WO-084",
+        "TC-PM-029",
+        "REG-APP-01*",
+        "REG-PRT-003",
+        "TC-POS-005",
+        "TC-POS-022",
+        "TC-POS-046"
+      ],
+      "queries": [
+        {
+          "title": "Return and its original invoice",
+          "sql": "SELECT r.ReturnNumber, r.ReturnDate, r.ReturnBeforeTaxAmount AS Before_Tax, r.ReturnTaxAmount AS Tax, r.ReturnTotalAmount AS Total,\n       inv.InvoiceNumber AS Original_Invoice, inv.InvoiceTotalAmount AS Invoice_Total\nFROM   SalReturn r\nLEFT JOIN SalInvoice inv ON inv.ID = r.InvoiceID\nWHERE  r.BranchID = @BranchID AND r.ReturnNumber LIKE '%' + @RtnNo;"
+        },
+        {
+          "title": "Refund lines",
+          "sql": "SELECT r.ReturnNumber, rr.ReturnReceiptDate, m.PaymentMethodName, p.PaymentAmount\nFROM   SalReturn r\nJOIN   SalReturnReceiptReturn rrr ON rrr.ReturnID = r.ID\nJOIN   SalReturnReceipt rr ON rr.ID = rrr.ReturnReceiptID\nJOIN   SalReturnReceiptPayment p ON p.ReturnReceiptID = rr.ID\nJOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID\nWHERE  r.BranchID = @BranchID AND r.ReturnNumber LIKE '%' + @RtnNo;"
+        },
+        {
+          "title": "Stock rows on the original invoice (sale and return)",
+          "sql": "SELECT i.ItemName, s.StoreName, t.BaseItemQuantity AS Quantity, t.ItemCost, t.DocumentDate, t.DocumentTypeID\nFROM   SalReturn r\nJOIN   InvStoreTransaction t ON t.DocumentID = r.InvoiceID\nJOIN   InvItem i ON i.ID = t.ItemID\nLEFT JOIN InvStore s ON s.ID = t.StoreID\nWHERE  r.BranchID = @BranchID AND r.ReturnNumber LIKE '%' + @RtnNo\nORDER BY t.DocumentDate;"
+        }
+      ]
+    },
+    {
+      "id": "day",
+      "title": "Day figures: sales, VAT, Work Orders and payments",
+      "purpose": "The figures behind the POS Dashboard Overview and Executive Summary for one date in the branch.",
+      "compare": "Daily Sales = invoice total minus return total. Output VAT = invoice VAT minus return VAT. Input VAT = purchase VAT minus purchase return VAT. Payment rows equal the Cash tab.",
+      "params": [
+        {
+          "name": "Day",
+          "label": "Date",
+          "type": "date",
+          "default": "today",
+          "required": true
+        }
+      ],
+      "cases": [
+        "TC-POS-*",
+        "TC-PM-026",
+        "TC-PM-027",
+        "TC-PM-028",
+        "TC-CD-*",
+        "REG-APP-002"
+      ],
+      "queries": [
+        {
+          "title": "Invoices and returns of the day",
+          "sql": "SELECT 'Invoices' AS Documents, COUNT(*) AS Count_, SUM(InvoiceTotalAmount) AS Total_Incl_VAT, SUM(InvoiceBeforeTaxAmount) AS Net_Excl_VAT, SUM(InvoiceTaxAmount) AS VAT\nFROM   SalInvoice WHERE BranchID = @BranchID AND CAST(InvoiceDate AS DATE) = @Day AND DocumentStatusID = 2\nUNION ALL\nSELECT 'Invoices not submitted', COUNT(*), SUM(InvoiceTotalAmount), NULL, NULL\nFROM   SalInvoice WHERE BranchID = @BranchID AND CAST(InvoiceDate AS DATE) = @Day AND DocumentStatusID <> 2\nUNION ALL\nSELECT 'Returns', COUNT(*), SUM(ReturnTotalAmount), SUM(ReturnBeforeTaxAmount), SUM(ReturnTaxAmount)\nFROM   SalReturn WHERE BranchID = @BranchID AND CAST(ReturnDate AS DATE) = @Day;"
+        },
+        {
+          "title": "Working days opened on that date",
+          "sql": "SELECT WorkingDayNumber, OpenDate, OpenBalanceCashAmount AS Opening_Cash, IsClosed\nFROM   SalWorkingDay\nWHERE  BranchID = @BranchID AND CAST(OpenDate AS DATE) = @Day\nORDER BY OpenDate;"
+        },
+        {
+          "title": "Work Orders of those working days by status",
+          "sql": "SELECT ds.DocumentStatusName AS WO_Status, COUNT(*) AS Work_Orders, SUM(wo.WorkOrderTotalAmount) AS Total\nFROM   SalWorkOrder wo\nJOIN   SalWorkingDay wd ON wd.ID = wo.WorkingDayID\nLEFT JOIN GenLkpDocumentStatus ds ON ds.ID = wo.DocumentStatusID\nWHERE  wo.BranchID = @BranchID AND CAST(wd.OpenDate AS DATE) = @Day\nGROUP BY ds.DocumentStatusName\nORDER BY ds.DocumentStatusName;"
+        },
+        {
+          "title": "Received and refunded per payment method",
+          "sql": "SELECT m.PaymentMethodName, SUM(p.PaymentAmount) AS Received,\n       ISNULL((SELECT SUM(rp.PaymentAmount) FROM SalReturnReceiptPayment rp JOIN SalReturnReceipt rr ON rr.ID = rp.ReturnReceiptID\n               WHERE rr.BranchID = @BranchID AND CAST(rr.ReturnReceiptDate AS DATE) = @Day AND rp.PaymentMethodID = m.ID), 0) AS Refunded\nFROM   SalInvoiceReceiptPayment p\nJOIN   SalInvoiceReceipt r ON r.ID = p.InvoiceReceiptID\nJOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID\nWHERE  r.BranchID = @BranchID AND CAST(r.InvoiceReceiptDate AS DATE) = @Day\nGROUP BY m.PaymentMethodName, m.ID\nORDER BY m.PaymentMethodName;"
+        },
+        {
+          "title": "Input VAT: purchase invoices and purchase returns",
+          "sql": "SELECT 'Purchase invoices' AS Documents, COUNT(*) AS Count_, SUM(InvoiceTaxAmount) AS VAT\nFROM   ProInvoice WHERE BranchID = @BranchID AND CAST(InvoiceDate AS DATE) = @Day AND DocumentStatusID = 2\nUNION ALL\nSELECT 'Purchase returns', COUNT(*), SUM(ReturnTaxAmount)\nFROM   ProReturn WHERE BranchID = @BranchID AND CAST(ReturnDate AS DATE) = @Day AND DocumentStatusID = 2;"
+        }
+      ]
+    },
+    {
+      "id": "day-invoices",
+      "title": "Each invoice and return of the day (Executive Summary change)",
+      "purpose": "Every invoice of the date in time order with the change it makes when it is paid: Daily Sales = total, Net Sales = before tax, Output VAT = tax, Cost = cost of the items sold (negative store rows of the invoice), Gross Profit = net minus cost. Then the returns of the date with the cost they put back.",
+      "compare": "Running totals give the Executive Summary after each invoice. A return reverses its part: Daily Sales and Output VAT go down by the return total and VAT; Gross Profit goes down by the return net minus Cost_Returned.",
+      "params": [
+        {
+          "name": "Day",
+          "label": "Date",
+          "type": "date",
+          "default": "today",
+          "required": true
+        }
+      ],
+      "cases": [
+        "TC-POS-005",
+        "TC-POS-031",
+        "TC-POS-034",
+        "TC-POS-036",
+        "TC-POS-043",
+        "TC-POS-058",
+        "TC-POS-007",
+        "TC-POS-013",
+        "TC-PM-028"
+      ],
+      "queries": [
+        {
+          "title": "Invoices of the day with running totals",
+          "sql": "WITH x AS (\n  SELECT inv.InvoiceNumber, wo.WorkOrderNumber, inv.InvoiceDate AS Invoice_Time, inv.DocumentStatusID AS Invoice_Status,\n         inv.InvoiceTotalAmount AS Total, inv.InvoiceBeforeTaxAmount AS Net, inv.InvoiceTaxAmount AS VAT,\n         ISNULL((SELECT SUM(-t.BaseItemQuantity * t.ItemCost) FROM InvStoreTransaction t WHERE t.DocumentID = inv.ID AND t.BaseItemQuantity < 0), 0) AS Cost\n  FROM   SalInvoice inv\n  LEFT JOIN SalWorkOrderInvoice link ON link.InvoiceID = inv.ID\n  LEFT JOIN SalWorkOrder wo ON wo.ID = link.WorkOrderID\n  WHERE  inv.BranchID = @BranchID AND CAST(inv.InvoiceDate AS DATE) = @Day)\nSELECT InvoiceNumber, WorkOrderNumber, CONVERT(varchar(8), Invoice_Time, 108) AS Time_, Invoice_Status, Total, Net, VAT, Cost, Net - Cost AS Gross_Profit,\n       SUM(Total) OVER (ORDER BY Invoice_Time ROWS UNBOUNDED PRECEDING) AS Running_Sales,\n       SUM(VAT) OVER (ORDER BY Invoice_Time ROWS UNBOUNDED PRECEDING) AS Running_VAT,\n       SUM(Net - Cost) OVER (ORDER BY Invoice_Time ROWS UNBOUNDED PRECEDING) AS Running_Gross_Profit\nFROM   x ORDER BY Invoice_Time;"
+        },
+        {
+          "title": "Returns of the day with the cost put back",
+          "sql": "SELECT r.ReturnNumber, CONVERT(varchar(8), r.ReturnDate, 108) AS Time_, inv.InvoiceNumber AS Original_Invoice,\n       r.ReturnTotalAmount AS Total, r.ReturnBeforeTaxAmount AS Net, r.ReturnTaxAmount AS VAT,\n       ISNULL((SELECT SUM(t.BaseItemQuantity * t.ItemCost) FROM InvStoreTransaction t WHERE t.DocumentID = r.InvoiceID AND t.BaseItemQuantity > 0), 0) AS Cost_Returned_All_Returns_Of_Invoice\nFROM   SalReturn r\nLEFT JOIN SalInvoice inv ON inv.ID = r.InvoiceID\nWHERE  r.BranchID = @BranchID AND CAST(r.ReturnDate AS DATE) = @Day\nORDER BY r.ReturnDate;"
+        }
+      ]
+    },
+    {
+      "id": "item-stock",
+      "title": "Quantity of one item per store",
+      "purpose": "Current quantity of an item in every store, from the store transactions, with total in, total out and the minimum quantity.",
+      "compare": "Current quantity equals CURRENT Qty on the POS Dashboard Inventory tab for the same item and store. Expected quantity = quantity before + in - out.",
+      "params": [
+        {
+          "name": "Item",
+          "label": "Item name (or part of it)",
+          "placeholder": "Tire - Item",
+          "required": true
+        }
+      ],
+      "cases": [
+        "TC-WO-070",
+        "TC-WO-071",
+        "TC-WO-072",
+        "TC-WO-073",
+        "TC-POS-029",
+        "TC-POS-063",
+        "TC-POS-087",
+        "REG-INT-002"
+      ],
+      "queries": [
+        {
+          "title": "Quantity per item and store",
+          "sql": "SELECT i.ItemName, i.ItemNumber, s.StoreName, SUM(t.BaseItemQuantity) AS Current_Quantity,\n       SUM(CASE WHEN t.BaseItemQuantity > 0 THEN t.BaseItemQuantity ELSE 0 END) AS Total_In,\n       SUM(CASE WHEN t.BaseItemQuantity < 0 THEN -t.BaseItemQuantity ELSE 0 END) AS Total_Out,\n       (SELECT MAX(si.ItemMinQuantity) FROM InvStoreItem si WHERE si.ItemID = t.ItemID AND si.StoreID = t.StoreID) AS Min_Quantity,\n       COUNT(*) AS Movements, MAX(t.DocumentDate) AS Last_Movement\nFROM   InvStoreTransaction t\nJOIN   InvItem i ON i.ID = t.ItemID\nLEFT JOIN InvStore s ON s.ID = t.StoreID\nWHERE  i.ItemName LIKE '%' + @Item + '%'\nGROUP BY i.ItemName, i.ItemNumber, s.StoreName, t.ItemID, t.StoreID\nORDER BY i.ItemName, s.StoreName;"
+        }
+      ]
+    },
+    {
+      "id": "stock-status",
+      "title": "Stock status counts in the branch stores",
+      "purpose": "Every item and store pair of the branch stores (Settings, Store IDs) with its calculated status: below 0 Negative, 0 Out of Stock, above 0 and up to the minimum Low Stock, otherwise In Stock.",
+      "compare": "Counts compare with the Inventory card and tab (In Stock, Low, Out of Stock, Negative). The second result lists the Negative, Out of Stock and Low rows by name.",
+      "params": [],
+      "cases": [
+        "TC-POS-019",
+        "TC-POS-063",
+        "TC-POS-087",
+        "TC-POS-029"
+      ],
+      "queries": [
+        {
+          "title": "Count per status",
+          "sql": "WITH Bal AS (\n  SELECT t.StoreID, t.ItemID, SUM(t.BaseItemQuantity) AS Qty\n  FROM   InvStoreTransaction t\n  WHERE  t.StoreID IN (SELECT TRY_CAST(LTRIM(RTRIM(value)) AS uniqueidentifier) FROM STRING_SPLIT(@StoreIDs, ','))\n  GROUP BY t.StoreID, t.ItemID),\nCls AS (\n  SELECT b.*, si.ItemMinQuantity AS Min_Qty,\n         CASE WHEN b.Qty < 0 THEN 'Negative' WHEN b.Qty = 0 THEN 'Out of Stock'\n              WHEN si.ItemMinQuantity IS NOT NULL AND b.Qty <= si.ItemMinQuantity THEN 'Low Stock' ELSE 'In Stock' END AS Status_Calc\n  FROM   Bal b JOIN InvItem i ON i.ID = b.ItemID AND i.DocumentStatusID = 2\n  LEFT JOIN InvStoreItem si ON si.StoreID = b.StoreID AND si.ItemID = b.ItemID)\nSELECT Status_Calc, COUNT(*) AS Item_Store_Rows FROM Cls GROUP BY Status_Calc\nUNION ALL SELECT 'Total', COUNT(*) FROM Cls;"
+        },
+        {
+          "title": "Negative, Out of Stock and Low rows",
+          "sql": "WITH Bal AS (\n  SELECT t.StoreID, t.ItemID, SUM(t.BaseItemQuantity) AS Qty\n  FROM   InvStoreTransaction t\n  WHERE  t.StoreID IN (SELECT TRY_CAST(LTRIM(RTRIM(value)) AS uniqueidentifier) FROM STRING_SPLIT(@StoreIDs, ','))\n  GROUP BY t.StoreID, t.ItemID)\nSELECT CASE WHEN b.Qty < 0 THEN 'Negative' WHEN b.Qty = 0 THEN 'Out of Stock' ELSE 'Low Stock' END AS Status_Calc,\n       i.ItemName, s.StoreName, b.Qty AS Quantity, si.ItemMinQuantity AS Min_Qty\nFROM   Bal b JOIN InvItem i ON i.ID = b.ItemID AND i.DocumentStatusID = 2\nLEFT JOIN InvStore s ON s.ID = b.StoreID\nLEFT JOIN InvStoreItem si ON si.StoreID = b.StoreID AND si.ItemID = b.ItemID\nWHERE  b.Qty <= 0 OR (si.ItemMinQuantity IS NOT NULL AND b.Qty <= si.ItemMinQuantity)\nORDER BY Status_Calc, i.ItemName;"
+        }
+      ]
+    },
+    {
+      "id": "customer",
+      "title": "Customer and vehicle",
+      "purpose": "A customer created or changed in the Portal, its vehicles, and a vehicle by plate with its customer and price list.",
+      "compare": "Submitted customer and vehicle (status 2) with the values entered in the Portal, and the vehicle linked to the customer, before checking that they reach the app after Sync.",
+      "params": [
+        {
+          "name": "Customer",
+          "label": "Customer name (or part of it)",
+          "placeholder": "QA_REG84 Customer"
+        },
+        {
+          "name": "Plate",
+          "label": "Vehicle plate",
+          "placeholder": "5281DRB"
+        }
+      ],
+      "cases": [
+        "REG-INT-001",
+        "REG-APP-003",
+        "TC-WO-004",
+        "TC-WO-021",
+        "TC-VIS-050"
+      ],
+      "queries": [
+        {
+          "title": "Customer and its vehicles",
+          "sql": "SELECT c.CustomerName, c.DocumentStatusID AS Customer_Status, c.CurrencyID, c.CustomerMobileNumber, c.PriceListID,\n       v.VehiclePlate, v.DocumentStatusID AS Vehicle_Status\nFROM   SalCustomer c\nLEFT JOIN AutVehicle v ON v.CustomerID = c.ID\nWHERE  @Customer <> '' AND c.CustomerName LIKE '%' + @Customer + '%'\nORDER BY c.CustomerName;"
+        },
+        {
+          "title": "Vehicle by plate",
+          "sql": "SELECT v.VehiclePlate, v.DocumentStatusID AS Vehicle_Status, c.CustomerName, c.PriceListID AS Customer_Price_List\nFROM   AutVehicle v\nLEFT JOIN SalCustomer c ON c.ID = v.CustomerID\nWHERE  @Plate <> '' AND v.VehiclePlate LIKE '%' + @Plate + '%';"
+        }
+      ]
+    },
+    {
+      "id": "item-setup",
+      "title": "Item: status, prices and service reminder setup",
+      "purpose": "An item by name: its status and type, its price on every price list, and its service reminder interval (source of the sticker next mileage and next date).",
+      "compare": "WO line price equals the price list price including VAT (ItemPrice x 1.15). Sticker next mileage = current mileage + ServiceEveryMiles.",
+      "params": [
+        {
+          "name": "Item",
+          "label": "Item name (or part of it)",
+          "placeholder": "QA_SST Oil Change Service",
+          "required": true
+        }
+      ],
+      "cases": [
+        "TC-WO-020",
+        "TC-WO-021",
+        "TC-WO-082",
+        "REG-INT-002",
+        "TC-SST-*"
+      ],
+      "queries": [
+        {
+          "title": "Item status and type",
+          "sql": "SELECT i.ItemName, i.ItemNumber, i.DocumentStatusID AS Item_Status, i.ItemTypeID,\n       CASE WHEN EXISTS (SELECT 1 FROM InvItemService s WHERE s.ID = i.ID) THEN 'Service' ELSE 'Stock item' END AS Item_Kind\nFROM   InvItem i\nWHERE  i.ItemName LIKE '%' + @Item + '%'\nORDER BY i.ItemName;"
+        },
+        {
+          "title": "Price on each price list",
+          "sql": "SELECT i.ItemName, pli.PriceListID, pli.ItemPrice AS Price_Excl_VAT, ROUND(pli.ItemPrice * 1.15, 2) AS Price_Incl_VAT_15\nFROM   SalPriceListItem pli\nJOIN   InvItemUnit u ON u.ID = pli.ItemUnitID\nJOIN   InvItem i ON i.ID = u.ItemID\nWHERE  i.ItemName LIKE '%' + @Item + '%'\nORDER BY i.ItemName, pli.PriceListID;"
+        },
+        {
+          "title": "Service reminder setup",
+          "sql": "SELECT i.ItemName, s.ServiceEveryMiles, s.ServiceEveryPeriodTypeID, s.ServiceEveryPeriodTypeValue\nFROM   InvItemService s\nJOIN   InvItem i ON i.ID = s.ID\nWHERE  i.ItemName LIKE '%' + @Item + '%'\nORDER BY i.ItemName;"
+        }
+      ]
+    },
+    {
+      "id": "payment-setup",
+      "title": "Payment methods and Credit Card types",
+      "purpose": "The payment method list and the card types defined on the Portal form Credit Card Type List with their status.",
+      "compare": "Only Submitted card types are offered in the MAC1 Type list.",
+      "params": [],
+      "cases": [
+        "TC-PM-*",
+        "TC-WO-041",
+        "TC-WO-043",
+        "TC-CD-025"
+      ],
+      "queries": [
+        {
+          "title": "Payment methods",
+          "sql": "SELECT ID, PaymentMethodCode, PaymentMethodName, ModifiedOn\nFROM   GenLkpPaymentMethod\nORDER BY ID;"
+        },
+        {
+          "title": "Credit Card types",
+          "sql": "SELECT ct.CreditCardTypeName, ds.DocumentStatusName, ct.ModifiedOn\nFROM   FinCreditCardType ct\nJOIN   GenLkpDocumentStatus ds ON ds.ID = ct.DocumentStatusID\nORDER BY ct.CreditCardTypeName;"
+        }
+      ]
+    },
+    {
+      "id": "return-by-invoice",
+      "title": "Returns of an invoice (for the automatic run)",
+      "purpose": "Finds the credit note (RTN number) made from an invoice, so the automatic run can check the return.",
+      "compare": "One return of the invoice made by the run.",
+      "params": [ { "name": "InvNo", "label": "Invoice number", "placeholder": "TO_11000178", "required": true } ],
+      "cases": [],
+      "helper": true,
+      "queries": [
+        {
+          "title": "Returns of the invoice",
+          "sql": "SELECT TOP 10 r.ReturnNumber, r.ReturnDate, r.ReturnTotalAmount AS Total, inv.InvoiceNumber AS Original_Invoice\nFROM   SalReturn r\nJOIN   SalInvoice inv ON inv.ID = r.InvoiceID\nWHERE  r.BranchID = @BranchID AND inv.InvoiceNumber LIKE '%' + @InvNo\nORDER BY r.ReturnDate DESC;"
+        }
+      ]
+    },
+    {
+      "id": "stores",
+      "title": "Stores of the company (for Settings)",
+      "purpose": "Store names and IDs, to fill the branch store IDs in Settings.",
+      "compare": "",
+      "params": [],
+      "cases": [],
+      "helper": true,
+      "queries": [
+        {
+          "title": "Stores",
+          "sql": "SELECT ID, StoreName FROM InvStore ORDER BY StoreName;"
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Branches of the company (for Settings)",
+      "purpose": "Branch rows, to fill the branch ID in Settings.",
+      "compare": "",
+      "params": [],
+      "cases": [],
+      "helper": true,
+      "queries": [
+        {
+          "title": "Branches",
+          "sql": "SELECT TOP 50 * FROM GenBranch;"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+# MAC1 Release Regression Runner: local web server on http://localhost (this PC only).
+# Started by Start-Regression.bat. Close this window to stop the tool.
+param([int]$Port = 4190, [switch]$NoBrowser)
+$ErrorActionPreference = 'Stop'
+$script:AppVersion = '1.1.0'
+$script:AppDir = $PSScriptRoot
+$script:Root = Split-Path $script:AppDir -Parent
+$script:WebDir = Join-Path $script:AppDir 'web'
+$script:DataDir = Join-Path $script:AppDir 'data'
+$script:RunsDir = Join-Path $script:Root 'runs'
+$script:ConfigDir = Join-Path $script:Root 'config'
+foreach ($d in @($script:RunsDir, $script:ConfigDir)) { if (-not (Test-Path $d)) { New-Item -ItemType Directory -Force -Path $d | Out-Null } }
+
+. (Join-Path $script:AppDir 'lib\Common.ps1')
+. (Join-Path $script:AppDir 'lib\DevOps.ps1')
+. (Join-Path $script:AppDir 'lib\Db.ps1')
+. (Join-Path $script:AppDir 'lib\Capture.ps1')
+. (Join-Path $script:AppDir 'lib\WordReport.ps1')
+. (Join-Path $script:AppDir 'lib\Mac1.ps1')
+. (Join-Path $script:AppDir 'auto\Cases.ps1')
+
+# The automatic cases (code, flow, partial) for the page; their steps run in auto\Run-Auto.ps1.
+function Get-RRAutoList {
+  $items = foreach ($d in (Get-RRAutoCases)) { '{"code":' + (ConvertTo-RRJsonString $d.code) + ',"flow":' + (ConvertTo-RRJsonString $d.flow) + ',"partial":' + $(if ($d.partial) { 'true' } else { 'false' }) + ',"verified":' + $(if ($d.verified -eq $false) { 'false' } else { 'true' }) + '}' }
+  return '[' + ($items -join ',') + ']'
+}
+
+function Get-RRAutoState([string]$Dir) {
+  $statusText = Read-RRText (Join-Path $Dir 'auto\status.json')
+  $results = Read-RRText (Join-Path $Dir 'auto\results.json')
+  $alive = $false
+  if ($statusText) {
+    $st = $statusText | ConvertFrom-Json
+    if ($st.state -in @('running', 'starting') -and $st.pid) {
+      $p = Get-Process -Id ([int]$st.pid) -ErrorAction SilentlyContinue
+      $alive = [bool]($p -and $p.ProcessName -like 'powershell*')
+    }
+  }
+  if (-not $statusText) { $statusText = 'null' }
+  if (-not $results) { $results = '{}' }
+  return '{"ok":true,"alive":' + $(if ($alive) { 'true' } else { 'false' }) + ',"status":' + $statusText + ',"results":' + $results + '}'
+}
+$Host.UI.RawUI.WindowTitle = 'MAC1 Regression Runner (close this window to stop)'
+
+# ---------------------------------------------------------------- listener
+$listener = $null
+for ($p = $Port; $p -lt $Port + 10; $p++) {
+  $l = New-Object System.Net.HttpListener
+  $l.Prefixes.Add("http://localhost:$p/")
+  try { $l.Start(); $listener = $l; $Port = $p; break } catch { $l.Close() }
+}
+if (-not $listener) { Write-Host "No free port between $Port and $($Port + 9). Close other copies of the tool and try again." -ForegroundColor Red; Read-Host 'Press Enter to close'; exit 1 }
+
+$script:Token = [guid]::NewGuid().ToString('N')
+$script:Origin = "http://localhost:$Port"
+$startUrl = "$($script:Origin)/?t=$($script:Token)"
+$script:Stop = $false
+
+$mime = @{ '.html' = 'text/html; charset=utf-8'; '.js' = 'application/javascript; charset=utf-8'; '.css' = 'text/css; charset=utf-8';
+           '.png' = 'image/png'; '.jpg' = 'image/jpeg'; '.svg' = 'image/svg+xml'; '.json' = 'application/json; charset=utf-8';
+           '.csv' = 'text/csv; charset=utf-8'; '.sql' = 'text/plain; charset=utf-8'; '.tsv' = 'text/plain; charset=utf-8'; '.txt' = 'text/plain; charset=utf-8'; '.ico' = 'image/x-icon';
+           '.docx' = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }
+
+function Send-RRBytes($Ctx, [byte[]]$Bytes, [string]$Type, [int]$Status = 200) {
+  $res = $Ctx.Response
+  $res.StatusCode = $Status
+  $res.ContentType = $Type
+  $res.Headers['Cache-Control'] = 'no-store'
+  $res.Headers['X-Content-Type-Options'] = 'nosniff'
+  $res.Headers['X-Frame-Options'] = 'DENY'
+  $res.ContentLength64 = $Bytes.Length
+  $res.OutputStream.Write($Bytes, 0, $Bytes.Length)
+  $res.OutputStream.Close()
+}
+function Send-RRText($Ctx, [string]$Text, [string]$Type = 'text/plain; charset=utf-8', [int]$Status = 200) { Send-RRBytes $Ctx ([System.Text.Encoding]::UTF8.GetBytes($Text)) $Type $Status }
+function Send-RRJsonText($Ctx, [string]$Json, [int]$Status = 200) { Send-RRText $Ctx $Json 'application/json; charset=utf-8' $Status }
+function Send-RRJson($Ctx, $Obj, [int]$Status = 200) { Send-RRJsonText $Ctx (ConvertTo-RRJson $Obj) $Status }
+function Send-RRError($Ctx, [string]$Message, [int]$Status = 400) { Send-RRJsonText $Ctx ('{"ok":false,"error":' + (ConvertTo-RRJsonString $Message) + '}') $Status }
+
+function Read-RRBody($Ctx, [int]$MaxBytes = 40MB) {
+  if ($Ctx.Request.ContentLength64 -gt $MaxBytes) { throw 'The request is too large.' }
+  $sr = New-Object System.IO.StreamReader($Ctx.Request.InputStream, [System.Text.Encoding]::UTF8)
+  try { return $sr.ReadToEnd() } finally { $sr.Close() }
+}
+
+function Send-RRFile($Ctx, [string]$BaseDir, [string]$Relative) {
+  $rel = [System.Uri]::UnescapeDataString($Relative).Replace('/', '\').TrimStart('\')
+  if (-not $rel -or $rel -match '\.\.' -or $rel -match ':') { Send-RRText $Ctx 'Not found' 'text/plain' 404; return }
+  $full = [System.IO.Path]::GetFullPath((Join-Path $BaseDir $rel))
+  $baseFull = [System.IO.Path]::GetFullPath($BaseDir).TrimEnd('\') + '\'
+  if (-not $full.StartsWith($baseFull, [StringComparison]::OrdinalIgnoreCase) -or -not (Test-Path -LiteralPath $full -PathType Leaf)) { Send-RRText $Ctx 'Not found' 'text/plain' 404; return }
+  $ext = [System.IO.Path]::GetExtension($full).ToLowerInvariant()
+  $type = $mime[$ext]
+  if (-not $type) { Send-RRText $Ctx 'Not found' 'text/plain' 404; return }
+  Send-RRBytes $Ctx ([System.IO.File]::ReadAllBytes($full)) $type
+}
+
+function Get-RRRunDir([string]$Id) {
+  if (-not (Test-RRSafeName $Id)) { throw 'Invalid run id.' }
+  return (Join-Path $script:RunsDir $Id)
+}
+
+function Get-RRRunList {
+  $items = @()
+  foreach ($d in (Get-ChildItem -LiteralPath $script:RunsDir -Directory -ErrorAction SilentlyContinue | Sort-Object Name -Descending)) {
+    $s = Read-RRText (Join-Path $d.FullName 'summary.json')
+    if ($s) { $items += $s.Trim() }
+  }
+  return '[' + ($items -join ',') + ']'
+}
+
+function Get-RRBootstrap {
+  $cases = Read-RRText (Join-Path $script:DataDir 'cases.json'); if (-not $cases) { $cases = 'null' }
+  $plan = Read-RRText (Join-Path $script:DataDir 'plan-info.json'); if (-not $plan) { $plan = 'null' }
+  $flow = Read-RRText (Join-Path $script:DataDir 'flow.json'); if (-not $flow) { $flow = 'null' }
+  $checks = Read-RRText (Join-Path $script:DataDir 'checks.json'); if (-not $checks) { $checks = 'null' }
+  return '{"ok":true,"version":' + (ConvertTo-RRJsonString $script:AppVersion) +
+         ',"computer":' + (ConvertTo-RRJsonString $env:COMPUTERNAME) +
+         ',"windowsUser":' + (ConvertTo-RRJsonString $env:USERNAME) +
+         ',"runsFolder":' + (ConvertTo-RRJsonString $script:RunsDir) +
+         ',"settings":' + (ConvertTo-RRJson (Get-RRPublicSettings)) +
+         ',"cases":' + $cases + ',"planInfo":' + $plan + ',"flow":' + $flow + ',"checks":' + $checks +
+         ',"auto":' + (Get-RRAutoList) + ',"runs":' + (Get-RRRunList) + '}'
+}
+
+function Invoke-RRRoute($Ctx) {
+  $req = $Ctx.Request
+  $path = $req.Url.AbsolutePath
+  $method = $req.HttpMethod
+
+  # The browser gets a cookie from the start link; every other request needs it.
+  if ($method -eq 'GET' -and $path -eq '/' -and $req.QueryString['t'] -eq $script:Token) {
+    $Ctx.Response.Headers.Add('Set-Cookie', "rr=$($script:Token); Path=/; HttpOnly; SameSite=Strict")
+    $Ctx.Response.Redirect('/')
+    $Ctx.Response.Close()
+    return
+  }
+  $cookie = $req.Cookies['rr']
+  if (-not $cookie -or $cookie.Value -ne $script:Token) {
+    Send-RRText $Ctx '<!DOCTYPE html><html><body style="font-family:Segoe UI;padding:40px"><h2>MAC1 Regression Runner</h2><p>Open the tool from the link shown in the black Regression Runner window, or close that window and start Start-Regression.bat again.</p></body></html>' 'text/html; charset=utf-8' 403
+    return
+  }
+  if ($method -eq 'POST') {
+    $origin = $req.Headers['Origin']
+    if ($origin -and $origin -ne $script:Origin) { Send-RRError $Ctx 'Blocked: request from another site.' 403; return }
+    if ($req.Headers['X-RR'] -ne '1') { Send-RRError $Ctx 'Blocked: missing header.' 403; return }
+  }
+
+  if ($method -eq 'GET') {
+    if ($path -eq '/') { Send-RRFile $Ctx $script:WebDir 'index.html'; return }
+    if ($path -eq '/api/bootstrap') { Send-RRJsonText $Ctx (Get-RRBootstrap); return }
+    if ($path -eq '/api/runs') { Send-RRJsonText $Ctx (Get-RRRunList); return }
+    if ($path -eq '/api/auto/status') { Send-RRJsonText $Ctx (Get-RRAutoState (Get-RRRunDir $req.QueryString['id'])); return }
+    if ($path -eq '/api/run') {
+      $dir = Get-RRRunDir $req.QueryString['id']
+      $t = Read-RRText (Join-Path $dir 'run.json')
+      if (-not $t) { Send-RRError $Ctx 'Run not found.' 404 } else { Send-RRJsonText $Ctx $t }
+      return
+    }
+    if ($path.StartsWith('/runs/')) {
+      $rest = $path.Substring(6)
+      $slash = $rest.IndexOf('/')
+      if ($slash -lt 1) { Send-RRText $Ctx 'Not found' 'text/plain' 404; return }
+      $dir = Get-RRRunDir ($rest.Substring(0, $slash))
+      Send-RRFile $Ctx $dir ($rest.Substring($slash + 1)); return
+    }
+    Send-RRFile $Ctx $script:WebDir $path.TrimStart('/'); return
+  }
+
+  if ($method -ne 'POST') { Send-RRError $Ctx 'Method not allowed.' 405; return }
+  $id = $req.QueryString['id']
+
+  switch ($path) {
+    '/api/run/save' {
+      $dir = Get-RRRunDir $id
+      $body = Read-RRBody $Ctx
+      $sep = $body.IndexOf("`n")
+      if ($sep -lt 0) { throw 'Bad save request.' }
+      $summary = $body.Substring(0, $sep).Trim()
+      $run = $body.Substring($sep + 1)
+      if (-not $summary.StartsWith('{') -or -not $run.TrimStart().StartsWith('{')) { throw 'Bad save request.' }
+      if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }
+      $runFile = Join-Path $dir 'run.json'
+      Write-RRText "$runFile.tmp" $run
+      Move-Item -LiteralPath "$runFile.tmp" -Destination $runFile -Force
+      Write-RRText (Join-Path $dir 'summary.json') $summary
+      Send-RRJson $Ctx @{ ok = $true; savedAt = (Get-Date).ToString('HH:mm:ss') }
+    }
+    '/api/run/report' {
+      $dir = Get-RRRunDir $id
+      $b = (Read-RRBody $Ctx) | ConvertFrom-Json
+      Write-RRText (Join-Path $dir 'report.html') ([string]$b.html)
+      Write-RRText (Join-Path $dir 'results.tsv') ([string]$b.tsv) -Bom
+      Send-RRJson $Ctx @{ ok = $true; report = "/runs/$id/report.html"; folder = $dir }
+    }
+    '/api/run/word' {
+      $dir = Get-RRRunDir $id
+      if (-not (Test-Path (Join-Path $dir 'run.json'))) { throw 'Run not found.' }
+      $b = (Read-RRBody $Ctx) | ConvertFrom-Json
+      $w = New-RRWordReport $dir $b.suggestion
+      Send-RRJson $Ctx @{ ok = $true; file = $w.file; url = "/runs/$id/$($w.file)"; images = $w.images; cases = $w.cases }
+    }
+    '/api/run/zip' {
+      $dir = Get-RRRunDir $id
+      $zip = Join-Path $script:RunsDir "$id.zip"
+      if (Test-Path $zip) { Remove-Item -LiteralPath $zip -Force }
+      Compress-Archive -Path (Join-Path $dir '*') -DestinationPath $zip -Force
+      Start-Process explorer.exe "/select,`"$zip`""
+      Send-RRJson $Ctx @{ ok = $true; zip = $zip }
+    }
+    '/api/open-folder' {
+      $dir = if ($id) { Get-RRRunDir $id } else { $script:RunsDir }
+      if (Test-Path $dir) { Start-Process explorer.exe "`"$dir`"" }
+      Send-RRJson $Ctx @{ ok = $true }
+    }
+    '/api/evidence/capture' {
+      $dir = Get-RRRunDir $id
+      $b = (Read-RRBody $Ctx) | ConvertFrom-Json
+      $s = Get-RRSettings
+      $bmp = if ($b.mode -eq 'mac1') { Get-RRMac1Bitmap ([string]$s['mac1Process']) } else { Get-RRScreenBitmap ([int]$b.delay) }
+      try { $r = Save-RREvidence $bmp $dir ([string]$b.caseCode) (Get-RRCaption $b $s) } finally { $bmp.Dispose() }
+      $r.ok = $true; $r.at = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
+      Send-RRJson $Ctx $r
+    }
+    '/api/evidence/paste' {
+      $dir = Get-RRRunDir $id
+      $b = (Read-RRBody $Ctx) | ConvertFrom-Json
+      $s = Get-RRSettings
+      $bmp = ConvertFrom-RRDataUrl ([string]$b.dataUrl)
+      try { $r = Save-RREvidence $bmp $dir ([string]$b.caseCode) (Get-RRCaption $b $s) } finally { $bmp.Dispose() }
+      $r.ok = $true; $r.at = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
+      Send-RRJson $Ctx $r
+    }
+    '/api/evidence/annotate' {
+      $dir = Get-RRRunDir $id
+      $b = (Read-RRBody $Ctx) | ConvertFrom-Json
+      $s = Get-RRSettings
+      $file = [System.IO.Path]::GetFileName([string]$b.file); $raw = [System.IO.Path]::GetFileName([string]$b.raw)
+      if (-not (Test-RRSafeName $file) -or -not (Test-RRSafeName $raw) -or $raw -notlike '*_raw.png') { throw 'Invalid screenshot name.' }
+      $rawPath = Join-Path $dir "evidence\$raw"
+      if (-not (Test-Path -LiteralPath $rawPath)) { throw 'The original screenshot was not found.' }
+      $src = Read-RRBitmap $rawPath
+      try {
+        $marked = Add-RRHighlights $src @($b.rects)
+        try {
+          $captioned = Add-RRCaptionBand $marked (Get-RRCaption $b $s)
+          try { $captioned.Save((Join-Path $dir "evidence\$file"), [System.Drawing.Imaging.ImageFormat]::Png) } finally { $captioned.Dispose() }
+        } finally { $marked.Dispose() }
+      } finally { $src.Dispose() }
+      Send-RRJson $Ctx @{ ok = $true; at = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss') }
+    }
+    '/api/evidence/remove' {
+      $dir = Get-RRRunDir $id
+      $b = (Read-RRBody $Ctx) | ConvertFrom-Json
+      $removed = Join-Path $dir 'evidence\removed'
+      if (-not (Test-Path $removed)) { New-Item -ItemType Directory -Force -Path $removed | Out-Null }
+      foreach ($f in @($b.files)) {
+        $name = [System.IO.Path]::GetFileName([string]$f)
+        if (-not (Test-RRSafeName $name)) { continue }
+        $src = Join-Path $dir "evidence\$name"
+        if (Test-Path -LiteralPath $src) { Move-Item -LiteralPath $src -Destination (Join-Path $removed $name) -Force }
+      }
+      Send-RRJson $Ctx @{ ok = $true }
+    }
+    '/api/auto/start' {
+      $dir = Get-RRRunDir $id
+      if (-not (Test-Path (Join-Path $dir 'run.json'))) { throw 'Save the run first.' }
+      $state = (Get-RRAutoState $dir) | ConvertFrom-Json
+      if ($state.alive) { throw 'An automatic run is already working on this run.' }
+      $b = (Read-RRBody $Ctx) | ConvertFrom-Json
+      $known = @(Get-RRAutoCases | ForEach-Object { $_.code })
+      $codes = @(@($b.codes) | ForEach-Object { [string]$_ } | Where-Object { $known -contains $_ })
+      if (-not $codes.Count) { throw 'None of the chosen cases can run automatically.' }
+      # The MAC1 user for the sign-in screen: saved in Settings (encrypted) when Remember is on, otherwise
+      # kept for this run only in auto\login.json (password encrypted for this Windows user), which the
+      # runner reads and deletes at its start.
+      $settingsOut = $null
+      $mUser = ([string]$b.mac1User).Trim()
+      $mPass = [string]$b.mac1Password
+      $autoDir0 = Join-Path $dir 'auto'
+      if (-not (Test-Path $autoDir0)) { New-Item -ItemType Directory -Force -Path $autoDir0 | Out-Null }
+      Remove-Item -LiteralPath (Join-Path $autoDir0 'login.json') -ErrorAction SilentlyContinue
+      if ($mUser) {
+        if ($b.remember -eq $true) {
+          $inc = [ordered]@{ mac1User = $mUser }
+          if ($mPass) { $inc['mac1Password'] = $mPass }
+          Save-RRSettings ([pscustomobject]$inc)
+          $settingsOut = Get-RRPublicSettings
+        } elseif ($mPass) {
+          $enc = ConvertFrom-SecureString (ConvertTo-SecureString $mPass -AsPlainText -Force)
+          Write-RRText (Join-Path $autoDir0 'login.json') (ConvertTo-RRJson ([ordered]@{ user = $mUser; passwordEnc = $enc }))
+        }
+      }
+      $mPass = $null; $b.mac1Password = $null
+      $build = ([string]$b.build) -replace '[^A-Za-z0-9._ -]', ''
+      $tester = ([string]$b.tester) -replace '[^\w .@-]', ''
+      $script = Join-Path $script:AppDir 'auto\Run-Auto.ps1'
+      $argList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$script`"", '-RunDir', "`"$dir`"", '-RunId', $id, '-Build', "`"$build`"", '-Tester', "`"$tester`"", '-Codes', ($codes -join ','))
+      $p = Start-Process -FilePath 'powershell.exe' -ArgumentList $argList -WindowStyle Minimized -PassThru
+      # Written at once so the page sees the run as working while the runner process loads.
+      $autoDir = Join-Path $dir 'auto'
+      if (-not (Test-Path $autoDir)) { New-Item -ItemType Directory -Force -Path $autoDir | Out-Null }
+      $first = [ordered]@{ state = 'starting'; pid = $p.Id; startedAt = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss'); updatedAt = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
+        current = ''; currentTitle = ''; total = $codes.Count; finished = 0; codes = $codes; log = @(); message = 'Starting MAC1...' }
+      Write-RRText (Join-Path $autoDir 'status.json') (ConvertTo-RRJson $first 4)
+      Send-RRJson $Ctx @{ ok = $true; pid = $p.Id; codes = $codes; settings = $settingsOut }
+    }
+    '/api/auto/precheck' {
+      # Before an automatic run: is MAC1 installed (and where), and is the QA database reachable?
+      $s = Get-RRSettings
+      $f = Find-RRMac1Exe ([string]$s['mac1Process']) ([string]$s['mac1Exe'])
+      if ($f.found -and $f.path -and $f.path -ne [string]$s['mac1Exe']) { try { Save-RRSettings ([pscustomobject]@{ mac1Exe = $f.path }) } catch { } }
+      $db = @{ ok = $false; message = '' }
+      try { $r = Test-RRConnection $s 8; $db = @{ ok = $true; database = $r.database; server = $r.server; message = '' } } catch { $db.message = Get-RRDbErrorText $_.Exception.Message }
+      Send-RRJson $Ctx @{ ok = $true; mac1 = @{ found = [bool]$f.found; path = $f.path; how = $f.how; running = [bool]$f.running; searched = @($f.searched) }; db = $db }
+    }    '/api/auto/stop' {
+      $dir = Get-RRRunDir $id
+      Write-RRText (Join-Path $dir 'auto\stop.flag') ((Get-Date).ToString('yyyy-MM-dd HH:mm:ss'))
+      Send-RRJson $Ctx @{ ok = $true }
+    }
+    '/api/db/test' {
+      Send-RRJson $Ctx (Test-RRConnection (Get-RRSettings))
+    }
+    '/api/db/check' {
+      $dir = Get-RRRunDir $id
+      $b = (Read-RRBody $Ctx) | ConvertFrom-Json
+      $all = (Read-RRText (Join-Path $script:DataDir 'checks.json')) | ConvertFrom-Json
+      $check = @($all.checks | Where-Object { $_.id -eq [string]$b.checkId })[0]
+      if (-not $check) { throw "Unknown check $($b.checkId)." }
+      Send-RRJsonText $Ctx (Invoke-RRCheck (Get-RRSettings) $check $b.params $dir ([string]$b.caseCode) $b.meta)
+    }
+    '/api/settings' {
+      $b = (Read-RRBody $Ctx) | ConvertFrom-Json
+      Save-RRSettings $b
+      Send-RRJson $Ctx @{ ok = $true; settings = (Get-RRPublicSettings) }
+    }
+    '/api/cases/refresh' {
+      $json = Get-RRCasesJson (Get-RRSettings)
+      $target = Join-Path $script:DataDir 'cases.json'
+      if (Test-Path $target) { Copy-Item -LiteralPath $target -Destination (Join-Path $script:DataDir 'cases.previous.json') -Force }
+      Write-RRText $target $json
+      Send-RRJsonText $Ctx ('{"ok":true,"cases":' + $json + '}')
+    }
+    '/api/quit' {
+      Send-RRJson $Ctx @{ ok = $true }
+      $script:Stop = $true
+    }
+    default { Send-RRError $Ctx 'Not found.' 404 }
+  }
+}
+
+Write-Host ''
+Write-Host '  MAC1 Release Regression Runner' -ForegroundColor Cyan
+Write-Host "  Running on this PC only: $($script:Origin)"
+Write-Host '  If the browser did not open, copy this link into Edge or Chrome:'
+Write-Host "  $startUrl" -ForegroundColor Yellow
+Write-Host '  Keep this window open while you work. Close it to stop the tool.'
+Write-Host ''
+if (-not $NoBrowser) { Start-Process $startUrl }
+
+try {
+  while (-not $script:Stop -and $listener.IsListening) {
+    $task = $listener.GetContextAsync()
+    while (-not $task.AsyncWaitHandle.WaitOne(300)) { if ($script:Stop) { break } }
+    if ($script:Stop) { break }
+    $ctx = $task.GetAwaiter().GetResult()
+    try { Invoke-RRRoute $ctx }
+    catch {
+      $msg = $_.Exception.Message
+      Write-Host ("  {0}  {1} {2}: {3}" -f (Get-Date).ToString('HH:mm:ss'), $ctx.Request.HttpMethod, $ctx.Request.Url.AbsolutePath, $msg) -ForegroundColor DarkYellow
+      try { Send-RRError $ctx $msg 500 } catch { }
+    }
+  }
+} finally {
+  $listener.Stop(); $listener.Close()
+  Write-Host '  Stopped.'
+}

@@ -1,0 +1,57 @@
+{
+  "note": "Business flow order of the run (Regression_Plan.md section 13.2.1). A case joins the first group with its exact code, otherwise the first group whose pattern matches.",
+  "groups": [
+    { "key": "start",     "name": "Before start: login, open day, sync",          "match": [ "REG-APP-001", "REG-APP-002", "REG-APP-003", "REG-APP-005", "REG-APP-006" ] },
+    { "key": "wostart",   "name": "Start Work Order",                             "match": [ "TC-WO-00*" ] },
+    { "key": "cart",      "name": "Cart, pricing and discount",                   "match": [ "TC-WO-01*", "TC-WO-02*", "TC-VIS-*" ] },
+    { "key": "totals",    "name": "Totals and VAT",                               "match": [ "TC-WO-03*" ] },
+    { "key": "payment",   "name": "Payment: Cash, Credit Card and other methods", "match": [ "TC-WO-04*", "TC-PM-*" ] },
+    { "key": "invoice",   "name": "Invoice and printing",                         "match": [ "TC-WO-05*", "REG-APP-02*" ] },
+    { "key": "share",     "name": "Share Options and printers",                   "match": [ "TC-SOC-*" ] },
+    { "key": "sticker",   "name": "Service Reminder Sticker",                     "match": [ "TC-SST-*" ] },
+    { "key": "returns",   "name": "Returns",                                      "match": [ "TC-WO-065", "REG-APP-010", "REG-APP-011", "REG-APP-012" ] },
+    { "key": "lifecycle", "name": "Work Order lifecycle: pending, void, next day","match": [ "TC-WO-06*" ] },
+    { "key": "stock",     "name": "Stock and cost",                               "match": [ "TC-WO-07*" ] },
+    { "key": "portal",    "name": "Portal, reports and integration",              "match": [ "TC-WO-08*", "REG-PRT-*", "REG-INT-*" ] },
+    { "key": "dashboard", "name": "POS Dashboard figures",                        "match": [ "TC-POS-*" ] },
+    { "key": "close",     "name": "Close Day",                                    "match": [ "TC-CD-*", "REG-APP-004" ] },
+    { "key": "other",     "name": "Other cases",                                  "match": [ "*" ] }
+  ],
+  "levels": [
+    { "key": "Smoke", "name": "Smoke", "when": "Every new build. A failed Smoke case rejects the build.", "time": "2 to 3 hours" },
+    { "key": "Core",  "name": "Smoke + Core", "when": "Every normal release.", "time": "1 to 2 days" },
+    { "key": "Full",  "name": "Smoke + Core + Full", "when": "Major release or before go live.", "time": "3 to 5 days" }
+  ],
+  "preparation": [
+    { "key": "build",    "text": "Read the MAC1 build from System & Devices > About and the Portal version, and enter them on the run" },
+    { "key": "company",  "text": "Confirm the same company in the Portal, in MAC1 and in the tool Settings (database)" },
+    { "key": "sync",     "text": "Run Sync on MAC1 (Menu > System & Devices > Sync) before you start and after every Portal change" },
+    { "key": "vehicles", "text": "Test vehicles ready (5281DRB and 5282GZT) with a customer that has a price list" },
+    { "key": "items",    "text": "A service and a product on the branch price list, a discount with Reason and Tax Procedure" },
+    { "key": "printers", "text": "A real receipt printer and a PDF printer registered in Share Option Configurations" },
+    { "key": "users",    "text": "Users with and without the Print Service Sticker permission" },
+    { "key": "payments", "text": "Payment methods enabled for the branch: Cash, Credit Card (Visa, MasterCard, Mada) and the manual methods" },
+    { "key": "day",      "text": "Business day open with an opening balance (Admin PIN known for Close Day)" },
+    { "key": "purchase", "text": "A Purchase Invoice in the Portal for the Input VAT check" },
+    { "key": "db",       "text": "Database connection tested in Settings (Test connection)" },
+    { "key": "baseline", "text": "Executive Summary baseline entered on the Figures tab before the first transaction" }
+  ],
+  "rules": [
+    "Run Smoke first. One failed Smoke case rejects the build: stop and report.",
+    "Run Core only when Smoke has passed. Continue on a Core failure and report it.",
+    "Use one customer and vehicle through the flows, so the dashboard checks at the end verify the run's own transactions.",
+    "A Pass needs evidence: a screenshot, and a DB check for figures.",
+    "On a failure: repeat once, confirm the build number, check the known issues, then record it as Failed with the actual result. Bugs are not opened from this tool.",
+    "Record the result of every case: Passed, Failed, Blocked, Needs investigation or Not run, with the reason."
+  ],
+  "figures": [
+    "Inventory Value",
+    "Daily Sales (Incl. VAT)",
+    "Daily Net Sales (Excl. VAT)",
+    "Gross Profit (Excl. VAT)",
+    "Gross Margin",
+    "Output VAT",
+    "Input VAT",
+    "Net VAT Payable"
+  ]
+}
