@@ -57,6 +57,20 @@
         "answeredOn": null
       },
       "id": "e-20261217-002"
+    },
+    {
+      "source": "claude",
+      "type": "blocker",
+      "title": "MAC1 data stopped reaching the QA database after 14:38 on 2026-12-17",
+      "notes": "Last WO in SalWorkOrder from this PC is TO_11000387 at 14:38, still New although it was voided in MAC1 at 19:15; WOs TO_11000388 to 392 are missing. 2026-12-18 03:02: cause found. Branch Alshellah now works with a local database (Sync entry under System & Devices; MAC1 writes to AppData\\Local\\Minerets\\MineretsMacOne\\Data\\*.db). Pressing Sync gives 'Server Error: The server failed while processing the request' (details: ServerError). Data of this PC stopped at 14:38, other terminals at 16:08 on 2026-12-17. Needs: someone to check the sync server / branch Is Local Database flag. Screenshot: tools/regression-runner/runs/_evidence/2026-12-18_sync_server_error.png. Regression Runner now detects this (Sync check at start, first-WO probe) and skips DB checks with this reason.",
+      "devopsId": null,
+      "storyId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-17T21:00:57+03:00",
+      "url": null,
+      "status": "open",
+      "resolvedOn": null,
+      "id": "e-20261217-003"
     }
   ],
   "team": [

@@ -67,6 +67,8 @@ function Add-RRLog([string]$Text) {
   $line = (Get-Date).ToString('HH:mm:ss') + '  ' + $Text
   Write-Host "  $line"
   $script:Status.log = @($script:Status.log + $line | Select-Object -Last 300)
+  # The whole log also goes to auto\run.log (the page shows the last 300 lines only).
+  try { [System.IO.File]::AppendAllText((Join-Path $script:AutoDir 'run.log'), $line + "`r`n", (New-Object System.Text.UTF8Encoding $false)) } catch { }
   Save-RRStatus
 }
 $script:RRMac.onLog = { param($t) Add-RRLog $t }
@@ -105,8 +107,36 @@ function Skip-RRDbCheck([string]$What) {
   return $true
 }
 function Skip-RRDbQuery([string]$CheckId) {
-  Add-RRLog "  DB check $CheckId skipped: the QA database is not reachable from this PC."
+  if ($script:Cur -and $script:Cur.skipped -notcontains "DB check $CheckId") { $script:Cur.skipped += "DB check $CheckId" }
+  Add-RRLog "  DB check $CheckId skipped: $($script:DbWhy)."
   return $null
+}
+
+# Once per run, after the first new work order: is it in the QA database? If not within 30 s, MAC1 data
+# does not reach the database (sync or branch setting), and the DB checks of the run are skipped with that
+# reason: comparing with a database that misses the run's data would only give false failures.
+$script:DbFreshChecked = $false
+function Test-RRDbFresh([string]$WoNo) {
+  if (-not $script:DbOk -or $script:DbFreshChecked -or -not $WoNo) { return }
+  $script:DbFreshChecked = $true
+  $deadline = (Get-Date).AddSeconds(30)
+  try {
+    while ($true) {
+      if (Test-RRWoInDb $script:Settings $WoNo) { Add-RRLog "The new work order $WoNo is in the QA database: MAC1 data reaches it."; return }
+      if ((Get-Date) -gt $deadline) { break }
+      Assert-RRNotStopped
+      Start-Sleep -Seconds 3
+    }
+  } catch {
+    if ($_.Exception.Message -like 'RR-STOP:*') { throw }
+    Add-RRLog "The QA database could not be asked for $WoNo ($($_.Exception.Message))."
+    return
+  }
+  $script:DbOk = $false
+  $how = if ($script:Ctx.offline) { " This branch works with a local database (Sync: $($script:Ctx.syncResult))." } else { '' }
+  $script:DbWhy = "MAC1 data does not reach the QA database: the new work order $WoNo was not in it 30 s after MAC1 created it.$how Ask for the sync of the branch to be checked"
+  $script:Status.dbOk = $false
+  Add-RRLog "DB checks are skipped from here on: $($script:DbWhy)."
 }
 
 # Records one comparison. Numbers are compared with a tolerance (default 0.01); text is compared without case.
@@ -143,8 +173,8 @@ function Shot([string]$Caption, $Highlight = @()) {
     foreach ($el in @($Highlight)) {
       if ($null -eq $el) { continue }
       # Element coordinates are in the reference size; the image has the real window pixels.
-      $sx = $script:RRXf.sx; $sy = $script:RRXf.sy
-      $rects += [pscustomobject]@{ x = [int]($el.X * $sx - 5); y = [int]($el.Y * $sy - 4); w = [int]($el.W * $sx + 10); h = [int]($el.H * $sy + 8) }
+      $pr = ConvertFrom-RRRefRect $el
+      $rects += [pscustomobject]@{ x = $pr.x - 5; y = $pr.y - 4; w = $pr.w + 10; h = $pr.h + 8 }
     }
     $marked = Add-RRHighlights $bmp $rects
     try {
@@ -212,13 +242,14 @@ function Complete-RRCase($Result, [string]$Outcome, [string]$Reason, [bool]$Veri
     elseif ($bad.Count) { $Outcome = 'Failed' }
     elseif (-not $checks.Count) { $Outcome = 'Needs investigation'; $Reason = 'The automatic case made no check.' }
     elseif (-not $Result.evidence.Count -and -not $Result.db.Count) { $Outcome = 'Needs investigation'; $Reason = 'No evidence was collected.' }
+    elseif ($Result.skipped.Count) { $Outcome = 'Needs investigation'; $Reason = 'The screen checks passed, but the DB checks could not be made, so the case is not verified (a Pass needs the database too).' }
     else { $Outcome = 'Passed' }
   }
   if ($Outcome -eq 'partial') { $Outcome = '' }
   $lines = @("Automatic run $((Get-Date).ToString('yyyy-MM-dd HH:mm')), build $Build." + $(if ($script:Ctx.mac1Version -and $script:Ctx.mac1Version -ne $Build) { " MAC1 About shows $($script:Ctx.mac1Version), not $Build." } else { '' }))
   if ($Reason) { $lines += $Reason }
   if ($Result.notes.Count) { $lines += ($Result.notes -join ' ') }
-  if ($Result.skipped.Count) { $lines += "The QA database is not reachable from this PC, so $($Result.skipped.Count) DB check(s) were skipped: screen checks only." }
+  if ($Result.skipped.Count) { $lines += "$($Result.skipped.Count) DB check(s) were not made: $($script:DbWhy). Screen checks only." }
   if ($bad.Count) { $lines += 'Mismatch: ' + (($bad | ForEach-Object { "$($_.what): expected $($_.expected), actual $($_.actual)" }) -join '; ') + '.' }
   $good = @($checks | Where-Object { $_.ok })
   if ($good.Count) { $lines += 'Checked OK: ' + (($good | ForEach-Object { "$($_.what) $($_.actual)" }) -join '; ') + '.' }
@@ -252,7 +283,7 @@ function Invoke-RRAutoCase($Def) {
   $outcome = ''; $reason = ''
   if ($Def.needsDb -and -not $script:DbOk) {
     Add-RRLog '  Not run: this case needs the QA database.'
-    Complete-RRCase $script:Cur 'Not run' "This case needs the QA database, which is not reachable from this PC ($($script:DbWhy))." ($Def.verified -ne $false)
+    Complete-RRCase $script:Cur 'Not run' "This case needs the QA database: $($script:DbWhy)." ($Def.verified -ne $false)
     return
   }
   try {
@@ -281,7 +312,7 @@ function Invoke-RRAutoCase($Def) {
 $script:CtxFile = Join-Path $script:AutoDir 'context.json'
 function Save-RRContext {
   $keep = [ordered]@{ savedAt = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss'); runStart = $script:Ctx.runStart.ToString('yyyy-MM-dd HH:mm:ss') }
-  foreach ($k in @('woNo', 'servicePrice', 'woTotal', 'invNo', 'returnInvoice', 'fig0', 'fig1', 'fig3', 'pending', 'myWos', 'payWo', 'visWo', 'visPlate', 'cartWo', 'voidWo', 'voidStock0', 'cardSale', 'shareAfterSale', 'printJobsAfterSale', 'visFilterOn', 'saleDone', 'woSubTotal', 'woTax', 'mac1Version', 'plate')) { if ($null -ne $script:Ctx[$k]) { $keep[$k] = $script:Ctx[$k] } }
+  foreach ($k in @('woNo', 'servicePrice', 'woTotal', 'invNo', 'returnInvoice', 'fig0', 'fig1', 'fig3', 'pending', 'myWos', 'payWo', 'visWo', 'visPlate', 'cartWo', 'voidWo', 'voidStock0', 'cardSale', 'shareAfterSale', 'printJobsAfterSale', 'printJobsText', 'visFilterOn', 'saleDone', 'woSubTotal', 'woTax', 'mac1Version', 'plate')) { if ($null -ne $script:Ctx[$k]) { $keep[$k] = $script:Ctx[$k] } }
   $keep['invoices'] = @($script:Ctx.invoices | ForEach-Object { [ordered]@{ no = $_.no; total = $_.total; beforeTax = $_.beforeTax; tax = $_.tax; cash = $_.cash; date = [string]$_.date; cogs = $_.cogs } })
   $keep['returns'] = @($script:Ctx.returns | ForEach-Object { [ordered]@{ no = $_.no; total = $_.total; beforeTax = $_.beforeTax; cash = $_.cash; cogs = $_.cogs } })
   Write-RRText $script:CtxFile (ConvertTo-RRJson $keep 12)
@@ -296,7 +327,7 @@ function Import-RRContext {
   $txt = Read-RRText $script:CtxFile
   if (-not $txt) { return $false }
   $c = $txt | ConvertFrom-Json
-  foreach ($k in @('woNo', 'servicePrice', 'woTotal', 'invNo', 'returnInvoice', 'payWo', 'visWo', 'visPlate', 'cartWo', 'voidWo', 'voidStock0', 'shareAfterSale', 'printJobsAfterSale', 'visFilterOn', 'saleDone', 'woSubTotal', 'woTax', 'mac1Version', 'plate')) { if ($null -ne $c.$k) { $script:Ctx[$k] = $c.$k } }
+  foreach ($k in @('woNo', 'servicePrice', 'woTotal', 'invNo', 'returnInvoice', 'payWo', 'visWo', 'visPlate', 'cartWo', 'voidWo', 'voidStock0', 'shareAfterSale', 'printJobsAfterSale', 'printJobsText', 'visFilterOn', 'saleDone', 'woSubTotal', 'woTax', 'mac1Version', 'plate')) { if ($null -ne $c.$k) { $script:Ctx[$k] = $c.$k } }
   if ($c.myWos) { $script:Ctx.myWos = @($c.myWos) }
   if ($c.cardSale) { $script:Ctx.cardSale = ConvertTo-RRHashtable $c.cardSale }
   foreach ($k in @('fig0', 'fig1', 'fig3')) { if ($c.$k) { $script:Ctx[$k] = ConvertTo-RRHashtable $c.$k } }
@@ -328,8 +359,8 @@ try {
     Add-RRLog "QA database: $($db.database) on $($db.server)."
   } catch {
     $script:DbOk = $false
-    $script:DbWhy = Get-RRDbErrorText $_.Exception.Message
-    Add-RRLog "The QA database is not reachable ($($script:DbWhy)): the cases run with screen checks only, DB checks are skipped."
+    $script:DbWhy = 'the QA database is not reachable from this PC (' + (Get-RRDbErrorText $_.Exception.Message) + ')'
+    Add-RRLog "DB checks are skipped: $($script:DbWhy). The cases run with screen checks only."
   }
   $script:Status.dbOk = $script:DbOk
   $info = Connect-RRMac1 ([string]$script:Settings['mac1Process']) $found.path 180 ([string]$found.aumid)
@@ -341,8 +372,12 @@ try {
   $flowStart = @($all | Where-Object { $_.flow -eq $first.flow } | Select-Object -First 1)[0]
   $resume = $first -and $flowStart -and ($first.code -ne $flowStart.code) -and (Test-Path -LiteralPath $script:CtxFile)
   Initialize-RRAutoRun -KeepScreen:$resume -DayInPlan:(@($plan | ForEach-Object { $_.code }) -contains 'REG-APP-002')
-  if ($resume -and -not (Import-RRContext)) { Add-RRLog "No saved context: the cases need the start of their flow ($($flowStart.code))." }  foreach ($def in $plan) {
+  if ($resume -and -not (Import-RRContext)) { Add-RRLog "No saved context: the cases need the start of their flow ($($flowStart.code))." }
+  $stuck = 0
+  foreach ($def in $plan) {
     Assert-RRNotStopped
+    $scrNow = Test-RRScreenSize
+    if (-not $scrNow.ok) { throw "RR-STOP: The screen changed during the run. $($scrNow.text)" }
     $script:RRMac.refocused = 0
     try { Show-RRMac1 }
     catch {
@@ -355,9 +390,15 @@ try {
     Invoke-RRAutoCase $def
     if ($script:Cur.outcome -notin @('Passed', '', 'Not run')) {
       # The case did not pass: put MAC1 back in a clean state so the next case does not fail for the same reason.
-      try { $did = Resolve-RRScreen; Add-RRLog ("Screen made ready for the next case" + $(if ($did) { ": $did" } else { '.' })) }
-      catch { if ($_.Exception.Message -like 'RR-STOP:*') { throw }; Add-RRLog "The screen could not be made ready: $($_.Exception.Message)" }
-    }
+      try { $did = Resolve-RRScreen; Add-RRLog ("Screen made ready for the next case" + $(if ($did) { ": $did" } else { '.' })); $stuck = 0 }
+      catch {
+        if ($_.Exception.Message -like 'RR-STOP:*') { throw }
+        $stuck++
+        Add-RRLog "The screen could not be made ready: $($_.Exception.Message)"
+        # Three cases in a row on a screen the tool cannot leave: stop, so the other cases are not spent on it.
+        if ($stuck -ge 3) { throw "RR-STOP: MAC1 could not be brought back to the dashboard after 3 cases in a row ($($_.Exception.Message)). Look at the MAC1 screen, bring it to the dashboard, then press Run automatic cases again." }
+      }
+    } else { $stuck = 0 }
     try { Save-RRContext } catch { Add-RRLog "Context not saved: $($_.Exception.Message)" }
   }
   if (Get-Command Complete-RRAutoRun -ErrorAction SilentlyContinue) { try { Complete-RRAutoRun } catch { Add-RRLog "Closing step: $($_.Exception.Message)" } }

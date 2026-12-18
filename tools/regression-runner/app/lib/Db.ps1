@@ -164,3 +164,12 @@ function Get-RRDbErrorText([string]$Message) {
   if ($first.Length -gt 160) { $first = $first.Substring(0, 160) + '...' }
   return $first
 }
+# Fixed read-only probe: is this work order in the QA database? Used once per automatic run to see whether
+# MAC1 data reaches the database (a branch working with a local database keeps it on the PC until Sync).
+function Test-RRWoInDb($Settings, [string]$WoNo) {
+  $c = New-RRConnection $Settings 10
+  try {
+    $r = Invoke-RRSelect $c 'SELECT COUNT(*) AS N FROM SalWorkOrder WHERE WorkOrderNumber = @WoNo' @{ WoNo = $WoNo } 1
+    return ([int]@($r.rows)[0][0] -gt 0)
+  } finally { $c.Close() }
+}

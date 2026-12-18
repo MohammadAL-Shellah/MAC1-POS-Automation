@@ -7,12 +7,23 @@
 # ---------------------------------------------------------------- shared steps of these cases
 # The payment screen of a work order of this run with the service in the cart (reused when it is open).
 function Enter-RRPayScreen {
-  if ($script:Ctx.payWo -and (Find-RRUi -Name 'Grand Total With Tax') -and (Get-RRWoNumber) -eq $script:Ctx.payWo) { return $script:Ctx.payWo }
+  # The open payment screen is reused, unless a field shows an error left by a negative case.
+  if ($script:Ctx.payWo -and (Find-RRUi -Name 'Grand Total With Tax') -and (Get-RRWoNumber) -eq $script:Ctx.payWo -and -not (Get-RRFieldErrors)) { return $script:Ctx.payWo }
   $wo = Start-RRRunWo
   Add-RRItem $script:Ctx.service
   Open-RRPayment
   $script:Ctx.payWo = $wo.woNo
   return $wo.woNo
+}
+
+# The cart work order of TC-WO-011 (Ctx.cartWo) on the screen. After a case that did not pass the tool goes
+# back to the dashboard (the work order is kept as a draft): open it again from its vehicle.
+function Enter-RRCartWo {
+  if ((Get-RRWoNumber) -eq $script:Ctx.cartWo -and (Find-RRUi -Type Edit -Prefix 'Search by item name')) { return }
+  Write-RRAutoLog "Back to the work order $($script:Ctx.cartWo) of this run"
+  Show-RRDashboard
+  $wo = Open-RRWorkOrder $script:Ctx.plate $script:Ctx.bay
+  if ($wo.woNo -ne $script:Ctx.cartWo) { Block "The work order $($script:Ctx.cartWo) of TC-WO-011 could not be opened again (MAC1 opened $($wo.woNo))." }
 }
 
 # Pays what is left on the payment screen in Cash and closes Share Options. Returns the invoice record.
@@ -126,6 +137,18 @@ function Read-RRMethodValue([string]$Method) {
 }
 
 # Numbers on the row of a label (for tables of the Cash tab): whole part plus its decimals.
+# Scrolls the screen down until a row label is shown (tables below the fold, such as the Payment Methods
+# table of the Cash tab). Returns the label element or $null.
+function Show-RRRow([string]$Label) {
+  for ($i = 0; $i -lt 6; $i++) {
+    $l = @(Get-RRUi | Where-Object { $_.Type -eq 'Text' -and $_.Name -and $_.Name.Trim() -ieq $Label -and $_.CY -lt 990 } | Sort-Object CY)[0]
+    if ($l) { return $l }
+    Invoke-RRWheel 960 800 -360
+    Start-Sleep -Milliseconds 700
+  }
+  return $null
+}
+
 function Read-RRRowNumbers([string]$Label) {
   $ui = Get-RRUi
   $l = @($ui | Where-Object { $_.Type -eq 'Text' -and $_.Name.Trim() -ieq $Label } | Sort-Object CY)[0]
@@ -371,6 +394,8 @@ function Get-RRAutoCases2 {
         Expect 'Amount typed for stc Qitaf' 70 (Set-RRPayAmount 70) | Out-Null
         $c1 = Confirm-RRPartPayment
         ExpectTrue 'stc Qitaf 70.00 line added' ($c1.ok -and -not $c1.final) $(if ($c1.ok) { 'line added' } else { $c1.message }) | Out-Null
+        $ui = Get-RRUi
+        Shot 'stc Qitaf 70.00 accepted as a part payment: payment line and Remaining 30.00' (@(Get-RRPaymentLines | ForEach-Object { $_.El }) + @((Get-RRRowBox @(Select-RRUi $ui -Name 'Remaining')[0] 570)))
         Step 4 $true
         $inv = Complete-RRCashPayment $woNo
         Step 5 $true
@@ -389,7 +414,9 @@ function Get-RRAutoCases2 {
         Open-RRDashTab 'Cash'
         $daily = Find-RRUi -Name 'Daily' -Type Text
         if ($daily) { Invoke-RRClickAt $daily.CX $daily.CY 2000 }
-        $t0 = @(Read-RRRowNumbers 'Tamara'); $n0 = @(Read-RRRowNumbers 'Net Electronic Payments Received')
+        $n0 = @(Read-RRRowNumbers 'Net Electronic Payments Received')
+        Show-RRRow 'Tamara'
+        $t0 = @(Read-RRRowNumbers 'Tamara')
         Shot 'Dashboard Cash tab, Daily, before the Tamara payment' @((Find-RRUi -Name 'Tamara' -Type Text), (Find-RRUi -Name 'Net Electronic Payments Received' -Type Text))
         Step 2 $true
         $woNo = Enter-RRPayScreen
@@ -404,7 +431,9 @@ function Get-RRAutoCases2 {
         Open-RRDashTab 'Cash'
         $daily = Find-RRUi -Name 'Daily' -Type Text
         if ($daily) { Invoke-RRClickAt $daily.CX $daily.CY 2000 }
-        $t1 = @(Read-RRRowNumbers 'Tamara'); $n1 = @(Read-RRRowNumbers 'Net Electronic Payments Received')
+        $n1 = @(Read-RRRowNumbers 'Net Electronic Payments Received')
+        Show-RRRow 'Tamara'
+        $t1 = @(Read-RRRowNumbers 'Tamara')
         ExpectTrue 'Cash tab shows a Tamara row' ([bool]$t1.Count) ($t1 -join ' ') | Out-Null
         if ($t0.Count -and $t1.Count) { Expect 'Tamara Received change' 100 ($t1[0] - $t0[0]) | Out-Null; Expect 'Tamara Net change' 100 ($t1[-1] - $t0[-1]) | Out-Null }
         if ($n0.Count -and $n1.Count) { Expect 'Net Electronic Payments Received change' 100 ($n1[0] - $n0[0]) | Out-Null }
@@ -480,8 +509,7 @@ function Get-RRAutoCases2 {
         Invoke-RRClick -Name 'VIN Number' -Type Text -WaitMs 1200 | Out-Null
         Step 1 $true
         $edit = Wait-RRUi -Type Edit -Region @(0, 400, 960, 760)
-        Invoke-RRClickAt $edit.CX $edit.CY 400
-        Send-RRKeys '^a'; Send-RRKeys '{BACKSPACE}'
+        Clear-RREdit $edit | Out-Null
         $vin = '12222223334H66888'
         Send-RRText $vin
         Step 2 $true
@@ -514,6 +542,7 @@ function Get-RRAutoCases2 {
 
     @{ code = 'TC-WO-012'; flow = 'wo2'; verified = $false; run = {
         Need 'cartWo' 'Needs the work order of TC-WO-011 in the same automatic run.'
+        Enter-RRCartWo
         Add-RRItem $script:Ctx.service
         $t0 = (Read-RRCartTotals).Total
         $price = ConvertTo-RRDecimal (Get-RRCartLine $script:Ctx.service).Price
@@ -534,6 +563,7 @@ function Get-RRAutoCases2 {
 
     @{ code = 'TC-WO-013'; flow = 'wo2'; verified = $false; run = {
         Need 'cartWo' 'Needs the work order of TC-WO-011 in the same automatic run.'
+        Enter-RRCartWo
         if (-not (Get-RRCartLine $script:Ctx.service)) { Add-RRItem $script:Ctx.service }
         Remove-RRCartLine $script:Ctx.service
         Start-Sleep -Seconds 1
@@ -548,46 +578,60 @@ function Get-RRAutoCases2 {
 
     @{ code = 'TC-WO-014'; flow = 'wo2'; verified = $false; run = {
         Need 'cartWo' 'Needs the work order of TC-WO-011 in the same automatic run.'
-        $s = Wait-RRUi -Type Edit -Prefix 'Search by item name'
-        Invoke-RRClickAt $s.CX $s.CY 400
-        Send-RRKeys '^a'; Send-RRKeys '{BACKSPACE}'; Send-RRText 'Brake'
-        Start-Sleep -Seconds 3
+        Enter-RRCartWo
+        Set-RRItemSearch 'Brake'
         $titles = @(Get-RRCatalogTitles)
         ExpectTrue 'QA_SST Brake Check is shown' ($titles -contains 'QA_SST Brake Check') ($titles -join ', ') | Out-Null
         ExpectTrue 'Items without Brake are hidden' (-not @($titles | Where-Object { $_ -notmatch 'Brake' }).Count) ($titles -join ', ') | Out-Null
         Shot "Item search 'Brake'" @(Find-RRUi -Name 'QA_SST Brake Check' -Type Text -Region @(0, 150, 1390, 1032))
-        $s2 = Find-RRUi -Type Edit -Prefix 'Search by item name'
-        if ($s2) { Invoke-RRClickAt $s2.CX $s2.CY 300; Send-RRKeys '^a'; Send-RRKeys '{BACKSPACE}' }
+        Set-RRItemSearch ''
         Step 1 $true
       } }
 
     @{ code = 'TC-WO-022'; flow = 'wo2'; verified = $false; run = {
         Need 'cartWo' 'Needs the work order of TC-WO-011 in the same automatic run.'
+        Enter-RRCartWo
         Clear-RRCart
         Add-RRItem $script:Ctx.service
         Invoke-RRClick -Name 'Discount' -Type Text -Region @(1600, 740, 1780, 820) -WaitMs 2000 | Out-Null
         Step 1 $true
-        $d = Wait-RRUi -Name 'QA_INT Disc 10' -TimeoutSec 8
+        # The Discounts panel lists the discounts on the left. The discount of Settings (autoDiscount) is used,
+        # else the first one listed (the QA data changes: QA_INT Disc 10 was replaced by Discount - Transaction).
+        Wait-RRUi -Name 'Discounts' -TimeoutSec 8 | Out-Null
+        Start-Sleep -Milliseconds 800
+        $want = Get-RRSet 'autoDiscount' 'QA_INT Disc 10'
+        $d = Find-RRUi -Name $want -Type Text -Region @(0, 80, 430, 1032)
+        if (-not $d) {
+          $d = @(Get-RRUi | Where-Object { $_.Type -eq 'Text' -and $_.Name -and $_.CX -lt 300 -and $_.CY -gt 90 -and $_.CY -lt 1000 -and $_.Name.Trim() -notmatch '^(Discounts|Exp.*|\d.*|%)$' } | Sort-Object CY)[0]
+          if (-not $d) { Block 'No discount is listed in the Discounts panel of the work order.' }
+          Note "The discount '$want' is not listed; '$($d.Name.Trim())', the first discount of the list, was used."
+        }
+        $discName = $d.Name.Trim()
+        Write-RRAutoLog "Discount $discName"
         Invoke-RRClickAt $d.CX $d.CY 1200
-        $reason = @(Get-RRUi | Where-Object { $_.Type -eq 'Edit' -and $_.CX -gt 480 -and $_.CX -lt 1440 })[0]
+        $sel = @(Get-RRUi | Where-Object { $_.Name -and $_.Name.Trim() -match '^\+?\s*Select$' -and $_.CX -gt 440 -and $_.CX -lt 970 })[0]
+        if ($sel) { Invoke-RRClickAt $sel.CX $sel.CY 1500 }
+        $reason = @(Get-RRUi | Where-Object { $_.Type -eq 'Edit' -and $_.CX -gt 440 -and $_.CX -lt 970 -and ($_.Name -match 'Reason' -or -not $_.Name) })[0]
         if ($reason -and -not $reason.Value) { Invoke-RRClickAt $reason.CX $reason.CY 300; Send-RRText 'Regression Runner' }
-        $apply = @(Get-RRUi | Where-Object { $_.Type -eq 'Button' -and $_.Name -match '^(Apply|Save|Confirm|Add|Ok|OK)$' })[0]
-        if ($apply) { Invoke-RRClickAt $apply.CX $apply.CY 2000 }
+        $apply = @(Get-RRUi | Where-Object { $_.Type -eq 'Button' -and $_.Name -and $_.Name.Trim() -match '^(Apply|Save|Confirm|Ok|OK)$' -and $_.CX -lt 970 })[0]
+        if (-not $apply) { Block 'The Apply button of the Discounts panel was not found.' }
+        Invoke-RRClickAt $apply.CX $apply.CY 2000
         $msg = Get-RRMessageText
         if ($msg) { ExpectTrue 'Discount applied' $false $msg | Out-Null; Close-RRMessage | Out-Null; return }
         $tot = Read-RRCartTotals
-        Expect 'Total after QA_INT Disc 10 (case expected result)' 90 $tot.Total | Out-Null
+        Expect "Total after $discName (case expected result)" 90 $tot.Total | Out-Null
         ExpectTrue 'Discount row shows a discount' ([bool]($tot.Discount -gt 0)) ([string]$tot.Discount) | Out-Null
         $wo = DbWait 'wo' @{ WoNo = $script:Ctx.cartWo } 1 20
         $h = @(DbRows $wo 1)[0]
         if ($h) { Expect 'DB WO Total' $tot.Total $h.Total | Out-Null }
-        Shot 'Cart after QA_INT Disc 10: Discount and Total' @((Get-RRRowBox (Find-RRUi -Name 'Discount' -Type Text -Region @(1600, 880, 1920, 915))), (Get-RRRowBox @($tot.els | Where-Object { $_.Name -eq 'Total' })[0]))
+        Shot "Cart after $discName`: Discount and Total" @((Get-RRRowBox (Find-RRUi -Name 'Discount' -Type Text -Region @(1600, 880, 1920, 915))), (Get-RRRowBox @($tot.els | Where-Object { $_.Name -eq 'Total' })[0]))
         Step 2 $true
         Note "Discount shown $($tot.Discount) (Run 84: 8.70 = 10 percent of the net 86.96; the case expects 10.00, business question open)."
       } }
 
     @{ code = 'TC-WO-033'; flow = 'wo2'; verified = $false; run = {
         Need 'cartWo' 'Needs the discounted cart of TC-WO-022 in the same automatic run.'
+        Enter-RRCartWo
         $tot = Read-RRCartTotals
         Expect 'Sub-total (case expected result)' 78.26 $tot.'Sub-total' | Out-Null
         Expect 'Tax (case expected result)' 11.74 $tot.Tax | Out-Null
@@ -629,7 +673,7 @@ function Get-RRAutoCases2 {
         Expect 'Overview Credit Card change' $total ($cc1 - $cc0) | Out-Null
         Expect 'Expected Cash Balance unchanged' $f0['Expected Cash Balance'] $f1['Expected Cash Balance'] | Out-Null
         $script:Ctx.cardSale = @{ total = $total; cash0 = $f0['Expected Cash Balance']; cash1 = $f1['Expected Cash Balance'] }
-        Shot 'Overview after the Credit Card sale: Credit Card and Expected Cash Balance' ((Get-RRFigureBoxes @('Expected Cash Balance')) + @((Get-RRRowBox (Find-RRUi -Name 'Credit Card' -Type Text -Region @(780, 660, 1330, 1000)) 1000)))
+        Shot 'Overview after the Credit Card sale: Credit Card and Expected Cash Balance' (@(Get-RRFigureBoxes @('Expected Cash Balance')) + @((Get-RRRowBox (Find-RRUi -Name 'Credit Card' -Type Text -Region @(780, 660, 1330, 1000)) 1000)))
       } }
 
     @{ code = 'TC-POS-023'; flow = 'wo2'; verified = $false; run = {
@@ -638,7 +682,7 @@ function Get-RRAutoCases2 {
         Expect 'Expected Cash Balance unchanged by the Credit Card sale' $script:Ctx.cardSale.cash0 $script:Ctx.cardSale.cash1 | Out-Null
         $note = Find-RRUi -Prefix 'Credit Card, Hala and other electronic payments are excluded'
         ExpectTrue 'Note that electronic payments are excluded from physical cash' ([bool]$note) $(if ($note) { $note.Name } else { 'not shown' }) | Out-Null
-        Shot 'Overview Cash Register: Expected Cash Balance and the electronic payments note' ((Get-RRFigureBoxes @('Expected Cash Balance')) + @($note))
+        Shot 'Overview Cash Register: Expected Cash Balance and the electronic payments note' (@(Get-RRFigureBoxes @('Expected Cash Balance')) + @($note))
         Step 2 $true
         Note 'Electronic refunds are not made by the automatic run (refunds are Cash only).'
       } }
@@ -990,9 +1034,10 @@ function Get-RRSaleExtras {
         Need 'saleDone' 'Needs the sale of TC-WO-040 in the same automatic run.'
         Use-RRPending
         ExpectTrue 'After Confirm Payment MAC1 opened Share Options (no automatic print)' ([bool]$script:Ctx.shareAfterSale) '' | Out-Null
-        if ($null -ne $script:Ctx.printJobsAfterSale) { Expect 'Windows print jobs right after the invoice' 0 $script:Ctx.printJobsAfterSale | Out-Null }
+        if ($null -ne $script:Ctx.printJobsAfterSale) { Expect 'New Windows print jobs right after Confirm Payment' 0 $script:Ctx.printJobsAfterSale | Out-Null }
+        if ($script:Ctx.printJobsText) { Note "New print jobs after Confirm Payment: $($script:Ctx.printJobsText)." }
         Step 1 $true
-        Note "Invoice $(if ($script:Ctx.invNo) { $script:Ctx.invNo } else { 'of TC-WO-040' }). The print queues of all printers of this PC were read right after Confirm Payment."
+        Note "Invoice $(if ($script:Ctx.invNo) { $script:Ctx.invNo } else { 'of TC-WO-040' }). The print queues of all printers of this PC were read before and 2 s after Confirm Payment; only new jobs count."
       } }
   )
 }

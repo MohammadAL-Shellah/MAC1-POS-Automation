@@ -10,6 +10,48 @@ function Get-RRPlates {
   return $list
 }
 
+# Work orders made by the tool, kept across runs in config\auto-wos.json: an open one found later on a QA
+# vehicle (left by a stopped run) is voided so the vehicle can be used again. Others are never touched.
+# The entries of the file. Windows PowerShell 5 can nest arrays in the file ({"value": [...], "Count": n});
+# every object with a woNo is found at any depth, so an older file still reads.
+function Read-RRToolWoList {
+  $f = Join-Path $script:ConfigDir 'auto-wos.json'
+  $out = New-Object System.Collections.ArrayList
+  if (-not (Test-Path -LiteralPath $f)) { return ,$out }
+  $raw = $null
+  try { $raw = [System.IO.File]::ReadAllText($f) } catch { return ,$out }
+  # Also older entries written as text ("@{woNo=...; plate=...}").
+  foreach ($m in [regex]::Matches($raw, '"woNo"\s*:\s*"([^"]+)"\s*,\s*"plate"\s*:\s*"?([^",}]*)"?(?:\s*,\s*"run"\s*:\s*"?([^",}]*)"?)?(?:\s*,\s*"at"\s*:\s*"([^"]*)")?|@\{woNo=([^;]+);\s*plate=([^;]*);\s*run=([^;]*);\s*at=([^}]*)\}')) {
+    $wo = if ($m.Groups[1].Success) { $m.Groups[1].Value } else { $m.Groups[5].Value }
+    $pl = if ($m.Groups[1].Success) { $m.Groups[2].Value } else { $m.Groups[6].Value }
+    $rn = if ($m.Groups[1].Success) { $m.Groups[3].Value } else { $m.Groups[7].Value }
+    $at = if ($m.Groups[1].Success) { $m.Groups[4].Value } else { $m.Groups[8].Value }
+    $wo = ($wo.Trim() -replace '\s*-\s*', ' - ')
+    if (-not $wo) { continue }
+    foreach ($e in @($out)) { if ($e.woNo -eq $wo) { $out.Remove($e) } }
+    [void]$out.Add([pscustomobject]@{ woNo = $wo; plate = $pl.Trim(); run = $rn.Trim(); at = $at.Trim() })
+  }
+  return ,$out
+}
+function Get-RRToolWos { return @((Read-RRToolWoList) | ForEach-Object { [string]$_.woNo }) }
+function Add-RRToolWo([string]$WoNo, [string]$Plate) {
+  if (-not $WoNo) { return }
+  $f = Join-Path $script:ConfigDir 'auto-wos.json'
+  $WoNo = ($WoNo.Trim() -replace '\s*-\s*', ' - ')
+  $list = Read-RRToolWoList
+  foreach ($e in @($list)) { if ($e.woNo -eq $WoNo) { $list.Remove($e) } }
+  [void]$list.Add([pscustomobject]@{ woNo = $WoNo; plate = $Plate; run = [string]$script:RunId; at = (Get-Date).ToString('yyyy-MM-dd HH:mm') })
+  while ($list.Count -gt 300) { $list.RemoveAt(0) }
+  # One flat array, written line by line (ConvertTo-Json of a whole array nests it on PowerShell 5).
+  $lines = @($list | ForEach-Object { '  ' + (ConvertTo-Json -InputObject $_ -Compress) })
+  try { [System.IO.File]::WriteAllText($f, "[`r`n" + ($lines -join ",`r`n") + "`r`n]`r`n", (New-Object System.Text.UTF8Encoding $false)) } catch { }
+}
+
+# After the first new work order of a run: does MAC1 data reach the QA database (Test-RRDbFresh in Run-Auto)?
+function Test-RRWoReachesDb([string]$WoNo) {
+  if (Get-Command Test-RRDbFresh -ErrorAction SilentlyContinue) { Test-RRDbFresh $WoNo }
+}
+
 # A new work order on the first QA vehicle that can take one. A vehicle that is not found, or that has an
 # open work order this run did not make, is left untouched and the next vehicle is tried.
 # -AllowMine: an open work order made by this run is reused (returned with reused = $true).
@@ -26,10 +68,38 @@ function Open-RRFreeWo([switch]$AllowMine) {
     if (-not $wo.reused) {
       if ($script:Ctx.plate -ne $pl) { Note "Vehicle $pl was used ($($tried -join '; '))."; $script:Ctx.plate = $pl }
       $script:Ctx.myWos += $wo.woNo
+      Add-RRToolWo $wo.woNo $pl
+      Test-RRWoReachesDb $wo.woNo
       return $wo
     }
     if ($AllowMine -and $script:Ctx.myWos -contains $wo.woNo) { $script:Ctx.plate = $pl; return $wo }
-    $tried += "$pl has the open work order $($wo.woNo), not made by this run"
+    # A work order the tool made and no later case of this run still uses (the cart of TC-WO-011, the payment
+    # work order, the VIS work order): left by an earlier run or by a case of this run that did not finish.
+    $mine = $script:Ctx.myWos -contains $wo.woNo
+    $inUse = @($script:Ctx.cartWo, $script:Ctx.payWo, $script:Ctx.visWo) -contains $wo.woNo
+    if ((Get-RRToolWos) -contains $wo.woNo -and -not $inUse) {
+      # Void it, then open a new work order on the same vehicle.
+      try {
+        $who = if ($mine) { 'an earlier case of this run' } else { 'an earlier automatic run' }
+        Write-RRAutoLog "Vehicle $pl has the open work order $($wo.woNo) left by $who`: voiding it."
+        Invoke-RRVoidWo
+        if ($script:Ctx.woNo -eq $wo.woNo) { $script:Ctx.woNo = $null }
+        Note "Voided the work order $($wo.woNo) that $who left open on $pl."
+        Show-RRDashboard
+        $wo2 = Open-RRWorkOrder $pl $script:Ctx.bay
+        if (-not $wo2.reused) {
+          if ($script:Ctx.plate -ne $pl) { $script:Ctx.plate = $pl }
+          $script:Ctx.myWos += $wo2.woNo
+          Add-RRToolWo $wo2.woNo $pl
+          Test-RRWoReachesDb $wo2.woNo
+          return $wo2
+        }
+      } catch {
+        if ($_.Exception.Message -like 'RR-STOP:*') { throw }
+        Write-RRAutoLog "Could not void $($wo.woNo): $($_.Exception.Message)"
+      }
+    }
+    $tried += "$pl has the open work order $($wo.woNo)$(if ($inUse) { ', still used by this run' } elseif (-not $mine) { ', not made by the tool' })"
     Write-RRAutoLog "Vehicle $pl has the open work order $($wo.woNo); it is left as it is and the next vehicle is tried."
     Show-RRDashboard
   }
@@ -55,7 +125,7 @@ function Start-RRRunWo([string]$Plate) {
     } else {
       Block "The vehicle $Plate already has an open work order ($($wo.woNo)) that this run did not make. Finish or void it in MAC1, or set another vehicle in Settings."
     }
-  } else { $script:Ctx.myWos += $wo.woNo }
+  } else { $script:Ctx.myWos += $wo.woNo; Add-RRToolWo $wo.woNo $Plate; Test-RRWoReachesDb $wo.woNo }
   return $wo
 }
 
@@ -77,8 +147,17 @@ function Find-RRCheapCard([decimal]$Max) {
 # Clicks a confirmation button of a MAC1 dialog (center of the window). Returns its name or $null.
 function Confirm-RRDialog([string[]]$Names = @('Yes', 'Confirm', 'Ok', 'OK', 'Delete', 'Continue')) {
   for ($i = 0; $i -lt 6; $i++) {
-    $b = @(Get-RRUi | Where-Object { $_.Type -eq 'Button' -and $_.Name -and ($Names -contains $_.Name.Trim()) -and $_.CX -gt 480 -and $_.CX -lt 1440 -and $_.CY -gt 250 -and $_.CY -lt 850 })[0]
-    if ($b) { Write-RRAutoLog "Click '$($b.Name)'"; Invoke-RRClickAt $b.CX $b.CY 1500; return $b.Name }
+    $band = Get-RRCenterBand 480 1440 250 850
+    $inBand = @(Get-RRUi | Where-Object { $_.Type -eq 'Button' -and $_.Name -and $_.CX -gt $band[0] -and $_.CX -lt $band[1] -and $_.CY -gt $band[2] -and $_.CY -lt $band[3] })
+    $b = $null
+    foreach ($n in $Names) { $b = @($inBand | Where-Object { $_.Name.Trim() -ieq $n })[0]; if ($b) { break } }
+    if (-not $b) {
+      # A dialog whose action button has another text (for example 'Clear cart' next to 'Cancel'): the
+      # button on the same row as Cancel or No.
+      $cancel = @($inBand | Where-Object { $_.Name.Trim() -match '^(Cancel|No)$' })[0]
+      if ($cancel) { $b = @($inBand | Where-Object { $_.Name.Trim() -notmatch '^(Cancel|No|Close)$' -and [Math]::Abs($_.CY - $cancel.CY) -le 15 } | Sort-Object { [Math]::Abs($_.CX - $cancel.CX) })[0] }
+    }
+    if ($b) { Write-RRAutoLog "Click '$($b.Name.Trim())'"; Invoke-RRClickAt $b.CX $b.CY 1500; return $b.Name.Trim() }
     Start-Sleep -Milliseconds 500
   }
   return $null
@@ -95,9 +174,15 @@ function Get-RRMessageText {
 
 function Clear-RRCart {
   if (Find-RRUi -Name 'There are no items added') { return }
-  Invoke-RRClick -Name 'Clear cart' -Type Text -WaitMs 1500 | Out-Null
-  Confirm-RRDialog | Out-Null
-  if (-not (Wait-RRUi -Name 'There are no items added' -TimeoutSec 8 -Optional)) { throw 'The cart could not be cleared.' }
+  # The 'Clear cart' key under the cart (a text at the bottom right), then the dialog 'Are you sure you want
+  # to clear all items from the cart?' with Cancel and Clear cart (a button).
+  $key = @(Select-RRUi (Get-RRUi) -Name 'Clear cart' -Type Text | Sort-Object CY -Descending)[0]
+  if (-not $key) { throw 'The Clear cart key was not found under the cart.' }
+  Write-RRAutoLog 'Clear cart'
+  Invoke-RRClickAt $key.CX $key.CY 1500
+  $c = Confirm-RRDialog @('Clear cart', 'Yes', 'Confirm', 'Ok')
+  if (-not $c) { throw 'The cart could not be cleared: the confirmation (Clear cart) did not appear.' }
+  if (-not (Wait-RRUi -Name 'There are no items added' -TimeoutSec 8 -Optional)) { throw 'The cart could not be cleared: items are still in the cart after Clear cart was confirmed.' }
 }
 
 # Types text through the clipboard (for Arabic and other text the keyboard layout cannot send).
@@ -119,8 +204,13 @@ function Get-RRFieldEdits {
   foreach ($e in ($edits | Sort-Object CY, CX)) {
     $label = $e.Name
     if (-not $label) {
-      if ($null -eq $ocr) { $ocr = @(Read-RROcr) }
-      $l = @($ocr | Where-Object { $_.CY -ge ($e.Y - 30) -and $_.CY -le ($e.Y + $e.H + 4) -and $_.CX -ge ($e.X - 10) -and $_.CX -le ($e.X + $e.W) } | Sort-Object { [Math]::Abs($_.CY - $e.CY) })[0]
+      if ($null -eq $ocr) { $ocr = (Read-RROcr).ToArray() }   # Read-RROcr returns its List as one object
+      # The label: the small text above a filled field, or the placeholder inside an empty one. The value
+      # typed in the field is never its label.
+      $near = @($ocr | Where-Object { $_.CY -ge ($e.Y - 30) -and $_.CY -le ($e.Y + $e.H + 4) -and $_.CX -ge ($e.X - 10) -and $_.CX -le ($e.X + $e.W) -and
+          -not ($e.Value -and $_.Text.Trim() -eq ([string]$e.Value).Trim()) })
+      $l = @($near | Where-Object { $_.CY -lt ($e.CY - 6) } | Sort-Object { $e.CY - $_.CY })[0]
+      if ($e.Value -and $l) { } elseif (-not $e.Value) { $l = @($near | Sort-Object { [Math]::Abs($_.CY - $e.CY) })[0] } else { $l = $null }
       if ($l) { $label = $l.Text }
     }
     $out += [pscustomobject]@{ Label = (($label -replace '\*', '') -replace '\s+', ' ').Trim(); El = $e }
@@ -137,10 +227,19 @@ function Set-RRFields($Wanted) {
     $f = @($map | Where-Object { $_.Label -like "$k*" })[0]
     if (-not $f) { $f = @($map | Where-Object { $_.Label -match $k })[0] }
     if (-not $f) { throw "The field '$k' was not found on the payment screen (fields seen: $((@($map | ForEach-Object { $_.Label }) -join ', '))." }
-    Invoke-RRClickAt $f.El.CX $f.El.CY 350
-    Send-RRKeys '^a'; Send-RRKeys '{BACKSPACE}'
+    if (-not (Clear-RREdit $f.El)) { throw "The field '$k' could not be emptied before typing." }
     $v = [string]$Wanted[$k]
-    if ($v) { if ($v -match '[^\x00-\x7F]') { Send-RRPaste $v } else { Send-RRText $v } }
+    for ($try = 0; $try -lt 2 -and $v; $try++) {
+      if ($v -match '[^\x00-\x7F]') { Send-RRPaste $v } else { Send-RRText $v }
+      # Typing is sometimes lost (focus moved while MAC1 redraws): check the field and type again once.
+      Start-Sleep -Milliseconds 300
+      $now1 = @(Get-RRUi | Where-Object { $_.Type -eq 'Edit' -and [Math]::Abs($_.CX - $f.El.CX) -le 8 -and [Math]::Abs($_.CY - $f.El.CY) -le 8 })[0]
+      # A number field shows the value formatted (11,218,051,004.00): compare its digits.
+      $same = ([string]$now1.Value -eq $v) -or ($v -match '^\d+$' -and ((([string]$now1.Value) -replace '\.0+$', '') -replace '[^\d]', '') -eq $v)
+      if (-not $now1 -or $same) { break }
+      Write-RRAutoLog "The field '$k' shows '$($now1.Value)': typing again"
+      Clear-RREdit $f.El | Out-Null
+    }
     $done[$k] = $f.El
   }
   Start-Sleep -Milliseconds 500
@@ -187,6 +286,13 @@ function Get-RRPaymentLines {
 }
 
 # Presses Confirm Payment for a part of the amount: waits for a new payment line, Share Options or a message.
+# The red texts MAC1 shows under payment detail fields (for example 'Holder mobile number is required').
+function Get-RRFieldErrors {
+  $e = @(Get-RRUi | Where-Object { $_.Type -eq 'Text' -and $_.Name -and $_.CX -gt 590 -and $_.CY -gt 340 -and $_.CY -lt 800 -and $_.H -le 20 -and
+      $_.Name -match '(required|incorrect|invalid|not valid|must|digits|allowed|format)' } | ForEach-Object { $_.Name.Trim() } | Select-Object -Unique)
+  return ($e -join '; ')
+}
+
 function Confirm-RRPartPayment {
   $before = @(Get-RRPaymentLines).Count
   Invoke-RRClick -Name 'Confirm Payment' -Type Button -WaitMs 1200 | Out-Null
@@ -197,6 +303,8 @@ function Confirm-RRPartPayment {
     $msg = Get-RRMessageText
     if ($msg) { return @{ ok = $false; final = $false; message = $msg } }
     if (@(Get-RRPaymentLines).Count -gt $before) { return @{ ok = $true; final = $false; message = '' } }
+    $fe = Get-RRFieldErrors
+    if ($fe) { return @{ ok = $false; final = $false; message = "Field error shown: $fe" } }
     Start-Sleep -Milliseconds 600
   }
   return @{ ok = $false; final = $false; message = 'Confirm Payment added no payment line and showed no message.' }
@@ -205,13 +313,18 @@ function Confirm-RRPartPayment {
 # Credit Card: picks the card type and fills the card fields.
 function Set-RRCreditCard([string]$Type, [string]$Number, [string]$Txn) {
   Select-RRPaymentMethod 'Credit Card'
-  $t = Find-RRUi -Name $Type -Region @(590, 340, 1920, 800)
+  # The Type field ('Type *', with an arrow) opens a side list on the left (Visa, MasterCard, Mada, ...):
+  # the types are kept on the Portal (Credit Card Type List).
+  $dd = @(Get-RRUi | Where-Object { ($_.Type -eq 'ComboBox') -or ($_.Type -eq 'Text' -and $_.Name -match '^\s*(Card Type|Type|Select)') } | Where-Object { $_.CX -gt 590 -and $_.CY -gt 340 -and $_.CY -lt 800 })[0]
+  if (-not $dd) { throw 'The Type field was not found on the Credit Card payment.' }
+  Invoke-RRClickAt $dd.CX $dd.CY 1500
+  $t = Wait-RRUi -Name $Type -Type Text -Region @(0, 80, 580, 1032) -TimeoutSec 8 -Optional
   if (-not $t) {
-    $dd = @(Get-RRUi | Where-Object { ($_.Type -eq 'ComboBox') -or ($_.Type -eq 'Text' -and $_.Name -match '(Card Type|Select)') } | Where-Object { $_.CX -gt 590 -and $_.CY -gt 340 -and $_.CY -lt 800 })[0]
-    if ($dd) { Invoke-RRClickAt $dd.CX $dd.CY 1200 }
-    $t = Wait-RRUi -Name $Type -TimeoutSec 6 -Optional
+    $seen = @(Get-RRUi | Where-Object { $_.Type -eq 'Text' -and $_.Name -and $_.CX -lt 580 -and $_.CY -gt 80 } | ForEach-Object { $_.Name.Trim() }) -join ', '
+    $close = Find-RRUi -Type Button -Region @(330, 30, 480, 90)
+    if ($close) { Invoke-RRClickAt $close.CX $close.CY 800 }
+    throw "The card type '$Type' is not in the Type list of the Credit Card payment (list: $seen). Add it on the Portal (Credit Card Type List) and Sync MAC1, or use another type."
   }
-  if (-not $t) { throw "The card type '$Type' was not found on the Credit Card payment." }
   Write-RRAutoLog "Card type $Type"
   Invoke-RRClickAt $t.CX $t.CY 1000
   return (Set-RRFields ([ordered]@{ '(Card|Credit) Number' = $Number; 'Transaction' = $Txn }))
@@ -224,7 +337,13 @@ function Invoke-RRWoMenu([string]$Tab, [string]$Action) {
   Write-RRAutoLog 'Open the work order menu'
   Invoke-RRClickAt $dots.CX $dots.CY 1800
   if ($Tab) {
-    $t = Wait-RRUi -Name $Tab -TimeoutSec 8
+    $t = Wait-RRUi -Name $Tab -TimeoutSec 8 -Optional
+    if (-not $t) {
+      # The first press is sometimes not taken: press the three dots again.
+      Write-RRAutoLog 'The work order menu did not open: pressing again'
+      Invoke-RRClickAt $dots.CX $dots.CY 2500
+      $t = Wait-RRUi -Name $Tab -TimeoutSec 8
+    }
     Invoke-RRClickAt $t.CX $t.CY 1200
   }
   if ($Action) {

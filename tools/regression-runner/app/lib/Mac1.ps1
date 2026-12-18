@@ -225,25 +225,130 @@ function Test-RRUserInput {
 }
 
 # ---------------------------------------------------------------- screen size
-# The cases are written for a MAC1 window of 1920 x 1032 pixels (the reference). On another screen the
-# elements are mapped to that reference size, so the areas the cases search (cart, menu, dialogs) fit
-# any window size. On the reference screen the mapping changes nothing.
+# The cases are written for a MAC1 window of 1920 x 1032 at display scale 100 percent (the reference).
+# On another screen MAC1 lays itself out again: the left part (menu, catalog, lists) grows or shrinks,
+# while the right panel (cart, payment summary) keeps its width at the right edge and the bottom band
+# (keypad, Payment button) stays at the bottom. Every element is mapped to the reference like that:
+#   1. Pixels are divided by the display scale (125 percent works like 100 percent on a smaller screen).
+#   2. Left part: kept as it is (a wider screen is squeezed into the reference left part).
+#   3. Right panel (the last 530 reference pixels): counted from the right edge.
+#   4. Bottom band (the last 300 reference pixels): counted from the bottom edge.
+# On the reference screen this changes nothing. Other sizes are not tried on MAC1 yet.
+if (-not ('RRDpi' -as [type])) {
+  Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public static class RRDpi { [DllImport("user32.dll")] public static extern uint GetDpiForWindow(IntPtr h); }
+"@
+}
 $script:RRRefW = 1920.0
 $script:RRRefH = 1032.0
-$script:RRXf = @{ ox = 0; oy = 0; sx = 1.0; sy = 1.0 }
+$script:RRRightW = 530.0      # width of the right panel in the reference (x from 1390 to 1920)
+$script:RRBottomH = 300.0     # height of the bottom band in the reference (y from 732 to 1032)
+$script:RRXf = @{ ox = 0; oy = 0; scale = 1.0; lw = 1920.0; lh = 1032.0; isRef = $true; mode = 'stretch' }
+function Get-RRDpiScale([IntPtr]$Hwnd) {
+  try { $d = [RRDpi]::GetDpiForWindow($Hwnd); if ($d -gt 0) { return [Math]::Round($d / 96.0, 3) } } catch { }
+  try { $g = [System.Drawing.Graphics]::FromHwnd([IntPtr]::Zero); $v = [Math]::Round($g.DpiX / 96.0, 3); $g.Dispose(); return $v } catch { }
+  return 1.0
+}
 function Update-RRTransform {
   if ($script:RRMac.hwnd -eq [IntPtr]::Zero) { return }
   $r = Get-RRWindowRect $script:RRMac.hwnd
   if ($r.Width -lt 400 -or $r.Height -lt 300) { return }
-  $script:RRXf = @{ ox = $r.X; oy = $r.Y; sx = ($r.Width / $script:RRRefW); sy = ($r.Height / $script:RRRefH) }
+  $sc = Get-RRDpiScale $script:RRMac.hwnd
+  $lw = $r.Width / $sc; $lh = $r.Height / $sc
+  $isRef = ([Math]::Abs($lw - $script:RRRefW) -le 8 -and [Math]::Abs($lh - $script:RRRefH) -le 8)
+  $mode = if ($script:RRXf.mode) { $script:RRXf.mode } else { 'stretch' }
+  $script:RRXf = @{ ox = $r.X; oy = $r.Y; scale = $sc; lw = $lw; lh = $lh; isRef = $isRef; mode = $mode }
+}
+# Window pixels (from the window's top left corner) to reference coordinates. Two ways, chosen per screen
+# by Get-RRUi: 'edges' on the work order screen (catalog on the left, cart panel fixed at the right edge,
+# keypad and Payment fixed at the bottom), 'stretch' on the other screens (split in proportions).
+function ConvertTo-RRRefX([double]$Px) {
+  $xf = $script:RRXf; $lx = $Px / $xf.scale
+  if ($xf.mode -ne 'edges') { return $lx * $script:RRRefW / $xf.lw }
+  $split = $xf.lw - $script:RRRightW
+  if ($lx -ge $split) { return $script:RRRefW - ($xf.lw - $lx) }
+  $refSplit = $script:RRRefW - $script:RRRightW
+  if ($split -gt $refSplit) { return $lx * $refSplit / $split }
+  return $lx
+}
+function ConvertTo-RRRefY([double]$Py) {
+  $xf = $script:RRXf; $ly = $Py / $xf.scale
+  if ($xf.mode -ne 'edges') { return $ly * $script:RRRefH / $xf.lh }
+  $split = $xf.lh - $script:RRBottomH
+  if ($ly -ge $split) { return $script:RRRefH - ($xf.lh - $ly) }
+  $refSplit = $script:RRRefH - $script:RRBottomH
+  if ($split -gt $refSplit) { return $ly * $refSplit / $split }
+  return $ly
+}
+# Reference coordinates to window pixels (the reverse of the two functions above).
+function ConvertFrom-RRRefX([double]$X) {
+  $xf = $script:RRXf
+  if ($xf.mode -ne 'edges') { return $X * $xf.lw / $script:RRRefW * $xf.scale }
+  $refSplit = $script:RRRefW - $script:RRRightW; $split = $xf.lw - $script:RRRightW
+  if ($X -ge $refSplit) { $lx = $xf.lw - ($script:RRRefW - $X) }
+  elseif ($split -gt $refSplit) { $lx = $X * $split / $refSplit }
+  else { $lx = $X }
+  return $lx * $xf.scale
+}
+function ConvertFrom-RRRefY([double]$Y) {
+  $xf = $script:RRXf
+  if ($xf.mode -ne 'edges') { return $Y * $xf.lh / $script:RRRefH * $xf.scale }
+  $refSplit = $script:RRRefH - $script:RRBottomH; $split = $xf.lh - $script:RRBottomH
+  if ($Y -ge $refSplit) { $ly = $xf.lh - ($script:RRRefH - $Y) }
+  elseif ($split -gt $refSplit) { $ly = $Y * $split / $refSplit }
+  else { $ly = $Y }
+  return $ly * $xf.scale
+}
+# A rectangle in window pixels to reference coordinates (X, Y, W, H, CX, CY).
+function ConvertTo-RRRefRect([double]$X, [double]$Y, [double]$W, [double]$H) {
+  $x1 = ConvertTo-RRRefX $X; $y1 = ConvertTo-RRRefY $Y
+  $x2 = ConvertTo-RRRefX ($X + $W); $y2 = ConvertTo-RRRefY ($Y + $H)
+  # Edges: an element that crosses a zone border keeps its own size (scaled) from its top left corner.
+  if ($script:RRXf.mode -eq 'edges') {
+    if ($x2 -lt $x1 -or ($x2 - $x1) -gt ($W / $script:RRXf.scale) + 2) { $x2 = $x1 + $W / $script:RRXf.scale }
+    if ($y2 -lt $y1 -or ($y2 - $y1) -gt ($H / $script:RRXf.scale) + 2) { $y2 = $y1 + $H / $script:RRXf.scale }
+  }
+  return @{ X = [int]$x1; Y = [int]$y1; W = [int]($x2 - $x1); H = [int]($y2 - $y1); CX = [int](($x1 + $x2) / 2); CY = [int](($y1 + $y2) / 2) }
+}
+# A reference rectangle (an element) to window pixels, for the highlight boxes of screenshots.
+function ConvertFrom-RRRefRect($El) {
+  $x1 = ConvertFrom-RRRefX $El.X; $y1 = ConvertFrom-RRRefY $El.Y
+  if ($script:RRXf.mode -eq 'edges') { $w = $El.W * $script:RRXf.scale; $h = $El.H * $script:RRXf.scale }
+  else { $w = (ConvertFrom-RRRefX ($El.X + $El.W)) - $x1; $h = (ConvertFrom-RRRefY ($El.Y + $El.H)) - $y1 }
+  return @{ x = [int]$x1; y = [int]$y1; w = [int]$w; h = [int]$h }
 }
 function Get-RRScreenInfo {
   $r = Get-RRWindowRect $script:RRMac.hwnd
-  return ("MAC1 window {0} x {1} pixels, mapped to the reference 1920 x 1032 with factors {2:0.00} x {3:0.00}" -f $r.Width, $r.Height, $script:RRXf.sx, $script:RRXf.sy)
+  $xf = $script:RRXf
+  return ("MAC1 window {0} x {1} pixels, display scale {2:0} percent, layout {3:0} x {4:0}{5}" -f $r.Width, $r.Height, ($xf.scale * 100), $xf.lw, $xf.lh, $(if ($xf.isRef) { ' (the reference size)' } else { ': mapped to the reference 1920 x 1032 by edges (this size is not tried on MAC1 yet)' }))
+}
+# Screen size check before and during the run. The reference (Full HD at 100 percent) is tried on MAC1;
+# other sizes down to 1280 x 700 run, mapped by edges, with a warning; smaller ones stop the run.
+function Test-RRScreenSize {
+  $scr = [System.Windows.Forms.Screen]::PrimaryScreen
+  $hwnd = [IntPtr]::Zero
+  if ($script:RRMac -and $script:RRMac.hwnd -and $script:RRMac.hwnd -ne [IntPtr]::Zero) { $hwnd = $script:RRMac.hwnd; $scr = [System.Windows.Forms.Screen]::FromHandle($hwnd) }
+  $scale = Get-RRDpiScale $hwnd
+  $w = [int]($scr.WorkingArea.Width / $scale); $hh = [int]($scr.WorkingArea.Height / $scale)
+  $pct = [int]($scale * 100)
+  $tried = ($w -ge 1900 -and $w -le 1940 -and $hh -ge 1010 -and $hh -le 1050)
+  $ok = ($w -ge 1280 -and $hh -ge 700)
+  $text = if ($tried) { "Screen $($scr.Bounds.Width) x $($scr.Bounds.Height), scale $pct percent: OK" }
+    elseif ($ok) { "Screen $($scr.Bounds.Width) x $($scr.Bounds.Height), scale $pct percent (MAC1 gets $w x $hh). The automatic cases run, adapted to this size, but they were tried on MAC1 only on Full HD at scale 100 percent: check the screenshots of the results." }
+    else { "Screen $($scr.Bounds.Width) x $($scr.Bounds.Height), scale $pct percent (MAC1 gets $w x $hh). This is too small for the automatic cases (at least 1280 x 700 is needed). Lower the scale (Settings > System > Display > Scale), or with Remote Desktop set the display of the connection to 1920 x 1080." }
+  return @{ ok = $ok; tried = $tried; width = $scr.Bounds.Width; height = $scr.Bounds.Height; text = $text }
+}
+# The middle of the window where MAC1 shows its message boxes and dialogs (reference coordinates). They are
+# centred, so on another size they move against the edge mapping: the band is wider there.
+function Get-RRCenterBand([int]$X1, [int]$X2, [int]$Y1, [int]$Y2) {
+  if ($script:RRXf.isRef) { return @($X1, $X2, $Y1, $Y2) }
+  return @([Math]::Min($X1, 250), [Math]::Max($X2, 1700), [Math]::Min($Y1, 150), [Math]::Max($Y2, 930))
 }
 # Reference coordinates to screen pixels.
 function ConvertTo-RRScreenPoint([double]$X, [double]$Y) {
-  return @([int]($script:RRXf.ox + $X * $script:RRXf.sx), [int]($script:RRXf.oy + $Y * $script:RRXf.sy))
+  return @([int]($script:RRXf.ox + (ConvertFrom-RRRefX $X)), [int]($script:RRXf.oy + (ConvertFrom-RRRefY $Y)))
 }
 
 # ---------------------------------------------------------------- reading the screen
@@ -254,7 +359,7 @@ function Get-RRUiRoots {
 
 # All visible elements of the MAC1 windows: Name, Type, Id, X, Y, W, H, CX, CY, Value.
 function Get-RRUi {
-  $out = New-Object System.Collections.Generic.List[object]
+  $raw = New-Object System.Collections.Generic.List[object]
   $xf = $script:RRXf
   foreach ($w in (Get-RRUiRoots)) {
     $all = $w.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
@@ -270,13 +375,25 @@ function Get-RRUi {
           $vp = $null
           if ($e.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$vp)) { $value = [string]$vp.Current.Value }
         }
-        # Coordinates in the reference size (see Update-RRTransform).
-        $x = ($r.X - $xf.ox) / $xf.sx; $y = ($r.Y - $xf.oy) / $xf.sy; $w = $r.Width / $xf.sx; $h = $r.Height / $xf.sy
-        $out.Add([pscustomobject]@{ Name = [string]$c.Name; Type = $type; Id = [string]$c.AutomationId; Value = $value
-          X = [int]$x; Y = [int]$y; W = [int]$w; H = [int]$h
-          CX = [int]($x + $w / 2); CY = [int]($y + $h / 2); El = $e })
+        $raw.Add(@{ Name = [string]$c.Name; Type = $type; Id = [string]$c.AutomationId; Value = $value; R = $r; El = $e })
       } catch { }
     }
+  }
+  # The work order screen (item search box) has the cart panel fixed at the right edge: map by edges there.
+  $isWo = $false
+  foreach ($q in $raw) { if ($q.Type -eq 'Edit' -and $q.Name -like 'Search by item name*') { $isWo = $true; break } }
+  $script:RRXf.mode = $(if ($isWo) { 'edges' } else { 'stretch' })
+  $identity = ($xf.isRef -and $xf.scale -eq 1)
+  $out = New-Object System.Collections.Generic.List[object]
+  foreach ($q in $raw) {
+    $r = $q.R
+    # Coordinates in the reference size (see Update-RRTransform).
+    if ($identity) {
+      $x = $r.X - $xf.ox; $y = $r.Y - $xf.oy
+      $m = @{ X = [int]$x; Y = [int]$y; W = [int]$r.Width; H = [int]$r.Height; CX = [int]($x + $r.Width / 2); CY = [int]($y + $r.Height / 2) }
+    } else { $m = ConvertTo-RRRefRect ($r.X - $xf.ox) ($r.Y - $xf.oy) $r.Width $r.Height }
+    $out.Add([pscustomobject]@{ Name = $q.Name; Type = $q.Type; Id = $q.Id; Value = $q.Value
+      X = $m.X; Y = $m.Y; W = $m.W; H = $m.H; CX = $m.CX; CY = $m.CY; El = $q.El })
   }
   return $out.ToArray()
 }
@@ -363,8 +480,34 @@ function Send-RRText([string]$Text) {
 # Sends SendKeys syntax, for example '^a', '{BACKSPACE}', '{ENTER}'.
 function Send-RRKeys([string]$Keys) {
   Assert-RRMac1Front
+  # Ctrl + one letter (^a, ^v, ^c): SendKeys lets MAC1 see the letter without Ctrl, so the keys are pressed
+  # with keybd_event, Ctrl held down around the letter.
+  if ($Keys -cmatch '^\^([a-z])$') {
+    $vk = [byte][char]$Matches[1].ToUpper()
+    [RRInput]::keybd_event(0x11, 0, 0, 0); Start-Sleep -Milliseconds 40
+    [RRInput]::keybd_event($vk, 0, 0, 0); Start-Sleep -Milliseconds 40
+    [RRInput]::keybd_event($vk, 0, 2, 0); Start-Sleep -Milliseconds 40
+    [RRInput]::keybd_event(0x11, 0, 2, 0)
+    Set-RRActionTick
+    Start-Sleep -Milliseconds 250
+    return
+  }
   [System.Windows.Forms.SendKeys]::SendWait($Keys); Set-RRActionTick
   Start-Sleep -Milliseconds 250
+}
+
+# Empties the text field El (clicked first) and checks it is empty: Ctrl+A and Backspace, then End and
+# Backspace for any text left. Returns $true when the field is empty.
+function Clear-RREdit($El) {
+  Invoke-RRClickAt $El.CX $El.CY 300
+  Send-RRKeys '^a'; Send-RRKeys '{BACKSPACE}'
+  for ($i = 0; $i -lt 3; $i++) {
+    $now = @(Get-RRUi | Where-Object { $_.Type -eq 'Edit' -and [Math]::Abs($_.CX - $El.CX) -le 8 -and [Math]::Abs($_.CY - $El.CY) -le 8 })[0]
+    if (-not $now -or -not $now.Value) { return $true }
+    Send-RRKeys '{END}'
+    Send-RRKeys ('{BACKSPACE ' + ([string]$now.Value).Length + '}')
+  }
+  return $false
 }
 
 # ---------------------------------------------------------------- screenshots and OCR
@@ -423,9 +566,8 @@ function Read-RROcr {
       $x1 = [Math]::Min($x1, $b.X); $y1 = [Math]::Min($y1, $b.Y); $x2 = [Math]::Max($x2, $b.X + $b.Width); $y2 = [Math]::Max($y2, $b.Y + $b.Height)
     }
     # OCR works on the window image: map it to the reference size like the UI elements.
-    $sx = $script:RRXf.sx; $sy = $script:RRXf.sy
-    $lines.Add([pscustomobject]@{ Text = [string]$line.Text; X = [int]($x1 / $sx); Y = [int]($y1 / $sy); W = [int](($x2 - $x1) / $sx); H = [int](($y2 - $y1) / $sy)
-      CX = [int](($x1 + $x2) / 2 / $sx); CY = [int](($y1 + $y2) / 2 / $sy) })
+    $q = ConvertTo-RRRefRect $x1 $y1 ($x2 - $x1) ($y2 - $y1)
+    $lines.Add([pscustomobject]@{ Text = [string]$line.Text; X = $q.X; Y = $q.Y; W = $q.W; H = $q.H; CX = $q.CX; CY = $q.CY })
   }
   return ,$lines
 }

@@ -2367,7 +2367,7 @@
       "type": "bug_draft",
       "storyId": 1041,
       "title": "MAC1 - Share Options | Receipt printer gets a RAW print job, PDF driver saves 0-byte \"RAW POS Print\" files",
-      "notes": "Findings 6 and 15. TC-SOC-039, 048. Two 0-byte files saved to Documents on each payment. Share Options run 2026-11-15, build 1.2.488. US-1041_Share_Option_Config_Execution_Log.md.",
+      "notes": "Findings 6 and 15. TC-SOC-039, 048. Two 0-byte files saved to Documents on each payment. Share Options run 2026-11-15, build 1.2.488. US-1041_Share_Option_Config_Execution_Log.md. Seen again 2026-12-18 on 1.2.602 (Regression Runner run 20261218-0554, TC-SOC-039): Confirm Payment sent 1 'RAW POS Print' job to POS-80C within 2 s (05:59:12), and a second one about 13 s later when Share Options was closed.",
       "devopsId": null,
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-11-15T19:33:14+03:00",

@@ -230,7 +230,7 @@
       "source": "claude",
       "type": "question",
       "title": "Work Order total: Car Wash 100.00 + Brake Check 25.00 shows 125.01 (tax 16.31, lines add up to 16.30). Which rounding rule applies?",
-      "notes": "Needs Investigation. Build 1.2.498, WO-TO_11000185. Also 202.49 after 10% on 225.00.",
+      "notes": "Needs Investigation. Build 1.2.498, WO-TO_11000185. Also 202.49 after 10% on 225.00. Seen again 2026-12-18 on 1.2.602 (run 20261218-0554, TC-WO-012): Tire - Item 500.00 + Car Wash x2 (line 200.00) shows Total 699.99 (Sub-total 608.69, Tax 91.30); lines add up to 700.00.",
       "devopsId": null,
       "storyId": null,
       "owner": "Mohammad Alshellah",

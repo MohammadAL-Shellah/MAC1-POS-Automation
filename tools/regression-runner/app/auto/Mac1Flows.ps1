@@ -124,6 +124,7 @@ function Set-RRKeypadValue([string]$Value, $Region) {
 # ---------------------------------------------------------------- work order
 # Opens a new work order for a plate. Returns @{ woNo; header elements } or throws.
 function Open-RRWorkOrder([string]$Plate, [string]$Bay, [switch]$NoDayRetry) {
+  $script:Ctx.bayUsed = $null
   Open-RRMenu
   $qa = Wait-RRUi -Name 'Quick Access'
   $item = @(Select-RRUi (Get-RRUi) -Name 'Workorder' -Type Text -Region @(0, $qa.CY, 380, 1040) | Sort-Object CY)[0]
@@ -141,8 +142,7 @@ function Open-RRWorkOrder([string]$Plate, [string]$Bay, [switch]$NoDayRetry) {
   $tab = Find-RRUi -Name 'Plate Number' -Type Text -Region @(0, 120, 960, 200)
   if ($tab) { Invoke-RRClickAt $tab.CX $tab.CY 600 }
   $edit = Wait-RRUi -Type Edit -Region @(0, 400, 960, 760)
-  Invoke-RRClickAt $edit.CX $edit.CY 400
-  Send-RRKeys '^a'; Send-RRKeys '{BACKSPACE}'
+  Clear-RREdit $edit | Out-Null
   Send-RRText $Plate
   Invoke-RRClick -Name 'Search' -Type Button -WaitMs 2500 | Out-Null
   $hit = Wait-RRUi -Name $Plate -Type Text -Region @(960, 150, 1920, 900) -TimeoutSec 15 -Optional
@@ -160,19 +160,34 @@ function Open-RRWorkOrder([string]$Plate, [string]$Bay, [switch]$NoDayRetry) {
   }
   if (Find-RRUi -Name 'Add Bay' -Type Button) {
     $reusedOpen = $false
-    $b = Wait-RRUi -Prefix $Bay -Type Text -TimeoutSec 5 -Optional
+    $ui = Get-RRUi
+    $stateOf = { param($t) @($ui | Where-Object { $_.Type -eq 'Text' -and $_.Name -in @('Available', 'Occupied') -and $_.CY -gt $t.CY -and $_.CY -lt $t.CY + 60 -and [Math]::Abs($_.X - $t.X) -le 120 } | Select-Object -First 1 | ForEach-Object { $_.Name }) }
+    $bays = @($ui | Where-Object { $_.Type -eq 'Text' -and $_.Name -match '^\s*Bay\b' -and $_.CY -gt 150 } | Sort-Object CY, CX)
+    $b = @($bays | Where-Object { $_.Name.Trim().StartsWith($Bay) })[0]
+    if ($b -and (& $stateOf $b) -eq 'Occupied') { Write-RRAutoLog "Bay '$Bay' is Occupied"; $b = $null }
     if (-not $b) {
-      # The bay of Settings is not on this branch: take the first available bay.
-      $ui = Get-RRUi
-      $b = @($ui | Where-Object { $_.Type -eq 'Text' -and $_.Name -match '^\s*Bay\b' -and $_.CY -gt 150 } | Where-Object { $t1 = $_; @($ui | Where-Object { $_.Type -eq 'Text' -and $_.Name -eq 'Available' -and $_.CY -gt $t1.CY -and $_.CY -lt $t1.CY + 60 -and [Math]::Abs($_.X - $t1.X) -le 120 }).Count } | Sort-Object CY, CX)[0]
-      if ($b) { Write-RRAutoLog "Bay '$Bay' not found: using $($b.Name.Trim())" }
+      # The bay of Settings is not on this branch or is occupied: take the first available bay.
+      $b = @($bays | Where-Object { (& $stateOf $_) -eq 'Available' })[0]
+      if ($b) { Write-RRAutoLog "Using the available bay $($b.Name.Trim())" }
     }
     if (-not $b) { Block "No available bay was found on the Bay screen." }
+    $script:Ctx.bayUsed = $b.Name.Trim()
     Invoke-RRClickAt $b.CX $b.CY 900
     Invoke-RRClick -Prefix 'Assign' -Type Button -WaitMs 4000 | Out-Null
   }
-  $no = Wait-RRUi -Prefix 'WO No.' -TimeoutSec 20
+  $no = Wait-RRUi -Prefix 'WO No.' -TimeoutSec 20 -Optional
+  if (-not $no) {
+    # MAC1 refused the work order (for example: the vehicle already has an open work order). The case
+    # moves on to the next QA vehicle instead of failing.
+    $msg = Close-RRMessage
+    if (-not $msg) { $msg = $script:RRLastMessage }
+    Block "MAC1 did not open a work order for $Plate$(if ($msg) { ": $msg" } else { ' (no WO No. on the screen after 20 s)' })"
+  }
   Start-Sleep -Seconds 1
+  if ($reusedOpen) {
+    # MAC1 opens the vehicle's open work order and tells so in a box with Continue: close it first.
+    if (Wait-RRUi -Match 'already has an open work order' -TimeoutSec 4 -Optional) { Close-RRMessage | Out-Null; Start-Sleep -Milliseconds 800 }
+  }
   return @{ woNo = (Get-RRWoNumber); reused = $reusedOpen }
 }
 
@@ -186,28 +201,68 @@ function Get-RRWoNumber {
 
 $script:Cart = @(1390, 120, 1920, 760)
 
+function ConvertTo-RRItemQty($Text) { $d = 0; if ([decimal]::TryParse([string]$Text, [ref]$d)) { return $d }; return 0 }
+
+# Sets the item search of the work order screen to Text ('' clears it) and checks the field shows it.
+# Ctrl+A does not always select the text there: the X at the right end of the field clears it, then
+# Backspace for what is left.
+function Set-RRItemSearch([string]$Text) {
+  $v = $null
+  for ($try = 0; $try -lt 3; $try++) {
+    $s = Wait-RRUi -Type Edit -Prefix 'Search by item name'
+    if ($s.Value) {
+      Invoke-RRClickAt ($s.X + $s.W - 25) $s.CY 600
+      $s = Wait-RRUi -Type Edit -Prefix 'Search by item name'
+      if ($s.Value) {
+        Invoke-RRClickAt $s.CX $s.CY 300
+        Send-RRKeys '{END}'
+        Send-RRKeys ('{BACKSPACE ' + ([string]$s.Value).Length + '}')
+        Start-Sleep -Milliseconds 400
+      }
+    }
+    if ($Text) {
+      Invoke-RRClickAt $s.CX $s.CY 300
+      Send-RRText $Text
+    }
+    Start-Sleep -Seconds 2
+    $v = [string](Find-RRUi -Type Edit -Prefix 'Search by item name').Value
+    if ($v -eq $Text) { Start-Sleep -Seconds 1; return }
+  }
+  throw "The item search could not be set to '$Text' (it shows '$v')."
+}
+
 # Adds an item from the catalog by its exact name (uses the item search when the card is not shown).
 function Add-RRItem([string]$Name, [decimal]$CheapFallback = 0) {
   $card = Find-RRUi -Name $Name -Type Text -Region @(0, 250, 1390, 1032)
   if (-not $card) {
-    $s = Wait-RRUi -Type Edit -Prefix 'Search by item name'
-    Invoke-RRClickAt $s.CX $s.CY 400
-    Send-RRKeys '^a'; Send-RRKeys '{BACKSPACE}'; Send-RRText $Name
-    Start-Sleep -Seconds 3
+    Set-RRItemSearch $Name
     $card = Wait-RRUi -Name $Name -Type Text -Region @(0, 150, 1390, 1032) -TimeoutSec 10 -Optional
     if (-not $card -and $CheapFallback -gt 0) {
       # The item is not in this company: take the cheapest item that the case can use instead.
-      $s1 = Find-RRUi -Type Edit -Prefix 'Search by item name'
-      if ($s1) { Invoke-RRClickAt $s1.CX $s1.CY 300; Send-RRKeys '^a'; Send-RRKeys '{BACKSPACE}'; Start-Sleep -Seconds 3 }
+      Set-RRItemSearch ''
       $cheap = Find-RRCheapCard $CheapFallback
       if ($cheap) { Note "The item '$Name' is not in the catalog; '$($cheap.Title)' ($($cheap.Price)) was used instead."; $card = $cheap.El; $Name = $cheap.Title }
     }
     if (-not $card) { Block "The item '$Name' was not found in the work order catalog." }
   }
   Write-RRAutoLog "Add item $Name"
+  $before = Get-RRCartLine $Name
+  $q0 = if ($before) { ConvertTo-RRItemQty $before.Qty } else { 0 }
   Invoke-RRClickAt $card.CX $card.CY 2500
+  # The first click on a card is sometimes not taken (the screen still loading): check the cart, then
+  # click once more.
+  $after = Get-RRCartLine $Name
+  if (-not $after -or (ConvertTo-RRItemQty $after.Qty) -le $q0) {
+    Start-Sleep -Seconds 2
+    $after = Get-RRCartLine $Name
+    if (-not $after -or (ConvertTo-RRItemQty $after.Qty) -le $q0) {
+      Write-RRAutoLog "The cart did not take $Name`: clicking the card again"
+      $card2 = Find-RRUi -Name $Name -Type Text -Region @(0, 150, 1390, 1032)
+      if ($card2) { Invoke-RRClickAt $card2.CX $card2.CY 2500 }
+    }
+  }
   $s2 = Find-RRUi -Type Edit -Prefix 'Search by item name'
-  if ($s2 -and $s2.Value) { Invoke-RRClickAt $s2.CX $s2.CY 300; Send-RRKeys '^a'; Send-RRKeys '{BACKSPACE}' }
+  if ($s2 -and $s2.Value) { Set-RRItemSearch '' }
 }
 
 # A cart line by item name: name element, unit price, quantity and unit, read from the line block.
@@ -274,8 +329,7 @@ function Set-RRPaymentDetails([string[]]$Values) {
   $edits = @(Get-RRUi | Where-Object { $_.Type -eq 'Edit' -and $_.CX -gt 590 -and $_.CY -gt 370 -and $_.CY -lt 720 -and -not $_.Name } | Sort-Object CY, CX)
   if ($edits.Count -lt $Values.Count) { throw "Expected $($Values.Count) detail fields on the payment screen, found $($edits.Count)." }
   for ($i = 0; $i -lt $Values.Count; $i++) {
-    Invoke-RRClickAt $edits[$i].CX $edits[$i].CY 350
-    Send-RRKeys '^a'; Send-RRKeys '{BACKSPACE}'
+    Clear-RREdit $edits[$i] | Out-Null
     Send-RRText $Values[$i]
   }
   Start-Sleep -Milliseconds 600
@@ -296,6 +350,11 @@ function Confirm-RRPayment {
     if (Find-RRUi -Name 'Share Options') { break }
     $msg = @(Get-RRUi | Where-Object { $_.Type -eq 'Text' -and $_.CX -gt 500 -and $_.CX -lt 1420 -and $_.CY -gt 300 -and $_.CY -lt 760 -and $_.H -ge 20 -and $_.Name -match '(not|error|failed|cannot|must|required|invalid|more than)' })[0]
     if ($msg) { return @{ ok = $false; message = $msg.Name; saved = $saved } }
+    # A red error under a detail field (Invalid phone number format, ... is required): the payment is refused.
+    if (((Get-Date) - $deadline).TotalSeconds -gt -21 -and (Get-Command Get-RRFieldErrors -ErrorAction SilentlyContinue)) {
+      $fe = Get-RRFieldErrors
+      if ($fe) { return @{ ok = $false; message = "Field error shown: $fe"; saved = $saved } }
+    }
     Start-Sleep -Milliseconds 700
   }
   if (-not $saved) {

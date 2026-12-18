@@ -312,7 +312,8 @@ function Invoke-RRRoute($Ctx) {
       if ($f.found -and $f.path -and $f.path -ne [string]$s['mac1Exe']) { try { Save-RRSettings ([pscustomobject]@{ mac1Exe = $f.path }) } catch { } }
       $db = @{ ok = $false; message = '' }
       try { $r = Test-RRConnection $s 8; $db = @{ ok = $true; database = $r.database; server = $r.server; message = '' } } catch { $db.message = Get-RRDbErrorText $_.Exception.Message }
-      Send-RRJson $Ctx @{ ok = $true; mac1 = @{ found = [bool]$f.found; path = $f.path; how = $f.how; running = [bool]$f.running; searched = @($f.searched) }; db = $db }
+      $scr = Test-RRScreenSize
+      Send-RRJson $Ctx @{ ok = $true; mac1 = @{ found = [bool]$f.found; path = $f.path; how = $f.how; running = [bool]$f.running; searched = @($f.searched) }; db = $db; screen = @{ ok = [bool]$scr.ok; tried = [bool]$scr.tried; text = $scr.text } }
     }    '/api/auto/stop' {
       $dir = Get-RRRunDir $id
       Write-RRText (Join-Path $dir 'auto\stop.flag') ((Get-Date).ToString('yyyy-MM-dd HH:mm:ss'))

@@ -8,6 +8,9 @@
 . (Join-Path $PSScriptRoot 'Cases2.ps1')
 
 function Initialize-RRAutoRun([switch]$KeepScreen, [switch]$DayInPlan) {
+  $scr = Test-RRScreenSize
+  if (-not $scr.ok) { throw "RR-STOP: $($scr.text)" }
+  if (-not $scr.tried) { Add-RRLog "Note: $($scr.text)" }
   if (-not $script:Ctx.plate) { $script:Ctx.plate = @((Get-RRSet 'autoPlate' '5281DRB') -split '[,;\s]+' | Where-Object { $_ })[0] }
   $script:Ctx.bay = Get-RRSet 'autoBay' 'Bay - 01'
   $script:Ctx.service = Get-RRSet 'autoService' 'Car Wash'
@@ -29,6 +32,30 @@ function Initialize-RRAutoRun([switch]$KeepScreen, [switch]$DayInPlan) {
     } catch {
       if ($_.Exception.Message -like 'RR-STOP:*') { throw }
       Add-RRLog "MAC1 version not read: $($_.Exception.Message)"; try { Show-RRDashboard } catch { }
+    }
+    # A branch with a local database keeps MAC1 data on this PC until Sync: sync now, and without a working
+    # Sync the DB checks are skipped with the reason instead of failing.
+    try {
+      $off = Test-RRBranchOffline
+      $script:Ctx.offline = $off
+      if ($off) {
+        Add-RRLog 'This branch works with a local database (Sync is in the MAC1 menu): MAC1 data reaches the QA database only through Sync. Pressing Sync now.'
+        $sy = Invoke-RRMac1Sync
+        $script:Ctx.syncResult = "$(if ($null -eq $sy.ok) { 'no message' } elseif ($sy.ok) { 'done' } else { 'failed' }): $($sy.message)"
+        if ($sy.ok -eq $false -and $script:DbOk) {
+          $script:DbOk = $false
+          $short = [string]$sy.message
+          if ($short.Length -gt 110) { $short = $short.Substring(0, 110).TrimEnd() + '...' }
+          $script:DbWhy = "this branch works with a local database and Sync failed in MAC1 ($short), so the QA database does not get the data of this run"
+          if ($script:Status) { $script:Status.dbOk = $false }
+          Add-RRLog "DB checks are skipped in this run: $($script:DbWhy)."
+        }
+      } elseif ($off -eq $false) { Add-RRLog 'The branch works online (no Sync in the MAC1 menu).' }
+      else { Add-RRLog 'The MAC1 menu could not be read to see whether the branch works online.' }
+      Show-RRDashboard
+    } catch {
+      if ($_.Exception.Message -like 'RR-STOP:*') { throw }
+      Add-RRLog "The branch mode (online or local database) was not checked: $($_.Exception.Message)"; try { Show-RRDashboard } catch { }
     }
   }
   Add-RRLog (Get-RRScreenInfo)
@@ -161,17 +188,20 @@ function Get-RRAutoCases1 {
         $ui = Get-RRUi
         $noEl = @(Select-RRUi $ui -Prefix 'WO No.')[0]
         $plateEl = @(Select-RRUi $ui -Name $script:Ctx.plate -Type Text -Region @(1390, 40, 1920, 120))[0]
-        $bayEl = @(Select-RRUi $ui -Prefix $script:Ctx.bay -Type Text -Region @(1390, 40, 1920, 120))[0]
+        # The bay chosen on the Bay screen: the bay of Settings, or the first available one when it is occupied.
+        $bayName = if ($script:Ctx.bayUsed) { $script:Ctx.bayUsed } else { $script:Ctx.bay }
+        $bayEl = @(Select-RRUi $ui -Prefix $bayName -Type Text -Region @(1390, 40, 1920, 120))[0]
         $empty = @(Select-RRUi $ui -Name 'There are no items added')[0]
         $tot = Read-RRCartTotals
         ExpectTrue 'New WO number shown in the header' ([bool]($wo.woNo -match '^WO - [A-Z]+_\d+$')) ([string]$wo.woNo) | Out-Null
         ExpectTrue 'Header shows the vehicle' ([bool]$plateEl) $script:Ctx.plate | Out-Null
-        ExpectTrue 'Header shows the bay' ([bool]$bayEl) $script:Ctx.bay | Out-Null
+        ExpectTrue 'Header shows the bay' ([bool]$bayEl) $bayName | Out-Null
+        if ($bayName -ne $script:Ctx.bay) { Note "The bay $($script:Ctx.bay) of Settings was occupied: $bayName was used." }
         ExpectTrue 'Cart is empty' ([bool]$empty) $(if ($empty) { $empty.Name } else { 'cart has lines' }) | Out-Null
         Expect 'Cart Total' 0 $tot.Total | Out-Null
         Step 7 $true
         Shot "New work order $($wo.woNo): number, vehicle, bay, empty cart, Total 0.00" @($noEl, $plateEl, $bayEl, $empty, (Get-RRRowBox @($tot.els | Where-Object { $_.Name -eq 'Total' })[0]))
-        Note "WO $($wo.woNo) on $($script:Ctx.plate), $($script:Ctx.bay)."
+        Note "WO $($wo.woNo) on $($script:Ctx.plate), $bayName."
       } }
 
     @{ code = 'TC-WO-010'; verified = $true; flow = 'sale'; run = {
@@ -255,13 +285,24 @@ function Get-RRAutoCases1 {
         Expect 'Remaining before Confirm Payment' 0 $sum.remaining | Out-Null
         $ui = Get-RRUi
         Shot 'Payment in Cash before Confirm Payment: Grand Total, Total Paid, Remaining 0' @((Get-RRRowBox @(Select-RRUi $ui -Name 'Grand Total With Tax')[0] 570), (Get-RRRowBox @(Select-RRUi $ui -Name 'Total Paid')[0] 570), (Get-RRRowBox @(Select-RRUi $ui -Name 'Remaining')[0] 570))
+        # Print jobs that exist before Confirm Payment (jobs left in a queue from earlier) are not counted.
+        $jobs0 = $null
+        try { $jobs0 = @(Get-Printer -ErrorAction Stop | Get-PrintJob -ErrorAction SilentlyContinue | ForEach-Object { "$($_.PrinterName)#$($_.Id)" }) } catch { }
         $c = Confirm-RRPayment
         Step 4 $c.ok
         if (-not $c.ok) { ExpectTrue 'Payment confirmed' $false $c.message | Out-Null; return }
         if ($c.saved) { Note "MAC1: $($c.saved)" }
         $share = Find-RRUi -Name 'Share Options'
         $script:Ctx.shareAfterSale = [bool]$share
-        try { $script:Ctx.printJobsAfterSale = @(Get-Printer -ErrorAction Stop | Get-PrintJob -ErrorAction SilentlyContinue).Count } catch { $script:Ctx.printJobsAfterSale = $null }
+        $script:Ctx.printJobsAfterSale = $null
+        if ($null -ne $jobs0) {
+          Start-Sleep -Seconds 2
+          try {
+            $new = @(Get-Printer -ErrorAction Stop | Get-PrintJob -ErrorAction SilentlyContinue | Where-Object { $jobs0 -notcontains "$($_.PrinterName)#$($_.Id)" })
+            $script:Ctx.printJobsAfterSale = $new.Count
+            $script:Ctx.printJobsText = (@($new | ForEach-Object { "$($_.DocumentName) on $($_.PrinterName) at $($_.SubmittedTime.ToString('HH:mm:ss'))" }) -join '; ')
+          } catch { }
+        }
         ShotFor 'TC-SOC-039' 'After Confirm Payment: Share Options opened and nothing was printed automatically' @($share)
         ShotFor 'TC-WO-050' 'After Confirm Payment: the invoice was saved and Share Options opened (new flow instead of the print question)' @($share)
         $script:Ctx.saleDone = $true

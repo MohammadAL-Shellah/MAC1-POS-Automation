@@ -275,12 +275,13 @@ function renderHome() {
     const cases = !cs ? item('bad', 'Test cases', 'No case list found.')
       : item(age > 7 ? 'warn' : 'ok', 'Test cases', `Smoke ${cs.counts.Smoke}, Core ${cs.counts.Core}, Full ${cs.counts.Full}, from Azure DevOps on ${when(cs.generatedAt)}${age > 7 ? ` (${age} days old: update before a release run)` : ''}.`,
         h('button', { class: 'btn small', title: 'Read only. Needs access to Azure DevOps with your Windows account.', onclick: refreshCases }, 'Update'));
-    readyBox.replaceChildren(mac1, db, cases);
+    const screen = !rd || rd.error || !rd.screen ? null : rd.screen.ok ? item(rd.screen.tried ? 'ok' : 'warn', 'Screen', rd.screen.text) : item('bad', 'Screen', rd.screen.text);
+    readyBox.replaceChildren(...[mac1, screen, db, cases].filter(Boolean));
   };
   drawReady();
   const recheck = async () => {
     S.ready = null; drawReady();
-    try { const r = await api('/api/auto/precheck', {}); S.ready = { at: Date.now(), mac1: r.mac1, db: r.db }; }
+    try { const r = await api('/api/auto/precheck', {}); S.ready = { at: Date.now(), mac1: r.mac1, db: r.db, screen: r.screen }; }
     catch (e) { S.ready = { at: Date.now(), error: e.message }; }
     if (S.view === 'home') drawReady();
   };
@@ -581,10 +582,17 @@ async function startAuto(codes) {
   // The MAC1 user, used when MAC1 asks to sign in during the run.
   const cred = await askMac1Login();
   if (!cred) return;
+  const screenLine = pre.screen && !pre.screen.tried ? `\n${pre.screen.text}\n` : '';
+  if (pre.screen && !pre.screen.ok) {
+    modal(h('div', null, h('h2', null, 'The screen is too small for the automatic cases'), h('p', null, pre.screen.text),
+      h('p', { class: 'small muted' }, 'The guided cases can still be done by hand.'),
+      h('div', { class: 'row', style: 'margin-top:10px' }, h('span', { class: 'spacer' }), h('button', { class: 'btn primary', onclick: closeModal }, 'OK'))));
+    return;
+  }
   const appLine = `MAC1: ${pre.mac1.path || 'found'} (${pre.mac1.running ? 'open' : 'the tool opens it'}).`;
   const dbLine = pre.db.ok ? `Database: ${pre.db.database}, DB checks on.`
     : `The QA database is not reachable from this PC (${pre.db.message}). The cases still run with screen checks only: DB checks are skipped, and cases that need the database are marked Not run.`;
-  const ok = confirm(`The tool will now drive MAC1 by itself for ${codes.length} case(s):\n${codes.join(', ')}\n\n${appLine}\n${dbLine}\n\n` +
+  const ok = confirm(`The tool will now drive MAC1 by itself for ${codes.length} case(s):\n${codes.join(', ')}\n\n${appLine}\n${dbLine}\n${screenLine}\n` +
     `It works on the QA vehicle ${plate} (work orders, invoices and returns in the QA environment) and checks the screen${pre.db.ok ? ' and the database' : ''}.\n\n` +
     'Do not use the mouse or keyboard until it finishes: using them stops the run. Continue?');
   if (!ok) return;
