@@ -14,7 +14,25 @@ function Test-RRDashboardShell {
 }
 $script:RRCompanyClicks = 0
 
-function Test-RRMenuOpen { return [bool](Find-RRUi -Name 'Quick Access') }
+# The side menu is open: its Quick Access title, or its close button and search field. On a small or
+# scaled screen the menu keeps its scroll position, so Quick Access can be scrolled out of view.
+function Test-RRMenuOpen {
+  $ui = Get-RRUi
+  if (@(Select-RRUi $ui -Name 'Quick Access').Count) { return $true }
+  return [bool](@($ui | Where-Object { $_.Id -in @('MenuCloseButton', 'MenuSearchEntry') }).Count)
+}
+
+# Scrolls the open menu back to its top, so Quick Access (Open Day, Close Day, Workorder) shows.
+function Show-RRMenuTop {
+  for ($i = 0; $i -lt 6; $i++) {
+    if (Find-RRUi -Name 'Quick Access' -Region $script:Drawer) { return $true }
+    $s = @(Get-RRUi | Where-Object { $_.Id -eq 'MenuSearchEntry' })[0]
+    $y = if ($s) { $s.CY + 300 } else { 500 }
+    Write-RRAutoLog 'Scroll the menu up'
+    Invoke-RRWheel 190 $y 600
+  }
+  return [bool](Find-RRUi -Name 'Quick Access' -Region $script:Drawer)
+}
 
 # Side panels (Share Options, the Share result) and message boxes cover the screen while UI Automation
 # still lists the elements behind them. Close them before clicking anything behind.
@@ -65,7 +83,7 @@ function Resolve-RRLeaveWo($Ui) {
 
 function Open-RRMenu {
   for ($i = 0; $i -lt 4; $i++) {
-    if (Test-RRMenuOpen) { return }
+    if (Test-RRMenuOpen) { [void](Show-RRMenuTop); return }
     Clear-RROverlays
     $icon = Find-RRUi -Type Image -Region @(0, 60, 90, 140)
     if (-not $icon) { $icon = Find-RRUi -Type Button -Region @(0, 40, 90, 140) }
@@ -73,6 +91,7 @@ function Open-RRMenu {
     Write-RRAutoLog 'Open the menu'
     Invoke-RRClickAt $icon.CX $icon.CY 1200
     if (Wait-RRUi -Name 'Quick Access' -TimeoutSec 4 -Optional) { return }
+    if (Test-RRMenuOpen) { [void](Show-RRMenuTop); return }
   }
   throw 'The MAC1 menu did not open.'
 }
@@ -88,6 +107,13 @@ function Open-RRMenuItem([string]$Section, [string]$Item) {
   }
   if (-not $top) { throw "Menu section '$Section' was not found." }
   $hit = Find-RRMenuEntry $top $Item
+  if (-not $hit -and $top.CY -gt 500) {
+    # The section is open but its entries are below the window edge (small or scaled screen).
+    Invoke-RRWheel 190 700 -480
+    $top = Find-RRUi -Name $Section -Region $script:Drawer
+    if ($top) { $hit = Find-RRMenuEntry $top $Item }
+  }
+  if (-not $top) { throw "Menu section '$Section' was not found." }
   if (-not $hit) {
     Invoke-RRClick -Name $Section -Region $script:Drawer -WaitMs 1000 | Out-Null
     $top = Wait-RRUi -Name $Section -Region $script:Drawer
