@@ -1,0 +1,233 @@
+# Phase 2 steps 2.3 to 2.6 tests. SIMULATED: saved MAC1 screens (UI dumps) and stand-in functions for the
+# clicks and the business helpers. Nothing touches MAC1 and nothing connects to a database.
+$ErrorActionPreference = 'Stop'
+$Tool = 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner'
+$script:AppDir = Join-Path $Tool 'app'; $script:DataDir = Join-Path $script:AppDir 'data'; $script:ConfigDir = Join-Path $Tool 'config'
+Add-Type -AssemblyName System.Drawing
+. (Join-Path $script:AppDir 'lib\Common.ps1')
+. (Join-Path $script:AppDir 'lib\Db.ps1')
+. (Join-Path $script:AppDir 'lib\Mac1.ps1')
+. (Join-Path $script:AppDir 'auto\Mac1Screens.ps1')
+. (Join-Path $script:AppDir 'auto\Cases.ps1')
+. (Join-Path $script:AppDir 'auto\smart\Intel.ps1')
+. (Join-Path $script:AppDir 'auto\smart\Dialogs.ps1')
+. (Join-Path $script:AppDir 'auto\smart\Session.ps1')
+. (Join-Path $script:AppDir 'auto\smart\Recovery.ps1')
+# The runner functions under test, read from Run-Auto.ps1 itself (the file is not run).
+$ast = [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $script:AppDir 'auto\Run-Auto.ps1'), [ref]$null, [ref]$null)
+foreach ($fn in $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -in @('Complete-RRCase', 'Save-RRResults', 'Add-RRLog', 'Save-RRStatus', 'Expect', 'ExpectTrue', 'Skip-RRDbCheck', 'ConvertTo-RRDecimal', 'Format-RRValue2', 'Note') }, $true)) { Invoke-Expression $fn.Extent.Text }
+$script:Settings = @{ companyLabel = 'QA - Company'; branchLabel = 'Alshellah' }
+$script:RRMac = @{ proc = (Get-Process -Id $PID); pid = $PID; hwnd = [IntPtr]::Zero; stopFile = $null; onLog = $null }
+$script:Mode = 'B'; $script:DbOk = $false; $script:DbWhy = 'mode B'; $Build = 'test'
+$T = Join-Path $env:TEMP ('rr_p2r_' + [guid]::NewGuid().ToString('N').Substring(0, 6)); New-Item -ItemType Directory $T | Out-Null
+$script:AutoDir = $T; $script:StatusFile = Join-Path $T 'status.json'; $script:ResultsFile = Join-Path $T 'results.json'; $RunDir = $T
+$script:Status = [ordered]@{ state = 'running'; log = @(); finished = 0 }; $script:Results = [ordered]@{}; $script:CaseInfo = @{}
+$script:RunDoc = [pscustomobject]@{ company = 'QA - Company'; branch = 'Alshellah' }
+Initialize-RRIntel $T
+$FxDir = 'C:\Users\m.alshellah\AppData\Local\Temp\claude\s\948576513546\scratchpad'
+function Read-Dump([string]$File) {
+  $txt = [IO.File]::ReadAllText($File).TrimStart([char]0xFEFF); $out = @()
+  foreach ($m in [regex]::Matches($txt, '(?ms)^(\w+)\|(.*?)\|([^|\r\n]*)\|(-?\d+),(-?\d+) (\d+)x(\d+)\s*$')) {
+    $w = [int]$m.Groups[6].Value; $h = [int]$m.Groups[7].Value; $cx = [int]$m.Groups[4].Value; $cy = [int]$m.Groups[5].Value
+    $out += [pscustomobject]@{ Type = $m.Groups[1].Value; Name = $m.Groups[2].Value; Id = $m.Groups[3].Value; CX = $cx; CY = $cy; W = $w; H = $h; X = $cx - [int]($w / 2); Y = $cy - [int]($h / 2) }
+  }
+  return $out
+}
+function El([string]$Type, [string]$Name, [int]$CX, [int]$CY, [int]$W, [int]$H, [string]$Id = '') { [pscustomobject]@{ Type = $Type; Name = $Name; Id = $Id; CX = $CX; CY = $CY; W = $W; H = $H; X = $CX - [int]($W / 2); Y = $CY - [int]($H / 2) } }
+# Stand-ins: screen queue, recorded clicks, no sleeping.
+$script:Screen = @(); $script:Clicks = New-Object System.Collections.ArrayList; $script:AfterClick = $null; $script:ReadHook = $null; $script:SleepHook = $null
+function Get-RRUi { if ($script:ReadHook) { & $script:ReadHook }; return $script:Screen }
+function Invoke-RRClickAt([int]$X, [int]$Y, [int]$WaitMs = -1) {
+  $hit = @($script:Screen | Where-Object { $_.Type -eq 'Button' -and [Math]::Abs($_.CX - $X) -le 2 -and [Math]::Abs($_.CY - $Y) -le 2 })[0]
+  [void]$script:Clicks.Add($(if ($hit) { if ($hit.Name) { $hit.Name } else { '(X)' } } else { "($X,$Y)" }))
+  if ($null -ne $script:AfterClick) { $script:Screen = $script:AfterClick }
+}
+function Write-RRAutoLog($t) { }
+function Get-RRMac1ImageQuiet { $b = New-Object System.Drawing.Bitmap 40, 40; $g = [System.Drawing.Graphics]::FromImage($b); $g.Clear([System.Drawing.Color]::Gray); $g.FillRectangle([System.Drawing.Brushes]::White, 5, 5, 10, 10); $g.Dispose(); return $b }
+function Start-Sleep { if ($script:SleepHook) { & $script:SleepHook } }
+function Get-RRForegroundPid { return $PID }
+function Show-RRMac1 { }
+function Get-RRWoNumber { return $script:WoNow }
+$script:WoNow = 'WO - TO_11000500'
+$testList = New-Object System.Collections.ArrayList
+function Add-T([string]$Id, [string]$What, [bool]$Ok, [string]$Detail, [string]$Kind = 'Simulated') { [void]$testList.Add([pscustomobject]@{ Id = $Id; Kind = $Kind; Result = $(if ($Ok) { 'Passed' } else { 'FAILED' }); What = $What; Detail = $Detail }) }
+function Reset([object[]]$Ui, $After) { $script:Screen = $Ui; $script:Clicks.Clear(); $script:AfterClick = $After; $script:ReadHook = $null; $script:SleepHook = $null; $script:RRDialogTries = @{} }
+function New-Cur([string]$Code) { $script:Cur = [ordered]@{ code = $Code; auto = $true; startedAt = ''; outcome = ''; comment = ''; steps = [ordered]@{}; evidence = @('x.png'); db = @(); checks = @(); notes = @(); skipped = @() } }
+function Intel([string]$Event) { @(Get-Content (Join-Path $T 'intel.jsonl') | ForEach-Object { $_ | ConvertFrom-Json } | Where-Object { $_.event -eq $Event }) }
+
+$dash = @(Read-Dump (Join-Path $FxDir 'dash.txt'))
+$wo = @(Read-Dump (Join-Path $FxDir 'open1.txt')); $woBase = @($wo | Select-Object -First ($wo.Count - 2))
+function Set-Branch($Ui, [string]$Co, [string]$Br) { @($Ui | ForEach-Object { if ($_.Type -eq 'Text' -and $_.Name -eq 'QA - Company') { El 'Text' $Co $_.CX $_.CY $_.W $_.H } elseif ($_.Type -eq 'Text' -and $_.Name -eq 'Alshellah') { El 'Text' $Br $_.CX $_.CY $_.W $_.H } else { $_ } }) }
+
+# ------------------------------------------------------------ 2.3 Session Manager
+New-Cur 'S'
+Reset $dash $null
+$c = Test-RRSession
+Add-T 'T23-01' 'Dashboard with the run company and branch: Authenticated' ($c.state -eq 'Authenticated' -and $c.actual.company -eq 'QA - Company' -and $c.actual.branch -eq 'Alshellah') "$($c.state): $($c.reason)"
+Reset (Set-Branch $dash 'QA - Company' 'Riyadh Branch') $null
+$c = Test-RRSession
+Add-T 'T23-02' 'Another branch in the header: WrongContext with expected and actual' ($c.state -eq 'WrongContext' -and $c.actual.branch -eq 'Riyadh Branch' -and $c.expected.branch -eq 'Alshellah') $c.reason
+Reset (Set-Branch $dash 'Demo Company' 'Alshellah') $null
+$c = Test-RRSession
+Add-T 'T23-03' 'Another company in the header: WrongContext' ($c.state -eq 'WrongContext' -and $c.reason -match "company 'Demo Company'") $c.reason
+Reset @((El 'Text' 'Login to MAC One' 960 200 300 30), (El 'Edit' 'Password' 960 500 400 40), (El 'Button' 'Log In' 960 600 400 44)) $null
+$c = Test-RRSession
+Add-T 'T23-04' 'Sign-in screen: SignIn (no session assumed from the window)' ($c.state -eq 'SignIn') $c.reason
+Reset $woBase $null
+$r = Assert-RRSession 'before TC-X'
+$rec = @(Intel 'session check')[-1]
+Add-T 'T23-05' 'A case continuing its flow (WO screen): recorded as Not Verified, not guessed' ($r.state -eq 'NotOnDashboard' -and $rec.result -eq 'deferred' -and $rec.classification -eq 'Not Verified') "$($rec.result), $($rec.classification)"
+$noHdr = @($dash | Where-Object { -not ($_.Type -eq 'Text' -and $_.Name -in @('QA - Company', 'Alshellah')) })
+Reset $noHdr $null
+$c = Test-RRSession
+Add-T 'T23-06' 'Header not readable: Unknown (the runner pauses on it)' ($c.state -eq 'Unknown') $c.reason
+# Full check: the menu must show Log out.
+$menuWithLogout = $dash + @((El 'Text' 'Log out' 214 862 273 22), (El 'Button' '' 330 125 50 51 'MenuCloseButton'))
+function Open-RRMenu { $script:Screen = $script:MenuScreen }
+function Show-RRDashboard { $script:Screen = $dash }
+$script:MenuScreen = $menuWithLogout; Reset $dash $null
+$c = Test-RRSession -Full
+Add-T 'T23-07' 'Full check: menu shows Log out: Authenticated' ($c.state -eq 'Authenticated' -and $c.reason -match 'Log out') $c.reason
+$script:MenuScreen = $dash + @((El 'Button' '' 330 125 50 51 'MenuCloseButton')); Reset $dash $null
+$c = Test-RRSession -Full
+Add-T 'T23-08' 'Full check: no Log out in the menu: not proven (Unknown)' ($c.state -eq 'Unknown') $c.reason
+# Pause and resume: first Resume with MAC1 still wrong, second with MAC1 corrected.
+$wrong = Set-Branch $dash 'QA - Company' 'Riyadh Branch'
+Reset $wrong $null
+$script:n = 0
+$script:SleepHook = { $script:n++; if ($script:n -eq 2) { 'x' | Set-Content (Join-Path $T 'resume.flag') }; if ($script:n -eq 4) { $script:Screen = $dash; 'x' | Set-Content (Join-Path $T 'resume.flag') }; if ($script:n -gt 50) { throw 'loop' } }
+$c0 = Test-RRSession
+$sawPaused = $false
+$script:ReadHook = { if ($script:Status.paused) { $script:sawPaused = $true } }
+$res = Wait-RRSessionFix $c0 'before TC-Y'
+Add-T 'T23-09' 'Wrong branch: run paused with expected and actual, still paused after a Resume on the wrong branch, resumed only when the header matches' ($sawPaused -and $res.state -eq 'Authenticated' -and -not $script:Status.paused -and @(Intel 'session paused').Count -ge 1 -and @(Intel 'session resumed').Count -ge 1) "pauses $($script:RRSession.pauses); state $($res.state)"
+$p = @(Intel 'session paused')[-1]
+Add-T 'T23-10' 'Pause record: Potential Risk, expected and actual company and branch, screenshot' ($p.classification -eq 'Potential Risk' -and $p.observed.actual.branch -eq 'Riyadh Branch' -and @($p.evidence).Count -ge 1) ($p.reason)
+# Stop while paused.
+Reset $wrong $null
+$script:RRMac.stopFile = Join-Path $T 'stop.flag'; 'x' | Set-Content $script:RRMac.stopFile
+$err = ''; try { $null = Wait-RRSessionFix (Test-RRSession) 'before TC-Z' } catch { $err = $_.Exception.Message }
+Remove-Item $script:RRMac.stopFile; $script:RRMac.stopFile = $null
+Add-T 'T23-11' 'Stop while paused ends the run (RR-STOP), the branch is never switched' ($err -like 'RR-STOP:*' -and $script:Clicks.Count -eq 0) $err
+Add-T 'T23-12' 'The Session Manager never clicks a branch or company control' (-not ((Get-Content (Join-Path $script:AppDir 'auto\smart\Session.ps1') -Raw) -match 'Invoke-RRClick')) 'Session.ps1 has no click (sign-in and company cards stay with the existing handlers)' 'Automated'
+
+# ------------------------------------------------------------ 2.4 Wait and Verify
+New-Cur 'W1'
+$target = El 'Text' 'Grand Total With Tax' 900 300 200 20
+$syncDlg = $dash + @((El 'Button' '' 1176 461 46 46), (El 'Text' 'Sync Completed' 960 533 190 26), (El 'Button' 'Ok' 960 600 174 54))
+Reset $syncDlg ($dash + @($target))
+$e = Wait-RRUi -Name 'Grand Total With Tax' -TimeoutSec 0
+Add-T 'T24-01' 'Benign dialog in front (Sync Completed): closed by its rule, the wait finds the element on its second chance' ($e -and $script:Clicks[0] -eq 'Ok' -and -not $script:Cur.Contains('unexpected')) "clicks $($script:Clicks -join ',')"
+New-Cur 'W2'
+$errDlg = $dash + @((El 'Button' '' 1133 389 46 48), (El 'Text' 'Server Error The server encountered an unexpected error.' 960 530 392 60), (El 'Button' 'View Details' 960 658 92 44))
+Reset $errDlg ($dash + @($target))
+$e = Wait-RRUi -Name 'Grand Total With Tax' -TimeoutSec 0
+Add-T 'T24-02' 'Error dialog in front: closed (X by its rule), element found, case marked Unexpected Behavior' ($e -and $script:Cur.Contains('unexpected') -and @($script:Cur.unexpected).Count -eq 1) ($script:Cur.unexpected -join '')
+$script:Cur.checks = @([ordered]@{ what = 'Total'; expected = '1'; actual = '1'; ok = $true })
+Complete-RRCase $script:Cur '' '' $true
+Add-T 'T24-03' 'That case cannot end Passed: Needs investigation with the reason' ($script:Cur.outcome -eq 'Needs investigation' -and $script:Cur.comment -match 'Unexpected Behavior') $script:Cur.outcome
+New-Cur 'W3'
+$busy = $dash + @((El 'ProgressBar' '' 960 500 100 10))
+Reset $busy $null
+$script:k = 0; $script:ReadHook = { $script:k++; if ($script:k -ge 4) { $script:Screen = $dash + @($target) } }
+$e = Wait-RRUi -Name 'Grand Total With Tax' -TimeoutSec 0
+Add-T 'T24-04' 'Busy screen (progress bar): waited, then found on the second chance' ([bool]$e -and @(Intel 'second chance' | Where-Object { $_.analysis -eq 'the screen was busy' }).Count -ge 1) "reads $($script:k)"
+New-Cur 'W4'
+Reset $dash $null
+$err = ''; try { $null = Wait-RRUi -Name 'Grand Total With Tax' -TimeoutSec 0 } catch { $err = $_.Exception.Message }
+Add-T 'T24-05' 'Element really missing, nothing in front: fails as before (no hidden retry)' ($err -like 'Not found on the MAC1 screen*' -and [int]$script:Cur['secondChances'] -eq 0) $err
+Reset $syncDlg $null
+$e = Wait-RRUi -Name 'Grand Total With Tax' -TimeoutSec 0 -Optional
+Add-T 'T24-06' 'Optional wait: no second chance, the dialog is not touched' ($null -eq $e -and $script:Clicks.Count -eq 0) "clicks $($script:Clicks.Count)"
+New-Cur 'W5'; $script:Cur['secondChances'] = 6
+Reset $syncDlg ($dash + @($target))
+$err = ''; try { $null = Wait-RRUi -Name 'Grand Total With Tax' -TimeoutSec 0 } catch { $err = $_.Exception.Message }
+Add-T 'T24-07' 'Limit: after 6 second chances in a case, no more' ($err -like 'Not found*' -and $script:Clicks.Count -eq 0) "clicks $($script:Clicks.Count)"
+
+# ------------------------------------------------------------ 2.5 Business Action Guard
+function Find-RRUi([string]$Name, [string]$Prefix, [string]$Match, [string]$Type, $Region, [int]$Index = 0) { $hits = @(Select-RRUi $script:Screen $Name $Prefix $Match $Type $Region); if ($hits.Count -gt $Index) { return $hits[$Index] }; return $null }
+function Read-RRPaymentSummary { return @{ remaining = $script:Remaining } }
+$payScreen = @((El 'Button' 'Confirm Payment' 1700 1000 300 44))
+$script:RROrig = @{}
+function Confirm-RRPayment { $script:Calls++; return @{ ok = $script:OrigOk; message = $script:OrigMsg; saved = $null } }
+function Confirm-RRPartPayment { $script:Calls++; return @{ ok = $false; final = $false; message = 'Confirm Payment added no payment line and showed no message.' } }
+function Invoke-RRFullReturn([string]$InvoiceNo, [string]$Reason, [switch]$ListMethods) { $script:Calls++; $script:ArgsSeen = "$InvoiceNo|$Reason|$([bool]$ListMethods)"; return @{ ok = $false; message = 'MAC1 did not show Return Completed in 25 seconds.' } }
+function Invoke-RRVoidWo { $script:Calls++ }
+function Open-RRDay([string]$StartCash) { $script:Calls++; throw 'The Open Day screen (Start Cash Balance) did not open.' }
+function Get-RRDayState { return $script:DayState }
+function Complete-RRAutoRun { $script:EndPaid = $script:Ctx.payWo }
+function Get-RRPaymentLines { return @(1..$script:Lines) }
+function Test-RRDashboard { return $script:IsDash }
+function Get-RRAutoCases { return @(@{ code = 'P1'; flow = 'sale' }, @{ code = 'P2'; flow = 'sale' }, @{ code = 'R1'; flow = 'sale' }) }
+$script:RRDataRisks = @(); $script:Ctx = @{}
+Enable-RRBusinessGuards
+# payment: late success
+New-Cur 'P1'; $script:Calls = 0; $script:OrigOk = $false; $script:OrigMsg = ''; $script:Remaining = 100
+Reset $payScreen $null; $script:SleepHook = { $script:Screen = @((El 'Text' 'Share Options' 900 100 200 20)) }
+$r = Confirm-RRPayment
+Add-T 'T25-01' 'Payment with no answer in 25 s, Share Options later: done, ok, not repeated' ($r.ok -and $script:Calls -eq 1 -and -not $script:RRDataRisks.Count) "calls $($script:Calls)"
+# payment: screen unchanged -> not done, no data risk
+New-Cur 'P1'; $script:Calls = 0; Reset $payScreen $null; $script:Remaining = 100
+$r = Confirm-RRPayment
+Add-T 'T25-02' 'Payment with no answer, same payment screen and Remaining: not done, no data risk, not repeated' (-not $r.ok -and $r.message -like '*not paid*' -and $script:Calls -eq 1 -and -not $script:RRDataRisks.Count) $r.message
+# payment: screen changed -> unknown, data risk
+New-Cur 'P1'; $script:Calls = 0; Reset $payScreen $null; $script:SleepHook = { $script:Screen = $dash; $script:Remaining = $null }
+$r = Confirm-RRPayment
+Add-T 'T25-03' 'Payment with no answer and a changed screen: UNKNOWN, data risk, not repeated' (-not $r.ok -and $r.message -like '*unknown*' -and $script:Calls -eq 1 -and $script:RRDataRisks.Count -eq 1 -and @($script:Cur.dataRisk).Count -eq 1) $r.message
+$script:Cur.checks = @([ordered]@{ what = 'Payment accepted'; expected = 'yes'; actual = 'no'; ok = $false })
+Complete-RRCase $script:Cur '' '' $true
+Add-T 'T25-04' 'The case with the data risk is Needs investigation (not Failed, not Passed)' ($script:Cur.outcome -eq 'Needs investigation' -and $script:Cur.comment -match 'Data risk') $script:Cur.outcome
+# payment ok: no probe
+New-Cur 'P2'; $script:Calls = 0; $script:OrigOk = $true; Reset $payScreen $null; $script:SleepHook = { throw 'no wait expected' }
+$r = Confirm-RRPayment
+Add-T 'T25-05' 'Payment answered at once: reported as is, no extra wait' ($r.ok -and $script:Calls -eq 1) "calls $($script:Calls)"
+# before and after evidence
+$ba = @(Intel 'business action' | Where-Object { $_.case -eq 'P2' })
+Add-T 'T25-06' 'Every business action has a record before and after, each with a screenshot' ($ba.Count -eq 2 -and @($ba | Where-Object { @($_.evidence).Count -ge 1 }).Count -eq 2) "$($ba.Count) records"
+# part payment unknown
+New-Cur 'P1'; $script:Calls = 0; $script:Lines = 1; Reset $dash $null
+$r = Confirm-RRPartPayment
+Add-T 'T25-07' 'Part payment with no new line and the payment screen gone: unknown, data risk' ($script:RRDataRisks.Count -eq 2 -and $r.message -like '*unknown*' -and $script:Calls -eq 1) $r.message
+# return: parameters passed through, late Return Completed
+New-Cur 'R1'; $script:Calls = 0; Reset $dash $null; $script:SleepHook = { $script:Screen = $dash + @((El 'Text' 'Return Completed' 960 400 300 30), (El 'Text' 'RTN - TO_11000099' 960 450 200 20)) }
+function Read-RRAmount { return 25 }
+$r = Invoke-RRFullReturn 'INV - TO_1' 'Customer' -ListMethods
+Add-T 'T25-08' 'Return: parameters reach the helper unchanged; late Return Completed: done with RTN, not repeated' ($script:ArgsSeen -eq 'INV - TO_1|Customer|True' -and $r.ok -and $r.rtnNo -eq 'RTN - TO_11000099' -and $script:Calls -eq 1) "$($script:ArgsSeen); $($r.rtnNo)"
+# void unknown
+New-Cur 'V1'; $script:Calls = 0; $script:IsDash = $false; Reset $wo $null
+Invoke-RRVoidWo
+Add-T 'T25-09' 'Void with the work order still on the screen: unknown, data risk recorded' ($script:RRDataRisks.Count -eq 3 -and $script:RRDataRisks[-1].action -eq 'Void work order') "$($script:RRDataRisks[-1].detail)"
+# Open Day error with the day open: recorded, the error goes on, never opened twice
+New-Cur 'D1'; $script:Calls = 0; $script:DayState = 'open'; Reset $dash $null
+$err = ''; try { $null = Open-RRDay '500' } catch { $err = $_.Exception.Message }
+$od = @(Intel 'business action' | Where-Object { $_.case -eq 'D1' })[-1]
+Add-T 'T25-10' 'Open Day error: the error is kept, the dashboard state is recorded, Open Day not repeated' ($err -like '*did not open*' -and $script:Calls -eq 1 -and $od.result -eq 'done') "result $($od.result): $($od.analysis)"
+# end of run: no closing payment on a work order with a data risk
+$script:RRDataRisks += [ordered]@{ wo = 'WO - TO_11000777'; action = 'Confirm Payment'; case = 'P9'; flow = 'sale' }
+$script:Ctx = @{ payWo = 'WO - TO_11000777' }; $script:EndPaid = 'not called'
+Complete-RRAutoRun
+Add-T 'T25-11' 'End of run: the work order with an uncertain payment is not paid again' (-not $script:EndPaid) "payWo passed to the original: '$($script:EndPaid)'"
+# chain blocking and the stop rule (as the runner applies them)
+$risk = @($script:RRDataRisks | Where-Object { $_.flow -eq 'sale' })[0]
+Add-T 'T25-12' 'Chain: a data risk in flow sale blocks the next sale case' ([bool]$risk) "first risk $($risk.action) in $($risk.case)"
+Add-T 'T25-13' 'Stop rule: 2 or more data risks reach the limit' (@($script:RRDataRisks).Count -ge $script:RRLimits.dataRiskStop) "$(@($script:RRDataRisks).Count) risks, limit $($script:RRLimits.dataRiskStop)"
+# wrapper inventory
+$wrapped = @('Confirm-RRPayment', 'Confirm-RRPartPayment', 'Invoke-RRFullReturn', 'Invoke-RRVoidWo', 'Open-RRDay', 'Complete-RRAutoRun') | Where-Object { $script:RROrig.ContainsKey($_) }
+Add-T 'T25-14' 'Guards installed around the business helpers (simulated set)' ($wrapped.Count -eq 6) ($wrapped -join ', ')
+
+# ------------------------------------------------------------ 2.6 recovery budget
+$script:RRLimits.recoveryBudgetSec = 0
+Start-RRRecoveryBudget
+$err = ''; try { [System.Threading.Thread]::Sleep(20); Assert-RRNotStopped } catch { $err = $_.Exception.Message }
+Stop-RRRecoveryBudget
+Add-T 'T26-01' 'Recovery budget used: the next check throws RR-BUDGET' ($err -like 'RR-BUDGET:*') $err
+$err2 = ''; try { Assert-RRNotStopped } catch { $err2 = $_.Exception.Message }
+Add-T 'T26-02' 'Outside a recovery there is no budget check' (-not $err2) $err2
+$cls = @{ 'data risk' = 'Potential Risk'; 'case stopped' = 'Unexpected Behavior'; 'session paused' = 'Potential Risk' }
+$okc = $true; foreach ($k in $cls.Keys) { if ((Get-RRIntelClass $k '' '') -ne $cls[$k]) { $okc = $false } }
+Add-T 'T27-01' 'Record classes: data risk and pause are Potential Risk, stopped case Unexpected Behavior; Confirmed Defect is never produced' ($okc -and -not ((Get-Content (Join-Path $script:AppDir 'auto\smart\Intel.ps1') -Raw) -match "return 'Confirmed Defect'")) '' 'Automated'
+Add-T 'T27-02' 'No database call in the Phase 2 engine files' (-not (@(Get-ChildItem (Join-Path $script:AppDir 'auto\smart') -Filter *.ps1 | Where-Object { (Get-Content $_.FullName -Raw) -match 'New-RRConnection|Invoke-RRCheck|Test-RRConnection|Invoke-RRSelect|DbWait|SqlConnection' }).Count)) '' 'Automated'
+Copy-Item (Join-Path $T 'intel.jsonl') 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\test-evidence\phase2\T-2.3-2.6_simulated_intel.jsonl' -Force
+Remove-Item $T -Recurse -Force -ErrorAction SilentlyContinue
+$testList | Format-Table -AutoSize -Wrap | Out-String -Width 260
+"Passed $(@($testList | Where-Object Result -eq 'Passed').Count) of $($testList.Count)"

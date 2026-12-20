@@ -1,0 +1,10 @@
+{"story":1809,"name":"myShop POS - Demo Loyalty Screen","folder":"Loyalty","tag":"Loyalty",
+"note":"Static demo screen: no data is saved or sent.",
+"cases":[
+{"id":"TC-LOY-001","t":"Show the list of loyalty programs","sec":"List","cat":"Positive","pre":["Inside the company"],"steps":["Open the Loyalty screen"],"exp":"The screen opens and shows the list of available loyalty programs."},
+{"id":"TC-LOY-002","t":"Show a program's tiers","sec":"Program tiers","cat":"Positive","pre":["The Loyalty screen is open"],"steps":["Open a program's details"],"exp":"The program tiers are shown with the number of linked customers and the start and end points of each tier."},
+{"id":"TC-LOY-003","t":"Open Send Message to the program's customers","sec":"Send Message","cat":"Positive","pre":["A program's details are open"],"steps":["Click Send Message"],"exp":"The send message options are shown."},
+{"id":"TC-LOY-004","t":"Show the program's customers with View all","sec":"Customer list","cat":"Positive","pre":["A program's details are open"],"steps":["Click View all on the customers list"],"exp":"Every customer row shows customer name, mobile number, number of points and progress toward the next tier."},
+{"id":"TC-LOY-005","t":"Open a customer's details","sec":"Customer details","cat":"Positive","pre":["The customers list is open"],"steps":["Click a customer"],"exp":"The customer's details screen opens."},
+{"id":"TC-LOY-006","t":"Open Buy SMS Package","sec":"Buy SMS Package","cat":"Positive","pre":["The Loyalty screen is open"],"steps":["Open Buy SMS Package"],"exp":"The Buy SMS Package screen opens without error."}
+]}

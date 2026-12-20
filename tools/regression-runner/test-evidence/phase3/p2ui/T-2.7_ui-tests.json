@@ -1,0 +1,44 @@
+[
+ {
+  "id": "U27-01",
+  "result": "Passed",
+  "what": "Paused panel: expected and actual company and branch, the reason, Resume and Stop",
+  "detail": "Automatic run paused: wrong company or branchExpected: QA - Company, branch Alshellah   MAC1 shows: QA - Company, branch Riyadh BranchMAC1 shows branch 'Riyadh "
+ },
+ {
+  "id": "U27-02",
+  "result": "Passed",
+  "what": "Resume writes resume.flag for the runner",
+  "detail": ""
+ },
+ {
+  "id": "U27-03",
+  "result": "Passed",
+  "what": "Case view: Execution intelligence section with the records of the case",
+  "detail": "Execution intelligence (recovery and decisions)14TimeEventObserved and analysisDec"
+ },
+ {
+  "id": "U27-04",
+  "result": "Passed",
+  "what": "Finish tab: Execution intelligence card with the five classes as chips, none of them Confirmed Defect",
+  "detail": "Verified: 7 | Exploratory Observation: 11 | Unexpected Behavior: 3 | Potential Risk: 9 | Not Verified: 1"
+ },
+ {
+  "id": "U27-05",
+  "result": "Passed",
+  "what": "HTML report: section 8b Execution intelligence with classes and records",
+  "detail": ""
+ },
+ {
+  "id": "U27-06",
+  "result": "Passed",
+  "what": "PDF report builds with the intelligence section",
+  "detail": "MAC1_Regression_Report_1.2.602_Smoke_ModeB_20261219-2053.pdf"
+ },
+ {
+  "id": "U27-07",
+  "result": "Passed",
+  "what": "No page script error",
+  "detail": ""
+ }
+]

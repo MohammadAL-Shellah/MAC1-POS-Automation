@@ -1,0 +1,3 @@
+﻿Network watch of C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\runs\20261219-1754_1.2.602_Full_B
+Samples: 142 (1 per second), tool processes seen: runner 24472, server 27076
+Samples with a connection to port 55009: 0

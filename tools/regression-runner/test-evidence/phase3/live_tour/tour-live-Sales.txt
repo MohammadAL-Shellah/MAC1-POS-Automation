@@ -1,0 +1,65 @@
+﻿Pane	Non Client Input Sink Window	960,20
+Pane	AppWindow Custom Title Bar	1834,20
+Button	Minimize	1778,20
+Button	Restore	1834,20
+Button	Close	1892,20
+Text	QA - Company	278,123
+Text	Alshellah	426,123
+Text	09:41 PM	530,115
+Text	Sat, Dec 19, 2026	530,134
+Text	Hide Data	698,122
+Text		74,206
+Text	Overview	72,248
+Text		186,206
+Text	Sales	184,248
+Text		298,206
+Text	WO info	296,248
+Text		410,206
+Text	Cash	410,248
+Text		524,206
+Text	Inventory	522,248
+Text	Daily	86,331
+Text	MTD	164,331
+Text	QTD	237,331
+Text	YTD	309,331
+Text	From	1364,330
+Text	19/12/2026	1438,330
+Text	–	1560,330
+Text	To	1602,330
+Text	19/12/2026	1668,330
+Text	Apply	1830,331
+Text	Total Sales Amount (Incl. VAT)	211,426
+Text	Invoices No	410,424
+Text		64,460
+Text	0	86,460
+Text	.00	108,453
+Text	0	444,460
+Text	Total Net Sales Amount (Excl. VAT)	723,426
+Text		536,460
+Text	0	560,460
+Text	.00	580,453
+Text	Avg. Invoice (Incl. VAT)	1196,426
+Text		1010,460
+Text	0	1032,460
+Text	.00	1053,453
+Text	Refunds (Incl. VAT)	1630,426
+Text	Return Rate	1830,424
+Text		1482,460
+Text	0	1504,460
+Text	.00	1526,453
+Text	0.0%	1842,460
+Text	All (0)	113,578
+Text	Refunds (0)	246,578
+Text	Invoices (0)	398,578
+Edit	Search by Invoice #, Customer, Method, ZATCA Status, Plate...	1144,578
+Text	Export	1817,579
+Text	Invoice #	178,652
+Text	Customer	418,652
+Text	Customer Type	612,652
+Text	Plate Number	758,652
+Text	Items	904,652
+Text	Amount (Incl. VAT)	1074,653
+Text	Method	1256,652
+Text	Status	1414,652
+Text	ZATCA Status	1572,652
+Text	ZATCA Status Time	1754,652

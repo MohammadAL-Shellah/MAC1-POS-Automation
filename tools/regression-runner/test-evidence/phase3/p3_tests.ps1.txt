@@ -1,0 +1,244 @@
+# Phase 3.1 to 3.3 tests. Understanding: real saved MAC1 screens. Exploration and decisions: a SIMULATED
+# MAC1 built from the real Inventory screen read on 19/12 (Overview and Sales are synthetic: the Sales
+# signature comes from the screenshot of 25/11). Stand-in clicks and typing; nothing touches MAC1 or a database.
+$ErrorActionPreference = 'Stop'
+$Tool = 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner'
+$script:AppDir = Join-Path $Tool 'app'; $script:DataDir = Join-Path $script:AppDir 'data'; $script:ConfigDir = Join-Path $Tool 'config'
+$env:RR_MACHINE_DIR = Join-Path $env:TEMP ('rr_p3m_' + [guid]::NewGuid().ToString('N').Substring(0, 6))
+Add-Type -AssemblyName System.Drawing
+foreach ($f in 'lib\Common.ps1', 'lib\Db.ps1', 'lib\Mac1.ps1', 'auto\Mac1Screens.ps1', 'auto\Cases.ps1') { . (Join-Path $script:AppDir $f) }
+foreach ($f in 'Intel', 'Dialogs', 'Session', 'Recovery', 'Understand', 'Decide', 'Explore') { . (Join-Path $script:AppDir "auto\smart\$f.ps1") }
+$script:Settings = @{ companyLabel = 'QA - Company'; branchLabel = 'Alshellah' }
+$script:RRMac = @{ proc = (Get-Process -Id $PID); pid = $PID; hwnd = [IntPtr]::Zero; stopFile = $null; onLog = $null }
+$script:Mode = 'B'; $script:Ctx = @{ mac1Version = '1.2.602' }; $script:Cur = $null
+$TmpDir = Join-Path $env:TEMP ('rr_p3_' + [guid]::NewGuid().ToString('N').Substring(0, 6)); New-Item -ItemType Directory $TmpDir | Out-Null
+$script:AutoDir = $TmpDir; Initialize-RRIntel $TmpDir
+$Fx = 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\test-evidence\phase3\fixtures'
+$Dumps = 'C:\Users\m.alshellah\AppData\Local\Temp\claude\s\948576513546\scratchpad'
+function Read-Dump([string]$File) {
+  $txt = [IO.File]::ReadAllText($File).TrimStart([char]0xFEFF); $out = @()
+  foreach ($m in [regex]::Matches($txt, '(?ms)^(\w+)\|(.*?)\|([^|\r\n]*)\|(-?\d+),(-?\d+) (\d+)x(\d+)\s*$')) {
+    $w = [int]$m.Groups[6].Value; $h = [int]$m.Groups[7].Value; $cx = [int]$m.Groups[4].Value; $cy = [int]$m.Groups[5].Value
+    $out += [pscustomobject]@{ Type = $m.Groups[1].Value; Name = $m.Groups[2].Value; Id = $m.Groups[3].Value; Value = $null; CX = $cx; CY = $cy; W = $w; H = $h; X = $cx - [int]($w / 2); Y = $cy - [int]($h / 2) }
+  }
+  return $out
+}
+function Read-Json([string]$File) { $arr = ([IO.File]::ReadAllText($File)) | ConvertFrom-Json; $out = @(); foreach ($e in $arr) { $out += [pscustomobject]@{ Type = [string]$e.Type; Name = [string]$e.Name; Id = [string]$e.Id; Value = $e.Value; X = [int]$e.X; Y = [int]$e.Y; W = [int]$e.W; H = [int]$e.H; CX = [int]$e.CX; CY = [int]$e.CY } }; return $out }
+function El([string]$Type, [string]$Name, [int]$CX, [int]$CY, [int]$W, [int]$H, [string]$Id = '', $Value = $null) { [pscustomobject]@{ Type = $Type; Name = $Name; Id = $Id; Value = $Value; CX = $CX; CY = $CY; W = $W; H = $H; X = $CX - [int]($W / 2); Y = $CY - [int]($H / 2) } }
+$tests = New-Object System.Collections.ArrayList
+function Add-T([string]$Id, [string]$What, [bool]$Ok, [string]$Detail, [string]$Kind = 'Simulated') { [void]$tests.Add([pscustomobject]@{ Id = $Id; Kind = $Kind; Result = $(if ($Ok) { 'Passed' } else { 'FAILED' }); What = $What; Detail = $Detail }) }
+
+# ================================================================ 3.1 Understanding on real screens
+$live = Read-Json (Join-Path $Fx 'live_20261219_inventory_menu.json')
+$s = Get-RRAppState $live
+Add-T 'U31-01' 'Live Inventory screen (read 19/12): Dashboard.Inventory, High, verified, Idle' ($s.screen.id -eq 'Dashboard.Inventory' -and $s.screen.confidence -eq 'High' -and $s.state -eq 'Idle') "$($s.screen.id) $($s.screen.confidence) $($s.state): $($s.screen.evidence)" 'Real screen'
+Add-T 'U31-02' 'Live Inventory: 5 filter chips with counts, 4 cards, 7 grid columns, 5 rows, search field' (@($s.elements.chips).Count -eq 5 -and @($s.elements.cards).Count -eq 4 -and @($s.elements.grid.columns).Count -eq 7 -and @($s.elements.grid.rows).Count -eq 5 -and @($s.elements.fields).Count -ge 1) "chips $((@($s.elements.chips | ForEach-Object { "$($_.label) $($_.count)" })) -join ', '); cards $((@($s.elements.cards | ForEach-Object { "$($_.label) $($_.count)" })) -join ', '); rows $(@($s.elements.grid.rows).Count)" 'Real screen'
+$r0 = $s.elements.grid.rows[0]
+Add-T 'U31-03' 'Live Inventory: grid cells read into their columns' ($r0['Item Number'] -eq '45251-T2G-A00YMC' -and $r0['Status'] -eq 'In Stock' -and $r0['CURRENT Qty'] -eq '300') "row 1: $(($r0.Keys | ForEach-Object { "$_=$($r0[$_])" }) -join '; ')" 'Real screen'
+foreach ($c in @(@('s125', 'Dashboard.Overview', 'Menu', 'Idle'), @('cart1', 'WorkOrder', '', 'Idle'), @('tamara', 'Payment', '', 'Idle'), @('sync1', 'Dashboard.Overview', 'Menu', 'Blocked'), @('open1', 'WorkOrder', '', 'Blocked'), @('dash', 'Dashboard.Overview', '', 'Idle'))) {
+  $st = Get-RRAppState (Read-Dump (Join-Path $Dumps "$($c[0]).txt"))
+  Add-T 'U31-04' "Saved screen $($c[0]): $($c[1])$(if ($c[2]) { ' with ' + $c[2] + ' over it' }), state $($c[3])" ($st.screen.id -eq $c[1] -and $st.screen.overlay -eq $c[2] -and $st.state -eq $c[3]) "$($st.screen.id) overlay '$($st.screen.overlay)' $($st.state); messages $(@($st.messages).Count)" 'Real screen'
+}
+$st = Get-RRAppState (Read-Dump (Join-Path $Dumps 'sync1.txt'))
+Add-T 'U31-05' 'Messages read and classified (Server Error = error, High)' (@($st.messages).Count -ge 1 -and $st.messages[0].class -eq 'error' -and $st.messages[0].confidence -eq 'High') ($st.messages[0].text.Substring(0, 30)) 'Real screen'
+$st = Get-RRAppState $live
+$cmp = Compare-RRScreen 'Dashboard.Sales' $st
+Add-T 'U31-06' 'Expected against actual screen: Sales expected, Inventory shown: mismatch with the reason' (-not $cmp.ok -and $cmp.reason -like 'expected Dashboard.Sales, MAC1 shows Dashboard.Inventory*') $cmp.reason 'Real screen'
+Add-T 'U31-07' 'Buttons carry their group and the forbidden flag (Payment on the work order screen forbidden)' (@((Get-RRAppState (Read-Dump (Join-Path $Dumps 'cart1.txt'))).elements.buttons | Where-Object { $_.name -eq 'Payment' -and $_.forbidden }).Count -eq 1) '' 'Real screen'
+Add-T 'U31-08' 'Loading state from a progress bar' ((Get-RRAppState (@($live) + @(El 'ProgressBar' '' 960 500 100 10))).state -eq 'Loading') ''
+# learned screens
+$unk = @((El 'Text' 'Custom Screen Title' 900 200 300 30), (El 'Text' 'Some label' 900 300 200 20), (El 'Button' 'Do nothing' 900 400 200 44))
+$su = Get-RRAppState $unk
+Add-T 'U31-09' 'Unknown screen: state Unexpected, screen Unknown' ($su.screen.id -eq 'Unknown' -and $su.state -eq 'Unexpected') "$($su.screen.id) $($su.state)"
+$fake = [ordered]@{ fingerprint = $su.fingerprint; screen = @{ id = 'Custom.Test'; source = 'catalog' }; labels = $su.labels }
+Save-RRLearnedScreen $fake
+$sl = Get-RRAppState $unk
+Add-T 'U31-10' 'Learned screen reused on this PC: identified as Custom.Test (Medium, learned)' ($sl.screen.id -eq 'Custom.Test' -and $sl.screen.confidence -eq 'Medium' -and $sl.screen.source -eq 'learned') "$($sl.screen.id) $($sl.screen.confidence) $($sl.screen.evidence)"
+
+# ================================================================ simulated MAC1 for 3.2 and 3.3
+$hdr = @($live | Where-Object { $_.CY -lt 280 -or $_.Type -eq 'Image' })
+$invStatic = @($live | Where-Object { $_.CY -ge 280 -and $_.CY -lt 560 -and $_.Type -ne 'Image' })
+$cols = @{ 'Item Name' = 264; 'Item Number' = 595; 'Store Name' = 840; 'CURRENT Qty' = 1087; 'Min Qty' = 1312; 'Max Qty' = 1536; 'Status' = 1760 }
+$colHdr = @($live | Where-Object { $_.CY -ge 580 -and $_.CY -le 595 -and $_.Type -eq 'Text' })
+$rowsReal = @(); foreach ($li in @($live | Where-Object { $_.Type -eq 'ListItem' })) { $cells = [ordered]@{}; foreach ($t in @($live | Where-Object { $_.Type -eq 'Text' -and $_.Name -and $_.CY -ge $li.Y -and $_.CY -le $li.Y + $li.H })) { $k = @($cols.Keys | Sort-Object { [Math]::Abs($cols[$_] - $t.CX) })[0]; $cells[$k] = $t.Name.Trim() }; $rowsReal += $cells }
+$rowsSyn = @(
+  [ordered]@{ 'Item Name' = 'QA_SYN Low Item'; 'Item Number' = 'SYN-LOW-1'; 'Store Name' = 'Mohammad store - Branch Store'; 'CURRENT Qty' = '2'; 'Min Qty' = '5'; 'Max Qty' = '--'; 'Status' = 'Low Stock' },
+  [ordered]@{ 'Item Name' = 'QA_SYN Out Item'; 'Item Number' = 'SYN-OUT-1'; 'Store Name' = 'Mohammad store - Branch Store'; 'CURRENT Qty' = '0'; 'Min Qty' = '--'; 'Max Qty' = '--'; 'Status' = 'Out of Stock' },
+  [ordered]@{ 'Item Name' = 'QA_SYN Negative Item'; 'Item Number' = 'SYN-NEG-1'; 'Store Name' = 'Mohammad store - Branch Store'; 'CURRENT Qty' = '-3'; 'Min Qty' = '--'; 'Max Qty' = '--'; 'Status' = 'Negative' })
+$script:Sim = @{ screen = 'Dashboard.Overview'; chip = 'All'; search = ''; focus = $false; bugChipLow = $false; bugSearchIgnored = $false; bugChipSum = $false; bugTabToUnknown = $false; bugOvLow = $false; bugSalesTotal = $false; bugWoTotal = $false; bugCashMissing = $false; bugStable = $false; ovRenders = 0; clicks = (New-Object System.Collections.ArrayList); typed = (New-Object System.Collections.ArrayList) }
+function Build-Rows {
+  $rows = @($rowsReal + $rowsSyn)
+  $c = $script:Sim.chip
+  if ($c -ne 'All') { $want = $c; if ($script:Sim.bugChipLow -and $c -eq 'Low Stock') { $want = 'In Stock' }; $rows = @($rows | Where-Object { $_['Status'] -eq $want }) }
+  $q = $script:Sim.search.Trim()
+  if ($q -and -not $script:Sim.bugSearchIgnored) { $rows = @($rows | Where-Object { $r = $_; @($r.Keys | Where-Object { ([string]$r[$_]).IndexOf($q, [StringComparison]::OrdinalIgnoreCase) -ge 0 }).Count }) }
+  $out = @(); $y = 657
+  foreach ($r in ($rows | Select-Object -First 8)) { $out += El 'ListItem' 'Microsoft.Maui.Controls.Platform.ItemTemplateContext' 959 $y 1866 79; foreach ($k in $r.Keys) { $out += El 'Text' $r[$k] $cols[$k] $y 200 22 }; $y += 79 }
+  return $out
+}
+function Get-SimUi {
+  switch ($script:Sim.screen) {
+    'Dashboard.Overview' {
+      $script:Sim.ovRenders++
+      $exp = if ($script:Sim.bugStable -and $script:Sim.ovRenders -gt 6) { '15,500' } else { '15,472' }
+      return @($hdr) + @((El 'Text' 'Executive Summary' 1614 610 550 30),
+        (El 'Text' 'Daily Sales Amount (Incl. VAT)' 184 320 285 25), (El 'Text' '0' 76 359 15 31), (El 'Text' '.00' 98 351 26 21),
+        (El 'Text' 'Total Work Orders' 838 319 285 22), (El 'Text' '0' 838 356 285 31), (El 'Text' '0 Pending' 838 420 265 19),
+        (El 'Text' 'Total Inventory Items' 1164 319 285 22), (El 'Text' '405' 1164 356 285 31), (El 'Text' "$(if ($script:Sim.bugOvLow) { '4' } else { '3' }) Low stock" 1168 420 279 17), (El 'Text' '36 Out of stock' 1168 454 279 17), (El 'Text' '2 Negative Stock' 1168 488 279 17),
+        (El 'Text' 'Opening Cash Balance' 1450 442 180 22), (El 'Text' '0' 1840 442 15 22), (El 'Text' '.00' 1862 437 20 14),
+        (El 'Text' 'Expected Cash Balance' 1460 491 200 22), (El 'Text' $exp 1810 491 80 25), (El 'Text' '.50' 1862 486 20 14),
+        (El 'Text' 'Inventory Value' 1414 661 120 22), (El 'Text' '693,694' 1810 661 80 22), (El 'Text' '.37' 1862 656 20 14),
+        (El 'Text' 'Daily Sales (Incl. VAT)' 1440 705 180 22), (El 'Text' '0' 1840 705 15 22), (El 'Text' '.00' 1862 700 20 14),
+        (El 'Text' 'Daily Net Sales (Excl. VAT)' 1450 749 200 22), (El 'Text' '0' 1840 749 15 22), (El 'Text' '.00' 1862 744 20 14))
+    }
+    'Dashboard.WOinfo' { return @($hdr) + @((El 'Text' 'Total WOs' 150 320 100 22), (El 'Text' "$(if ($script:Sim.bugWoTotal) { '3' } else { '0' })" 130 356 20 31)) }
+    'Dashboard.Cash' {
+      $x = @($hdr) + @((El 'Text' 'Total Payment Received' 200 320 250 22), (El 'Text' 'Expected Cash Balance' 300 550 200 22), (El 'Text' '15,472' 700 550 80 22), (El 'Text' '.50' 752 545 20 14))
+      if (-not $script:Sim.bugCashMissing) { $x += @((El 'Text' 'Opening Cash Balance' 300 500 180 22), (El 'Text' '0' 700 500 15 22), (El 'Text' '.00' 722 495 20 14)) }
+      return $x
+    }
+    'Dashboard.Inventory' {
+      $chips = @($invStatic | Where-Object { $_.Name -notmatch '^(All|In Stock|Low Stock|Out of Stock|Negative) \(\d+\)$' -and $_.Type -ne 'Edit' })
+      $n = @{ 'All' = 405; 'In Stock' = 364; 'Low Stock' = 3; 'Out of Stock' = 36; 'Negative' = 2 }   # 402 real + 3 synthetic rows
+      if ($script:Sim.bugChipSum) { $n['All'] = 410 }
+      $cx = @{ 'All' = 112; 'In Stock' = 261; 'Low Stock' = 430; 'Out of Stock' = 608; 'Negative' = 782 }
+      $chipEls = @(foreach ($k in $n.Keys) { El 'Text' "$k ($($n[$k]))" $cx[$k] 515 100 20 })
+      $cards = @($chips | ForEach-Object { if ($_.Name -eq '2 Items') { El 'Text' '3 Items' $_.CX $_.CY $_.W $_.H } elseif ($_.Name -eq '35 Items') { El 'Text' '36 Items' $_.CX $_.CY $_.W $_.H } elseif ($_.Name -eq '1 Items') { El 'Text' '2 Items' $_.CX $_.CY $_.W $_.H } else { $_ } })
+      return @($hdr) + $cards + $chipEls + @(El 'Edit' 'Search for item name, item number, store ...' 1328 514 782 48 '' $script:Sim.search) + @($colHdr) + @(Build-Rows)
+    }
+    'Dashboard.Sales' {
+      return @($hdr) + @((El 'Text' 'Daily' 72 201 50 20), (El 'Text' 'MTD' 137 201 40 20), (El 'Text' 'QTD' 200 201 40 20), (El 'Text' 'YTD' 262 201 40 20),
+        (El 'Text' 'Total Sales Amount (Incl. VAT)' 130 277 200 20), (El 'Text' "$(if ($script:Sim.bugSalesTotal) { '5' } else { '0' })" 66 309 15 31), (El 'Text' '.00' 88 301 26 21),
+        (El 'Text' 'Total Net Sales Amount (Excl. VAT)' 615 277 250 20), (El 'Text' '0' 540 309 15 31), (El 'Text' '.00' 562 301 26 21),
+        (El 'Text' 'Invoices No' 420 277 90 20), (El 'Text' '1' 448 309 20 30),
+        (El 'Text' 'All (2)' 93 408 60 20), (El 'Text' 'Refunds (1)' 206 408 90 20), (El 'Text' 'Invoices (1)' 338 408 90 20),
+        (El 'Text' 'Invoice #' 90 471 80 20), (El 'Text' 'Customer' 322 471 80 20), (El 'Text' 'Customer Type' 599 471 120 20), (El 'Text' 'Plate Number' 729 471 110 20), (El 'Text' 'Items' 861 471 50 20),
+        (El 'Text' 'Amount (Incl. VAT)' 1035 471 150 20), (El 'Text' 'Method' 1212 471 60 20), (El 'Text' 'Status' 1368 471 60 20), (El 'Text' 'ZATCA Status' 1552 471 110 20), (El 'Text' 'ZATCA Status Time' 1731 471 150 20))
+    }
+    'Unknown' { return @((El 'Text' 'Something else' 900 400 300 30)) }
+  }
+}
+function Get-RRUi { return (Get-SimUi) }
+function Invoke-RRClickAt([int]$X, [int]$Y, [int]$WaitMs = -1) {
+  $hit = @(Get-SimUi | Where-Object { [Math]::Abs($_.CX - $X) -le 2 -and [Math]::Abs($_.CY - $Y) -le 2 })[0]
+  $n = if ($hit) { [string]$hit.Name } else { "($X,$Y)" }
+  [void]$script:Sim.clicks.Add($n)
+  if ($n -in @('Overview', 'Inventory', 'Sales', 'WO info', 'Cash')) { $script:Sim.screen = $(if ($script:Sim.bugTabToUnknown -and $n -eq 'Inventory') { 'Unknown' } else { "Dashboard.$($n -replace ' ', '')" }); $script:Sim.chip = 'All'; $script:Sim.search = '' }
+  elseif ($n -match '^(All|In Stock|Low Stock|Out of Stock|Negative) \(\d+\)$' -and $script:Sim.screen -eq 'Dashboard.Inventory') { $script:Sim.chip = $Matches[1] }
+  elseif ($hit -and $hit.Type -eq 'Edit') { $script:Sim.focus = $true }
+}
+function Send-RRText([string]$Text) { [void]$script:Sim.typed.Add($Text); if ($script:Sim.focus) { $script:Sim.search = $Text } }
+function Clear-RREdit($El) { $script:Sim.search = ''; return $true }
+function Show-RRDashboard { $script:Sim.screen = 'Dashboard.Overview'; $script:Sim.chip = 'All'; $script:Sim.search = '' }
+function Close-RRMessage([switch]$Named) { return $null }
+function Get-RRMac1ImageQuiet { $b = New-Object System.Drawing.Bitmap 40, 40; $g = [System.Drawing.Graphics]::FromImage($b); $g.Clear([System.Drawing.Color]::Gray); $g.FillRectangle([System.Drawing.Brushes]::White, 5, 5, 10, 10); $g.Dispose(); return $b }
+function Start-Sleep { }
+function Get-RRForegroundPid { return $PID }
+function Reset-Sim { $script:Sim.screen = 'Dashboard.Overview'; $script:Sim.chip = 'All'; $script:Sim.search = ''; foreach ($k in @('bugChipLow', 'bugSearchIgnored', 'bugChipSum', 'bugTabToUnknown', 'bugOvLow', 'bugSalesTotal', 'bugWoTotal', 'bugCashMissing', 'bugStable')) { $script:Sim[$k] = $false }; $script:Sim.ovRenders = 0; $script:Sim.clicks.Clear(); $script:Sim.typed.Clear() }
+
+# ================================================================ 3.2 + 3.3 integrated session, consistent MAC1
+Reset-Sim
+$x = Invoke-RRExploreSession (Join-Path $TmpDir 'explore1.json') -Build 'SIM-1'
+$sum = $x.summary
+$inv = @($x.scenarios | Where-Object { $_.screen -eq 'Dashboard.Inventory' })
+Add-T 'E32-01' 'Session on a consistent MAC1: the three screens reached, Inventory and Sales scenarios run' (@($x.screens | Where-Object { $_.reached }).Count -eq 3 -and $sum.executed -ge 15) "executed $($sum.executed), skipped $($sum.skipped), actions $($x.actions)"
+$ins = @($x.scenarios | Where-Object { $_.action -eq 'inv-search' })
+Add-T 'E32-02' 'Search inputs come from the screen or the catalog edge set (item number, item word, no match, special characters, 256 characters, Arabic, spaces), none invented as data' ($ins.Count -eq 7 -and @($ins | Where-Object { $_.decision -eq 'continue' }).Count -eq 7) "$((@($ins | ForEach-Object { $_.input })) -join ' | ')"
+Add-T 'E32-03' 'Scenarios beyond the test cases are marked' (@($x.scenarios | Where-Object { $_.beyond }).Count -ge 4) "$(@($x.scenarios | Where-Object { $_.beyond }).Count) beyond"
+$allClicks = @($script:Sim.clicks)
+Add-T 'E32-04' 'Only catalog targets were clicked (tabs, filters, search field)' (-not @($allClicks | Where-Object { $_ -notmatch '^(Overview|Inventory|Sales|WO info|Cash|Daily|MTD|QTD|YTD|(All|In Stock|Low Stock|Out of Stock|Negative|Refunds|Invoices) \(\d+\)|Search for item name.*)$' }).Count) "$($allClicks.Count) clicks: $((@($allClicks | Select-Object -Unique)) -join ', ')"
+Add-T 'E32-05' 'Every executed scenario has screenshots before and after and a way back' (-not @($x.scenarios | Where-Object { $_.decision -eq 'continue' -and (-not $_.evidenceBefore -or -not $_.evidenceAfter) }).Count) ''
+$fInv = @($x.findings | Where-Object { $_.screen -eq 'Dashboard.Inventory' })
+Add-T 'D33-01' 'Consistent Inventory: no finding (filters, cards, rows, search, columns all pass)' (-not $fInv.Count) "$($fInv.Count) finding(s): $((@($fInv | ForEach-Object { "$($_.ruleId) $($_.detail)" })) -join '; ')"
+$z = @($x.findings | Where-Object { $_.ruleId -eq 'SALES-COLUMNS' })[0]
+Add-T 'D33-02' 'Sales without ZATCA Rejection Reason: matched to known finding POS-D01, Not Verified (Sales screen not verified on 1.2.602), not reported again' ($z -and $z.known -like 'POS-D01*' -and $z.class -eq 'Not Verified' -and -not $z.report) "$($z.class); $($z.known)"
+$chk = @($x.scenarios | ForEach-Object { $_.checks } | Where-Object { $_.ruleId -eq 'SALES-ALL-SUM' -and $_.ok })
+Add-T 'D33-03' 'Sales All = Refunds + Invoices and Invoices No = Invoices tab checked (TC-POS-048, TC-POS-043)' ($chk.Count -ge 1 -and @($x.scenarios | ForEach-Object { $_.checks } | Where-Object { $_.ruleId -eq 'SALES-INVNO' -and $_.ok }).Count -ge 1) "$($chk.Count) passes"
+# Dedupe: the same build again: already explored
+$script:Sim.clicks.Clear()
+$x2 = Invoke-RRExploreSession (Join-Path $TmpDir 'explore2.json') -Build 'SIM-1'
+Add-T 'E32-06' 'Same build again: every scenario skipped as already explored (no repeat)' ($x2.summary.executed -eq 0 -and @($x2.scenarios | Where-Object { $_.reason -like 'already explored*' }).Count -eq $x.summary.executed) "executed $($x2.summary.executed), skipped $($x2.summary.skipped)"
+
+# ================================================================ injected defects
+Reset-Sim; $script:Sim.bugSearchIgnored = $true; $script:Sim.bugChipLow = $true
+$x3 = Invoke-RRExploreSession (Join-Path $TmpDir 'explore3.json') -Build 'SIM-2' -Screens @('Dashboard.Inventory')
+$nm = @($x3.findings | Where-Object { $_.ruleId -eq 'INV-SEARCH-NOMATCH' })[0]
+Add-T 'D33-04' 'Search ignored: no-match search returns unrelated rows: Confirmed Defect (TC-POS-066, High, reproduced, verified screen), new' ($nm -and $nm.class -eq 'Confirmed Defect' -and $nm.reproduced -and $nm.report -and $nm.source -like 'TC-POS-066*') "$($nm.class): $($nm.actual); source $($nm.source)"
+$lw = @($x3.findings | Where-Object { $_.ruleId -eq 'INV-CHIP-ROWS' })[0]
+Add-T 'D33-05' 'Low Stock filter shows In Stock rows: Unexpected Behavior, not Confirmed (the Low Stock label is not verified on this build)' ($lw -and $lw.class -eq 'Unexpected Behavior' -and $lw.confidence -eq 'Medium') "$($lw.class) ($($lw.confidence)): $($lw.actual)"
+Reset-Sim; $script:Sim.bugChipSum = $true
+$x4 = Invoke-RRExploreSession (Join-Path $TmpDir 'explore4.json') -Build 'SIM-3' -Screens @('Dashboard.Inventory') -MaxActions 2 -NoTour
+$cs = @($x4.findings | Where-Object { $_.ruleId -eq 'INV-CHIP-SUM' })[0]
+Add-T 'D33-06' 'All count not the sum of the filters: heuristic rule, Unexpected Behavior at most' ($cs -and $cs.class -eq 'Unexpected Behavior') "$($cs.class): $($cs.detail)"
+Add-T 'E32-07' 'Boundary: the action limit stops the session' ($x4.actions -eq 2 -and $x4.stoppedReason -like 'the limit of 2 actions*') $x4.stoppedReason
+# The same defect on a later run: seen before on this PC, not reported again
+Reset-Sim; $script:Sim.bugSearchIgnored = $true
+$x5 = Invoke-RRExploreSession (Join-Path $TmpDir 'explore5.json') -Build 'SIM-4' -Screens @('Dashboard.Inventory')
+$nm2 = @($x5.findings | Where-Object { $_.ruleId -eq 'INV-SEARCH-NOMATCH' })[0]
+Add-T 'D33-07' 'The same defect on a later build: recognised as seen before on this PC, not reported again' ($nm2 -and $nm2.earlier -like 'seen before*' -and -not $nm2.report) $nm2.earlier
+# Unexpected screen after navigation
+Reset-Sim; $script:Sim.bugTabToUnknown = $true
+$x6 = Invoke-RRExploreSession (Join-Path $TmpDir 'explore6.json') -Build 'SIM-5' -Screens @('Dashboard.Inventory')
+Add-T 'D33-08' 'Navigation lands on an unknown screen: the screen is not explored, recorded as not reached' (-not @($x6.screens | Where-Object { $_.reached }).Count -and $x6.summary.executed -eq 0) "screens reached $(@($x6.screens | Where-Object { $_.reached }).Count)"
+
+# ================================================================ cross-tab tour (all five dashboard tabs)
+$t1 = @($x.tours)
+$ft = $t1[0]
+Add-T 'X33-01' 'Cross-tab tour: all five tabs reached; Overview, Inventory, WO info and Cash verified (live 19/12); Sales reached, not verified (no grid rows seen)' (@($ft.tabs.Keys).Count -eq 5 -and $ft.tabs['Overview'].verified -and $ft.tabs['Inventory'].verified -and $ft.tabs['WO info'].verified -and $ft.tabs['Cash'].verified -and $ft.tabs['Sales'].reached -and -not $ft.tabs['Sales'].verified) "$((@($ft.tabs.Keys | ForEach-Object { "$_ $($ft.tabs[$_].screenId)" })) -join '; ')"
+Add-T 'X33-02' 'Figures read on every tab (Overview 11, Inventory 5, Sales 2, WO info 1, Cash 2)' (@($ft.tabs['Overview'].figures.Values | Where-Object { $null -ne $_ }).Count -eq 11 -and @($ft.tabs['Inventory'].figures.Values | Where-Object { $null -ne $_ }).Count -eq 5 -and @($ft.tabs['Cash'].figures.Values | Where-Object { $null -ne $_ }).Count -eq 2) "Overview: $((@($ft.tabs['Overview'].figures.Keys | ForEach-Object { "$_=$($ft.tabs['Overview'].figures[$_])" })) -join ', ')"
+$xf = @($x.findings | Where-Object { $_.ruleId -like 'X-*' })
+Add-T 'X33-03' 'Consistent tabs: every cross-tab check passes (inventory counts and value, daily sales, register, WO total, stability)' (-not $xf.Count -and @($t1[-1].checks | Where-Object { $_.ruleId -like 'X-*' }).Count -ge 12) "$(@($t1[-1].checks).Count) checks, $($xf.Count) failed"
+Reset-Sim; $script:Sim.bugOvLow = $true
+$xa = Invoke-RRExploreSession (Join-Path $TmpDir 'explore7.json') -Build 'SIM-6' -Screens @()
+$fa = @($xa.findings | Where-Object { $_.ruleId -eq 'X-INV-COUNTS' })[0]
+Add-T 'X33-04' 'Overview Low stock 4 against Inventory Low Stock (3) in both tours: Confirmed Defect (TC-POS-072, verified tabs, reproduced)' ($fa -and $fa.class -eq 'Confirmed Defect' -and $fa.source -like 'TC-POS-072*') "$($fa.class): $($fa.actual) / $($fa.expected)"
+Reset-Sim; $script:Sim.bugSalesTotal = $true; $script:Sim.bugWoTotal = $true; $script:Sim.bugCashMissing = $true; $script:Sim.bugStable = $true
+$xb = Invoke-RRExploreSession (Join-Path $TmpDir 'explore8.json') -Build 'SIM-7' -Screens @()
+$fs = @($xb.findings | Where-Object { $_.ruleId -eq 'X-DAILY-SALES' })[0]; $fw = @($xb.findings | Where-Object { $_.ruleId -eq 'X-WO-TOTAL' })[0]; $fc = @($xb.findings | Where-Object { $_.ruleId -eq 'X-REGISTER' })[0]; $fst = @($xb.findings | Where-Object { $_.ruleId -eq 'X-STABLE' })[0]
+Add-T 'X33-05' 'Sales Total Sales differs from Overview: Not Verified (requirement TC-POS-077, but the Sales tab is not verified on this build)' ($fs -and $fs.class -eq 'Not Verified') "$($fs.class): $($fs.detail)"
+Add-T 'X33-06' 'WO info Total WOs differs from Overview: heuristic, Unexpected Behavior' ($fw -and $fw.class -eq 'Unexpected Behavior') "$($fw.class): $($fw.detail)"
+Add-T 'X33-07' 'Cash tab figure not readable: Not Verified, not compared' ($fc -and $fc.class -eq 'Not Verified' -and $fc.detail -like 'not compared*') "$($fc.class): $($fc.detail)"
+Add-T 'X33-08' 'A figure that changes between the first and last tour: Exploratory Observation (no data was created by the tool)' ($fst -and $fst.class -eq 'Exploratory Observation') "$($fst.class): $($fst.detail) $($fst.expected) -> $($fst.actual)"
+$wt = $ft.tabs['WO info']; $ctb = $ft.tabs['Cash']
+Add-T 'X33-09' 'WO info and Cash recognised by their catalog signatures, verified from the live tour of 19/12' ($wt.screenId -eq 'Dashboard.WOinfo' -and $wt.verified -and $ctb.screenId -eq 'Dashboard.Cash' -and $ctb.verified) "WO info $($wt.screenId) verified=$($wt.verified); Cash $($ctb.screenId) verified=$($ctb.verified)"
+$tc = @($script:Sim.clicks | Where-Object { $_ -notmatch '^(Overview|Inventory|Sales|WO info|Cash)' })
+Add-T 'X33-10' 'Tour clicks stay within the five dashboard tabs (no business buttons)' (-not $tc.Count -and @($script:Sim.clicks).Count -ge 10) "clicks of the last session: $((@($script:Sim.clicks) | Select-Object -Unique) -join ', ')"
+
+# ================================================================ 3.3 safety decisions
+$st = Get-RRAppState $live
+$bad = [pscustomobject]@{ id = 'evil-pay'; kind = 'filter'; label = 'x'; target = [pscustomobject]@{ type = 'Text'; name = 'Stock Value' } }
+$d = Get-RRPreDecision $bad $st $live
+Add-T 'S33-01' 'An action not in the catalog: skipped' ($d.decision -eq 'skip' -and $d.reason -like '*not in the approved catalog*') $d.reason
+$cat = Get-RRCatalog; $invCat = Get-RRCatalogScreen 'Dashboard.Inventory'
+$fake = [pscustomobject]@{ id = 'inv-chip-instock'; kind = 'filter'; label = 'tampered'; target = [pscustomobject]@{ type = 'Button'; name = 'Confirm Payment' } }
+$uiPay = @($live) + @(El 'Button' 'Confirm Payment' 1700 1000 300 44)
+$d = Get-RRPreDecision $fake (Get-RRAppState $uiPay) $uiPay
+Add-T 'S33-02' 'A catalog action pointed at Confirm Payment (tampered): skipped as a business button' ($d.decision -eq 'skip' -and $d.reason -like '*business button*') $d.reason
+$fake2 = [pscustomobject]@{ id = 'inv-chip-instock'; kind = 'filter'; label = 'tampered'; target = [pscustomobject]@{ type = 'Text'; name = 'Delete all items' } }
+$uiDel = @($live) + @(El 'Text' 'Delete all items' 1700 1000 300 44)
+$d = Get-RRPreDecision $fake2 (Get-RRAppState $uiDel) $uiDel
+Add-T 'S33-03' 'A text target with a forbidden name (Delete): skipped' ($d.decision -eq 'skip' -and $d.reason -like '*forbidden*') $d.reason
+$fake3 = [pscustomobject]@{ id = 'inv-chip-instock'; kind = 'payment'; label = 'kind'; target = [pscustomobject]@{ type = 'Text'; match = '^In Stock \(\d+\)$' } }
+$d = Get-RRPreDecision $fake3 $st $live
+Add-T 'S33-04' 'An action of a business kind: skipped' ($d.decision -eq 'skip' -and $d.reason -like '*kind*not allowed*') $d.reason
+$uiErr = @($live) + @((El 'Button' '' 1133 389 46 48), (El 'Text' 'Something failed while loading the list' 960 530 392 40), (El 'Button' 'Ok' 960 600 174 44))
+$d = Get-RRPreDecision ($invCat.actions | Where-Object { $_.id -eq 'inv-chip-low' }) (Get-RRAppState $uiErr) $uiErr
+Add-T 'S33-05' 'An error message in front with no rule: stop' ($d.decision -eq 'stop') $d.reason
+$uiLoad = @($live) + @(El 'ProgressBar' '' 960 500 100 10)
+$d = Get-RRPreDecision ($invCat.actions | Where-Object { $_.id -eq 'inv-chip-low' }) (Get-RRAppState $uiLoad) $uiLoad
+Add-T 'S33-06' 'Loading: wait' ($d.decision -eq 'wait') $d.reason
+$d = Get-RRPreDecision ($invCat.actions | Where-Object { $_.id -eq 'inv-chip-low' }) $st $live
+Add-T 'S33-07' 'A catalog filter on a verified screen: continue (High)' ($d.decision -eq 'continue' -and $d.confidence -eq 'High') $d.reason
+Add-T 'S33-08' 'Every catalog action is navigation, filter, input or read, and no catalog target name is forbidden' (-not @($cat.screens | ForEach-Object { $_.actions } | Where-Object { $_.kind -notin @('navigation', 'filter', 'input', 'read') -or ($_.target.name -and (Test-RRForbiddenName $_.target.name)) }).Count) '' 'Automated'
+Add-T 'S33-09' 'No database call in the Phase 3 files; Explore-Run sets the no-database switch before connecting' (-not @(Get-ChildItem (Join-Path $script:AppDir 'auto\smart') -Filter *.ps1 | Where-Object { (Get-Content $_.FullName -Raw) -match 'New-RRConnection|Invoke-RRCheck|Test-RRConnection|Invoke-RRSelect|DbWait|SqlConnection' }).Count -and ((Get-Content (Join-Path $script:AppDir 'auto\Explore-Run.ps1') -Raw) -match '\$script:RRNoDb = \$true')) '' 'Automated'
+$src = (Get-Content (Join-Path $script:AppDir 'auto\smart\Explore.ps1') -Raw) + (Get-Content (Join-Path $script:AppDir 'auto\smart\Decide.ps1') -Raw)
+Add-T 'S33-10' 'The engines never call a business helper (payment, return, void, day, sync, clear, remove, confirm dialog)' (-not ($src -match 'Confirm-RRPayment|Confirm-RRPartPayment|Invoke-RRFullReturn|Invoke-RRVoidWo|Open-RRDay|Ensure-RRDayOpen|Invoke-RRMac1Sync|Clear-RRCart|Remove-RRCartLine|Confirm-RRDialog|Invoke-RRWoMenu')) '' 'Automated'
+Add-T 'S33-11' 'Records: exploration records carry the decision class; Confirmed Defect only from the exploration result' ((Get-RRIntelClass 'exploration' 'Confirmed Defect' '') -eq 'Confirmed Defect' -and (Get-RRIntelClass 'case stopped' 'Confirmed Defect' '') -ne 'Confirmed Defect') '' 'Automated'
+Copy-Item (Join-Path $TmpDir 'explore3.json') 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\test-evidence\phase3\T-3_simulated_explore_with_defects.json' -Force
+Copy-Item (Join-Path $TmpDir 'explore1.json') 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\test-evidence\phase3\T-3_simulated_explore_consistent.json' -Force
+Copy-Item (Join-Path $TmpDir 'explore8.json') 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\test-evidence\phase3\T-3_simulated_crosstab_findings.json' -Force
+Copy-Item (Join-Path $TmpDir 'explore7.json') 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\test-evidence\phase3\T-3_simulated_crosstab_lowstock.json' -Force
+Copy-Item (Join-Path $TmpDir 'intel.jsonl') 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\test-evidence\phase3\T-3_simulated_intel.jsonl' -Force
+Remove-Item $TmpDir, $env:RR_MACHINE_DIR -Recurse -Force -ErrorAction SilentlyContinue
+$tests | Format-Table -AutoSize -Wrap | Out-String -Width 280
+"Passed $(@($tests | Where-Object Result -eq 'Passed').Count) of $($tests.Count)"

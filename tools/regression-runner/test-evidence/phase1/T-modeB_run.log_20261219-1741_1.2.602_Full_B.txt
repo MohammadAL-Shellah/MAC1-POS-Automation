@@ -1,0 +1,55 @@
+17:41:35  Automatic run of 4 case(s): TC-WO-001, TC-POS-013, TC-POS-019, TC-POS-009
+17:41:35  Execution mode B: Execute Without DB Checks. No database connection is made; database validations are reported as Not Verified.
+17:41:36  MAC1 found (MAC1 is open): C:\Users\m.alshellah\Downloads\MacOne\Minerets.Shop.MacOne.exe
+17:41:36  Mode B: the QA database is not used. DB checks are Not Verified; every case still runs through MAC1.
+17:41:36  Note: Screen 1920 x 1080, scale 125 percent (MAC1 gets 1536 x 816). The automatic cases run, adapted to this size, but they were tried on MAC1 only on Full HD at scale 100 percent: check the screenshots of the results.
+17:41:36  Vehicle 5281DRB, bay Bay - 01, service 'Car Wash', product 'Tire - Item', return item 'QA_SST Brake Check'.
+17:41:56  Press Esc
+17:41:56  Paused: the PC is being used. The run goes on by itself when the mouse and keyboard are left alone for 20 seconds.
+17:45:50  The PC is free again: continuing.
+17:45:55  Press Esc
+17:45:59  Press Esc
+17:46:03  Press Esc
+17:46:06  Press Esc
+17:46:08  The dashboard was not reached at the start: The MAC1 dashboard could not be reached (Back, Esc and closing the messages did not help).
+17:46:25  Press Esc
+17:46:25  Paused: the PC is being used. The run goes on by itself when the mouse and keyboard are left alone for 20 seconds.
+17:46:44  The PC is free again: continuing.
+17:46:48  Press Esc
+17:46:52  Press Esc
+17:46:55  Press Esc
+17:46:59  Press Esc
+17:47:01  MAC1 version not read: The MAC1 dashboard could not be reached (Back, Esc and closing the messages did not help).
+17:47:17  Press Esc
+17:47:21  Press Esc
+17:47:25  Press Esc
+17:47:29  Press Esc
+17:47:33  Press Esc
+17:47:36  Open the menu
+17:47:41  This branch works with a local database (Sync is in the MAC1 menu): MAC1 data reaches the QA database only through Sync. Pressing Sync now.
+17:47:42  Menu: System & Devices > Sync
+17:49:44  Sync: no message from MAC1
+17:49:46  Paused: the PC is being used. The run goes on by itself when the mouse and keyboard are left alone for 20 seconds.
+17:49:57  The PC is free again: continuing.
+17:50:17  The branch mode (online or local database) was not checked: The MAC1 dashboard could not be reached (Back, Esc and closing the messages did not help).
+17:50:38  MAC1 window 1920 x 1020 pixels, display scale 125 percent, layout 1536 x 816: mapped to the reference 1920 x 1032 by edges (this size is not tried on MAC1 yet)
+17:51:01  The business day could not be checked or opened now: The MAC1 dashboard could not be reached (Back, Esc and closing the messages did not help).. The cases go on; each one tries again when it needs the day.
+17:51:01  Case TC-WO-001 Open a new WO for an existing vehicle
+17:51:22    Script position: at Show-RRDashboard, C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\app\auto\Mac1Screens.ps1: line 165 | at <ScriptBlock>, C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\app\auto\Cases.ps1: line 179 | at Invoke-RRAutoCase, C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\app\auto\Run-Auto.ps1: line 303
+17:51:23    Screenshot TC-WO-001_ui_1.png: Screen when the automatic run stopped: The MAC1 dashboard could not be reached (Back, Esc and closing the messages did not help).
+17:51:23    Needs investigation : The automatic run could not finish the case: The MAC1 dashboard could not be reached (Back, Esc and closing the messages did not help).
+17:51:23  Result TC-WO-001: Needs investigation
+17:51:44  The screen could not be made ready: The MAC1 dashboard could not be reached (Back, Esc and closing the messages did not help).
+17:51:44  Case TC-POS-013 Count today's confirmed invoices and fully paid invoices
+17:52:07    Script position: at Show-RRDashboard, C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\app\auto\Mac1Screens.ps1: line 165 | at Read-RRFigures, C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\app\auto\Cases.ps1: line 85 | at <ScriptBlock>, C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\app\auto\Cases2.ps1: line 816
+17:52:07    Screenshot TC-POS-013_ui_1.png: Screen when the automatic run stopped: The MAC1 dashboard could not be reached (Back, Esc and closing the messages did not help).
+17:52:08    Needs investigation : The automatic run could not finish the case: The MAC1 dashboard could not be reached (Back, Esc and closing the messages did not help). (this automatic case was not tried on MAC1 yet)
+17:52:08  Result TC-POS-013: Needs investigation
+17:52:30  The screen could not be made ready: The MAC1 dashboard could not be reached (Back, Esc and closing the messages did not help).
+17:52:30  Case TC-POS-019 Classify Overview inventory stock states
+17:52:51    Script position: at Show-RRDashboard, C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\app\auto\Mac1Screens.ps1: line 165 | at Read-RRFigures, C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\app\auto\Cases.ps1: line 85 | at <ScriptBlock>, C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\app\auto\Cases2.ps1: line 854
+17:52:51    Screenshot TC-POS-019_ui_1.png: Screen when the automatic run stopped: The MAC1 dashboard could not be reached (Back, Esc and closing the messages did not help).
+17:52:51    Needs investigation : The automatic run could not finish the case: The MAC1 dashboard could not be reached (Back, Esc and closing the messages did not help). (this automatic case was not tried on MAC1 yet)
+17:52:51  Result TC-POS-019: Needs investigation
+17:53:13  The screen could not be made ready: The MAC1 dashboard could not be reached (Back, Esc and closing the messages did not help).
+17:53:13  Stopped: MAC1 could not be brought back to the dashboard after 3 cases in a row (The MAC1 dashboard could not be reached (Back, Esc and closing the messages did not help).). Look at the MAC1 screen, bring it to the dashboard, then press Run automatic cases again.

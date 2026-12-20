@@ -1,0 +1,2411 @@
+{
+    "startedAt":  "2026-12-20 16:22:52",
+    "build":  "SIMB-1",
+    "mode":  "B",
+    "maxActions":  50,
+    "budgetSec":  600,
+    "screens":  [
+                    {
+                        "id":  "Dashboard.Inventory",
+                        "reached":  true,
+                        "state":  {
+                                      "state":  "Idle",
+                                      "screen":  "Dashboard.Inventory",
+                                      "confidence":  "High",
+                                      "verified":  true,
+                                      "overlay":  "",
+                                      "messages":  [
+
+                                                   ],
+                                      "tabs":  [
+                                                   "Overview",
+                                                   "Sales",
+                                                   "WO info",
+                                                   "Cash",
+                                                   "Inventory"
+                                               ],
+                                      "chips":  [
+                                                    "Negative (2)",
+                                                    "Low Stock (3)",
+                                                    "In Stock (364)",
+                                                    "All (405)",
+                                                    "Out of Stock (36)"
+                                                ],
+                                      "rows":  8,
+                                      "fields":  "Search for item name, item number, store ...=\u0027\u0027",
+                                      "fingerprint":  "013b4bbd54b96057"
+                                  }
+                    }
+                ],
+    "scenarios":  [
+                      {
+                          "id":  "Dashboard.Inventory/inv-chip-instock",
+                          "screen":  "Dashboard.Inventory",
+                          "action":  "inv-chip-instock",
+                          "label":  "Filter In Stock",
+                          "input":  null,
+                          "testCases":  [
+                                            "TC-POS-064"
+                                        ],
+                          "beyond":  false,
+                          "decision":  "continue",
+                          "reason":  "catalog action \u0027inv-chip-instock\u0027 on Dashboard.Inventory",
+                          "checks":  [
+                                         {
+                                             "ruleId":  "UI-EXPECTED-SCREEN",
+                                             "strength":  "heuristic",
+                                             "source":  "The catalog expectation of the action (screen-catalog.json)",
+                                             "ok":  true,
+                                             "expected":  "Dashboard.Inventory",
+                                             "actual":  "Dashboard.Inventory",
+                                             "detail":  "expected screen shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-COLUMNS",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-065 Expected: grid includes Item Name, Item Number, Store Name, Current Qty, Min Qty, Max Qty, Status",
+                                             "ok":  true,
+                                             "expected":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "actual":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "detail":  "all columns shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CHIP-SUM",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: All = In Stock + Low Stock + Out of Stock + Negative (seen true on 19/12: 402 = 364 + 2 + 35 + 1); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "405 (sum of the filters)",
+                                             "actual":  "405",
+                                             "detail":  "All (405) against Negative 2 + Low Stock 3 + In Stock 364 + Out of Stock 36",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "364 (filter In Stock)",
+                                             "actual":  "364 (card In Stock)",
+                                             "detail":  "card In Stock against filter In Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "3 (filter Low Stock)",
+                                             "actual":  "3 (card Low Stock)",
+                                             "detail":  "card Low Stock against filter Low Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "36 (filter Out of Stock)",
+                                             "actual":  "36 (card Out of Stock)",
+                                             "detail":  "card Out of Stock against filter Out of Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "2 (filter Negative)",
+                                             "actual":  "2 (card Negative Stock)",
+                                             "detail":  "card Negative Stock against filter Negative",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CHIP-ROWS",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-064 Expected: each tab shows the correct stock category",
+                                             "ok":  true,
+                                             "expected":  "every visible row has status \u0027In Stock\u0027",
+                                             "actual":  "5 rows, all \u0027In Stock\u0027",
+                                             "detail":  "status label verified",
+                                             "confidence":  "High"
+                                         }
+                                     ],
+                          "findings":  [
+
+                                       ],
+                          "revert":  "reverted with inv-chip-all",
+                          "evidenceBefore":  "auto/intel/053_explore-before-inv-chip-instock.png",
+                          "evidenceAfter":  "auto/intel/054_explore-after-inv-chip-instock.png",
+                          "ms":  1549,
+                          "postDecision":  "continue",
+                          "postReason":  "all checks of this action passed"
+                      },
+                      {
+                          "id":  "Dashboard.Inventory/inv-chip-low",
+                          "screen":  "Dashboard.Inventory",
+                          "action":  "inv-chip-low",
+                          "label":  "Filter Low Stock",
+                          "input":  null,
+                          "testCases":  [
+                                            "TC-POS-064"
+                                        ],
+                          "beyond":  false,
+                          "decision":  "continue",
+                          "reason":  "catalog action \u0027inv-chip-low\u0027 on Dashboard.Inventory",
+                          "checks":  [
+                                         {
+                                             "ruleId":  "UI-EXPECTED-SCREEN",
+                                             "strength":  "heuristic",
+                                             "source":  "The catalog expectation of the action (screen-catalog.json)",
+                                             "ok":  false,
+                                             "expected":  "Dashboard.Inventory",
+                                             "actual":  "Dashboard.Overview",
+                                             "detail":  "expected Dashboard.Inventory, MAC1 shows Dashboard.Overview",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "UI-ERROR-AFTER-SAFE-ACTION",
+                                             "strength":  "heuristic",
+                                             "source":  "A navigation, filter or search should not raise an error message (no written rule)",
+                                             "ok":  false,
+                                             "expected":  "no error message",
+                                             "actual":  "Server Error The server encountered an unexpected error. Reason: The server failed while processing the request. Please try again later or contact your system administrator.",
+                                             "detail":  "class error",
+                                             "confidence":  "High"
+                                         }
+                                     ],
+                          "findings":  [
+                                           {
+                                               "ruleId":  "UI-EXPECTED-SCREEN",
+                                               "class":  "Unexpected Behavior",
+                                               "screen":  "Dashboard.Overview",
+                                               "expected":  "Dashboard.Inventory",
+                                               "actual":  "Dashboard.Overview",
+                                               "detail":  "expected Dashboard.Inventory, MAC1 shows Dashboard.Overview",
+                                               "source":  "The catalog expectation of the action (screen-catalog.json)",
+                                               "confidence":  "High",
+                                               "reproduced":  true,
+                                               "known":  "",
+                                               "earlier":  "",
+                                               "fingerprint":  "UI-EXPECTED-SCREEN|Dashboard.Overview|expected Dashboard.Inventory, MAC# shows Dashboard.Overview",
+                                               "report":  true,
+                                               "scenario":  "Dashboard.Inventory/inv-chip-low"
+                                           },
+                                           {
+                                               "ruleId":  "UI-ERROR-AFTER-SAFE-ACTION",
+                                               "class":  "Unexpected Behavior",
+                                               "screen":  "Dashboard.Overview",
+                                               "expected":  "no error message",
+                                               "actual":  "Server Error The server encountered an unexpected error. Reason: The server failed while processing the request. Please try again later or contact your system administrator.",
+                                               "detail":  "class error",
+                                               "source":  "A navigation, filter or search should not raise an error message (no written rule)",
+                                               "confidence":  "High",
+                                               "reproduced":  true,
+                                               "known":  "",
+                                               "earlier":  "",
+                                               "fingerprint":  "UI-ERROR-AFTER-SAFE-ACTION|Dashboard.Overview|class error",
+                                               "report":  true,
+                                               "scenario":  "Dashboard.Inventory/inv-chip-low"
+                                           }
+                                       ],
+                          "revert":  "revert skipped: a error message is in front: \u0027Server Error The server encountered an unexpected error. Reason: The server failed while processing the request. Please try again later or contact your system administrator.\u0027",
+                          "evidenceBefore":  "auto/intel/056_explore-before-inv-chip-low.png",
+                          "evidenceAfter":  "auto/intel/057_explore-after-inv-chip-low.png",
+                          "ms":  1698,
+                          "postDecision":  "recover",
+                          "postReason":  "close the error message with its rule or the safe handler",
+                          "recovery":  "Recovered"
+                      },
+                      {
+                          "id":  "Dashboard.Inventory/inv-chip-out",
+                          "screen":  "Dashboard.Inventory",
+                          "action":  "inv-chip-out",
+                          "label":  "Filter Out of Stock",
+                          "input":  null,
+                          "testCases":  [
+                                            "TC-POS-064"
+                                        ],
+                          "beyond":  false,
+                          "decision":  "continue",
+                          "reason":  "catalog action \u0027inv-chip-out\u0027 on Dashboard.Inventory",
+                          "checks":  [
+                                         {
+                                             "ruleId":  "UI-EXPECTED-SCREEN",
+                                             "strength":  "heuristic",
+                                             "source":  "The catalog expectation of the action (screen-catalog.json)",
+                                             "ok":  true,
+                                             "expected":  "Dashboard.Inventory",
+                                             "actual":  "Dashboard.Inventory",
+                                             "detail":  "expected screen shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-COLUMNS",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-065 Expected: grid includes Item Name, Item Number, Store Name, Current Qty, Min Qty, Max Qty, Status",
+                                             "ok":  true,
+                                             "expected":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "actual":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "detail":  "all columns shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CHIP-SUM",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: All = In Stock + Low Stock + Out of Stock + Negative (seen true on 19/12: 402 = 364 + 2 + 35 + 1); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "405 (sum of the filters)",
+                                             "actual":  "405",
+                                             "detail":  "All (405) against Negative 2 + Low Stock 3 + In Stock 364 + Out of Stock 36",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "364 (filter In Stock)",
+                                             "actual":  "364 (card In Stock)",
+                                             "detail":  "card In Stock against filter In Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "3 (filter Low Stock)",
+                                             "actual":  "3 (card Low Stock)",
+                                             "detail":  "card Low Stock against filter Low Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "36 (filter Out of Stock)",
+                                             "actual":  "36 (card Out of Stock)",
+                                             "detail":  "card Out of Stock against filter Out of Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "2 (filter Negative)",
+                                             "actual":  "2 (card Negative Stock)",
+                                             "detail":  "card Negative Stock against filter Negative",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CHIP-ROWS",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-064 Expected: each tab shows the correct stock category",
+                                             "ok":  true,
+                                             "expected":  "every visible row has status \u0027Out of Stock\u0027",
+                                             "actual":  "1 rows, all \u0027Out of Stock\u0027",
+                                             "detail":  "the status label of \u0027Out of Stock\u0027 rows is not verified on this build",
+                                             "confidence":  "Medium"
+                                         }
+                                     ],
+                          "findings":  [
+
+                                       ],
+                          "revert":  "reverted with inv-chip-all",
+                          "evidenceBefore":  "auto/intel/062_explore-before-inv-chip-out.png",
+                          "evidenceAfter":  "auto/intel/063_explore-after-inv-chip-out.png",
+                          "ms":  1102,
+                          "postDecision":  "continue",
+                          "postReason":  "all checks of this action passed"
+                      },
+                      {
+                          "id":  "Dashboard.Inventory/inv-chip-negative",
+                          "screen":  "Dashboard.Inventory",
+                          "action":  "inv-chip-negative",
+                          "label":  "Filter Negative",
+                          "input":  null,
+                          "testCases":  [
+                                            "TC-POS-064"
+                                        ],
+                          "beyond":  false,
+                          "decision":  "continue",
+                          "reason":  "catalog action \u0027inv-chip-negative\u0027 on Dashboard.Inventory",
+                          "checks":  [
+                                         {
+                                             "ruleId":  "UI-EXPECTED-SCREEN",
+                                             "strength":  "heuristic",
+                                             "source":  "The catalog expectation of the action (screen-catalog.json)",
+                                             "ok":  true,
+                                             "expected":  "Dashboard.Inventory",
+                                             "actual":  "Dashboard.Inventory",
+                                             "detail":  "expected screen shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-COLUMNS",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-065 Expected: grid includes Item Name, Item Number, Store Name, Current Qty, Min Qty, Max Qty, Status",
+                                             "ok":  true,
+                                             "expected":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "actual":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "detail":  "all columns shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CHIP-SUM",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: All = In Stock + Low Stock + Out of Stock + Negative (seen true on 19/12: 402 = 364 + 2 + 35 + 1); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "405 (sum of the filters)",
+                                             "actual":  "405",
+                                             "detail":  "All (405) against Negative 2 + Low Stock 3 + In Stock 364 + Out of Stock 36",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "364 (filter In Stock)",
+                                             "actual":  "364 (card In Stock)",
+                                             "detail":  "card In Stock against filter In Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "3 (filter Low Stock)",
+                                             "actual":  "3 (card Low Stock)",
+                                             "detail":  "card Low Stock against filter Low Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "36 (filter Out of Stock)",
+                                             "actual":  "36 (card Out of Stock)",
+                                             "detail":  "card Out of Stock against filter Out of Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "2 (filter Negative)",
+                                             "actual":  "2 (card Negative Stock)",
+                                             "detail":  "card Negative Stock against filter Negative",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CHIP-ROWS",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-064 Expected: each tab shows the correct stock category",
+                                             "ok":  true,
+                                             "expected":  "every visible row has status \u0027Negative\u0027",
+                                             "actual":  "1 rows, all \u0027Negative\u0027",
+                                             "detail":  "the status label of \u0027Negative\u0027 rows is not verified on this build",
+                                             "confidence":  "Medium"
+                                         }
+                                     ],
+                          "findings":  [
+
+                                       ],
+                          "revert":  "reverted with inv-chip-all",
+                          "evidenceBefore":  "auto/intel/065_explore-before-inv-chip-negative.png",
+                          "evidenceAfter":  "auto/intel/066_explore-after-inv-chip-negative.png",
+                          "ms":  1199,
+                          "postDecision":  "continue",
+                          "postReason":  "all checks of this action passed"
+                      },
+                      {
+                          "id":  "Dashboard.Inventory/inv-chip-all",
+                          "screen":  "Dashboard.Inventory",
+                          "action":  "inv-chip-all",
+                          "label":  "Filter All",
+                          "input":  null,
+                          "testCases":  [
+                                            "TC-POS-064"
+                                        ],
+                          "beyond":  false,
+                          "decision":  "continue",
+                          "reason":  "catalog action \u0027inv-chip-all\u0027 on Dashboard.Inventory",
+                          "checks":  [
+                                         {
+                                             "ruleId":  "UI-EXPECTED-SCREEN",
+                                             "strength":  "heuristic",
+                                             "source":  "The catalog expectation of the action (screen-catalog.json)",
+                                             "ok":  true,
+                                             "expected":  "Dashboard.Inventory",
+                                             "actual":  "Dashboard.Inventory",
+                                             "detail":  "expected screen shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-COLUMNS",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-065 Expected: grid includes Item Name, Item Number, Store Name, Current Qty, Min Qty, Max Qty, Status",
+                                             "ok":  true,
+                                             "expected":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "actual":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "detail":  "all columns shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CHIP-SUM",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: All = In Stock + Low Stock + Out of Stock + Negative (seen true on 19/12: 402 = 364 + 2 + 35 + 1); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "405 (sum of the filters)",
+                                             "actual":  "405",
+                                             "detail":  "All (405) against Negative 2 + Low Stock 3 + In Stock 364 + Out of Stock 36",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "364 (filter In Stock)",
+                                             "actual":  "364 (card In Stock)",
+                                             "detail":  "card In Stock against filter In Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "3 (filter Low Stock)",
+                                             "actual":  "3 (card Low Stock)",
+                                             "detail":  "card Low Stock against filter Low Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "36 (filter Out of Stock)",
+                                             "actual":  "36 (card Out of Stock)",
+                                             "detail":  "card Out of Stock against filter Out of Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "2 (filter Negative)",
+                                             "actual":  "2 (card Negative Stock)",
+                                             "detail":  "card Negative Stock against filter Negative",
+                                             "confidence":  "High"
+                                         }
+                                     ],
+                          "findings":  [
+
+                                       ],
+                          "revert":  "none",
+                          "evidenceBefore":  "auto/intel/068_explore-before-inv-chip-all.png",
+                          "evidenceAfter":  "auto/intel/069_explore-after-inv-chip-all.png",
+                          "ms":  1008,
+                          "postDecision":  "continue",
+                          "postReason":  "all checks of this action passed"
+                      },
+                      {
+                          "id":  "Dashboard.Inventory/inv-search/@firstItemNumber",
+                          "screen":  "Dashboard.Inventory",
+                          "action":  "inv-search",
+                          "label":  "Search the inventory",
+                          "input":  "@firstItemNumber",
+                          "testCases":  [
+                                            "TC-POS-066"
+                                        ],
+                          "beyond":  false,
+                          "decision":  "continue",
+                          "reason":  "catalog action \u0027inv-search\u0027 on Dashboard.Inventory",
+                          "checks":  [
+                                         {
+                                             "ruleId":  "UI-EXPECTED-SCREEN",
+                                             "strength":  "heuristic",
+                                             "source":  "The catalog expectation of the action (screen-catalog.json)",
+                                             "ok":  true,
+                                             "expected":  "Dashboard.Inventory",
+                                             "actual":  "Dashboard.Inventory",
+                                             "detail":  "expected screen shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-COLUMNS",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-065 Expected: grid includes Item Name, Item Number, Store Name, Current Qty, Min Qty, Max Qty, Status",
+                                             "ok":  true,
+                                             "expected":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "actual":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "detail":  "all columns shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CHIP-SUM",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: All = In Stock + Low Stock + Out of Stock + Negative (seen true on 19/12: 402 = 364 + 2 + 35 + 1); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "405 (sum of the filters)",
+                                             "actual":  "405",
+                                             "detail":  "All (405) against Negative 2 + Low Stock 3 + In Stock 364 + Out of Stock 36",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "364 (filter In Stock)",
+                                             "actual":  "364 (card In Stock)",
+                                             "detail":  "card In Stock against filter In Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "3 (filter Low Stock)",
+                                             "actual":  "3 (card Low Stock)",
+                                             "detail":  "card Low Stock against filter Low Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "36 (filter Out of Stock)",
+                                             "actual":  "36 (card Out of Stock)",
+                                             "detail":  "card Out of Stock against filter Out of Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "2 (filter Negative)",
+                                             "actual":  "2 (card Negative Stock)",
+                                             "detail":  "card Negative Stock against filter Negative",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-SEARCH-MATCH",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-066 Expected: matching items are returned for Item Name and Item Number",
+                                             "ok":  true,
+                                             "expected":  "rows that contain \u002745251-T2G-A00YMC\u0027",
+                                             "actual":  "2 row(s), 0 without it",
+                                             "detail":  "search by Item Number \u002745251-T2G-A00YMC\u0027",
+                                             "confidence":  "High"
+                                         }
+                                     ],
+                          "findings":  [
+
+                                       ],
+                          "revert":  "search emptied",
+                          "evidenceBefore":  "auto/intel/071_explore-before-inv-search.png",
+                          "evidenceAfter":  "auto/intel/072_explore-after-inv-search.png",
+                          "ms":  1028,
+                          "postDecision":  "continue",
+                          "postReason":  "all checks of this action passed"
+                      },
+                      {
+                          "id":  "Dashboard.Inventory/inv-search/@firstItemWord",
+                          "screen":  "Dashboard.Inventory",
+                          "action":  "inv-search",
+                          "label":  "Search the inventory",
+                          "input":  "@firstItemWord",
+                          "testCases":  [
+                                            "TC-POS-066"
+                                        ],
+                          "beyond":  false,
+                          "decision":  "continue",
+                          "reason":  "catalog action \u0027inv-search\u0027 on Dashboard.Inventory",
+                          "checks":  [
+                                         {
+                                             "ruleId":  "UI-EXPECTED-SCREEN",
+                                             "strength":  "heuristic",
+                                             "source":  "The catalog expectation of the action (screen-catalog.json)",
+                                             "ok":  true,
+                                             "expected":  "Dashboard.Inventory",
+                                             "actual":  "Dashboard.Inventory",
+                                             "detail":  "expected screen shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-COLUMNS",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-065 Expected: grid includes Item Name, Item Number, Store Name, Current Qty, Min Qty, Max Qty, Status",
+                                             "ok":  true,
+                                             "expected":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "actual":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "detail":  "all columns shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CHIP-SUM",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: All = In Stock + Low Stock + Out of Stock + Negative (seen true on 19/12: 402 = 364 + 2 + 35 + 1); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "405 (sum of the filters)",
+                                             "actual":  "405",
+                                             "detail":  "All (405) against Negative 2 + Low Stock 3 + In Stock 364 + Out of Stock 36",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "364 (filter In Stock)",
+                                             "actual":  "364 (card In Stock)",
+                                             "detail":  "card In Stock against filter In Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "3 (filter Low Stock)",
+                                             "actual":  "3 (card Low Stock)",
+                                             "detail":  "card Low Stock against filter Low Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "36 (filter Out of Stock)",
+                                             "actual":  "36 (card Out of Stock)",
+                                             "detail":  "card Out of Stock against filter Out of Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "2 (filter Negative)",
+                                             "actual":  "2 (card Negative Stock)",
+                                             "detail":  "card Negative Stock against filter Negative",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-SEARCH-MATCH",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-066 Expected: matching items are returned for Item Name and Item Number",
+                                             "ok":  true,
+                                             "expected":  "rows that contain \u0027ROTORS\u0027",
+                                             "actual":  "4 row(s), 0 without it",
+                                             "detail":  "search by a word of the Item Name \u0027ROTORS\u0027",
+                                             "confidence":  "High"
+                                         }
+                                     ],
+                          "findings":  [
+
+                                       ],
+                          "revert":  "search emptied",
+                          "evidenceBefore":  "auto/intel/074_explore-before-inv-search.png",
+                          "evidenceAfter":  "auto/intel/075_explore-after-inv-search.png",
+                          "ms":  987,
+                          "postDecision":  "continue",
+                          "postReason":  "all checks of this action passed"
+                      },
+                      {
+                          "id":  "Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
+                          "screen":  "Dashboard.Inventory",
+                          "action":  "inv-search",
+                          "label":  "Search the inventory",
+                          "input":  "QA_NO_MATCH_7Q9Z",
+                          "testCases":  [
+                                            "TC-POS-066"
+                                        ],
+                          "beyond":  false,
+                          "decision":  "continue",
+                          "reason":  "catalog action \u0027inv-search\u0027 on Dashboard.Inventory",
+                          "checks":  [
+                                         {
+                                             "ruleId":  "UI-EXPECTED-SCREEN",
+                                             "strength":  "heuristic",
+                                             "source":  "The catalog expectation of the action (screen-catalog.json)",
+                                             "ok":  true,
+                                             "expected":  "Dashboard.Inventory",
+                                             "actual":  "Dashboard.Inventory",
+                                             "detail":  "expected screen shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-COLUMNS",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-065 Expected: grid includes Item Name, Item Number, Store Name, Current Qty, Min Qty, Max Qty, Status",
+                                             "ok":  true,
+                                             "expected":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "actual":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "detail":  "all columns shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CHIP-SUM",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: All = In Stock + Low Stock + Out of Stock + Negative (seen true on 19/12: 402 = 364 + 2 + 35 + 1); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "405 (sum of the filters)",
+                                             "actual":  "405",
+                                             "detail":  "All (405) against Negative 2 + Low Stock 3 + In Stock 364 + Out of Stock 36",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "364 (filter In Stock)",
+                                             "actual":  "364 (card In Stock)",
+                                             "detail":  "card In Stock against filter In Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "3 (filter Low Stock)",
+                                             "actual":  "3 (card Low Stock)",
+                                             "detail":  "card Low Stock against filter Low Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "36 (filter Out of Stock)",
+                                             "actual":  "36 (card Out of Stock)",
+                                             "detail":  "card Out of Stock against filter Out of Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "2 (filter Negative)",
+                                             "actual":  "2 (card Negative Stock)",
+                                             "detail":  "card Negative Stock against filter Negative",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-SEARCH-NOMATCH",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-066 Expected: a nonexistent value returns no unrelated items",
+                                             "ok":  true,
+                                             "expected":  "no unrelated item",
+                                             "actual":  "0 row(s), 0 without \u0027QA_NO_MATCH_7Q9Z\u0027",
+                                             "detail":  "search \u0027QA_NO_MATCH_7Q9Z\u0027",
+                                             "confidence":  "High"
+                                         }
+                                     ],
+                          "findings":  [
+
+                                       ],
+                          "revert":  "search emptied",
+                          "evidenceBefore":  "auto/intel/077_explore-before-inv-search.png",
+                          "evidenceAfter":  "auto/intel/078_explore-after-inv-search.png",
+                          "ms":  998,
+                          "postDecision":  "continue",
+                          "postReason":  "all checks of this action passed"
+                      },
+                      {
+                          "id":  "Dashboard.Inventory/inv-search/%_\u0027\"\u003c\u003e",
+                          "screen":  "Dashboard.Inventory",
+                          "action":  "inv-search",
+                          "label":  "Search the inventory",
+                          "input":  "%_\u0027\"\u003c\u003e",
+                          "testCases":  [
+                                            "TC-POS-066"
+                                        ],
+                          "beyond":  true,
+                          "decision":  "continue",
+                          "reason":  "catalog action \u0027inv-search\u0027 on Dashboard.Inventory",
+                          "checks":  [
+                                         {
+                                             "ruleId":  "UI-EXPECTED-SCREEN",
+                                             "strength":  "heuristic",
+                                             "source":  "The catalog expectation of the action (screen-catalog.json)",
+                                             "ok":  true,
+                                             "expected":  "Dashboard.Inventory",
+                                             "actual":  "Dashboard.Inventory",
+                                             "detail":  "expected screen shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-COLUMNS",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-065 Expected: grid includes Item Name, Item Number, Store Name, Current Qty, Min Qty, Max Qty, Status",
+                                             "ok":  true,
+                                             "expected":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "actual":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "detail":  "all columns shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CHIP-SUM",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: All = In Stock + Low Stock + Out of Stock + Negative (seen true on 19/12: 402 = 364 + 2 + 35 + 1); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "405 (sum of the filters)",
+                                             "actual":  "405",
+                                             "detail":  "All (405) against Negative 2 + Low Stock 3 + In Stock 364 + Out of Stock 36",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "364 (filter In Stock)",
+                                             "actual":  "364 (card In Stock)",
+                                             "detail":  "card In Stock against filter In Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "3 (filter Low Stock)",
+                                             "actual":  "3 (card Low Stock)",
+                                             "detail":  "card Low Stock against filter Low Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "36 (filter Out of Stock)",
+                                             "actual":  "36 (card Out of Stock)",
+                                             "detail":  "card Out of Stock against filter Out of Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "2 (filter Negative)",
+                                             "actual":  "2 (card Negative Stock)",
+                                             "detail":  "card Negative Stock against filter Negative",
+                                             "confidence":  "High"
+                                         }
+                                     ],
+                          "findings":  [
+
+                                       ],
+                          "revert":  "search emptied",
+                          "evidenceBefore":  "auto/intel/080_explore-before-inv-search.png",
+                          "evidenceAfter":  "auto/intel/081_explore-after-inv-search.png",
+                          "ms":  1058,
+                          "postDecision":  "continue",
+                          "postReason":  "all checks of this action passed"
+                      },
+                      {
+                          "id":  "Dashboard.Inventory/inv-search/@long256",
+                          "screen":  "Dashboard.Inventory",
+                          "action":  "inv-search",
+                          "label":  "Search the inventory",
+                          "input":  "@long256",
+                          "testCases":  [
+                                            "TC-POS-066"
+                                        ],
+                          "beyond":  true,
+                          "decision":  "continue",
+                          "reason":  "catalog action \u0027inv-search\u0027 on Dashboard.Inventory",
+                          "checks":  [
+                                         {
+                                             "ruleId":  "UI-EXPECTED-SCREEN",
+                                             "strength":  "heuristic",
+                                             "source":  "The catalog expectation of the action (screen-catalog.json)",
+                                             "ok":  true,
+                                             "expected":  "Dashboard.Inventory",
+                                             "actual":  "Dashboard.Inventory",
+                                             "detail":  "expected screen shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-COLUMNS",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-065 Expected: grid includes Item Name, Item Number, Store Name, Current Qty, Min Qty, Max Qty, Status",
+                                             "ok":  true,
+                                             "expected":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "actual":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "detail":  "all columns shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CHIP-SUM",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: All = In Stock + Low Stock + Out of Stock + Negative (seen true on 19/12: 402 = 364 + 2 + 35 + 1); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "405 (sum of the filters)",
+                                             "actual":  "405",
+                                             "detail":  "All (405) against Negative 2 + Low Stock 3 + In Stock 364 + Out of Stock 36",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "364 (filter In Stock)",
+                                             "actual":  "364 (card In Stock)",
+                                             "detail":  "card In Stock against filter In Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "3 (filter Low Stock)",
+                                             "actual":  "3 (card Low Stock)",
+                                             "detail":  "card Low Stock against filter Low Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "36 (filter Out of Stock)",
+                                             "actual":  "36 (card Out of Stock)",
+                                             "detail":  "card Out of Stock against filter Out of Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "2 (filter Negative)",
+                                             "actual":  "2 (card Negative Stock)",
+                                             "detail":  "card Negative Stock against filter Negative",
+                                             "confidence":  "High"
+                                         }
+                                     ],
+                          "findings":  [
+
+                                       ],
+                          "revert":  "search emptied",
+                          "evidenceBefore":  "auto/intel/083_explore-before-inv-search.png",
+                          "evidenceAfter":  "auto/intel/084_explore-after-inv-search.png",
+                          "ms":  844,
+                          "postDecision":  "continue",
+                          "postReason":  "all checks of this action passed"
+                      },
+                      {
+                          "id":  "Dashboard.Inventory/inv-search/@arabic",
+                          "screen":  "Dashboard.Inventory",
+                          "action":  "inv-search",
+                          "label":  "Search the inventory",
+                          "input":  "@arabic",
+                          "testCases":  [
+                                            "TC-POS-066"
+                                        ],
+                          "beyond":  true,
+                          "decision":  "continue",
+                          "reason":  "catalog action \u0027inv-search\u0027 on Dashboard.Inventory",
+                          "checks":  [
+                                         {
+                                             "ruleId":  "UI-EXPECTED-SCREEN",
+                                             "strength":  "heuristic",
+                                             "source":  "The catalog expectation of the action (screen-catalog.json)",
+                                             "ok":  true,
+                                             "expected":  "Dashboard.Inventory",
+                                             "actual":  "Dashboard.Inventory",
+                                             "detail":  "expected screen shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-COLUMNS",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-065 Expected: grid includes Item Name, Item Number, Store Name, Current Qty, Min Qty, Max Qty, Status",
+                                             "ok":  true,
+                                             "expected":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "actual":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "detail":  "all columns shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CHIP-SUM",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: All = In Stock + Low Stock + Out of Stock + Negative (seen true on 19/12: 402 = 364 + 2 + 35 + 1); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "405 (sum of the filters)",
+                                             "actual":  "405",
+                                             "detail":  "All (405) against Negative 2 + Low Stock 3 + In Stock 364 + Out of Stock 36",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "364 (filter In Stock)",
+                                             "actual":  "364 (card In Stock)",
+                                             "detail":  "card In Stock against filter In Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "3 (filter Low Stock)",
+                                             "actual":  "3 (card Low Stock)",
+                                             "detail":  "card Low Stock against filter Low Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "36 (filter Out of Stock)",
+                                             "actual":  "36 (card Out of Stock)",
+                                             "detail":  "card Out of Stock against filter Out of Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "2 (filter Negative)",
+                                             "actual":  "2 (card Negative Stock)",
+                                             "detail":  "card Negative Stock against filter Negative",
+                                             "confidence":  "High"
+                                         }
+                                     ],
+                          "findings":  [
+
+                                       ],
+                          "revert":  "search emptied",
+                          "evidenceBefore":  "auto/intel/086_explore-before-inv-search.png",
+                          "evidenceAfter":  "auto/intel/087_explore-after-inv-search.png",
+                          "ms":  833,
+                          "postDecision":  "continue",
+                          "postReason":  "all checks of this action passed"
+                      },
+                      {
+                          "id":  "Dashboard.Inventory/inv-search/  @firstItemNumber  ",
+                          "screen":  "Dashboard.Inventory",
+                          "action":  "inv-search",
+                          "label":  "Search the inventory",
+                          "input":  "  @firstItemNumber  ",
+                          "testCases":  [
+                                            "TC-POS-066"
+                                        ],
+                          "beyond":  true,
+                          "decision":  "continue",
+                          "reason":  "catalog action \u0027inv-search\u0027 on Dashboard.Inventory",
+                          "checks":  [
+                                         {
+                                             "ruleId":  "UI-EXPECTED-SCREEN",
+                                             "strength":  "heuristic",
+                                             "source":  "The catalog expectation of the action (screen-catalog.json)",
+                                             "ok":  true,
+                                             "expected":  "Dashboard.Inventory",
+                                             "actual":  "Dashboard.Inventory",
+                                             "detail":  "expected screen shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-COLUMNS",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-065 Expected: grid includes Item Name, Item Number, Store Name, Current Qty, Min Qty, Max Qty, Status",
+                                             "ok":  true,
+                                             "expected":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "actual":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "detail":  "all columns shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CHIP-SUM",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: All = In Stock + Low Stock + Out of Stock + Negative (seen true on 19/12: 402 = 364 + 2 + 35 + 1); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "405 (sum of the filters)",
+                                             "actual":  "405",
+                                             "detail":  "All (405) against Negative 2 + Low Stock 3 + In Stock 364 + Out of Stock 36",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "364 (filter In Stock)",
+                                             "actual":  "364 (card In Stock)",
+                                             "detail":  "card In Stock against filter In Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "3 (filter Low Stock)",
+                                             "actual":  "3 (card Low Stock)",
+                                             "detail":  "card Low Stock against filter Low Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "36 (filter Out of Stock)",
+                                             "actual":  "36 (card Out of Stock)",
+                                             "detail":  "card Out of Stock against filter Out of Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "2 (filter Negative)",
+                                             "actual":  "2 (card Negative Stock)",
+                                             "detail":  "card Negative Stock against filter Negative",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-SEARCH-MATCH",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-066 Expected: matching items are returned for Item Name and Item Number",
+                                             "ok":  true,
+                                             "expected":  "rows that contain \u002745251-T2G-A00YMC\u0027",
+                                             "actual":  "2 row(s), 0 without it",
+                                             "detail":  "search by Item Number \u002745251-T2G-A00YMC\u0027 with spaces around it",
+                                             "confidence":  "High"
+                                         }
+                                     ],
+                          "findings":  [
+
+                                       ],
+                          "revert":  "search emptied",
+                          "evidenceBefore":  "auto/intel/089_explore-before-inv-search.png",
+                          "evidenceAfter":  "auto/intel/090_explore-after-inv-search.png",
+                          "ms":  971,
+                          "postDecision":  "continue",
+                          "postReason":  "all checks of this action passed"
+                      }
+                  ],
+    "findings":  [
+                     {
+                         "ruleId":  "UI-EXPECTED-SCREEN",
+                         "class":  "Unexpected Behavior",
+                         "screen":  "Dashboard.Overview",
+                         "expected":  "Dashboard.Inventory",
+                         "actual":  "Dashboard.Overview",
+                         "detail":  "expected Dashboard.Inventory, MAC1 shows Dashboard.Overview",
+                         "source":  "The catalog expectation of the action (screen-catalog.json)",
+                         "confidence":  "High",
+                         "reproduced":  true,
+                         "known":  "",
+                         "earlier":  "",
+                         "fingerprint":  "UI-EXPECTED-SCREEN|Dashboard.Overview|expected Dashboard.Inventory, MAC# shows Dashboard.Overview",
+                         "report":  true,
+                         "scenario":  "Dashboard.Inventory/inv-chip-low"
+                     },
+                     {
+                         "ruleId":  "UI-ERROR-AFTER-SAFE-ACTION",
+                         "class":  "Unexpected Behavior",
+                         "screen":  "Dashboard.Overview",
+                         "expected":  "no error message",
+                         "actual":  "Server Error The server encountered an unexpected error. Reason: The server failed while processing the request. Please try again later or contact your system administrator.",
+                         "detail":  "class error",
+                         "source":  "A navigation, filter or search should not raise an error message (no written rule)",
+                         "confidence":  "High",
+                         "reproduced":  true,
+                         "known":  "",
+                         "earlier":  "",
+                         "fingerprint":  "UI-ERROR-AFTER-SAFE-ACTION|Dashboard.Overview|class error",
+                         "report":  true,
+                         "scenario":  "Dashboard.Inventory/inv-chip-low"
+                     }
+                 ],
+    "notCompared":  [
+
+                    ],
+    "tours":  [
+                  {
+                      "name":  "first",
+                      "at":  "2026-12-20 16:22:52",
+                      "tabs":  {
+                                   "Overview":  {
+                                                    "reached":  true,
+                                                    "verified":  true,
+                                                    "screenId":  "Dashboard.Overview",
+                                                    "figures":  {
+                                                                    "ov.totalInventoryItems":  405,
+                                                                    "ov.lowStock":  3,
+                                                                    "ov.outOfStock":  36,
+                                                                    "ov.negative":  2,
+                                                                    "ov.inventoryValue":  693694.37,
+                                                                    "ov.dailySalesKpi":  0.00,
+                                                                    "ov.execDailySales":  0.00,
+                                                                    "ov.execDailyNet":  0.00,
+                                                                    "ov.openingCash":  0.00,
+                                                                    "ov.expectedCash":  15472.50,
+                                                                    "ov.totalWorkOrders":  0
+                                                                },
+                                                    "evidence":  "auto/intel/043_tour-first-Overview.png",
+                                                    "reason":  "",
+                                                    "labels":  [
+                                                                   "Alshellah",
+                                                                   "Cash",
+                                                                   "Close",
+                                                                   "Daily Net Sales (Excl. VAT)",
+                                                                   "Daily Sales (Incl. VAT)",
+                                                                   "Daily Sales Amount (Incl. VAT)",
+                                                                   "Executive Summary",
+                                                                   "Expected Cash Balance",
+                                                                   "Hide Data",
+                                                                   "Inventory",
+                                                                   "Inventory Value",
+                                                                   "Minimize",
+                                                                   "Opening Cash Balance",
+                                                                   "Overview",
+                                                                   "QA - Company",
+                                                                   "Restore",
+                                                                   "Sales",
+                                                                   "Total Inventory Items",
+                                                                   "Total Work Orders",
+                                                                   "WO info",
+                                                                   "",
+                                                                   "",
+                                                                   "",
+                                                                   "",
+                                                                   ""
+                                                               ]
+                                                },
+                                   "Sales":  {
+                                                 "reached":  true,
+                                                 "verified":  false,
+                                                 "screenId":  "Dashboard.Sales",
+                                                 "figures":  {
+                                                                 "sales.totalSales":  0.00,
+                                                                 "sales.totalNet":  0.00
+                                                             },
+                                                 "evidence":  "auto/intel/045_tour-first-Sales.png",
+                                                 "reason":  "",
+                                                 "labels":  [
+                                                                "Alshellah",
+                                                                "Amount (Incl. VAT)",
+                                                                "Cash",
+                                                                "Close",
+                                                                "Customer",
+                                                                "Customer Type",
+                                                                "Daily",
+                                                                "Hide Data",
+                                                                "Inventory",
+                                                                "Invoice #",
+                                                                "Invoices No",
+                                                                "Items",
+                                                                "Method",
+                                                                "Minimize",
+                                                                "MTD",
+                                                                "Overview",
+                                                                "Plate Number",
+                                                                "QA - Company",
+                                                                "QTD",
+                                                                "Restore",
+                                                                "Sales",
+                                                                "Status",
+                                                                "Total Net Sales Amount (Excl. VAT)",
+                                                                "Total Sales Amount (Incl. VAT)",
+                                                                "WO info",
+                                                                "YTD",
+                                                                "ZATCA Status",
+                                                                "ZATCA Status Time",
+                                                                "",
+                                                                "",
+                                                                "",
+                                                                "",
+                                                                ""
+                                                            ]
+                                             },
+                                   "WO info":  {
+                                                   "reached":  true,
+                                                   "verified":  true,
+                                                   "screenId":  "Dashboard.WOinfo",
+                                                   "figures":  {
+                                                                   "wo.totalWos":  0
+                                                               },
+                                                   "evidence":  "auto/intel/047_tour-first-WOinfo.png",
+                                                   "reason":  "",
+                                                   "labels":  [
+                                                                  "Alshellah",
+                                                                  "Cash",
+                                                                  "Close",
+                                                                  "Hide Data",
+                                                                  "Inventory",
+                                                                  "Minimize",
+                                                                  "Overview",
+                                                                  "QA - Company",
+                                                                  "Restore",
+                                                                  "Sales",
+                                                                  "Total WOs",
+                                                                  "WO info",
+                                                                  "",
+                                                                  "",
+                                                                  "",
+                                                                  "",
+                                                                  ""
+                                                              ]
+                                               },
+                                   "Cash":  {
+                                                "reached":  true,
+                                                "verified":  true,
+                                                "screenId":  "Dashboard.Cash",
+                                                "figures":  {
+                                                                "cash.openingCash":  0.00,
+                                                                "cash.expectedCash":  15472.50
+                                                            },
+                                                "evidence":  "auto/intel/049_tour-first-Cash.png",
+                                                "reason":  "",
+                                                "labels":  [
+                                                               "Alshellah",
+                                                               "Cash",
+                                                               "Close",
+                                                               "Expected Cash Balance",
+                                                               "Hide Data",
+                                                               "Inventory",
+                                                               "Minimize",
+                                                               "Opening Cash Balance",
+                                                               "Overview",
+                                                               "QA - Company",
+                                                               "Restore",
+                                                               "Sales",
+                                                               "Total Payment Received",
+                                                               "WO info",
+                                                               "",
+                                                               "",
+                                                               "",
+                                                               "",
+                                                               ""
+                                                           ]
+                                            },
+                                   "Inventory":  {
+                                                     "reached":  true,
+                                                     "verified":  true,
+                                                     "screenId":  "Dashboard.Inventory",
+                                                     "figures":  {
+                                                                     "inv.all":  405,
+                                                                     "inv.low":  3,
+                                                                     "inv.out":  36,
+                                                                     "inv.neg":  2,
+                                                                     "inv.stockValue":  693694.37
+                                                                 },
+                                                     "evidence":  "auto/intel/051_tour-first-Inventory.png",
+                                                     "reason":  "",
+                                                     "labels":  [
+                                                                    "--",
+                                                                    "Alshellah",
+                                                                    "Cash",
+                                                                    "Close",
+                                                                    "CURRENT Qty",
+                                                                    "Filters",
+                                                                    "Hide Data",
+                                                                    "In Stock",
+                                                                    "Inventory",
+                                                                    "Item Name",
+                                                                    "Item Number",
+                                                                    "Low Stock",
+                                                                    "Max Qty",
+                                                                    "Min Qty",
+                                                                    "Minimize",
+                                                                    "Mohammad store - Branch Store",
+                                                                    "Negative",
+                                                                    "Negative Stock",
+                                                                    "Out of Stock",
+                                                                    "Overview",
+                                                                    "QA - Company",
+                                                                    "QA_SYN Low Item",
+                                                                    "QA_SYN Negative Item",
+                                                                    "QA_SYN Out Item",
+                                                                    "Restore",
+                                                                    "Sales",
+                                                                    "Status",
+                                                                    "Stock Value",
+                                                                    "Store Name",
+                                                                    "WO info",
+                                                                    "",
+                                                                    "",
+                                                                    "",
+                                                                    "",
+                                                                    "",
+                                                                    ""
+                                                                ]
+                                                 }
+                               },
+                      "checks":  [
+                                     {
+                                         "ruleId":  "X-INV-COUNTS",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-072 Expected: Overview and the Inventory tab show the same counts for the same store and counting basis",
+                                         "ok":  true,
+                                         "expected":  "inv.all = 405 (Inventory)",
+                                         "actual":  "ov.totalInventoryItems = 405 (Overview)",
+                                         "detail":  "Overview ov.totalInventoryItems against Inventory inv.all",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-INV-COUNTS",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-072 Expected: Overview and the Inventory tab show the same counts for the same store and counting basis",
+                                         "ok":  true,
+                                         "expected":  "inv.low = 3 (Inventory)",
+                                         "actual":  "ov.lowStock = 3 (Overview)",
+                                         "detail":  "Overview ov.lowStock against Inventory inv.low",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-INV-COUNTS",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-072 Expected: Overview and the Inventory tab show the same counts for the same store and counting basis",
+                                         "ok":  true,
+                                         "expected":  "inv.out = 36 (Inventory)",
+                                         "actual":  "ov.outOfStock = 36 (Overview)",
+                                         "detail":  "Overview ov.outOfStock against Inventory inv.out",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-INV-COUNTS",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-072 Expected: Overview and the Inventory tab show the same counts for the same store and counting basis",
+                                         "ok":  true,
+                                         "expected":  "inv.neg = 2 (Inventory)",
+                                         "actual":  "ov.negative = 2 (Overview)",
+                                         "detail":  "Overview ov.negative against Inventory inv.neg",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-INV-VALUE",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-029 and TC-POS-062 define Inventory Value and Stock Value the same way (current quantity x unit cost)",
+                                         "ok":  true,
+                                         "expected":  "inv.stockValue = 693694.37 (Inventory)",
+                                         "actual":  "ov.inventoryValue = 693694.37 (Overview)",
+                                         "detail":  "Overview ov.inventoryValue against Inventory inv.stockValue",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-DAILY-SALES",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-077 Expected: Daily Sales (Incl. VAT) equals the Overview Daily Sales KPI and the Sales tab Total Sales Amount; Daily Net Sales equals the Sales tab Total Net Sales Amount",
+                                         "ok":  true,
+                                         "expected":  "ov.dailySalesKpi = 0.00 (Overview)",
+                                         "actual":  "ov.execDailySales = 0.00 (Overview)",
+                                         "detail":  "Overview ov.execDailySales against Overview ov.dailySalesKpi",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-DAILY-SALES",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-077 Expected: Daily Sales (Incl. VAT) equals the Overview Daily Sales KPI and the Sales tab Total Sales Amount; Daily Net Sales equals the Sales tab Total Net Sales Amount",
+                                         "ok":  true,
+                                         "expected":  "sales.totalSales = 0.00 (Sales)",
+                                         "actual":  "ov.execDailySales = 0.00 (Overview)",
+                                         "detail":  "Overview ov.execDailySales against Sales sales.totalSales",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  false
+                                     },
+                                     {
+                                         "ruleId":  "X-DAILY-SALES",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-077 Expected: Daily Sales (Incl. VAT) equals the Overview Daily Sales KPI and the Sales tab Total Sales Amount; Daily Net Sales equals the Sales tab Total Net Sales Amount",
+                                         "ok":  true,
+                                         "expected":  "sales.totalNet = 0.00 (Sales)",
+                                         "actual":  "ov.execDailyNet = 0.00 (Overview)",
+                                         "detail":  "Overview ov.execDailyNet against Sales sales.totalNet",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  false
+                                     },
+                                     {
+                                         "ruleId":  "X-REGISTER",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-061 Expected: the Cash tab shows the same register and session details as Overview",
+                                         "ok":  true,
+                                         "expected":  "cash.openingCash = 0.00 (Cash)",
+                                         "actual":  "ov.openingCash = 0.00 (Overview)",
+                                         "detail":  "Overview ov.openingCash against Cash cash.openingCash",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-REGISTER",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-061 Expected: the Cash tab shows the same register and session details as Overview",
+                                         "ok":  true,
+                                         "expected":  "cash.expectedCash = 15472.50 (Cash)",
+                                         "actual":  "ov.expectedCash = 15472.50 (Overview)",
+                                         "detail":  "Overview ov.expectedCash against Cash cash.expectedCash",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-WO-TOTAL",
+                                         "strength":  "heuristic",
+                                         "source":  "Consistency: Overview Total Work Orders (TC-POS-017, today) against WO info Total WOs (TC-POS-053, default period); no test case ties them",
+                                         "ok":  true,
+                                         "expected":  "wo.totalWos = 0 (WO info)",
+                                         "actual":  "ov.totalWorkOrders = 0 (Overview)",
+                                         "detail":  "Overview ov.totalWorkOrders against WO info wo.totalWos",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "name":  "last",
+                      "at":  "2026-12-20 16:23:12",
+                      "tabs":  {
+                                   "Overview":  {
+                                                    "reached":  true,
+                                                    "verified":  true,
+                                                    "screenId":  "Dashboard.Overview",
+                                                    "figures":  {
+                                                                    "ov.totalInventoryItems":  405,
+                                                                    "ov.lowStock":  3,
+                                                                    "ov.outOfStock":  36,
+                                                                    "ov.negative":  2,
+                                                                    "ov.inventoryValue":  693694.37,
+                                                                    "ov.dailySalesKpi":  0.00,
+                                                                    "ov.execDailySales":  0.00,
+                                                                    "ov.execDailyNet":  0.00,
+                                                                    "ov.openingCash":  0.00,
+                                                                    "ov.expectedCash":  15472.50,
+                                                                    "ov.totalWorkOrders":  0
+                                                                },
+                                                    "evidence":  "auto/intel/092_tour-last-Overview.png",
+                                                    "reason":  "",
+                                                    "labels":  [
+                                                                   "Alshellah",
+                                                                   "Cash",
+                                                                   "Close",
+                                                                   "Daily Net Sales (Excl. VAT)",
+                                                                   "Daily Sales (Incl. VAT)",
+                                                                   "Daily Sales Amount (Incl. VAT)",
+                                                                   "Executive Summary",
+                                                                   "Expected Cash Balance",
+                                                                   "Hide Data",
+                                                                   "Inventory",
+                                                                   "Inventory Value",
+                                                                   "Minimize",
+                                                                   "Opening Cash Balance",
+                                                                   "Overview",
+                                                                   "QA - Company",
+                                                                   "Restore",
+                                                                   "Sales",
+                                                                   "Total Inventory Items",
+                                                                   "Total Work Orders",
+                                                                   "WO info",
+                                                                   "",
+                                                                   "",
+                                                                   "",
+                                                                   "",
+                                                                   ""
+                                                               ]
+                                                },
+                                   "Sales":  {
+                                                 "reached":  true,
+                                                 "verified":  false,
+                                                 "screenId":  "Dashboard.Sales",
+                                                 "figures":  {
+                                                                 "sales.totalSales":  0.00,
+                                                                 "sales.totalNet":  0.00
+                                                             },
+                                                 "evidence":  "auto/intel/094_tour-last-Sales.png",
+                                                 "reason":  "",
+                                                 "labels":  [
+                                                                "Alshellah",
+                                                                "Amount (Incl. VAT)",
+                                                                "Cash",
+                                                                "Close",
+                                                                "Customer",
+                                                                "Customer Type",
+                                                                "Daily",
+                                                                "Hide Data",
+                                                                "Inventory",
+                                                                "Invoice #",
+                                                                "Invoices No",
+                                                                "Items",
+                                                                "Method",
+                                                                "Minimize",
+                                                                "MTD",
+                                                                "Overview",
+                                                                "Plate Number",
+                                                                "QA - Company",
+                                                                "QTD",
+                                                                "Restore",
+                                                                "Sales",
+                                                                "Status",
+                                                                "Total Net Sales Amount (Excl. VAT)",
+                                                                "Total Sales Amount (Incl. VAT)",
+                                                                "WO info",
+                                                                "YTD",
+                                                                "ZATCA Status",
+                                                                "ZATCA Status Time",
+                                                                "",
+                                                                "",
+                                                                "",
+                                                                "",
+                                                                ""
+                                                            ]
+                                             },
+                                   "WO info":  {
+                                                   "reached":  true,
+                                                   "verified":  true,
+                                                   "screenId":  "Dashboard.WOinfo",
+                                                   "figures":  {
+                                                                   "wo.totalWos":  0
+                                                               },
+                                                   "evidence":  "auto/intel/096_tour-last-WOinfo.png",
+                                                   "reason":  "",
+                                                   "labels":  [
+                                                                  "Alshellah",
+                                                                  "Cash",
+                                                                  "Close",
+                                                                  "Hide Data",
+                                                                  "Inventory",
+                                                                  "Minimize",
+                                                                  "Overview",
+                                                                  "QA - Company",
+                                                                  "Restore",
+                                                                  "Sales",
+                                                                  "Total WOs",
+                                                                  "WO info",
+                                                                  "",
+                                                                  "",
+                                                                  "",
+                                                                  "",
+                                                                  ""
+                                                              ]
+                                               },
+                                   "Cash":  {
+                                                "reached":  true,
+                                                "verified":  true,
+                                                "screenId":  "Dashboard.Cash",
+                                                "figures":  {
+                                                                "cash.openingCash":  0.00,
+                                                                "cash.expectedCash":  15472.50
+                                                            },
+                                                "evidence":  "auto/intel/098_tour-last-Cash.png",
+                                                "reason":  "",
+                                                "labels":  [
+                                                               "Alshellah",
+                                                               "Cash",
+                                                               "Close",
+                                                               "Expected Cash Balance",
+                                                               "Hide Data",
+                                                               "Inventory",
+                                                               "Minimize",
+                                                               "Opening Cash Balance",
+                                                               "Overview",
+                                                               "QA - Company",
+                                                               "Restore",
+                                                               "Sales",
+                                                               "Total Payment Received",
+                                                               "WO info",
+                                                               "",
+                                                               "",
+                                                               "",
+                                                               "",
+                                                               ""
+                                                           ]
+                                            },
+                                   "Inventory":  {
+                                                     "reached":  true,
+                                                     "verified":  true,
+                                                     "screenId":  "Dashboard.Inventory",
+                                                     "figures":  {
+                                                                     "inv.all":  405,
+                                                                     "inv.low":  3,
+                                                                     "inv.out":  36,
+                                                                     "inv.neg":  2,
+                                                                     "inv.stockValue":  693694.37
+                                                                 },
+                                                     "evidence":  "auto/intel/100_tour-last-Inventory.png",
+                                                     "reason":  "",
+                                                     "labels":  [
+                                                                    "--",
+                                                                    "Alshellah",
+                                                                    "Cash",
+                                                                    "Close",
+                                                                    "CURRENT Qty",
+                                                                    "Filters",
+                                                                    "Hide Data",
+                                                                    "In Stock",
+                                                                    "Inventory",
+                                                                    "Item Name",
+                                                                    "Item Number",
+                                                                    "Low Stock",
+                                                                    "Max Qty",
+                                                                    "Min Qty",
+                                                                    "Minimize",
+                                                                    "Mohammad store - Branch Store",
+                                                                    "Negative",
+                                                                    "Negative Stock",
+                                                                    "Out of Stock",
+                                                                    "Overview",
+                                                                    "QA - Company",
+                                                                    "QA_SYN Low Item",
+                                                                    "QA_SYN Negative Item",
+                                                                    "QA_SYN Out Item",
+                                                                    "Restore",
+                                                                    "Sales",
+                                                                    "Status",
+                                                                    "Stock Value",
+                                                                    "Store Name",
+                                                                    "WO info",
+                                                                    "",
+                                                                    "",
+                                                                    "",
+                                                                    "",
+                                                                    "",
+                                                                    ""
+                                                                ]
+                                                 }
+                               },
+                      "checks":  [
+                                     {
+                                         "ruleId":  "X-INV-COUNTS",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-072 Expected: Overview and the Inventory tab show the same counts for the same store and counting basis",
+                                         "ok":  true,
+                                         "expected":  "inv.all = 405 (Inventory)",
+                                         "actual":  "ov.totalInventoryItems = 405 (Overview)",
+                                         "detail":  "Overview ov.totalInventoryItems against Inventory inv.all",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-INV-COUNTS",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-072 Expected: Overview and the Inventory tab show the same counts for the same store and counting basis",
+                                         "ok":  true,
+                                         "expected":  "inv.low = 3 (Inventory)",
+                                         "actual":  "ov.lowStock = 3 (Overview)",
+                                         "detail":  "Overview ov.lowStock against Inventory inv.low",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-INV-COUNTS",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-072 Expected: Overview and the Inventory tab show the same counts for the same store and counting basis",
+                                         "ok":  true,
+                                         "expected":  "inv.out = 36 (Inventory)",
+                                         "actual":  "ov.outOfStock = 36 (Overview)",
+                                         "detail":  "Overview ov.outOfStock against Inventory inv.out",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-INV-COUNTS",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-072 Expected: Overview and the Inventory tab show the same counts for the same store and counting basis",
+                                         "ok":  true,
+                                         "expected":  "inv.neg = 2 (Inventory)",
+                                         "actual":  "ov.negative = 2 (Overview)",
+                                         "detail":  "Overview ov.negative against Inventory inv.neg",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-INV-VALUE",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-029 and TC-POS-062 define Inventory Value and Stock Value the same way (current quantity x unit cost)",
+                                         "ok":  true,
+                                         "expected":  "inv.stockValue = 693694.37 (Inventory)",
+                                         "actual":  "ov.inventoryValue = 693694.37 (Overview)",
+                                         "detail":  "Overview ov.inventoryValue against Inventory inv.stockValue",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-DAILY-SALES",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-077 Expected: Daily Sales (Incl. VAT) equals the Overview Daily Sales KPI and the Sales tab Total Sales Amount; Daily Net Sales equals the Sales tab Total Net Sales Amount",
+                                         "ok":  true,
+                                         "expected":  "ov.dailySalesKpi = 0.00 (Overview)",
+                                         "actual":  "ov.execDailySales = 0.00 (Overview)",
+                                         "detail":  "Overview ov.execDailySales against Overview ov.dailySalesKpi",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-DAILY-SALES",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-077 Expected: Daily Sales (Incl. VAT) equals the Overview Daily Sales KPI and the Sales tab Total Sales Amount; Daily Net Sales equals the Sales tab Total Net Sales Amount",
+                                         "ok":  true,
+                                         "expected":  "sales.totalSales = 0.00 (Sales)",
+                                         "actual":  "ov.execDailySales = 0.00 (Overview)",
+                                         "detail":  "Overview ov.execDailySales against Sales sales.totalSales",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  false
+                                     },
+                                     {
+                                         "ruleId":  "X-DAILY-SALES",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-077 Expected: Daily Sales (Incl. VAT) equals the Overview Daily Sales KPI and the Sales tab Total Sales Amount; Daily Net Sales equals the Sales tab Total Net Sales Amount",
+                                         "ok":  true,
+                                         "expected":  "sales.totalNet = 0.00 (Sales)",
+                                         "actual":  "ov.execDailyNet = 0.00 (Overview)",
+                                         "detail":  "Overview ov.execDailyNet against Sales sales.totalNet",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  false
+                                     },
+                                     {
+                                         "ruleId":  "X-REGISTER",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-061 Expected: the Cash tab shows the same register and session details as Overview",
+                                         "ok":  true,
+                                         "expected":  "cash.openingCash = 0.00 (Cash)",
+                                         "actual":  "ov.openingCash = 0.00 (Overview)",
+                                         "detail":  "Overview ov.openingCash against Cash cash.openingCash",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-REGISTER",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-061 Expected: the Cash tab shows the same register and session details as Overview",
+                                         "ok":  true,
+                                         "expected":  "cash.expectedCash = 15472.50 (Cash)",
+                                         "actual":  "ov.expectedCash = 15472.50 (Overview)",
+                                         "detail":  "Overview ov.expectedCash against Cash cash.expectedCash",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-WO-TOTAL",
+                                         "strength":  "heuristic",
+                                         "source":  "Consistency: Overview Total Work Orders (TC-POS-017, today) against WO info Total WOs (TC-POS-053, default period); no test case ties them",
+                                         "ok":  true,
+                                         "expected":  "wo.totalWos = 0 (WO info)",
+                                         "actual":  "ov.totalWorkOrders = 0 (Overview)",
+                                         "detail":  "Overview ov.totalWorkOrders against WO info wo.totalWos",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "ov.totalInventoryItems = 405 (first tour)",
+                                         "actual":  "ov.totalInventoryItems = 405 (last tour)",
+                                         "detail":  "Overview ov.totalInventoryItems between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "ov.lowStock = 3 (first tour)",
+                                         "actual":  "ov.lowStock = 3 (last tour)",
+                                         "detail":  "Overview ov.lowStock between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "ov.outOfStock = 36 (first tour)",
+                                         "actual":  "ov.outOfStock = 36 (last tour)",
+                                         "detail":  "Overview ov.outOfStock between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "ov.negative = 2 (first tour)",
+                                         "actual":  "ov.negative = 2 (last tour)",
+                                         "detail":  "Overview ov.negative between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "ov.inventoryValue = 693694.37 (first tour)",
+                                         "actual":  "ov.inventoryValue = 693694.37 (last tour)",
+                                         "detail":  "Overview ov.inventoryValue between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "ov.dailySalesKpi = 0.00 (first tour)",
+                                         "actual":  "ov.dailySalesKpi = 0.00 (last tour)",
+                                         "detail":  "Overview ov.dailySalesKpi between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "ov.execDailySales = 0.00 (first tour)",
+                                         "actual":  "ov.execDailySales = 0.00 (last tour)",
+                                         "detail":  "Overview ov.execDailySales between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "ov.execDailyNet = 0.00 (first tour)",
+                                         "actual":  "ov.execDailyNet = 0.00 (last tour)",
+                                         "detail":  "Overview ov.execDailyNet between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "ov.openingCash = 0.00 (first tour)",
+                                         "actual":  "ov.openingCash = 0.00 (last tour)",
+                                         "detail":  "Overview ov.openingCash between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "ov.expectedCash = 15472.50 (first tour)",
+                                         "actual":  "ov.expectedCash = 15472.50 (last tour)",
+                                         "detail":  "Overview ov.expectedCash between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "ov.totalWorkOrders = 0 (first tour)",
+                                         "actual":  "ov.totalWorkOrders = 0 (last tour)",
+                                         "detail":  "Overview ov.totalWorkOrders between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "sales.totalSales = 0.00 (first tour)",
+                                         "actual":  "sales.totalSales = 0.00 (last tour)",
+                                         "detail":  "Sales sales.totalSales between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "sales.totalNet = 0.00 (first tour)",
+                                         "actual":  "sales.totalNet = 0.00 (last tour)",
+                                         "detail":  "Sales sales.totalNet between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "wo.totalWos = 0 (first tour)",
+                                         "actual":  "wo.totalWos = 0 (last tour)",
+                                         "detail":  "WO info wo.totalWos between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "cash.openingCash = 0.00 (first tour)",
+                                         "actual":  "cash.openingCash = 0.00 (last tour)",
+                                         "detail":  "Cash cash.openingCash between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "cash.expectedCash = 15472.50 (first tour)",
+                                         "actual":  "cash.expectedCash = 15472.50 (last tour)",
+                                         "detail":  "Cash cash.expectedCash between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "inv.all = 405 (first tour)",
+                                         "actual":  "inv.all = 405 (last tour)",
+                                         "detail":  "Inventory inv.all between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "inv.low = 3 (first tour)",
+                                         "actual":  "inv.low = 3 (last tour)",
+                                         "detail":  "Inventory inv.low between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "inv.out = 36 (first tour)",
+                                         "actual":  "inv.out = 36 (last tour)",
+                                         "detail":  "Inventory inv.out between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "inv.neg = 2 (first tour)",
+                                         "actual":  "inv.neg = 2 (last tour)",
+                                         "detail":  "Inventory inv.neg between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-STABLE",
+                                         "strength":  "observation",
+                                         "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                         "ok":  true,
+                                         "expected":  "inv.stockValue = 693694.37 (first tour)",
+                                         "actual":  "inv.stockValue = 693694.37 (last tour)",
+                                         "detail":  "Inventory inv.stockValue between the first and the last tour",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  true
+                                     }
+                                 ]
+                  }
+              ],
+    "recoveries":  [
+                       {
+                           "at":  "2026-12-20 16:23:00",
+                           "context":  "Dashboard.Inventory/inv-chip-low",
+                           "why":  "decision after the action: close the error message with its rule or the safe handler",
+                           "expected":  "Dashboard.Inventory",
+                           "before":  {
+                                          "state":  "Blocked",
+                                          "screen":  "Dashboard.Overview",
+                                          "confidence":  "High",
+                                          "verified":  true,
+                                          "overlay":  "Menu",
+                                          "messages":  [
+                                                           {
+                                                               "text":  "Server Error The server encountered an unexpected error. Reason: The server failed while processing the request. Please try again later or contact your system administrator.",
+                                                               "class":  "error",
+                                                               "confidence":  "High",
+                                                               "buttons":  [
+                                                                               "View Details [safe]",
+                                                                               " [safe]"
+                                                                           ]
+                                                           }
+                                                       ],
+                                          "tabs":  [
+                                                       "Overview",
+                                                       "Sales",
+                                                       "WO info",
+                                                       "Cash",
+                                                       "Inventory"
+                                                   ],
+                                          "chips":  {
+
+                                                    },
+                                          "rows":  {
+
+                                                   },
+                                          "fields":  "Search=\u0027\u0027",
+                                          "fingerprint":  "e1dbc680bb5c3e74"
+                                      },
+                           "cause":  "message \u0027Server Error The server encountered an unexpected error. Reason: The server failed while processing the request. Please try again later or contact your system administrator.\u0027 (class error)",
+                           "strategy":  "dialog-rule+navigate",
+                           "detail":  "exact message rule \u0027sync-server-error\u0027",
+                           "done":  "closed \u0027Server Error\u0027; then dashboard, then the tab of Dashboard.Inventory (MAC1 shows Dashboard.Inventory)",
+                           "after":  {
+                                         "state":  "Idle",
+                                         "screen":  "Dashboard.Inventory",
+                                         "confidence":  "High",
+                                         "verified":  true,
+                                         "overlay":  "",
+                                         "messages":  [
+
+                                                      ],
+                                         "tabs":  [
+                                                      "Overview",
+                                                      "Sales",
+                                                      "WO info",
+                                                      "Cash",
+                                                      "Inventory"
+                                                  ],
+                                         "chips":  [
+                                                       "Negative (2)",
+                                                       "Low Stock (3)",
+                                                       "In Stock (364)",
+                                                       "All (405)",
+                                                       "Out of Stock (36)"
+                                                   ],
+                                         "rows":  8,
+                                         "fields":  "Search for item name, item number, store ...=\u0027\u0027",
+                                         "fingerprint":  "013b4bbd54b96057"
+                                     },
+                           "outcome":  "Recovered",
+                           "verified":  true,
+                           "session":  "Authenticated: header matches",
+                           "confidence":  "High",
+                           "evidenceBefore":  "auto/intel/059_recovery-before.png",
+                           "evidenceAfter":  "auto/intel/060_recovery-after.png",
+                           "ms":  2070,
+                           "repeatRefused":  false
+                       }
+                   ],
+    "isolated":  [
+
+                 ],
+    "actions":  22,
+    "stoppedReason":  "",
+    "finishedAt":  "2026-12-20 16:23:16",
+    "simulated":  true,
+    "evidenceBasis":  "simulation",
+    "summary":  {
+                    "scenarios":  12,
+                    "executed":  12,
+                    "skipped":  0,
+                    "findings":  2,
+                    "newFindings":  2,
+                    "notCompared":  0,
+                    "byClass":  {
+                                    "Confirmed Defect":  0,
+                                    "Unexpected Behavior":  2,
+                                    "Potential Risk":  0,
+                                    "Exploratory Observation":  0,
+                                    "Not Verified":  0
+                                },
+                    "actions":  22,
+                    "recoveries":  1,
+                    "recovered":  1,
+                    "isolated":  0
+                },
+    "knowledge":  {
+                      "build":  "SIMB-1",
+                      "basis":  "Verified (simulation)",
+                      "newEntries":  [
+                                         "screen|Dashboard.Inventory",
+                                         "screen|Dashboard.Overview",
+                                         "screen|Dashboard.Sales",
+                                         "screen|Dashboard.WOinfo",
+                                         "screen|Dashboard.Cash",
+                                         "scenario|SIMB-1|Dashboard.Inventory/inv-chip-instock",
+                                         "scenario|SIMB-1|Dashboard.Inventory/inv-chip-low",
+                                         "scenario|SIMB-1|Dashboard.Inventory/inv-chip-out",
+                                         "scenario|SIMB-1|Dashboard.Inventory/inv-chip-negative",
+                                         "scenario|SIMB-1|Dashboard.Inventory/inv-chip-all",
+                                         "scenario|SIMB-1|Dashboard.Inventory/inv-search/@firstItemNumber",
+                                         "scenario|SIMB-1|Dashboard.Inventory/inv-search/@firstItemWord",
+                                         "scenario|SIMB-1|Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
+                                         "scenario|SIMB-1|Dashboard.Inventory/inv-search/%_\u0027\"\u003c\u003e",
+                                         "scenario|SIMB-1|Dashboard.Inventory/inv-search/@long256",
+                                         "scenario|SIMB-1|Dashboard.Inventory/inv-search/@arabic",
+                                         "scenario|SIMB-1|Dashboard.Inventory/inv-search/  @firstItemNumber  ",
+                                         "finding|UI-EXPECTED-SCREEN|Dashboard.Overview|expected Dashboard.Inventory, MAC# shows Dashboard.Overview",
+                                         "finding|UI-ERROR-AFTER-SAFE-ACTION|Dashboard.Overview|class error"
+                                     ],
+                      "updated":  6,
+                      "changed":  [
+
+                                  ],
+                      "contradictions":  [
+
+                                         ],
+                      "duplicates":  [
+
+                                     ],
+                      "notReproduced":  [
+
+                                        ],
+                      "reused":  {
+                                     "skippedAsExplored":  0,
+                                     "knownFindings":  0,
+                                     "seenBeforeOnPc":  0,
+                                     "learnedScreensUsed":  0
+                                 },
+                      "unexplored":  {
+                                         "build":  "SIMB-1",
+                                         "catalogScenarios":  19,
+                                         "exploredOnBuild":  12,
+                                         "notExplored":  [
+                                                             {
+                                                                 "id":  "Dashboard.Sales/sales-period-mtd",
+                                                                 "screen":  "Dashboard.Sales",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-038"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Sales/sales-period-qtd",
+                                                                 "screen":  "Dashboard.Sales",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-038"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Sales/sales-period-ytd",
+                                                                 "screen":  "Dashboard.Sales",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-038"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Sales/sales-period-daily",
+                                                                 "screen":  "Dashboard.Sales",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-037"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Sales/sales-list-refunds",
+                                                                 "screen":  "Dashboard.Sales",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-048"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Sales/sales-list-invoices",
+                                                                 "screen":  "Dashboard.Sales",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-048"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Sales/sales-list-all",
+                                                                 "screen":  "Dashboard.Sales",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-048"
+                                                                               ]
+                                                             }
+                                                         ],
+                                         "screensWithoutActions":  [
+                                                                       {
+                                                                           "area":  "Dashboard.WOinfo content",
+                                                                           "reason":  "no approved action in the catalog: only its figures are read by the cross-tab tour"
+                                                                       },
+                                                                       {
+                                                                           "area":  "Dashboard.Cash content",
+                                                                           "reason":  "no approved action in the catalog: only its figures are read by the cross-tab tour"
+                                                                       }
+                                                                   ],
+                                         "excluded":  [
+                                                          {
+                                                              "area":  "Inventory Filters panel",
+                                                              "reason":  "its behaviour and safety are not known on 1.2.602"
+                                                          },
+                                                          {
+                                                              "area":  "Sales, WO info and Cash date pickers and Apply",
+                                                              "reason":  "date picker known finding POS-D08; not in the catalog"
+                                                          },
+                                                          {
+                                                              "area":  "Hide Data and Show Data",
+                                                              "reason":  "changes what the other checks can read; used only by Show-RRDashboard to show figures"
+                                                          },
+                                                          {
+                                                              "area":  "Export on Sales, WO info and Inventory",
+                                                              "reason":  "opens a share or save window outside MAC1"
+                                                          },
+                                                          {
+                                                              "area":  "WO info and Cash lists, filters and search",
+                                                              "reason":  "no approved action yet; only the figures are read by the cross-tab tour"
+                                                          },
+                                                          {
+                                                              "area":  "Menu entries (Open Day, Close Day, Workorder, Operations, Cash \u0026 Stock, Customers \u0026 Vehicles, Reports, Administration, System \u0026 Devices)",
+                                                              "reason":  "business actions or screens outside the dashboard; never explored"
+                                                          },
+                                                          {
+                                                              "area":  "Work order, payment, return and invoice screens",
+                                                              "reason":  "lead to business transactions; never explored"
+                                                          }
+                                                      ],
+                                         "note":  "Counted from the approved catalog only. Screens outside the catalog (work order, payment, returns, reports, settings) are never explored and are not part of these counts."
+                                     },
+                      "totalEntries":  24
+                  }
+}

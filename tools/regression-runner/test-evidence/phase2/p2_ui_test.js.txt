@@ -1,0 +1,51 @@
+// Phase 2 page tests: intelligence records in the case view, Finish tab and HTML report; the paused panel and
+// Resume; the PDF route with the intelligence section. Usage: node p2_ui_test.js <server log> <evidence dir>
+const { chromium } = require('C:/Users/m.alshellah/MAC1-POS-Automation/node_modules/@playwright/test');
+const fs = require('fs'); const cp = require('child_process');
+const url = fs.readFileSync(process.argv[2], 'utf8').match(/http:\/\/localhost:\d+\/\?t=[0-9a-f]+/)[0];
+const out = process.argv[3];
+const RUN = '20261219-P2TEST_1.2.602_Smoke_B';
+const RD = `C:/Users/m.alshellah/MAC1-POS-Automation/tools/regression-runner/runs/${RUN}`;
+const res = []; const ok = (id, what, c, d) => res.push({ id, result: c ? 'Passed' : 'FAILED', what, detail: d || '' });
+(async () => {
+  // A paused automatic run: status.json held by a live PowerShell process (a stand-in for the runner).
+  const dummy = cp.spawn('powershell.exe', ['-NoProfile', '-Command', 'Start-Sleep -Seconds 90'], { detached: false });
+  fs.writeFileSync(`${RD}/auto/status.json`, JSON.stringify({ state: 'running', pid: dummy.pid, startedAt: '2026-12-19 19:00:00', updatedAt: '2026-12-19 19:00:05', current: 'TC-WO-001', total: 4, finished: 1, codes: [], log: ['19:00:05  PAUSED'], message: '', mode: 'B',
+    paused: { since: '2026-12-19 19:00:05', reason: "MAC1 shows branch 'Riyadh Branch' instead of 'Alshellah'", when: 'before TC-WO-001', expectedCompany: 'QA - Company', expectedBranch: 'Alshellah', actualCompany: 'QA - Company', actualBranch: 'Riyadh Branch', explain: 'The run is paused because MAC1 shows another company or branch than this run.' } }));
+  try { fs.unlinkSync(`${RD}/auto/resume.flag`); } catch { }
+  const b = await chromium.launch();
+  const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+  const errors = []; p.on('pageerror', e => errors.push(e.message)); p.on('dialog', d => d.accept());
+  await p.goto(url); await p.waitForSelector('text=Runs on this PC');
+  await p.evaluate(id => openRun(id), RUN); await p.waitForSelector('.tab:has-text("2. Execute")');
+  await p.waitForSelector('text=Automatic run paused', { timeout: 15000 }).catch(() => {});
+  const panel = await p.textContent('#autoPanel').catch(() => '');
+  ok('U27-01', 'Paused panel: expected and actual company and branch, the reason, Resume and Stop', /paused: wrong company or branch/.test(panel) && /Riyadh Branch/.test(panel) && /Alshellah/.test(panel) && /Resume/.test(panel), panel.slice(0, 160));
+  await p.screenshot({ path: `${out}/T-2.7_ui_paused_panel.png` });
+  await p.click('#autoPanel button:has-text("Resume")'); await p.waitForTimeout(800);
+  ok('U27-02', 'Resume writes resume.flag for the runner', fs.existsSync(`${RD}/auto/resume.flag`));
+  dummy.kill();
+  // case view: TC-WO-001 has the simulated records
+  await p.evaluate(() => { const c = S.run.cases.find(x => x.code === 'TC-WO-001'); S.caseId = c.id; renderRun(); });
+  await p.waitForTimeout(500);
+  const caseTxt = await p.textContent('#caseMain');
+  ok('U27-03', 'Case view: Execution intelligence section with the records of the case', /Execution intelligence/.test(caseTxt), (caseTxt.match(/Execution intelligence[^\n]{0,60}/) || [''])[0]);
+  await p.evaluate(() => { const s = document.querySelector('[data-sec="intel"], details'); });
+  await p.screenshot({ path: `${out}/T-2.7_ui_case_intel.png`, fullPage: false });
+  await p.click('.tab:has-text("4. Finish")'); await p.waitForSelector('text=Download PDF report');
+  const fin = await p.textContent('#app');
+  const chips = await p.$$eval('.card .chips .st', els => els.map(e => e.textContent));
+  ok('U27-04', 'Finish tab: Execution intelligence card with the five classes as chips, none of them Confirmed Defect', /Execution intelligence/.test(fin) && chips.length === 5 && chips.some(c => /^Potential Risk: \d+$/.test(c)) && chips.some(c => /^Not Verified: \d+$/.test(c)) && !chips.some(c => /Confirmed Defect/.test(c)), chips.join(' | '));
+  await p.screenshot({ path: `${out}/T-2.7_ui_finish_intel.png`, fullPage: true });
+  await p.click('button:has-text("HTML report")'); await p.waitForTimeout(1500);
+  const html = fs.readFileSync(`${RD}/report.html`, 'utf8');
+  ok('U27-05', 'HTML report: section 8b Execution intelligence with classes and records', /8b\. Execution intelligence/.test(html) && /Potential Risk/.test(html) && /data risk/.test(html));
+  const pdf = await p.evaluate(async id => { const r = await fetch(`/api/run/pdf?id=${encodeURIComponent(id)}`, { method: 'POST', headers: { 'X-RR': '1' }, body: JSON.stringify({ suggestion: { text: 'test', reasons: [] } }) }); return r.json(); }, RUN);
+  ok('U27-06', 'PDF report builds with the intelligence section', pdf.ok && /\.pdf$/.test(pdf.file), pdf.file || pdf.error);
+  if (pdf.ok) fs.copyFileSync(`${RD}/${pdf.file}`, `${out}/T-2.7_pdf_with_intel.pdf`);
+  ok('U27-07', 'No page script error', errors.length === 0, errors.join(' | '));
+  fs.writeFileSync(`${out}/T-2.7_ui-tests.json`, JSON.stringify(res, null, 1));
+  for (const r of res) console.log(`${r.id}  ${r.result}  ${r.what}  ${r.detail}`);
+  console.log(`Passed ${res.filter(r => r.result === 'Passed').length} of ${res.length}`);
+  await b.close();
+})().catch(e => { console.error('ERROR', e.message); process.exit(1); });

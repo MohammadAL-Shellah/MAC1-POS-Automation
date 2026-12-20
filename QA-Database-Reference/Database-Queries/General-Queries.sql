@@ -779,3 +779,32 @@ JOIN   SalInvoice inv ON inv.ID = r.InvoiceID
 WHERE  r.BranchID = @BranchID AND inv.InvoiceNumber LIKE '%' + @InvNo
 ORDER BY r.ReturnDate DESC;
 
+
+-- For      : G-RR15 Regression Runner team readiness, Phase 1 investigation: InvStoreBranch keys
+-- Purpose  : Confirm from the metadata how InvStoreBranch links stores to branches (columns, primary key,
+--            foreign keys), before the tool uses it to tie a tester's stores to the tester's branch.
+-- Expected : Unknown until run (no assumption): columns, PK and FKs as the metadata gives them.
+-- Status   : Executed and Verified 19/12: columns ID, StoreID, BranchID, IsDefault, ModifiedOn; PK_InvStoreBranch (ID);
+--            UQ_InvStoreBranch_StoreID_BranchID; FK_InvStoreBranch_GenBranch (BranchID -> GenBranch.ID);
+--            FK_InvStoreBranch_InvStore (StoreID -> InvStore.ID). Alshellah: 3 stores (Select Items, Mohammad Store Branch - 2,
+--            Mohammad store - Branch Store = IsDefault 1); all three have InvStore.IsApplyToAllBranch = 1.
+-- Q1 Columns
+SELECT c.column_id, c.name AS ColumnName, t.name AS TypeName, c.is_nullable
+FROM   sys.columns c JOIN sys.types t ON t.user_type_id = c.user_type_id
+WHERE  c.object_id = OBJECT_ID('InvStoreBranch')
+ORDER BY c.column_id;
+-- Q2 Primary key and unique indexes
+SELECT i.name AS IndexName, i.is_primary_key, i.is_unique, COL_NAME(ic.object_id, ic.column_id) AS ColumnName
+FROM   sys.indexes i JOIN sys.index_columns ic ON ic.object_id = i.object_id AND ic.index_id = i.index_id
+WHERE  i.object_id = OBJECT_ID('InvStoreBranch') AND (i.is_primary_key = 1 OR i.is_unique = 1)
+ORDER BY i.name, ic.key_ordinal;
+-- Q3 Foreign keys from InvStoreBranch
+SELECT fk.name AS FkName, COL_NAME(fkc.parent_object_id, fkc.parent_column_id) AS FromColumn,
+       OBJECT_NAME(fkc.referenced_object_id) AS ToTable, COL_NAME(fkc.referenced_object_id, fkc.referenced_column_id) AS ToColumn
+FROM   sys.foreign_keys fk JOIN sys.foreign_key_columns fkc ON fkc.constraint_object_id = fk.object_id
+WHERE  fk.parent_object_id = OBJECT_ID('InvStoreBranch')
+ORDER BY fk.name;
+-- Q4 Stores linked to the branch Alshellah (rows, read only)
+SELECT sb.*, s.StoreName
+FROM   InvStoreBranch sb JOIN InvStore s ON s.ID = sb.StoreID
+WHERE  sb.BranchID = 'ff31fb19-e1c3-4f75-834b-7341cfe74817';

@@ -1,0 +1,8 @@
+{"story":1561,"name":"myShop POS - Default Workflow Initialization and Built-in Fallback","folder":"Workflow","tag":"Workflow",
+"note":"Company (configurable) workflow with EnableWorkflow = Yes: tested with User Story 217 myShop Portal - Workflow (Development field and comment).",
+"cases":[
+{"id":"TC-WF-001","t":"Initialize a workflow for every supported transaction type in a new company","sec":"3. Company Initialization","cat":"Integration","pre":["A newly created company"],"steps":["Check the workflow tables of the new company in the database","Check the EnableWorkflow setting"],"exp":"Every transaction type that supports workflow has its default workflow associated, and the workflow setting has the company default."},
+{"id":"TC-WF-002","t":"Use the built-in workflow New > Draft > Submit when EnableWorkflow = No","sec":"Built in WF","cat":"Positive","pre":["EnableWorkflow = No"],"steps":["Create a document (e.g. Opening Balance), save it as draft","Submit it","Check its status history"],"exp":"The document goes New > Draft > Submit with the built-in workflow."},
+{"id":"TC-WF-003","t":"Delete a draft with the built-in workflow","sec":"Built in WF","cat":"State","pre":["EnableWorkflow = No","A document in Draft"],"steps":["Delete the draft"],"exp":"The document goes New > Draft > Delete."},
+{"id":"TC-WF-004","t":"Keep mandatory validations and stock integrity with the built-in workflow","sec":"Main rule","cat":"Negative","pre":["EnableWorkflow = No"],"steps":["Try to submit a document that fails a mandatory validation (e.g. no items)","Submit a valid stock document and check the stock tables"],"exp":"The invalid submit is blocked; the valid one creates its stock transactions correctly."}
+]}

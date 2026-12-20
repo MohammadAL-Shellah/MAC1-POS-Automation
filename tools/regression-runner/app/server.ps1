@@ -18,11 +18,26 @@ foreach ($d in @($script:RunsDir, $script:ConfigDir)) { if (-not (Test-Path $d))
 . (Join-Path $script:AppDir 'lib\WordReport.ps1')
 . (Join-Path $script:AppDir 'lib\Mac1.ps1')
 . (Join-Path $script:AppDir 'auto\Cases.ps1')
+# Phase 3.6: quality intelligence for the reports (reads files only; the knowledge view needs the catalog reader).
+. (Join-Path $script:AppDir 'auto\smart\Understand.ps1')
+. (Join-Path $script:AppDir 'auto\smart\Knowledge.ps1')
+. (Join-Path $script:AppDir 'lib\Quality.ps1')
 
 # The automatic cases (code, flow, partial) for the page; their steps run in auto\Run-Auto.ps1.
 function Get-RRAutoList {
   $items = foreach ($d in (Get-RRAutoCases)) { '{"code":' + (ConvertTo-RRJsonString $d.code) + ',"flow":' + (ConvertTo-RRJsonString $d.flow) + ',"partial":' + $(if ($d.partial) { 'true' } else { 'false' }) + ',"verified":' + $(if ($d.verified -eq $false) { 'false' } else { 'true' }) + '}' }
   return '[' + ($items -join ',') + ']'
+}
+
+# The execution mode stored in a run (A or B); '' for runs made before the modes existed.
+function Get-RRRunMode([string]$Dir) {
+  return (Get-RRModeOf (Read-RRText (Join-Path $Dir 'run.json')))
+}
+function Get-RRModeOf([string]$RunJson) {
+  if (-not $RunJson) { return '' }
+  try { $m = [string](($RunJson | ConvertFrom-Json).mode) } catch { return '' }
+  if ($m -in @('A', 'B')) { return $m }
+  return ''
 }
 
 function Get-RRAutoState([string]$Dir) {
@@ -36,6 +51,9 @@ function Get-RRAutoState([string]$Dir) {
       $alive = [bool]($p -and $p.ProcessName -like 'powershell*')
     }
   }
+  # A run-only MAC1 login left by a runner that did not start or ended early is removed (it is encrypted, but
+  # it must not stay in the run folder or go into the run zip).
+  if (-not $alive) { $lf = Join-Path $Dir 'auto\login.json'; if (Test-Path -LiteralPath $lf) { Remove-Item -LiteralPath $lf -Force -ErrorAction SilentlyContinue } }
   if (-not $statusText) { $statusText = 'null' }
   if (-not $results) { $results = '{}' }
   return '{"ok":true,"alive":' + $(if ($alive) { 'true' } else { 'false' }) + ',"status":' + $statusText + ',"results":' + $results + '}'
@@ -59,7 +77,7 @@ $script:Stop = $false
 $mime = @{ '.html' = 'text/html; charset=utf-8'; '.js' = 'application/javascript; charset=utf-8'; '.css' = 'text/css; charset=utf-8';
            '.png' = 'image/png'; '.jpg' = 'image/jpeg'; '.svg' = 'image/svg+xml'; '.json' = 'application/json; charset=utf-8';
            '.csv' = 'text/csv; charset=utf-8'; '.sql' = 'text/plain; charset=utf-8'; '.tsv' = 'text/plain; charset=utf-8'; '.txt' = 'text/plain; charset=utf-8'; '.ico' = 'image/x-icon';
-           '.docx' = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }
+           '.docx' = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'; '.pdf' = 'application/pdf' }
 
 function Send-RRBytes($Ctx, [byte[]]$Bytes, [string]$Type, [int]$Status = 200) {
   $res = $Ctx.Response
@@ -150,6 +168,22 @@ function Invoke-RRRoute($Ctx) {
     if ($path -eq '/') { Send-RRFile $Ctx $script:WebDir 'index.html'; return }
     if ($path -eq '/api/bootstrap') { Send-RRJsonText $Ctx (Get-RRBootstrap); return }
     if ($path -eq '/api/runs') { Send-RRJsonText $Ctx (Get-RRRunList); return }
+    if ($path -eq '/api/explore/result') {
+      # Phase 3: the result of the safe exploration of a run (auto\explore.json).
+      $t = Read-RRText (Join-Path (Get-RRRunDir $req.QueryString['id']) 'auto\explore.json')
+      Send-RRJsonText $Ctx ('{"ok":true,"explore":' + $(if ($t) { $t } else { 'null' }) + '}'); return
+    }
+    if ($path -eq '/api/run/quality') {
+      # Phase 3.6: the quality intelligence of a run (same object as the PDF report).
+      $q = New-RRQuality (Get-RRRunDir $req.QueryString['id'])
+      Send-RRJson $Ctx ([ordered]@{ ok = $true; quality = $q }); return
+    }
+    if ($path -eq '/api/auto/intel') {
+      # Phase 2: the Execution Intelligence Log of a run (auto\intel.jsonl), one record per line.
+      $f = Join-Path (Get-RRRunDir $req.QueryString['id']) 'auto\intel.jsonl'
+      $lines = @(); if (Test-Path -LiteralPath $f) { $lines = @([System.IO.File]::ReadAllLines($f) | Where-Object { $_.Trim().StartsWith('{') }) }
+      Send-RRJsonText $Ctx ('{"ok":true,"records":[' + ($lines -join ',') + ']}'); return
+    }
     if ($path -eq '/api/auto/status') { Send-RRJsonText $Ctx (Get-RRAutoState (Get-RRRunDir $req.QueryString['id'])); return }
     if ($path -eq '/api/run') {
       $dir = Get-RRRunDir $req.QueryString['id']
@@ -181,6 +215,9 @@ function Invoke-RRRoute($Ctx) {
       if (-not $summary.StartsWith('{') -or -not $run.TrimStart().StartsWith('{')) { throw 'Bad save request.' }
       if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }
       $runFile = Join-Path $dir 'run.json'
+      # The execution mode of a run is fixed once it is set: results of mode A and B are never mixed in one run.
+      $oldMode = Get-RRRunMode $dir
+      if ($oldMode -and (Get-RRModeOf $run) -ne $oldMode) { throw "The execution mode of this run is $oldMode and cannot change. Start a new run for the other mode." }
       Write-RRText "$runFile.tmp" $run
       Move-Item -LiteralPath "$runFile.tmp" -Destination $runFile -Force
       Write-RRText (Join-Path $dir 'summary.json') $summary
@@ -193,6 +230,13 @@ function Invoke-RRRoute($Ctx) {
       Write-RRText (Join-Path $dir 'results.tsv') ([string]$b.tsv) -Bom
       Send-RRJson $Ctx @{ ok = $true; report = "/runs/$id/report.html"; folder = $dir }
     }
+    '/api/run/pdf' {
+      $dir = Get-RRRunDir $id
+      if (-not (Test-Path (Join-Path $dir 'run.json'))) { throw 'Run not found.' }
+      $b = (Read-RRBody $Ctx) | ConvertFrom-Json
+      $w = New-RRPdfReport $dir $b.suggestion
+      Send-RRJson $Ctx @{ ok = $true; file = $w.file; url = "/runs/$id/$($w.file)"; images = $w.images; cases = $w.cases }
+    }
     '/api/run/word' {
       $dir = Get-RRRunDir $id
       if (-not (Test-Path (Join-Path $dir 'run.json'))) { throw 'Run not found.' }
@@ -204,6 +248,9 @@ function Invoke-RRRoute($Ctx) {
       $dir = Get-RRRunDir $id
       $zip = Join-Path $script:RunsDir "$id.zip"
       if (Test-Path $zip) { Remove-Item -LiteralPath $zip -Force }
+      $lf = Join-Path $dir 'auto\login.json'
+      if ((Test-Path -LiteralPath $lf) -and -not ((Get-RRAutoState $dir) | ConvertFrom-Json).alive) { Remove-Item -LiteralPath $lf -Force -ErrorAction SilentlyContinue }
+      if (Test-Path -LiteralPath $lf) { throw 'The automatic run is still working: zip the run folder when it has finished.' }
       Compress-Archive -Path (Join-Path $dir '*') -DestinationPath $zip -Force
       Start-Process explorer.exe "/select,`"$zip`""
       Send-RRJson $Ctx @{ ok = $true; zip = $zip }
@@ -268,6 +315,8 @@ function Invoke-RRRoute($Ctx) {
       $state = (Get-RRAutoState $dir) | ConvertFrom-Json
       if ($state.alive) { throw 'An automatic run is already working on this run.' }
       $b = (Read-RRBody $Ctx) | ConvertFrom-Json
+      $mode = Get-RRRunMode $dir
+      if (-not $mode) { throw 'Choose the execution mode of this run first (A: Execute Full Regression, B: Execute Without DB Checks).' }
       $known = @(Get-RRAutoCases | ForEach-Object { $_.code })
       $codes = @(@($b.codes) | ForEach-Object { [string]$_ } | Where-Object { $known -contains $_ })
       if (-not $codes.Count) { throw 'None of the chosen cases can run automatically.' }
@@ -291,11 +340,16 @@ function Invoke-RRRoute($Ctx) {
           Write-RRText (Join-Path $autoDir0 'login.json') (ConvertTo-RRJson ([ordered]@{ user = $mUser; passwordEnc = $enc }))
         }
       }
-      $mPass = $null; $b.mac1Password = $null
+      $mPass = $null; if ($b.PSObject.Properties['mac1Password']) { $b.mac1Password = $null }
+      $cfg = Test-RRConfig (Get-RRSettings) $mode
+      if (-not $cfg.ok) {
+        Remove-Item -LiteralPath (Join-Path $autoDir0 'login.json') -ErrorAction SilentlyContinue
+        throw ("The settings are not complete for mode $mode`: " + (@($cfg.errors) -join ' '))
+      }
       $build = ([string]$b.build) -replace '[^A-Za-z0-9._ -]', ''
       $tester = ([string]$b.tester) -replace '[^\w .@-]', ''
       $script = Join-Path $script:AppDir 'auto\Run-Auto.ps1'
-      $argList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$script`"", '-RunDir', "`"$dir`"", '-RunId', $id, '-Build', "`"$build`"", '-Tester', "`"$tester`"", '-Codes', ($codes -join ','))
+      $argList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$script`"", '-RunDir', "`"$dir`"", '-RunId', $id, '-Build', "`"$build`"", '-Tester', "`"$tester`"", '-Codes', ($codes -join ','), '-Mode', $mode)
       $p = Start-Process -FilePath 'powershell.exe' -ArgumentList $argList -WindowStyle Minimized -PassThru
       # Written at once so the page sees the run as working while the runner process loads.
       $autoDir = Join-Path $dir 'auto'
@@ -310,11 +364,44 @@ function Invoke-RRRoute($Ctx) {
       $s = Get-RRSettings
       $f = Find-RRMac1Exe ([string]$s['mac1Process']) ([string]$s['mac1Exe'])
       if ($f.found -and $f.path -and $f.path -ne [string]$s['mac1Exe']) { try { Save-RRSettings ([pscustomobject]@{ mac1Exe = $f.path }) } catch { } }
-      $db = @{ ok = $false; message = '' }
-      try { $r = Test-RRConnection $s 8; $db = @{ ok = $true; database = $r.database; server = $r.server; message = '' } } catch { $db.message = Get-RRDbErrorText $_.Exception.Message }
+      # Mode B makes no database connection, also not for this check. Before a mode is chosen, the database is
+      # tried only when this Windows user has a SQL login and a readable password.
+      $mode = if ($id) { Get-RRRunMode (Get-RRRunDir $id) } else { '' }
+      $db = @{ ok = $false; message = ''; skipped = $false }
+      if ($mode -eq 'B') { $db = @{ ok = $false; skipped = $true; message = 'Mode B: the database is not used.' } }
+      elseif (-not $mode -and (-not [string]$s['sqlUser'] -or (Get-RRSecretState $s 'sqlPasswordEnc') -ne 'saved')) { $db = @{ ok = $false; skipped = $true; message = 'No SQL login saved for your Windows user: only mode B (Execute Without DB Checks) can run.' } }
+      else { try { $r = Test-RRConnection $s 8; $db = @{ ok = $true; database = $r.database; server = $r.server; message = ''; skipped = $false } } catch { $db.message = Get-RRDbErrorText $_.Exception.Message } }
+      $cfg = [ordered]@{ A = (Test-RRConfig $s 'A'); B = (Test-RRConfig $s 'B') }
       $scr = Test-RRScreenSize
-      Send-RRJson $Ctx @{ ok = $true; mac1 = @{ found = [bool]$f.found; path = $f.path; how = $f.how; running = [bool]$f.running; searched = @($f.searched) }; db = $db; screen = @{ ok = [bool]$scr.ok; tried = [bool]$scr.tried; text = $scr.text } }
-    }    '/api/auto/stop' {
+      $pc = @{ items = @(); warnings = 0 }; try { $pc = Test-RRPcReady $s } catch { }
+      Send-RRJson $Ctx @{ ok = $true; pc = $pc; mac1 = @{ found = [bool]$f.found; path = $f.path; how = $f.how; running = [bool]$f.running; searched = @($f.searched) }; db = $db; mode = $mode; config = $cfg; screen = @{ ok = [bool]$scr.ok; tried = [bool]$scr.tried; text = $scr.text } }
+    }    '/api/explore/start' {
+      # Phase 3: safe exploration (catalog actions only, no database connection in any mode).
+      $dir = Get-RRRunDir $id
+      if (-not (Test-Path (Join-Path $dir 'run.json'))) { throw 'Save the run first.' }
+      if (((Get-RRAutoState $dir) | ConvertFrom-Json).alive) { throw 'An automatic run or an exploration is already working on this run.' }
+      $mode = Get-RRRunMode $dir
+      if (-not $mode) { throw 'Choose the execution mode of this run first.' }
+      $cfg = Test-RRConfig (Get-RRSettings) 'B'
+      if (-not $cfg.ok) { throw ('The settings are not complete: ' + (@($cfg.errors) -join ' ')) }
+      $b = (Read-RRBody $Ctx) | ConvertFrom-Json
+      $build = ([string]$b.build) -replace '[^A-Za-z0-9._ -]', ''
+      $max = 50; if ([string]$b.maxActions -match '^\d+$') { $max = [Math]::Min(80, [int]$b.maxActions) }
+      $script = Join-Path $script:AppDir 'auto\Explore-Run.ps1'
+      $argList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$script`"", '-RunDir', "`"$dir`"", '-RunId', $id, '-Build', "`"$build`"", '-Mode', $mode, '-MaxActions', $max)
+      if ($b.force -eq $true) { $argList += '-Force' }
+      $p = Start-Process -FilePath 'powershell.exe' -ArgumentList $argList -WindowStyle Minimized -PassThru
+      $autoDir = Join-Path $dir 'auto'; if (-not (Test-Path $autoDir)) { New-Item -ItemType Directory -Force -Path $autoDir | Out-Null }
+      Write-RRText (Join-Path $autoDir 'status.json') (ConvertTo-RRJson ([ordered]@{ state = 'starting'; kind = 'explore'; pid = $p.Id; startedAt = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss'); updatedAt = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss'); current = ''; total = $max; finished = 0; codes = @(); log = @(); message = 'Starting the exploration...' }) 4)
+      Send-RRJson $Ctx @{ ok = $true; pid = $p.Id }
+    }
+    '/api/auto/resume' {
+      # Phase 2 step 2.3: the user corrected the company or branch in MAC1; the runner checks again.
+      $dir = Get-RRRunDir $id
+      Write-RRText (Join-Path $dir 'auto\resume.flag') ((Get-Date).ToString('yyyy-MM-dd HH:mm:ss'))
+      Send-RRJson $Ctx @{ ok = $true }
+    }
+    '/api/auto/stop' {
       $dir = Get-RRRunDir $id
       Write-RRText (Join-Path $dir 'auto\stop.flag') ((Get-Date).ToString('yyyy-MM-dd HH:mm:ss'))
       Send-RRJson $Ctx @{ ok = $true }
@@ -324,11 +411,18 @@ function Invoke-RRRoute($Ctx) {
     }
     '/api/db/check' {
       $dir = Get-RRRunDir $id
+      if ((Get-RRRunMode $dir) -eq 'B') { throw 'Mode B (Execute Without DB Checks): this run makes no database query.' }
       $b = (Read-RRBody $Ctx) | ConvertFrom-Json
       $all = (Read-RRText (Join-Path $script:DataDir 'checks.json')) | ConvertFrom-Json
       $check = @($all.checks | Where-Object { $_.id -eq [string]$b.checkId })[0]
       if (-not $check) { throw "Unknown check $($b.checkId)." }
       Send-RRJsonText $Ctx (Invoke-RRCheck (Get-RRSettings) $check $b.params $dir ([string]$b.caseCode) $b.meta)
+    }
+    '/api/config/branch-stores' {
+      # Settings, My settings: the stores linked to my branch in the database (mode A users only).
+      $s = Get-RRSettings
+      if (-not [string]$s['branchId']) { throw 'Enter your Branch ID first (List branches shows them).' }
+      Send-RRJson $Ctx (Test-RRBranchStores $s)
     }
     '/api/settings' {
       $b = (Read-RRBody $Ctx) | ConvertFrom-Json

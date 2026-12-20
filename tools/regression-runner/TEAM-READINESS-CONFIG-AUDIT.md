@@ -3,9 +3,8 @@
 | Item | Value |
 |---|---|
 | Tool | MAC1 Release Regression Runner, app version 1.1.0 (`app/server.ps1` line 5) |
-| Revision | 3, 2026-12-19: answers to four open questions added (section 1.1) |
-| Revision 2 | 2026-12-19: updated for the approved business and architectural decisions (section 1) |
-| Previous revision | 1, 2026-12-19: first audit |
+| Status | **Final**, approved 2026-12-19. **Phase 1 implemented on 2026-12-19, with open items: see section 19.** Phases 2, 3 and 4 not started |
+| History | Revision 1: first audit. Revision 2: approved decisions. Revisions 3 and 4: answers to the open questions (section 1.1). This final version aligns every section with the answers. |
 | Scope | Every file under `tools/regression-runner` except `runs/` and `dist/` |
 | Method | Static reading of the code. No file of the tool was changed. No run was started for this audit. |
 | Evidence level | Each finding is marked **Verified** (seen in the code or in a real run), **Partially Verified**, **Assumed** (likely, not proven) or **Unknown** (needs inspection, a test or an answer). |
@@ -65,14 +64,20 @@ The decisions below are copied exactly as approved. They override any earlier re
    - Include tester, date, build, environment, branch, and execution results.
    - Make limitations of DB validation visible to QA Leads and Management.
 
-### 1.1 Answers received on 2026-12-19 (revision 3)
+### 1.1 Answers to the open questions (2026-12-19)
 
-| No | Question (section 18.5) | Answer | Effect on this report |
+| No | Question | Answer | Effect on this report |
 |---|---|---|---|
 | 1.1.A | Where does MAC1 show the invoice number after payment? | On the POS Dashboard, **Sales** tab | Mode B reads the invoice number of the run from the Sales tab (12.3.2, 12.4.1). How the tab lists invoices (columns, totals, order) still needs one inspection before the reader is written. |
 | 1.1.B | What does the line under the Cash Register title show on an open day? | The time the business day was opened | The cashbox line is a second source of the workday opening time. MAC1 does not show a cashbox name or number, so the cashbox is detected as "open since <time>" or "closed" (10.6). |
 | 1.1.C | Can two testers choose the same branch? | **No, not for now.** Two testers must not share a branch. | A team rule. The tool states it on the confirmation card. It cannot enforce the rule itself, because it has no shared list of who uses which branch (9.1, 15.12). |
 | 1.1.D | Which execution mode is the default? | **The tester chooses** for every run | No default mode in the Team file. The page asks for the mode before each run, and nothing is preselected (11.3, 12). |
+| 1.1.E | Does a MAC1 screen show the saved payment details? | Yes, the POS Dashboard **Sales** tab | Mode B can check the typed payment fields on the Sales tab instead of `PaymentInfoJson` (12.3.3, 12.4.4). Which fields it shows still needs one inspection. |
+| 1.1.F | Can the stores of the branch be seen in the MAC1 UI? | Yes, the store filter of the POS Dashboard **Inventory** tab lists the stores of this branch | Stores can be detected from the screen in both modes, by name (10.4). Store IDs still come only from SQL, in mode A. |
+| 1.1.G | Which table links stores to a branch? | `InvStoreBranch` | Mode A can look up the stores of the detected branch. Under QA standard 2, the link must be confirmed from the database metadata (keys) before it goes into the knowledge base and the tool (10.2.2). |
+| 1.1.H | Should mode B press Sync on a local database branch? | **Yes**, always | Mode B presses Sync like mode A. Only the data-arrival check, which is a SQL query, is left out (11.3 step 7). |
+| 1.1.I | Can the QA lead accept the UI result when a check is Not Verified in mode B? | **Yes, for now** | Such a case is reported as "Passed on UI, DB Not Verified", a separate label that is counted apart from Passed. The QA lead accepts it in the release decision (12.2 rule 6). |
+| 1.1.J | Must laptops at 125 percent be supported in this release? | **Not now** | Display scale 125 percent and smaller screens are out of this release. The reference stays 1920 x 1080 at 100 percent; other sizes keep the current warning (Phase 4, 15.6). |
 
 ### 1.2 Recommendations of revision 1 removed or changed by these decisions
 
@@ -97,9 +102,9 @@ The tool works on the machine it was built on. It is **not ready for the team** 
 
 1. **Personal values ship in the ZIP.** `app/data/defaults.json` holds the maintainer's branch `Alshellah`, its branch and store GUIDs, and the SQL login name `ReadUser`. With them, another tester's DB checks read the wrong branch, and the ZIP carries part of the SQL credentials. This conflicts with decisions 3 and 6. Risk: **High**. Verified.
 2. **One settings file for everyone on the PC.** `config/settings.json` sits in the tool folder. Every Windows user who starts that copy of the tool shares it. That conflicts with decision 3. Risk: **High**. Verified.
-3. **No environment detection.** The tool does not read the company, branch, stores, workday or cashbox from MAC1 before a run. It only checks the company and branch names inside one case (TC-PM-011). Section 10 lists what the code can read today. Risk: **High**. Verified.
+3. **No environment detection.** The tool does not read the company, branch, stores, workday or cashbox from MAC1 before a run. It only checks the company and branch names inside one case (TC-PM-011). The sources exist on the screen (header, Inventory tab store filter, Cash Register card), but readers for the stores and the cashbox line are not built. Section 10 has the details. Risk: **High**. Verified.
 4. **No execution mode.** Today the tool always tries SQL: at the precheck, at the start of a run, after the first work order, and in the cases. When SQL fails, 16 cases end Not run. Decision 7 needs two explicit modes, and mode B must make no SQL connection at all. Risk: **High**. Verified.
-5. **The flow itself depends on SQL, not only the checks.** The invoice number, totals and payment lines of every sale come from the database (`Get-RRInvoiceRecord`, `Get-RRPayLines`). Without SQL, later cases such as the returns have no invoice number to use. Equivalent UI sources must be found before mode B can run ALL cases. Risk: **High**. Verified (code); UI sources Unknown.
+5. **The flow itself depends on SQL, not only the checks.** The invoice number, totals and payment lines of every sale come from the database (`Get-RRInvoiceRecord`, `Get-RRPayLines`). Without SQL, later cases such as the returns have no invoice number to use. The UI source is the POS Dashboard Sales tab (answers 1.1.A and 1.1.E); a reader for it must be built before mode B can run ALL cases. Risk: **High**. Verified (code); UI source confirmed, layout to inspect.
 6. **Reports do not state the mode or the DB coverage.** They list skipped DB checks per case. They do not have a coverage summary that QA Leads and Management can read at a glance. Risk: **Medium**. Verified.
 
 ---
@@ -141,7 +146,7 @@ The tool works on the machine it was built on. It is **not ready for the team** 
 | 4.12 | `sqlPasswordEnc` | empty | `Get-RRSqlPassword` | Through `sqlPassword` | U secret |
 | 4.13 | `branchId` | `ff31fb19-...` | `lib/Db.ps1` 92 | Yes | D, saved in U |
 | 4.14 | `branchLabel` | `Alshellah` | `auto/Cases.ps1` 464; `lib/Db.ps1` 116; captions | Yes | D, saved in U |
-| 4.15 | `storeIds` | 2 GUIDs | `lib/Db.ps1` 92 | Yes | D (Unknown, section 10), saved in U |
+| 4.15 | `storeIds` | 2 GUIDs | `lib/Db.ps1` 92 | Yes | D (names from the Inventory tab filter; IDs through `InvStoreBranch` in mode A), saved in U |
 | 4.16 | `mac1Process` | `Minerets.Shop.MacOne` | `server.ps1` 220, 311; `auto/Run-Auto.ps1` 353, 366; `auto/Mac1Screens.ps1` 347 | Yes | A |
 | 4.17 | `mac1Exe` | empty | `Find-RRMac1Exe`; auto-detect saves it | Yes | M |
 | 4.18 | `mac1User` | empty | `auto/Run-Auto.ps1` 38, `auto/Mac1Screens.ps1` 418 | Yes | U |
@@ -259,7 +264,7 @@ The Team file contains no SQL login name, no password and no personal value (dec
 
 | No | Setting | Cases | When it is wrong |
 |---|---|---|---|
-| 9.1 | SQL settings and password | Mode A: all DB checks; today 16 `needsDb` cases end Not run without them | Mode A cannot run (section 12.3) |
+| 9.1 | SQL settings and password | Mode A: all DB checks; today 16 `needsDb` cases end Not run without them | Mode A does not start (section 12.1) |
 | 9.2 | `branchId`, `storeIds` | Every DB check | Silent wrong DB verdicts, if not detected and confirmed |
 | 9.3 | `companyLabel`, `branchLabel` | Start screens, TC-PM-011 | Company screen not passed, TC-PM-011 fails |
 | 9.4 | `environmentLabel` | Sign-in | Run stops before sign-in |
@@ -292,7 +297,7 @@ The code was inspected before any capability was assumed, as decision 2 requires
 | 10.1 | Company name | Dashboard header text (UI Automation), used today in TC-PM-011 (`auto/Cases.ps1` 463) and for the company cards (`auto/Mac1Screens.ps1` 326) | UI | UI | Verified |
 | 10.2 | Branch name | Dashboard header text, read in TC-PM-011 (`auto/Cases.ps1` 464). Seen on 2026-12-19: `Alshellah` next to `QA - Company`. | UI | UI | Verified |
 | 10.3 | Branch ID (GUID) | Not shown in the UI. The `branches` check (`SELECT TOP 50 * FROM GenBranch`) lists the branches. Matching by name needs the name column of `GenBranch`, which is not yet mapped in the knowledge base. | SQL lookup by the detected name | Not available | Partially Verified |
-| 10.4 | Stores | No UI reader exists. The `stores` check lists all stores of the company (`InvStore`) without a branch filter. The branch-to-store link is not verified. | SQL, after the link is verified | Not available, unless a MAC1 screen shows the store (Unknown) | Unknown |
+| 10.4 | Stores | The store filter of the POS Dashboard Inventory tab lists the stores of the branch (answer 1.1.F); no reader for it exists yet. The `stores` check lists all stores of the company (`InvStore`) without a branch filter; the link table is `InvStoreBranch` (answer 1.1.G), to be confirmed from metadata. | UI: store names; SQL: store IDs through `InvStoreBranch` | UI: store names | Partially Verified (sources given by the user, readers not built) |
 | 10.5 | Workday (open or closed, opening time) | `Get-RRDayState` and `Get-RRDayOpening` read "Opening Date and Time" on the Cash Register card (`auto/Mac1Flows.ps1` lines 13 to 30) | UI; the working day number from `SalWorkingDay` | UI (state and time only) | Verified |
 | 10.6 | Cashbox | The Cash Register card shows a line under its title: `-- / --` when no day is open (seen 2026-12-19), the time the day was opened when it is open (answer 1.1.B). No reader for this line exists yet. Opening and Expected Cash Balance are read by `Read-RRDashboardFigures`. MAC1 shows no cashbox name or number. | UI: state and opening time; SQL: working day number | UI: state and opening time | Partially Verified (no cashbox identity in the UI) |
 | 10.7 | Environment (QA) | `Get-RRLoginEnv` reads it from the sign-in screen only. About shows version and build; whether it shows the environment is Unknown. | UI, only when the sign-in screen is shown | Same | Partially Verified |
@@ -302,7 +307,7 @@ The code was inspected before any capability was assumed, as decision 2 requires
 
 ### 10.1 Proposed detection flow
 
-1. After the tool starts and MAC1 is found, the tool reads 10.1, 10.2, 10.5, 10.6, 10.8 and 10.9 from the screen. In mode A it also reads 10.3 and 10.4 through the existing read-only checks.
+1. After the tool starts and MAC1 is found, the tool reads 10.1, 10.2, 10.4 (store names), 10.5, 10.6, 10.8 and 10.9 from the screen. In mode A it also reads the branch ID and store IDs (10.3, 10.4) through read-only checks.
 2. The page shows a "Detected environment" card with each value, its source (Screen or Database) and its status (Read, Not available in this mode, Not found).
 3. The user confirms, or corrects the branch and stores by choosing from a list. A run cannot start without this confirmation.
 4. The confirmed values are saved in User configuration and in the run header. A later run compares the new detection with the saved values and asks again when they differ.
@@ -313,10 +318,11 @@ The code was inspected before any capability was assumed, as decision 2 requires
 | No | Limitation | Consequence |
 |---|---|---|
 | 10.2.1 | Branch ID and store IDs are database values. In mode B they cannot be detected. | Mode B does not need them, because it makes no SQL query. The report shows them as Not detected. |
-| 10.2.2 | The branch-to-store link is not verified in the knowledge base | Store detection in mode A waits for this mapping. Until then, stores are chosen from the list and confirmed. |
+| 10.2.2 | The link table `InvStoreBranch` (answer 1.1.G) is not yet confirmed from metadata | Before the mode A lookup is written, its keys to `GenBranch` and `InvStore` are read from the database metadata and recorded in the knowledge base. The new lookup goes into `checks.json` as a read-only check. |
+| 10.2.2a | Store names on the Inventory filter and store names in the database must match | The confirmation card shows both in mode A and flags a difference |
 | 10.2.3 | The cashbox line shows only the opening time (answer 1.1.B) | The cashbox is reported by its state and opening time. A cashbox identity is available only in mode A, through the working day of the branch. |
 | 10.2.4 | The environment is visible only on the sign-in screen | The run shows it as Not detected when MAC1 is already signed in. Expected value comes from Team. |
-| 10.2.5 | About fails at 125 percent | Version detection needs the screen fix (revision 1, C8) |
+| 10.2.5 | About fails at 125 percent | Out of this release (answer 1.1.J); at the reference size About works |
 
 ---
 
@@ -349,9 +355,9 @@ The code was inspected before any capability was assumed, as decision 2 requires
 | 2. Choose mode | The tester chooses mode A. Nothing is preselected (answer 1.1.D). | The tester chooses mode B. Nothing is preselected. |
 | 3. Precheck | MAC1 found, screen, PC checks, **SQL reachable** | MAC1 found, screen, PC checks. **No SQL call** (7.1 is not made) |
 | 4. Detection | Section 10, UI and SQL lookups | Section 10, UI only |
-| 5. Confirmation | User confirms company, branch, stores, workday, cashbox | User confirms company, branch, workday, cashbox; stores shown as Not detected |
+| 5. Confirmation | User confirms company, branch, stores, workday, cashbox | User confirms company, branch, store names, workday, cashbox; branch ID and store IDs shown as Not detected |
 | 6. Sign-in and version | Existing flow | Existing flow |
-| 7. Local database branch | Sync, then the data-arrival check (7.5) | Sync only if the Team setting asks for it; **no data-arrival check** |
+| 7. Local database branch | Sync, then the data-arrival check (7.5) | Sync, always (answer 1.1.H); **no data-arrival check**, because it is a SQL query |
 | 8. Cases | All cases; UI checks and DB checks | All cases; UI checks, UI replacements of DB checks, Not Verified for the rest |
 | 9. Report | Mode A, full coverage table | Mode B, DB coverage table with every Not Verified item, banner on the first page |
 
@@ -369,10 +375,10 @@ The code was inspected before any capability was assumed, as decision 2 requires
 
 1. **No SQL at all.** A single switch in `lib/Db.ps1` (`New-RRConnection`) refuses to open a connection when the run is in mode B. The server routes 7.1 to 7.3 also check the switch. A run in mode B therefore cannot open a SQL connection, even through a missed code path.
 2. **All cases run.** The `needsDb` rule that ends 16 cases as Not run (`auto/Run-Auto.ps1` line 284) does not apply in mode B.
-3. **UI replacements.** Each DB check gets a defined UI replacement, or is marked Not Verified (section 12.4).
-4. **Flow data from the UI.** The invoice number and totals that come from SQL today (7.7, 7.8) must come from the MAC1 screen in mode B. Where MAC1 shows them is not known yet, so this is Unknown and needs inspection (section 12.5).
+3. **UI replacements.** Each DB check gets a defined UI replacement, or is marked Not Verified (sections 12.3 and 12.4).
+4. **Flow data from the UI.** The invoice number, totals and payment details that come from SQL today (7.7, 7.8) are read in mode B from the POS Dashboard Sales tab (answers 1.1.A and 1.1.E). The tab layout is inspected in Phase 3 before the reader is written.
 5. **Separate results.** Each case keeps its outcome from UI execution (Passed, Failed, Blocked, Needs investigation). DB coverage is reported next to it, per check: DB Verified (mode A), UI Verified (replacement passed), Not Verified (no UI equivalent, or the source was not available).
-6. **No Pass from UI when a required check is Not Verified.** This follows standard 7 of the project: a case with a required check Not Verified ends Needs investigation, with the reason "Not Verified without DB". The QA lead decides whether the UI result is enough for the release.
+6. **A separate label for UI-only results.** When all UI checks pass and some DB checks are Not Verified, the case is reported as **Passed on UI, DB Not Verified**. It is listed with the Not Verified checks, counted apart from Passed in every summary, and accepted by the QA lead in the release decision (answer 1.1.I). A plain Passed still requires every check to be verified, as standard 7 of the project says. In the DevOps Test Run, the user records the result. The tool writes nothing to DevOps.
 
 ### 12.3 DB checks of the automatic cases and their possible UI replacements
 
@@ -382,7 +388,7 @@ The table groups the DB checks used by the 25 cases that call SQL. **Possible** 
 |---|---|---|---|---|---|
 | 12.3.1 | `wo` | TC-WO-010, 050, 060, 072, TC-WO-020, 021 | Work order header, status, lines, store rows | Work order screen and list: number, status, lines, totals. Store rows: none. | Possible, store rows None |
 | 12.3.2 | `wo-payment` (`Get-RRInvoiceRecord`) | Sale flow, PM cases, returns | Invoice number, totals, payment lines | POS Dashboard, Sales tab (answer 1.1.A): invoice number. Totals and payment lines: to inspect on the same tab. | Invoice number: source known, reader not built. Totals and payment lines: To inspect |
-| 12.3.3 | `wo-payment` `PaymentInfoJson` | TC-PM-011 to 029 | Every typed payment field is saved under its key | Only if an invoice or payment detail screen shows the fields | To inspect |
+| 12.3.3 | `wo-payment` `PaymentInfoJson` | TC-PM-011 to 029 | Every typed payment field is saved under its key | POS Dashboard Sales tab shows the payment details (answer 1.1.E) | Source known; which fields are shown: To inspect |
 | 12.3.4 | `invoice-stock` | TC-WO-040, 041, 043 | Stock out rows, cost, store transactions | Inventory tab Current Qty before and after | Possible for quantity; cost and store rows None |
 | 12.3.5 | `return`, `return-by-invoice` | TC-WO-065, 070, 071 | Return documents, refund, stock back | Return Completed screen, Inventory tab | Possible, partly |
 | 12.3.6 | `day` | REG-APP-002, TC-POS-009, 013, 027, 034, 035 | Day totals of the branch: invoices, VAT, payments, purchase VAT | Dashboard figures, before and after the run's own documents | Partially: the deltas can be checked; absolute day totals None |
@@ -397,9 +403,9 @@ The table groups the DB checks used by the 25 cases that call SQL. **Possible** 
 | No | Limitation | Consequence | Status |
 |---|---|---|---|
 | 12.4.1 | The sale flow takes the invoice number from SQL (7.7). The returns (TC-WO-065, 070, 071) search by that number. | The source is the POS Dashboard Sales tab (answer 1.1.A). A reader that finds the run's invoice there (by work order, time or amount) must be built in Phase 3. Until then these cases end Blocked with "invoice number not available without DB", not skipped. | Verified (code); UI source confirmed by the user, layout to inspect |
-| 12.4.2 | Day totals include every document of the branch, including documents of other testers on the same branch (decision 5) | Only the change caused by the run can be checked in the UI, and only if no one else works on the branch during the run | Assumed |
+| 12.4.2 | Day totals include every document of the branch (decision 5) | Only the change caused by the run can be checked in the UI. This holds because a branch is not shared during a run (answer 1.1.C). | Assumed |
 | 12.4.3 | Store transactions, batch cost and document links (stock chain check) are not shown in the UI | Reported Not Verified in mode B | Verified |
-| 12.4.4 | `PaymentInfoJson` keys | Not Verified, unless a MAC1 screen shows the saved payment details | Unknown |
+| 12.4.4 | `PaymentInfoJson` keys | The Sales tab shows the payment details (answer 1.1.E). Fields it shows are UI Verified; fields it does not show stay Not Verified. The JSON key names cannot be checked in the UI. | Partially Verified |
 | 12.4.5 | Input VAT (purchase invoices) is not created by the tool | Only "no change during the run" can be checked | Verified |
 | 12.4.6 | Replacing DB checks with UI checks adds new UI steps to existing cases | This changes automation flows. It needs separate approval, case by case (Phase 3). | Verified |
 
@@ -431,7 +437,7 @@ The table groups the DB checks used by the 25 cases that call SQL. **Possible** 
 | 14.3 | Word report, new section "DB validation coverage" | Table per case: DB Verified, UI Verified, Not Verified, with the reason | Skipped checks listed per case only |
 | 14.4 | Results summary and exports (TSV, zip) | Mode column and coverage counts | No |
 | 14.5 | Detected environment | Values, source (Screen or Database), confirmed by whom and when | No |
-| 14.6 | Case outcomes | UI outcome and DB coverage shown side by side, never merged into one Pass | Merged |
+| 14.6 | Case outcomes | UI outcome and DB coverage shown side by side, never merged into one Pass; "Passed on UI, DB Not Verified" counted apart (answer 1.1.I) | Merged |
 
 ---
 
@@ -444,7 +450,7 @@ The table groups the DB checks used by the 25 cases that call SQL. **Possible** 
 | 15.3 | No detection and confirmation of company, branch and stores before a run | High | Verified |
 | 15.4 | No mode; SQL always tried; `needsDb` cases end Not run | High | Verified |
 | 15.5 | Flow data (invoice number) only from SQL | High for mode B | Verified |
-| 15.6 | Screen size and scale other than 1920 x 1080 at 100 percent; menu fix of 2026-12-19 not yet tried in a full run; About fails at 125 percent | High until tested | Verified |
+| 15.6 | Screen size and scale other than 1920 x 1080 at 100 percent; menu fix of 2026-12-19 not yet tried in a full run; About fails at 125 percent. Out of this release (answer 1.1.J): the README asks for the reference size, and other sizes keep the current warning. | Low for this release | Verified |
 | 15.7 | No settings format checks | Medium | Verified |
 | 15.8 | DPAPI error hidden | Medium | Verified |
 | 15.9 | OCR language pack, PowerShell 5.1 and Full Language mode, `Add-Type` blocked by policy | Medium | Assumed |
@@ -477,10 +483,11 @@ The table groups the DB checks used by the 25 cases that call SQL. **Possible** 
 |---|---|---|
 | T-10 | Detection on the reference PC, day open | Company, branch, workday time and cashbox line read from the screen; branch ID and stores from SQL in mode A |
 | T-11 | Detection with the day closed | Workday shown as closed; cashbox line `-- / --` |
-| T-12 | Detection in mode B | No SQL call; branch ID and stores shown as Not detected |
+| T-12 | Detection in mode B | No SQL call; store names read from the Inventory tab filter; branch ID and store IDs shown as Not detected |
 | T-13 | MAC1 signed into a branch other than the confirmed one | Run asks for confirmation again; does not start silently |
-| T-14 | Detection at 125 percent and at 1366 x 768 | Same values as at the reference size |
+| T-14 | Detection at 125 percent and at 1366 x 768 | Deferred (answer 1.1.J) |
 | T-15 | A value cannot be read (for example the cashbox) | Card shows Not detected; the report says the same |
+| T-16 | Stores read from the Inventory tab filter, mode A and mode B | Same store names in both modes; in mode A they match the stores linked through `InvStoreBranch` |
 
 ### 16.3 Mode A tests
 
@@ -500,14 +507,14 @@ The table groups the DB checks used by the 25 cases that call SQL. **Possible** 
 | T-31 | Network trace during a mode B run (for example `Get-NetTCPConnection` on port 55009 every few seconds) | No connection to the SQL server at any time |
 | T-32 | Settings DB lookups, Test connection and manual DB checks while in mode B | Refused with "Mode B: no database" |
 | T-33 | Case with a UI replacement (for example stock quantity on the Inventory tab) | Check reported UI Verified |
-| T-34 | Case with no UI equivalent (for example store transaction rows) | Check reported Not Verified; case is Needs investigation, not Passed |
+| T-34 | Case with no UI equivalent (for example store transaction rows) and all UI checks passing | Check reported Not Verified; case reported "Passed on UI, DB Not Verified", counted apart from Passed |
 | T-35 | Return cases in mode B | They use the invoice number read from the screen; if none is available, Blocked with the reason, never skipped |
 | T-36 | Word report of a mode B run | Mode on the first page, banner, coverage table with every Not Verified item |
 | T-37 | Same build, mode A run and mode B run | UI outcomes match; DB coverage differs only as reported |
 
 ### 16.5 Existing tests kept from revision 1
 
-The tests for screen sizes (full run at 125 percent and at 1366 x 768), PC checks (OCR, language mode), the runs folder location, and the stopped-run voiding of the tool's own work orders (TC-WO-001 after a stop) all still apply. Every change also needs the existing automatic Smoke run on the reference PC.
+The tests for PC checks (OCR, language mode), the runs folder location, and the stopped-run voiding of the tool's own work orders (TC-WO-001 after a stop) all still apply. The screen size tests (125 percent, 1366 x 768) are deferred (answer 1.1.J). Every change also needs the existing automatic Smoke run on the reference PC.
 
 ---
 
@@ -518,14 +525,14 @@ The tests for screen sizes (full run at 125 percent and at 1366 x 768), PC check
 | 1 | 1.1 | Split configuration into Application, Team (shipped), User (per Windows user), Machine. Resolver, legacy import for the same Windows user only, Package guard. | T-01 to T-08 |
 | 1 | 1.2 | Execution mode choice (A or B) on the page and in the run header; mode B connection switch in `lib/Db.ps1` and the server routes; mode A refuses to start without SQL | T-21, T-30 (cases may still be Blocked), T-31, T-32 |
 | 1 | 1.3 | `needsDb` cases run in mode B. A DB check in mode B is reported Not Verified instead of skipped. Coverage section and mode banner in the report. | T-34, T-36 |
-| 2 | 2.1 | Environment detection from the screen (company, branch, workday, cashbox, version, online or local database) and the confirmation card | T-10, T-11, T-12, T-13, T-15 |
-| 2 | 2.2 | Mode A lookups for branch ID and stores, after the branch-to-store link is verified in the knowledge base | T-10 in mode A |
-| 3 | 3.1 | Inspect the POS Dashboard Sales tab (invoice number, answer 1.1.A): columns, totals, order, how the run's invoice is found. Inspect MAC1 for the payment details of 12.3.3. | Findings recorded; business questions raised if needed |
+| 2 | 2.1 | Environment detection from the screen (company, branch, stores from the Inventory tab filter, workday and cashbox opening time, version, online or local database) and the confirmation card | T-10, T-11, T-12, T-13, T-15, T-16 |
+| 2 | 2.2 | Confirm `InvStoreBranch` keys from metadata and record them in the knowledge base; then the mode A lookup of branch ID and store IDs as a new read-only check | T-10 in mode A, T-16 |
+| 3 | 3.1 | Inspect the POS Dashboard Sales tab (answers 1.1.A and 1.1.E): columns, totals, order, how the run's invoice is found, which payment detail fields it shows | Findings recorded; business questions raised if needed |
 | 3 | 3.1a | Reader for the Sales tab invoice and for the Cash Register opening time line | Return cases run in mode B with the invoice number from the screen (T-35) |
 | 3 | 3.2 | UI replacements of DB checks, case by case. Each case change goes to the user for approval before it is made, because it changes an automation flow. | T-33, T-35, T-37 |
-| 4 | 4.1 | Screen and timing configuration; finish 125 percent (About) | T-14 and the screen size tests |
+| 4 | 4.1 | Screen and timing configuration; 125 percent deferred (answer 1.1.J) | Full run at the reference size unchanged |
 | 4 | 4.2 | PC checks (OCR, language mode, keyboard layout), runs folder location, README for new testers | Tests of 16.5 |
-| Deferred | - | Per-tester SQL login or Windows authentication; parallel-tester warning on a shared branch | When the decisions change |
+| Deferred | - | Per-tester SQL login or Windows authentication (decision 6); support for 125 percent and smaller screens (answer 1.1.J); a tool check against shared branches (answer 1.1.C) | When the decisions change |
 
 ---
 
@@ -533,14 +540,14 @@ The tests for screen sizes (full run at 125 percent and at 1366 x 768), PC check
 
 ### 18.1 Updated architecture
 
-There are five layers: Application (shipped, maintainer), Team (shipped in the ZIP, shared project data and vehicles, no credentials), User (per Windows user, in the user profile, own branch, stores, logins and encrypted passwords), Machine (per PC, MAC1 path, runs folder, work order registry) and Run (detected environment, confirmed by the tester, with the execution mode). Two execution modes are available. Mode A runs UI and DB checks. Mode B runs every case through the UI behind a hard switch that opens no SQL connection, and reports each DB validation as UI Verified or Not Verified.
+There are five layers: Application (shipped, maintainer), Team (shipped in the ZIP, shared project data and vehicles, no credentials), User (per Windows user, in the user profile, own branch, stores, logins and encrypted passwords), Machine (per PC, MAC1 path, runs folder, work order registry) and Run (detected environment, confirmed by the tester, with the execution mode). Two execution modes are available. Mode A runs UI and DB checks. Mode B runs every case through the UI behind a hard switch that opens no SQL connection, presses Sync on a local database branch, and reports each DB validation as UI Verified or Not Verified; a case that passes on the UI with checks Not Verified is reported as "Passed on UI, DB Not Verified". The tester chooses the mode for every run. Company, branch, store names, workday and cashbox opening time are detected from the MAC1 screen and confirmed before the run.
 
 ### 18.2 Revised implementation plan
 
 1. **Phase 1:** configuration layers, execution modes, and reporting of the mode and DB coverage.
 2. **Phase 2:** environment detection and confirmation.
 3. **Phase 3:** UI sources and UI replacements of DB checks, approved case by case.
-4. **Phase 4:** screen sizes, PC checks, team README.
+4. **Phase 4:** timing configuration, PC checks, team README. Screen sizes other than the reference are deferred.
 
 Section 17 has the details.
 
@@ -576,19 +583,102 @@ Section 17 has the details.
 | 18.4.7 | Report changes break the Word file or the run ZIP | Medium | T-36 on a mode A and a mode B run; open both reports in Word |
 | 18.4.8 | Settings page grouping hides a field that was editable before | Low | T-07 |
 
-### 18.5 Questions that still need confirmation
+### 18.5 Questions and remaining checks
 
-| No | Question | For |
+All business questions are answered. Three technical checks remain; they are done at the start of the phase that needs them (18.5.1, 18.5.2 in Phase 3; 18.5.4 in Phase 2).
+
+| No | Status | Remaining work |
 |---|---|---|
 | 18.5.1 | **Answered (1.1.A):** the POS Dashboard Sales tab. Still open: its columns and totals, and how the run's invoice is found there. | Technical, inspection of MAC1 |
-| 18.5.2 | Does any MAC1 screen show the saved payment details (the `PaymentInfoJson` fields)? | Technical, inspection of MAC1 |
+| 18.5.2 | **Answered (1.1.E):** the POS Dashboard Sales tab. Still open: which payment fields it shows. | Technical, inspection of MAC1 |
 | 18.5.3 | **Answered (1.1.B):** the time the day was opened. | Closed |
-| 18.5.4 | Which stores belong to a branch (the link between `GenBranch` and `InvStore`)? It must be verified from metadata before stores can be detected in mode A. | Technical, database metadata |
-| 18.5.5 | Can a store be seen anywhere in the MAC1 UI, so that mode B can show it? | Technical, inspection of MAC1 |
-| 18.5.6 | In mode B on a local database branch, should the tool still press Sync? It is not needed for verification, but it sends the run's documents to the server. | Business |
+| 18.5.4 | **Answered (1.1.G):** `InvStoreBranch`. Still open: confirm its keys from the database metadata. | Technical, database metadata |
+| 18.5.5 | **Answered (1.1.F):** the store filter of the Inventory tab. | Closed |
+| 18.5.6 | **Answered (1.1.H):** yes, mode B presses Sync. | Closed |
 | 18.5.7 | **Answered (1.1.C):** not allowed for now; kept as a team rule. | Closed |
-| 18.5.8 | When a case ends Needs investigation only because a check is Not Verified in mode B, can the QA lead accept the UI result for the release? | QA lead |
+| 18.5.8 | **Answered (1.1.I):** yes, for now; reported as "Passed on UI, DB Not Verified". | Closed |
 | 18.5.9 | **Answered (1.1.D):** no default; the tester chooses for every run. | Closed |
-| 18.5.10 | Must laptops at 125 percent be supported in this release? | QA lead |
+| 18.5.10 | **Answered (1.1.J):** not now. | Closed |
 
-Nothing in this report has been implemented. Implementation starts only after this revision is reviewed and approved.
+Phase 1 was approved on 2026-12-19 and is implemented with the open items of section 19. Phases 2, 3 and 4 are not started.
+
+---
+
+## 19. Phase 1 implementation status (2026-12-19)
+
+Status per item: **Done** (implemented and tested), **Done, not fully tested** (implemented, a test is missing), **Not done** (with the reason). Test results use Passed, Failed, Not Executed, Not Verified and Blocked. Evidence is in `test-evidence/phase1/` next to this report.
+
+### 19.1 What was implemented
+
+| No | Item | Status | Where |
+|---|---|---|---|
+| 19.1.1 | Layers: Application (`app-config.json`), Team (`team.json`, shipped), User (`%APPDATA%\MAC1RegressionRunner\user.json` and `user.secrets.json`), Machine (`%LOCALAPPDATA%\MAC1RegressionRunner`), Run (`run.json`). One owner per key in `config-schema.json`; a key in the wrong file is ignored and reported. Property names unchanged | Done | `app/lib/Common.ps1`, `app/data/*.json` |
+| 19.1.2 | No personal value shipped: `defaults.json` removed (its values moved to `team.json` and to empty User defaults); `Package.ps1` refuses User keys, logins, passwords, branch and store IDs and every personal settings file | Done | `build/Package.ps1` |
+| 19.1.3 | Upgrade: the old `config/settings.json` is imported once, only when a saved password decrypts for this Windows user or the file is owned by this user; the old file is not changed; team values that differ are listed, not applied; the tool work order list is copied to the Machine folder | Done | `Import-RRLegacySettings` |
+| 19.1.4 | Settings saved per Windows user; Team and Application values cannot be changed from the page; both passwords can be removed; a password of another user is reported as such (DPAPI behaviour unchanged) | Done | `Save-RRSettings`, `Get-RRSecretState`, Settings window |
+| 19.1.5 | Validation before a run, per mode (`Test-RRConfig`): required values, GUID formats, number format, stores tied to the branch they were chosen with. Mode A also checks in the database that the branch exists and every store is linked to it (`InvStoreBranch`) | Done | `Common.ps1`, `Db.ps1`, `server.ps1`, `Run-Auto.ps1` |
+| 19.1.6 | Execution modes A and B: chosen at Start run (nothing preselected), stored in `run.json`, fixed once set (the server refuses a change), passed to the runner. Runs made before the modes show "Mode not recorded" and get a mode once, before their first automatic run | Done | `app.js`, `server.ps1`, `Run-Auto.ps1` |
+| 19.1.7 | Mode B, no SQL: one switch in `New-RRConnection` refuses every connection of the run; the precheck, the DB check route and the data-arrival check make no call; every DB check is recorded as Not Verified | Done | `Db.ps1`, `Run-Auto.ps1`, `server.ps1` |
+| 19.1.8 | Mode B runs every case: the rule that ends `needsDb` cases as Not run applies only to mode A | Done, not fully tested (see 19.4) | `Run-Auto.ps1` |
+| 19.1.9 | Mode A refuses to start without the QA database (no silent fallback) | Done | `Run-Auto.ps1`, `app.js` |
+| 19.1.10 | New result "Passed on UI, DB Not Verified" (mode B), counted apart from Passed on the dashboard, case details, Finish tab, HTML report, PDF report and `results.tsv` (exported as Inconclusive with the label in the comment) | Done | `app.js`, `app.css`, `WordReport.ps1`, `Run-Auto.ps1` |
+| 19.1.11 | Database validation coverage per case (screen checks, DB checks made, DB queries, Not Verified list) and per run; mode banner in mode B | Done | `Run-Auto.ps1`, `app.js`, `WordReport.ps1` |
+| 19.1.12 | Run header: tester, date, build, environment, company, branch, execution mode, results, DB coverage | Done | HTML and PDF reports |
+| 19.1.13 | Sync in mode B through the MAC1 menu only, result read from the MAC1 screen. A defect found in the test was fixed: the message "Sync Completed" was not recognised (the result was logged as "no message" and the message stayed open). The word `complete` was added to the message patterns | Done, not re-tested after the fix | `Mac1Screens.ps1` line 305 |
+| 19.1.14 | Report as **PDF instead of Word** (user request, 2026-12-19, during Phase 1): the same report content is written as HTML and printed to PDF by Microsoft Edge without a window (no Office needed); page numbers in the footer. The Word builder is kept in the code but no longer offered on the page | Done | `WordReport.ps1`, `server.ps1` (`/api/run/pdf`), `app.js` |
+| 19.1.15 | The run-only MAC1 login file (`auto/login.json`) removed when the runner is not alive and never put into the run zip | Done, not tested with a failed runner | `server.ps1` |
+| 19.1.16 | README and setup instructions updated | Done | `README.md` |
+
+### 19.2 Not done in Phase 1, and why
+
+| No | Requirement | Status | Reason |
+|---|---|---|---|
+| 19.2.1 | "Replace database validations with equivalent UI validations wherever possible" (mode B) | **Not done: stopped as the approval asks** | Every replacement adds screen steps inside the existing automatic cases (`Cases.ps1`, `Cases2.ps1`), which the approval forbids changing in Phase 1. It is Phase 3 of the plan, case by case with approval. Until then every DB validation in mode B is Not Verified |
+| 19.2.2 | Invoice number from the Sales tab for the return cases in mode B | Not done | Same reason (it changes the sale and return flows). Until then TC-WO-065, 070 and 071 in mode B have no invoice number from the database: they end Needs investigation with the mode B note |
+| 19.2.3 | Automatic environment detection and confirmation card | Not done | Phase 2 |
+
+### 19.3 Technical investigations
+
+| No | Subject | Finding | Status | Implication |
+|---|---|---|---|---|
+| 19.3.1 | MAC1 Sales screen | Evidence of 25/11 (`docs/macone-app/pos-dashboard/evidence/postqa-2026-11-25/hp_ui_02_sales.png`) and case TC-POS-049: Daily, MTD, QTD, YTD and From/To; cards Total Sales, Invoices No, Net Sales, Avg. Invoice, Refunds and Return Rate; tabs All, Refunds, Invoices with counts; search by invoice, customer, method, ZATCA status, plate; columns Invoice # with date, Customer, Customer Type, Plate Number, Items, Amount (Incl. VAT), Method, Status (Paid, Refunded), ZATCA Status, ZATCA Status Time; paging and Export | Verified from evidence (build of 25/11), not re-checked on 1.2.602 | The list has no work order number and no time: the run's invoice can be found by plate number and amount on the day (the search box takes the plate). Exact match by document needs the newest row, which must be confirmed live in Phase 3 |
+| 19.3.2 | Payment fields on the Sales screen | The list shows the Method only. Case TC-PM (US-2469) step "Dashboard > Sales: open an invoice ... look at its method" shows an invoice can be opened from Sales. Which payment fields (holder, reference, approval, card type) the opened invoice shows is not in any evidence | Unknown (no evidence) | Live inspection needed in Phase 3; until then the PaymentInfoJson validations stay Not Verified in mode B |
+| 19.3.3 | `InvStoreBranch` keys | Metadata (General-Queries G-RR15, executed 19/12): columns ID, StoreID, BranchID, IsDefault, ModifiedOn; PK `PK_InvStoreBranch` (ID); unique `UQ_InvStoreBranch_StoreID_BranchID`; `FK_InvStoreBranch_GenBranch` (BranchID to GenBranch.ID); `FK_InvStoreBranch_InvStore` (StoreID to InvStore.ID). Branch name column: `GenBranch.BranchName`. Recorded in the knowledge base, section 3 row 15 | Verified | Used by the mode A store check. Finding: the branch Alshellah has 3 linked stores, the old settings held 2 (`Select Items`, linked 15/12, missing). The check reports it as a warning |
+
+### 19.4 Test results
+
+| No | Test | Result | Evidence |
+|---|---|---|---|
+| 19.4.1 | Configuration tests T-01 to T-09 (36 checks): fresh install, upgrade, other Windows user (simulated), unreadable password, save rules, invalid and damaged settings, two users side by side (simulated with separate profile folders), mode B refuses every DB entry point, mode A branch and store check against the QA database | **Passed 36 of 36** | `T-config-tests_2026-12-19.txt` |
+| 19.4.2 | Page tests U-01 to U-18: layers in the page, real upgrade on this PC, settings check per mode, mode tiles, Settings window by layer, Stores of my branch, start without a mode refused, mode B run stored and shown, mode B precheck without DB, DB check refused in mode B, mode cannot change, Finish tab, PDF from the page, HTML report with mode and coverage, results.tsv, an old run still opens with its 13 results, no page error | **Passed 18 of 18** | `T-ui-tests_2026-12-19.json`, `T-ui_*.png` |
+| 19.4.3 | PDF report of a copy of run 20261217-1302 (13 screenshots), and of a mode B variant of it; Word builder still works | **Passed** (17 pages, page numbers, screenshots, banner, coverage section) | `T-pdf_*.pdf`, `T-pdf_modeB_page1.png` |
+| 19.4.4 | Package guard: the zip has no personal value; a `team.json` with `sqlUser` is refused | **Passed** | `dist/MAC1-Regression-Runner_20261219.zip` (25 files) |
+| 19.4.5 | Mode B on MAC1, no SQL connection: two automatic runs (20261219-1741 and 1754), connections to port 55009 from the server and the runner sampled every second | **Passed: 0 connections in 379 and 142 samples** | `T-modeB_network_watch*.txt` |
+| 19.4.6 | Mode B on MAC1, Sync through the MAC1 menu | **Passed for the trigger** (Menu > System & Devices > Sync pressed, MAC1 showed "Sync Completed"). **Failed for the result reading**, fixed. After the fix the handler recognised and closed "Sync Completed" on MAC1 (19/12 18:33). The full Sync cycle in a run: **Pending Verification** | `T-modeB_sync_completed_on_screen_17-58.png`, run logs |
+| 19.4.7 | Mode B on MAC1, all cases through the UI, Not Verified reporting | **Pending Verification** (first attempt Blocked): the PC was in use (pauses at 17:41 and 17:49), the screen was 1536 x 864 at 125 percent over Remote Desktop (not supported in this release), and MAC1 stayed on the Inventory tab and the Sync message, so the cases ended Needs investigation ("dashboard could not be reached"). The coverage was written for each case | `T-modeB_run.log_*.txt` |
+| 19.4.8 | Mode A on MAC1 (SQL connection, DB checks, results, report) | **Pending Verification** (not executed on MAC1). The SQL connection, the branch store check and the mode A settings check were executed in 19.4.1 and 19.4.2 | |
+| 19.4.9 | Regression: full automatic run of the existing cases in mode A, compared with run 20261218-0554 | **Pending Verification** (not executed; the user decided on 2026-12-19 not to run it now, and it does not block Phase 2) | |
+| 19.4.10 | Two real Windows users on one PC | **Not Executed** (no second Windows account; simulated in 19.4.1 T-03 and T-07) | |
+
+### 19.5 Known limitations
+
+1. In mode B every database validation is Not Verified until Phase 3 replaces them with screen checks.
+2. The return cases in mode B cannot get the invoice number until the Sales tab reader exists (Phase 3).
+3. The tool cannot see whether another tester uses the same branch; the rule is kept by the team.
+4. At 125 percent the dashboard tab row is not recognised when MAC1 is on another tab than Overview (seen 19/12). Out of this release.
+5. Results of an automatic run reach `run.json` only when the run is opened in the page; a report made without opening the run misses them. This was so before Phase 1.
+6. "Passed on UI, DB Not Verified" is exported to `results.tsv` as Inconclusive, because Azure DevOps has no such outcome.
+7. The test case texts from Azure DevOps (`cases.json`) mention the branch Alshellah; they were not changed.
+
+### 19.6 Remaining risks
+
+| No | Risk | Level |
+|---|---|---|
+| 19.6.1 | The full automatic runs in mode A and B were not made after the changes; a change in the runner may affect a case not covered by the tests | High until 19.4.9 is done |
+| 19.6.2 | The Sync result fix is not re-tested on MAC1 | Medium |
+| 19.6.3 | The PDF needs Microsoft Edge; on a PC without it the PDF fails with a clear message (HTML report still works) | Low |
+| 19.6.4 | Mode A now stops when the database is not reachable, where version 1.1 continued with screen checks; testers must choose mode B for that | Low (intended) |
+
+### 19.7 Next step
+
+Before Phase 2: one full automatic run in mode A and one in mode B on a free PC at 1920 x 1080, 100 percent, to close 19.4.6, 19.4.7, 19.4.8 and 19.4.9. Phase 2 starts only after the user's approval.

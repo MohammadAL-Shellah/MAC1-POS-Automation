@@ -1,0 +1,352 @@
+﻿[
+    {
+        "Id":  "R34-01",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Known dialog (Server Error, exact rule sync-server-error): closed by its rule, dashboard verified, Recovered",
+        "Detail":  "Recovered, strategy dialog-rule: message \u0027Server Error The server encountered an unexpected error. Reason: The server failed while processing the request. Please try again later or contact your system administrator.\u0027 (class error); done: closed \u0027Server Error\u0027; after Dashboard.Overview (Idle); session Authenticated: header matches"
+    },
+    {
+        "Id":  "R34-02",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Unknown confirmation dialog (delete?): NotSafe, nothing pressed, no click, no close",
+        "Detail":  "NotSafe, strategy none: message \u0027Are you sure you want to delete this record?\u0027 of class confirmation, with no rule; done: nothing pressed; after Dashboard.Overview (Blocked); session "
+    },
+    {
+        "Id":  "R34-03",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Loading indicator for 3 reads: waited while busy, then Recovered on the dashboard",
+        "Detail":  "Recovered, strategy wait-idle: a loading state is shown; done: waited 2 s while busy; after Dashboard.Overview (Idle); session Authenticated: header matches"
+    },
+    {
+        "Id":  "R34-04",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "MAC1 not responding for 3 reads, then responding: wait only, Recovered",
+        "Detail":  "Recovered, strategy wait-responsive: MAC1 does not respond; done: waited 1 s for MAC1 to respond; after Dashboard.Overview (Idle); session Authenticated: header matches"
+    },
+    {
+        "Id":  "R34-05",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "MAC1 never responds within the limit: NotResponding, nothing pressed",
+        "Detail":  "NotResponding, strategy wait-responsive: MAC1 does not respond; done: waited 1824 s for MAC1 to respond; after Dashboard.Overview (NotResponding); session "
+    },
+    {
+        "Id":  "R34-06",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Sign-in screen: SessionLost, the engine never signs in (no click, no typing)",
+        "Detail":  "SessionLost, strategy none: MAC1 shows SignIn; done: nothing pressed; after SignIn (Idle); session "
+    },
+    {
+        "Id":  "R34-07",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Work order screen (a document): NotSafe, never left by recovery (Show-RRDashboard not called)",
+        "Detail":  "NotSafe, strategy none: MAC1 shows the business screen WorkOrder; done: nothing pressed; after WorkOrder (Idle); session "
+    },
+    {
+        "Id":  "R34-08",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Menu open over the dashboard: closed, Recovered",
+        "Detail":  "Recovered, strategy dashboard: the menu is open; done: back to the dashboard; after Dashboard.Overview (Idle); session Authenticated: header matches"
+    },
+    {
+        "Id":  "R34-09",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Another window in front: MAC1 brought back, Recovered",
+        "Detail":  "Recovered, strategy focus: another window is in front; done: MAC1 brought to the front; after Dashboard.Overview (Idle); session Authenticated: header matches"
+    },
+    {
+        "Id":  "R34-10",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Wrong dashboard screen (Sales instead of Inventory): catalog navigation, Recovered on Inventory",
+        "Detail":  "Recovered, strategy navigate: MAC1 shows Dashboard.Sales instead of Dashboard.Inventory; done: dashboard, then the tab of Dashboard.Inventory (MAC1 shows Dashboard.Inventory); after Dashboard.Inventory (Idle); session Authenticated: header matches"
+    },
+    {
+        "Id":  "R34-11",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Branch changed in the header (Riyadh Branch): context lost, SessionLost",
+        "Detail":  "SessionLost, strategy navigate: MAC1 shows Dashboard.Sales instead of Dashboard.Inventory; done: dashboard, then the tab of Dashboard.Inventory (MAC1 shows Dashboard.Inventory); after Dashboard.Inventory (Idle); session WrongContext: MAC1 shows branch \u0027Riyadh Branch\u0027 instead of \u0027Alshellah\u0027"
+    },
+    {
+        "Id":  "R34-12",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Unknown screen with no dashboard tabs: UnknownState, nothing pressed",
+        "Detail":  "UnknownState, strategy none: the screen is not known (1 elements); done: nothing pressed; after Unknown (Unexpected); session "
+    },
+    {
+        "Id":  "R34-13",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Navigation that does not reach the screen: RecoveryFailed; the same strategy on the same screen is refused the second time (no blind retry)",
+        "Detail":  "first RecoveryFailed (dashboard, then the tab of Dashboard.Sales (MAC1 shows Dashboard.Inventory)); second RecoveryFailed repeatRefused=True"
+    },
+    {
+        "Id":  "R34-14",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Every attempt recorded (event smart recovery) with cause, strategy, result, confidence and two screenshots",
+        "Detail":  "14 records; classes Not Verified, Potential Risk, Unexpected Behavior, Verified"
+    },
+    {
+        "Id":  "R34-15",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Record classes: Recovered = Verified, NotSafe and SessionLost = Potential Risk, UnknownState = Not Verified, never Confirmed Defect",
+        "Detail":  ""
+    },
+    {
+        "Id":  "R34-16",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Consequences: Recovered continue; NotResponding and SessionLost stop; NotSafe on a dialog stop (not safe to continue); RecoveryFailed on an idle dashboard isolate",
+        "Detail":  ""
+    },
+    {
+        "Id":  "I34-01",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Exploration: a known message after a filter click is recovered by its rule; the next independent scenarios still run",
+        "Detail":  "Low Stock: post recover, recovery Recovered; executed 12; recoveries 1"
+    },
+    {
+        "Id":  "I34-02",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Exploration: an unknown dialog after an action: NotSafe, the screen is isolated, the session stops, nothing is clicked after it, no last tour",
+        "Detail":  "stopped: recovery NotSafe: a confirmation message came after a safe action and no rule says how to answer it; clicks after the dialog: 0; tours first,first"
+    },
+    {
+        "Id":  "I34-03",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Exploration: Sales not reached: isolated with its reason; the independent Inventory scenarios run afterwards",
+        "Detail":  "not reached (MAC1 showed Dashboard.Inventory); recovery Recovered; Inventory executed 12"
+    },
+    {
+        "Id":  "I34-04",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "No business or forbidden control was clicked in any recovery or session (clicks only on tabs, filters, the search field, X of the known message)",
+        "Detail":  "25 clicks"
+    },
+    {
+        "Id":  "K35-01",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Knowledge store written: screens, navigation paths, scenarios (simulation only: no entry claims the real MAC1)",
+        "Detail":  "scenario 26, navigation 5, screen 5, finding 2"
+    },
+    {
+        "Id":  "K35-02",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Navigation paths: the five tabs lead to their screens",
+        "Detail":  "Dashboard.Cash, Dashboard.Inventory, Dashboard.Overview, Dashboard.Sales, Dashboard.WOinfo"
+    },
+    {
+        "Id":  "K35-03",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "No sensitive or typed data: no item number typed, no 256-character input, no Arabic input, no figure value, no password text",
+        "Detail":  "file 76 KB"
+    },
+    {
+        "Id":  "K35-04",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "The same finding in a second run is detected as a duplicate of the first run",
+        "Detail":  "INV-CHIP-ROWS (other runs SIM-RUN-4)"
+    },
+    {
+        "Id":  "K35-05",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "The same scenario without the defect: the earlier finding is marked not reproduced and needs revalidation (never deleted, never called fixed)",
+        "Detail":  "INV-CHIP-ROWS on Dashboard.Inventory/inv-chip-low"
+    },
+    {
+        "Id":  "K35-05b",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "The defect seen again later: the not-reproduced mark is resolved (seen again), the entry is current again",
+        "Detail":  "finding INV-CHIP-ROWS on Dashboard.Inventory seen again after it was not reproduced"
+    },
+    {
+        "Id":  "K35-06",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "An observation (a figure that changed between tours) is stored as behaviour, marked \"observation only: not a rule\", never as a finding or rule",
+        "Detail":  "1 behaviour entr(ies): observation only: not a rule and not expected behaviour"
+    },
+    {
+        "Id":  "K35-07",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "A verified catalog screen that the current MAC1 contradicts (Cash content changed): recorded as contradicted, status Historical (revalidate)",
+        "Detail":  "the catalog signature of Dashboard.Cash did not match; the screen was named by its tab"
+    },
+    {
+        "Id":  "K35-08",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Labels of a screen changed since an older build (WO info: Total Customers Served added): change recorded with the builds",
+        "Detail":  "screen Dashboard.WOinfo: labels changed since build SIMB-1; screen Dashboard.Cash: labels changed since build SIMB-1"
+    },
+    {
+        "Id":  "K35-09",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Historical knowledge never overrides current evidence: the catalog and the screen still decide (Cash read as Dashboard.Cash from the catalog after the contradiction)",
+        "Detail":  "Dashboard.Cash source catalog"
+    },
+    {
+        "Id":  "K35-10",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Verification: a simulation never replaces real evidence; repetition (5 times) never raises Unknown; new evidence raises it",
+        "Detail":  "Verified (real MAC1) / Unknown / Verified (simulation)"
+    },
+    {
+        "Id":  "K35-11",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Knowledge verified on an older build is Historical (revalidate) on a new build",
+        "Detail":  ""
+    },
+    {
+        "Id":  "K35-12",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Unexplored areas: measured from the catalog (n of m), the screens without actions and the 7 excluded areas, with reasons",
+        "Detail":  "12 of 19; not explored: Dashboard.Sales/sales-period-mtd, Dashboard.Sales/sales-period-qtd, Dashboard.Sales/sales-period-ytd, Dashboard.Sales/sales-period-daily..."
+    },
+    {
+        "Id":  "K35-13",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Knowledge view: counts per kind and status, the entries to revalidate, the QA rules with their basis (requirement rules Inferred)",
+        "Detail":  "54 entries, 40 to revalidate, 17 rules"
+    },
+    {
+        "Id":  "Q36-01",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Results apart with their basis: test cases (run.json) and exploration (SIMULATION), with counted figures",
+        "Detail":  "cases 0/25; exploration simulation, 12 run"
+    },
+    {
+        "Id":  "Q36-02",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Coverage measured as \"n of m catalog scenarios\", no percentage anywhere in the generated texts",
+        "Detail":  "12 of 19 catalog scenarios explored on build SIMB-1 on this PC (measured; the catalog covers the dashboard only)"
+    },
+    {
+        "Id":  "Q36-03",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Recovery counted from the session: attempts, outcomes, \"n of m recovered\"",
+        "Detail":  "1 of 1 recovery attempt(s) recovered and verified"
+    },
+    {
+        "Id":  "Q36-04",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Evidence quality checked on disk: every expected exploration screenshot found",
+        "Detail":  "36 of 36 expected exploration screenshot(s) found on disk"
+    },
+    {
+        "Id":  "Q36-05",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "A missing screenshot is reported as missing evidence (item and what is missing)",
+        "Detail":  "scenario Dashboard.Inventory/inv-chip-instock: screenshot after the action"
+    },
+    {
+        "Id":  "Q36-06",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Recommendations come from counted facts: simulation, the NotSafe recovery, the stop, cases not run on the UI in mode A",
+        "Detail":  "7 recommendation(s): Check MAC1 by hand: message \u0027Are you sure you want to delete this record?\u0027 of class confirmation, with no rule. | Repeat this exploration on the real MAC1 before relying on it. | Find out why the exploration stopped, then run it again."
+    },
+    {
+        "Id":  "Q36-07",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Duplicates and known issues counted apart from new findings",
+        "Detail":  "known 0, duplicates 1, seen before 0, new 0"
+    },
+    {
+        "Id":  "Q36-08",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Decision log: every scenario and recovery with its decision and reason",
+        "Detail":  "3 rows"
+    },
+    {
+        "Id":  "Q36-09",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Knowledge part: reused (skipped, known, seen before), new and updated entries, changes, contradictions",
+        "Detail":  "new 0, updated 24, seen before 1"
+    },
+    {
+        "Id":  "Q36-10",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Health indicators counted (duration, stop, recoveries, not responding, session checks, second chances, data risks)",
+        "Detail":  "duration 9 s; stopped: recovery NotSafe: a confirmation message came after a safe action and no rule says how to answer it"
+    },
+    {
+        "Id":  "Q36-11",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "PDF body (simple layout of 2026-12-20): dashboard first, and the counted recovery and evidence texts of the quality object in the appendix",
+        "Detail":  "PDF MAC1_Regression_Report_1.2.602_Smoke_ModeB_20261220-1625.pdf, html 25817 chars"
+    },
+    {
+        "Id":  "Q36-12",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "A run without exploration (real run 1739, read only): no exploration and no coverage claimed, test case results only",
+        "Detail":  "cases 0 of 25"
+    },
+    {
+        "Id":  "INT-01",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Understand (verified tabs) -\u003e Explore (tour) -\u003e Decide (Confirmed Defect, TC-POS-072) -\u003e Knowledge (finding entry, same fingerprint) -\u003e Quality (finding row, bug-draft recommendation)",
+        "Detail":  "Confirmed Defect X-INV-COUNTS|Dashboard (cross-tab)|Overview ov.lowStock against Inventory inv.low -\u003e knowledge Verified (simulation) -\u003e report new"
+    },
+    {
+        "Id":  "INT-02",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Recover inside the same session (known message after the Negative filter), the session goes on; the recovery is in the report and the intelligence log",
+        "Detail":  "1 of 1 recovery attempt(s) recovered and verified"
+    },
+    {
+        "Id":  "INT-03",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "The predefined test cases are untouched: cases.json is not written by the sessions (same hash before and after)",
+        "Detail":  ""
+    },
+    {
+        "Id":  "INT-04",
+        "Kind":  "Simulated",
+        "Result":  "Passed",
+        "What":  "Mode B guarantee: the session and the reports made no database connection (no connection object created)",
+        "Detail":  "connections: 0"
+    }
+]

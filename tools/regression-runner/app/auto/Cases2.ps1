@@ -165,10 +165,22 @@ function Read-RRRowNumbers([string]$Label) {
 
 # Voids the work order on the screen: Cart Actions, Void work order, Confirm.
 function Invoke-RRVoidWo {
+  $voided = ''; try { $voided = [string](Get-RRWoNumber) } catch { }
+  $script:RRLastVoidedWo = $voided
   Invoke-RRWoMenu 'Cart Actions' 'Void work order'
   $c = Confirm-RRDialog @('Confirm', 'Yes', 'Ok')
   if (-not $c) { throw 'The void confirmation did not appear.' }
-  for ($i = 0; $i -lt 12 -and -not (Test-RRDashboard); $i++) { Start-Sleep -Seconds 1 }
+  # MAC1 1.2.604 shows Loading for about 30 s after a void before the dashboard (seen 2026-12-20, every void).
+  # After the void MAC1 goes to the dashboard, or, when other work orders are open in its tabs, it opens the
+  # next one (seen 2026-12-20: TO_11000371 shown after voiding TO_11000488). Both end the wait; the other work
+  # order is left as it is.
+  $moved = { $n = ''; try { $n = [string](Get-RRWoNumber) } catch { }; [bool]($voided -and $n -and $n -ne $voided) }
+  for ($i = 0; $i -lt 45 -and -not (Test-RRDashboard) -and -not (& $moved); $i++) { Start-Sleep -Seconds 1 }
+  if (& $moved) { Write-RRAutoLog "After the void MAC1 shows the next open work order $(Get-RRWoNumber) (not touched)."; return }
+  # Still not back: MAC1 may hang on Loading for minutes; wait for it (no click), then look again.
+  if (-not (Test-RRDashboard) -and (Wait-RRMac1Responsive 'after the void')) {
+    for ($i = 0; $i -lt 15 -and -not (Test-RRDashboard); $i++) { Start-Sleep -Seconds 1 }
+  }
 }
 
 # Before the run ends: pay or void what this run left open.
@@ -214,12 +226,21 @@ function Set-RRCompatibleFilter {
   $toggle = @(Get-RRUi | Where-Object { $_.Type -in @('Button', 'CheckBox') -and [Math]::Abs($_.CY - $sw.CY) -le 14 -and $_.CX -gt $sw.CX } | Sort-Object CX)[0]
   if ($toggle) { Invoke-RRClickAt $toggle.CX $toggle.CY 900 } else { Invoke-RRClickAt $sw.CX $sw.CY 900 }
   Invoke-RRClick -Name 'Apply' -WaitMs 2500 | Out-Null
+  # Turning the last filter off leaves Apply disabled and the panel open (seen 2026-12-20): Reset clears the
+  # catalog filter (screen only), then the panel is closed with its X if it is still open.
+  if (Find-RRUi -Name 'Price Range' -Type Text -Region @(0, 80, 380, 140)) {
+    $rs = Find-RRUi -Name 'Reset' -Type Button -Region @(0, 900, 380, 1032)
+    if ($rs) { Write-RRAutoLog "Click 'Reset' (filter panel)"; Invoke-RRClickAt $rs.CX $rs.CY 2000 }
+    if (Find-RRUi -Name 'Price Range' -Type Text -Region @(0, 80, 380, 140)) { Clear-RROverlays }
+  }
 }
 
 # Titles of the item cards shown in the work order catalog.
 function Get-RRCatalogTitles {
   $ui = Get-RRUi
-  $codes = @($ui | Where-Object { $_.Type -eq 'Text' -and $_.CX -lt 1390 -and $_.CY -gt 250 -and $_.Name -match '^[A-Z]{2}_\d+' })
+  # The item code under each title: TO_11000006 style, or a part number such as 1520865F0E (Battery 70Ah,
+  # seen live 2026-12-20) or QAINT1114S: one word of 5+ letters and digits with at least one digit.
+  $codes = @($ui | Where-Object { $_.Type -eq 'Text' -and $_.CX -lt 1390 -and $_.CY -gt 250 -and $_.Name -and ($_.Name.Trim() -match '^[A-Z]{2}_\d+' -or ($_.Name.Trim() -match '^[A-Za-z0-9_-]{5,}$' -and $_.Name.Trim() -match '\d' -and $_.Name.Trim() -notmatch '^\d+$')) })
   return @($codes | ForEach-Object {
       $c = $_
       @($ui | Where-Object { $_.Type -eq 'Text' -and $_.Name -and [Math]::Abs($_.CX - $c.CX) -le 4 -and $_.CY -lt $c.CY -and $_.CY -gt $c.CY - 60 } | Sort-Object CY)[0]
@@ -238,7 +259,7 @@ function Start-RRVisWo {
 function Get-RRAutoCases2 {
   return @(
     # ---------- payment methods (story 2469)
-    @{ code = 'TC-PM-001'; flow = 'pm'; verified = $false; run = {
+    @{ code = 'TC-PM-001'; flow = 'pm'; verified = $true; run = {
         Show-RRDashboard
         $dd = Ensure-RRDayOpen; if ($dd.opened) { Note $dd.note }
         Step 1 $true
@@ -253,7 +274,7 @@ function Get-RRAutoCases2 {
         Step 4 $true
       } }
 
-    @{ code = 'TC-PM-002'; flow = 'pm'; verified = $false; run = {
+    @{ code = 'TC-PM-002'; flow = 'pm'; verified = $true; run = {
         Enter-RRPayScreen | Out-Null
         Step 1 $true; Step 2 $true; Step 3 $true
         $ui = Get-RRUi
@@ -269,13 +290,13 @@ function Get-RRAutoCases2 {
         Step 4 $true
       } }
 
-    @{ code = 'TC-PM-012'; flow = 'pm'; verified = $false; run = { Invoke-RRNewMethodCase 'Tamara' } }
-    @{ code = 'TC-PM-013'; flow = 'pm'; verified = $false; run = { Invoke-RRNewMethodCase 'MISPay' } }
-    @{ code = 'TC-PM-014'; flow = 'pm'; verified = $false; run = { Invoke-RRNewMethodCase 'stc Qitaf' } }
-    @{ code = 'TC-PM-015'; flow = 'pm'; verified = $false; run = { Invoke-RRNewMethodCase 'Al Rajhi Mokafaa' } }
-    @{ code = 'TC-PM-016'; flow = 'pm'; verified = $false; run = { Invoke-RRNewMethodCase 'Tasheel' } }
+    @{ code = 'TC-PM-012'; flow = 'pm'; verified = $true; run = { Invoke-RRNewMethodCase 'Tamara' } }
+    @{ code = 'TC-PM-013'; flow = 'pm'; verified = $true; run = { Invoke-RRNewMethodCase 'MISPay' } }
+    @{ code = 'TC-PM-014'; flow = 'pm'; verified = $true; run = { Invoke-RRNewMethodCase 'stc Qitaf' } }
+    @{ code = 'TC-PM-015'; flow = 'pm'; verified = $true; run = { Invoke-RRNewMethodCase 'Al Rajhi Mokafaa' } }
+    @{ code = 'TC-PM-016'; flow = 'pm'; verified = $true; run = { Invoke-RRNewMethodCase 'Tasheel' } }
 
-    @{ code = 'TC-PM-017'; flow = 'pm'; verified = $false; run = {
+    @{ code = 'TC-PM-017'; flow = 'pm'; verified = $true; run = {
         Step 1 $true
         foreach ($m in @('Tamara', 'Tabby', 'MISPay', 'Tasheel', 'stc Qitaf', 'Al Rajhi Mokafaa')) {
           $woNo = Enter-RRPayScreen
@@ -301,7 +322,7 @@ function Get-RRAutoCases2 {
         Step 2 $true; Step 3 $true; Step 4 $true; Step 5 $true
       } }
 
-    @{ code = 'TC-PM-019'; flow = 'pm'; verified = $false; run = {
+    @{ code = 'TC-PM-019'; flow = 'pm'; verified = $true; run = {
         $woNo = Enter-RRPayScreen
         Step 1 $true; Step 2 $true; Step 3 $true
         foreach ($m in @('Tabby', 'Tamara', 'MISPay', 'stc Qitaf', 'Al Rajhi Mokafaa', 'Tasheel')) {
@@ -319,7 +340,7 @@ function Get-RRAutoCases2 {
         Note "The work order $woNo stays on the payment screen; the run pays it in Cash at its end."
       } }
 
-    @{ code = 'TC-PM-020'; flow = 'pm'; verified = $false; run = {
+    @{ code = 'TC-PM-020'; flow = 'pm'; verified = $true; run = {
         $woNo = Enter-RRPayScreen
         Step 1 $true; Step 2 $true; Step 3 $true
         Select-RRPaymentMethod 'Tamara'
@@ -337,7 +358,7 @@ function Get-RRAutoCases2 {
         Note 'The exact mobile format and message are to be confirmed by the business (case note).'
       } }
 
-    @{ code = 'TC-PM-022'; flow = 'pm'; verified = $false; run = {
+    @{ code = 'TC-PM-022'; flow = 'pm'; verified = $true; run = {
         $woNo = Enter-RRPayScreen
         Step 1 $true; Step 2 $true; Step 3 $true
         Select-RRPaymentMethod 'Tasheel'
@@ -361,7 +382,7 @@ function Get-RRAutoCases2 {
         }
       } }
 
-    @{ code = 'TC-PM-023'; flow = 'pm'; verified = $false; run = {
+    @{ code = 'TC-PM-023'; flow = 'pm'; verified = $true; run = {
         $woNo = Enter-RRPayScreen
         Step 1 $true; Step 2 $true; Step 3 $true
         Select-RRPaymentMethod 'MISPay'
@@ -387,7 +408,7 @@ function Get-RRAutoCases2 {
         Note "Closed with Cash 40.00: invoice $(if ($inv) { $inv.no }), lines $((@($pl | ForEach-Object { "$($_.PaymentMethodName) $($_.PaymentAmount)" })) -join ', ')."
       } }
 
-    @{ code = 'TC-PM-024'; flow = 'pm'; verified = $false; run = {
+    @{ code = 'TC-PM-024'; flow = 'pm'; verified = $true; run = {
         $woNo = Enter-RRPayScreen
         Step 1 $true; Step 2 $true; Step 3 $true
         Select-RRPaymentMethod 'stc Qitaf'
@@ -409,7 +430,7 @@ function Get-RRAutoCases2 {
         Note "Invoice $(if ($inv) { $inv.no }) on $woNo."
       } }
 
-    @{ code = 'TC-PM-026'; flow = 'pm'; verified = $false; run = {
+    @{ code = 'TC-PM-026'; flow = 'pm'; verified = $true; run = {
         Step 1 $true
         Open-RRDashTab 'Cash'
         $daily = Find-RRUi -Name 'Daily' -Type Text
@@ -444,7 +465,7 @@ function Get-RRAutoCases2 {
         Step 6 $true
       } }
 
-    @{ code = 'TC-PM-028'; flow = 'pm'; verified = $false; needsDb = $true; run = {
+    @{ code = 'TC-PM-028'; flow = 'pm'; verified = $true; needsDb = $true; run = {
         Step 1 $true
         $f0 = Read-RRFigures 'before the Tasheel payment'
         Step 2 $true
@@ -470,6 +491,8 @@ function Get-RRAutoCases2 {
       } }
 
     @{ code = 'TC-PM-029'; flow = 'pm'; verified = $false; needsDb = $true; run = {
+        # Before the sale: without the database the invoice number of the sale cannot be found for the return.
+        if (-not $script:DbOk) { throw 'RR-NOTRUN: Mode B (no database): the return needs the invoice number of its sale, which only the database gives. No sale was made.' }
         Step 1 $true
         $wo = Start-RRRunWo
         Add-RRItem $script:Ctx.returnItem 45
@@ -499,7 +522,7 @@ function Get-RRAutoCases2 {
       } }
 
     # ---------- work order (cart, discount, card, void, pending)
-    @{ code = 'TC-WO-003'; flow = 'wo2'; verified = $false; run = {
+    @{ code = 'TC-WO-003'; flow = 'wo2'; verified = $true; run = {
         Show-RRDashboard
         Open-RRMenu
         $qa = Wait-RRUi -Name 'Quick Access'
@@ -525,7 +548,7 @@ function Get-RRAutoCases2 {
         Show-RRDashboard
       } }
 
-    @{ code = 'TC-WO-011'; flow = 'wo2'; verified = $false; run = {
+    @{ code = 'TC-WO-011'; flow = 'wo2'; verified = $true; run = {
         Show-RRDashboard
         $dd = Ensure-RRDayOpen; if ($dd.opened) { Note $dd.note }
         $wo = Start-RRRunWo
@@ -540,7 +563,7 @@ function Get-RRAutoCases2 {
         Step 1 $true
       } }
 
-    @{ code = 'TC-WO-012'; flow = 'wo2'; verified = $false; run = {
+    @{ code = 'TC-WO-012'; flow = 'wo2'; verified = $true; run = {
         Need 'cartWo' 'Needs the work order of TC-WO-011 in the same automatic run.'
         Enter-RRCartWo
         Add-RRItem $script:Ctx.service
@@ -561,7 +584,7 @@ function Get-RRAutoCases2 {
         Note "Totals: $t0, $t1 after +, $t2 after - (the case values 200.00 and 100.00 assume the service alone; the product of TC-WO-011 is also in the cart)."
       } }
 
-    @{ code = 'TC-WO-013'; flow = 'wo2'; verified = $false; run = {
+    @{ code = 'TC-WO-013'; flow = 'wo2'; verified = $true; run = {
         Need 'cartWo' 'Needs the work order of TC-WO-011 in the same automatic run.'
         Enter-RRCartWo
         if (-not (Get-RRCartLine $script:Ctx.service)) { Add-RRItem $script:Ctx.service }
@@ -576,7 +599,7 @@ function Get-RRAutoCases2 {
         Step 1 $true
       } }
 
-    @{ code = 'TC-WO-014'; flow = 'wo2'; verified = $false; run = {
+    @{ code = 'TC-WO-014'; flow = 'wo2'; verified = $true; run = {
         Need 'cartWo' 'Needs the work order of TC-WO-011 in the same automatic run.'
         Enter-RRCartWo
         Set-RRItemSearch 'Brake'
@@ -588,7 +611,7 @@ function Get-RRAutoCases2 {
         Step 1 $true
       } }
 
-    @{ code = 'TC-WO-022'; flow = 'wo2'; verified = $false; run = {
+    @{ code = 'TC-WO-022'; flow = 'wo2'; verified = $true; run = {
         Need 'cartWo' 'Needs the work order of TC-WO-011 in the same automatic run.'
         Enter-RRCartWo
         Clear-RRCart
@@ -645,7 +668,7 @@ function Get-RRAutoCases2 {
         Note "The work order was then paid in Cash to close it: invoice $(if ($inv) { $inv.no }) $(if ($inv) { $inv.total })."
       } }
 
-    @{ code = 'TC-WO-041'; flow = 'wo2'; verified = $false; run = {
+    @{ code = 'TC-WO-041'; flow = 'wo2'; verified = $true; run = {
         $f0 = Read-RRFigures 'before the Credit Card sale'
         $cc0 = Read-RRMethodValue 'Credit Card'
         $wo = Start-RRRunWo
@@ -676,7 +699,7 @@ function Get-RRAutoCases2 {
         Shot 'Overview after the Credit Card sale: Credit Card and Expected Cash Balance' (@(Get-RRFigureBoxes @('Expected Cash Balance')) + @((Get-RRRowBox (Find-RRUi -Name 'Credit Card' -Type Text -Region @(780, 660, 1330, 1000)) 1000)))
       } }
 
-    @{ code = 'TC-POS-023'; flow = 'wo2'; verified = $false; run = {
+    @{ code = 'TC-POS-023'; flow = 'wo2'; verified = $true; run = {
         Need 'cardSale' 'Needs the Credit Card sale of TC-WO-041 in the same automatic run.'
         Step 1 $true
         Expect 'Expected Cash Balance unchanged by the Credit Card sale' $script:Ctx.cardSale.cash0 $script:Ctx.cardSale.cash1 | Out-Null
@@ -687,7 +710,7 @@ function Get-RRAutoCases2 {
         Note 'Electronic refunds are not made by the automatic run (refunds are Cash only).'
       } }
 
-    @{ code = 'TC-WO-043'; flow = 'wo2'; verified = $false; run = {
+    @{ code = 'TC-WO-043'; flow = 'wo2'; verified = $true; run = {
         $f0 = Read-RRFigures 'before the split payment'
         $cash0 = Read-RRMethodValue 'Cash'; $cc0 = Read-RRMethodValue 'Credit Card'
         $wo = Start-RRRunWo
@@ -716,7 +739,7 @@ function Get-RRAutoCases2 {
         Expect 'Expected Cash Balance change (cash part only)' 40 ($f1['Expected Cash Balance'] - $f0['Expected Cash Balance']) | Out-Null
       } }
 
-    @{ code = 'TC-WO-047'; flow = 'wo2'; verified = $false; run = {
+    @{ code = 'TC-WO-047'; flow = 'wo2'; verified = $true; run = {
         $woNo = Enter-RRPayScreen
         Select-RRPaymentMethod 'Cash'
         Step 1 $true
@@ -752,7 +775,7 @@ function Get-RRAutoCases2 {
         Shot "Overview after voiding $($wo.woNo): Voided and Daily Sales" @($(if ($v1) { $v1.El }), (Get-RRFigureBoxes @('Daily Sales (Incl. VAT)')))
       } }
 
-    @{ code = 'TC-WO-072'; flow = 'wo2'; verified = $false; needsDb = $true; run = {
+    @{ code = 'TC-WO-072'; flow = 'wo2'; verified = $true; needsDb = $true; run = {
         Need 'voidWo' 'Needs the voided work order of TC-WO-060 in the same automatic run.'
         $d = Db 'wo' @{ WoNo = $script:Ctx.voidWo }
         $h = @(DbRows $d 1)[0]
@@ -763,7 +786,7 @@ function Get-RRAutoCases2 {
         Step 1 $true
       } }
 
-    @{ code = 'TC-WO-061'; flow = 'wo2'; verified = $false; run = {
+    @{ code = 'TC-WO-061'; flow = 'wo2'; verified = $true; run = {
         Read-RRFigures 'before the pending work order' | Out-Null
         $p0 = Read-RRCountText 'Pending'
         $wo = Start-RRRunWo
@@ -785,7 +808,7 @@ function Get-RRAutoCases2 {
         Note "Then paid in Cash to close it: invoice $(if ($inv) { $inv.no })."
       } }
 
-    @{ code = 'TC-WO-021'; flow = 'wo2'; verified = $false; needsDb = $true; run = {
+    @{ code = 'TC-WO-021'; flow = 'wo2'; verified = $true; needsDb = $true; run = {
         $plate = Get-RRSet 'autoPricePlate' '4114BDR'
         $item = Get-RRSet 'autoPriceItem' 'QA_INT Service 1114'
         $wo = Start-RRRunWo $plate
@@ -812,7 +835,7 @@ function Get-RRAutoCases2 {
       } }
 
     # ---------- POS Dashboard (read only, compared with the QA database)
-    @{ code = 'TC-POS-013'; flow = 'dash'; verified = $false; needsDb = $true; run = {
+    @{ code = 'TC-POS-013'; flow = 'dash'; verified = $true; needsDb = $true; run = {
         Read-RRFigures 'for the counts' | Out-Null
         $n = Read-RRCardNumber 'Invoices Today'
         $paid = Read-RRAmount 'Fully Paid' @(340, 370, 680, 400) 0 60
@@ -837,7 +860,7 @@ function Get-RRAutoCases2 {
         Step 1 $true; Step 2 $true
       } }
 
-    @{ code = 'TC-POS-071'; flow = 'dash'; verified = $false; run = {
+    @{ code = 'TC-POS-071'; flow = 'dash'; verified = $true; run = {
         Read-RRFigures 'for the work order counts' | Out-Null
         $t = Read-RRCardNumber 'Total Work Orders'
         $p = Read-RRCountText 'Pending'; $c = Read-RRCountText 'Completed'; $v = Read-RRCountText 'Voided'
@@ -866,7 +889,7 @@ function Get-RRAutoCases2 {
         Note 'The DB check counts item and store rows of the branch stores in Settings, by the rule of the case (negative, zero, at or below the minimum).'
       } }
 
-    @{ code = 'TC-POS-027'; flow = 'dash'; verified = $false; needsDb = $true; run = {
+    @{ code = 'TC-POS-027'; flow = 'dash'; verified = $true; needsDb = $true; run = {
         Read-RRFigures 'for the payment methods' | Out-Null
         $d = Db 'day' @{ Day = (Get-Date).ToString('yyyy-MM-dd') }
         $rows = @(DbRows $d 4)
@@ -882,7 +905,7 @@ function Get-RRAutoCases2 {
         Step 1 $true; Step 2 $true
       } }
 
-    @{ code = 'TC-POS-034'; flow = 'dash'; verified = $false; needsDb = $true; run = {
+    @{ code = 'TC-POS-034'; flow = 'dash'; verified = $true; needsDb = $true; run = {
         $f = Read-RRFigures 'for Output VAT'
         $d = Db 'day' @{ Day = (Get-Date).ToString('yyyy-MM-dd') }
         $i = @(DbRows $d 1 | Where-Object { $_.Documents -eq 'Invoices' })[0]; $r = @(DbRows $d 1 | Where-Object { $_.Documents -eq 'Returns' })[0]
@@ -893,7 +916,7 @@ function Get-RRAutoCases2 {
         Note 'The case value (1,400 JOD) belongs to prepared data; the run checks the rule with the documents of today.'
       } }
 
-    @{ code = 'TC-POS-035'; flow = 'dash'; verified = $false; needsDb = $true; run = {
+    @{ code = 'TC-POS-035'; flow = 'dash'; verified = $true; needsDb = $true; run = {
         $f = Read-RRFigures 'for Input VAT'
         $d = Db 'day' @{ Day = (Get-Date).ToString('yyyy-MM-dd') }
         $pi = @(DbRows $d 5 | Where-Object { $_.Documents -eq 'Purchase invoices' })[0]; $pr = @(DbRows $d 5 | Where-Object { $_.Documents -eq 'Purchase returns' })[0]
@@ -911,7 +934,7 @@ function Get-RRAutoCases2 {
         Step 1 $true; Step 2 $true
       } }
 
-    @{ code = 'TC-POS-009'; flow = 'dash'; verified = $false; needsDb = $true; run = {
+    @{ code = 'TC-POS-009'; flow = 'dash'; verified = $true; needsDb = $true; run = {
         $y = Db 'day' @{ Day = (Get-Date).AddDays(-1).ToString('yyyy-MM-dd') }
         $yi = @(DbRows $y 1 | Where-Object { $_.Documents -eq 'Invoices' })[0]
         if ($yi -and (ConvertTo-RRDecimal $yi.Count_) -gt 0) { throw "RR-NOTRUN: The precondition is not met: yesterday has $($yi.Count_) confirmed invoice(s); the case needs a day after a day with no sales." }
@@ -923,7 +946,7 @@ function Get-RRAutoCases2 {
       } }
 
     # ---------- Vehicle Advisory (story 1718, vehicle 1111BBB)
-    @{ code = 'TC-VIS-014'; flow = 'vis'; verified = $false; run = {
+    @{ code = 'TC-VIS-014'; flow = 'vis'; verified = $true; run = {
         $woNo = Start-RRVisWo
         1..7 | ForEach-Object { Step $_ $true }
         Open-RRVehicleAdvisory
@@ -947,7 +970,7 @@ function Get-RRAutoCases2 {
         Step 11 $true
       } }
 
-    @{ code = 'TC-VIS-030'; flow = 'vis'; verified = $false; run = {
+    @{ code = 'TC-VIS-030'; flow = 'vis'; verified = $true; run = {
         Start-RRVisWo | Out-Null
         1..6 | ForEach-Object { Step $_ $true }
         Set-RRCompatibleFilter
@@ -961,7 +984,7 @@ function Get-RRAutoCases2 {
         $script:Ctx.visFilterOn = $true
       } }
 
-    @{ code = 'TC-VIS-037'; flow = 'vis'; verified = $false; run = {
+    @{ code = 'TC-VIS-037'; flow = 'vis'; verified = $true; run = {
         Start-RRVisWo | Out-Null
         1..6 | ForEach-Object { Step $_ $true }
         Open-RRVehicleAdvisory
@@ -979,7 +1002,7 @@ function Get-RRAutoCases2 {
         Step 14 $true
       } }
 
-    @{ code = 'TC-VIS-038'; flow = 'vis'; verified = $false; run = {
+    @{ code = 'TC-VIS-038'; flow = 'vis'; verified = $true; run = {
         Start-RRVisWo | Out-Null
         1..6 | ForEach-Object { Step $_ $true }
         if ($script:Ctx.visFilterOn) { Set-RRCompatibleFilter; $script:Ctx.visFilterOn = $false }
@@ -996,7 +1019,7 @@ function Get-RRAutoCases2 {
         Step 7 $true
       } }
 
-    @{ code = 'TC-VIS-046'; flow = 'vis'; verified = $false; run = {
+    @{ code = 'TC-VIS-046'; flow = 'vis'; verified = $true; run = {
         Start-RRVisWo | Out-Null
         1..6 | ForEach-Object { Step $_ $true }
         if ($script:Ctx.visFilterOn) { Set-RRCompatibleFilter; $script:Ctx.visFilterOn = $false }
@@ -1021,7 +1044,7 @@ function Get-RRAutoCases2 {
 # Cases that join the sale flow of Cases.ps1 (they use its work order and invoice).
 function Get-RRSaleExtras {
   return @(
-    @{ code = 'TC-WO-071'; flow = 'sale'; verified = $false; needsDb = $true; after = 'TC-WO-070'; run = {
+    @{ code = 'TC-WO-071'; flow = 'sale'; verified = $true; needsDb = $true; after = 'TC-WO-070'; run = {
         Need 'invNo' 'Needs the invoice of TC-WO-040 in the same automatic run.'
         Step 1 $true
         $st = Db 'invoice-stock' @{ InvNo = $script:Ctx.invNo }

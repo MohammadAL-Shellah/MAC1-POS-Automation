@@ -1,0 +1,62 @@
+[
+ {
+  "id": "U3-01",
+  "result": "Passed",
+  "what": "Automatic panel shows the Explore MAC1 (safe) button",
+  "detail": ""
+ },
+ {
+  "id": "U3-02",
+  "result": "Passed",
+  "what": "Explore asks first, explains the limits (tabs, filters, search, menu; no business action; no database), and Cancel starts nothing",
+  "detail": "Safe exploration of MAC1\n\nThe tool clicks only the dashboard tabs, the Inventory and Sales filters, the search fields an"
+ },
+ {
+  "id": "U3-03",
+  "result": "Passed",
+  "what": "Finish tab: Safe exploration card with the findings and their classes",
+  "detail": "Safe exploration2026-12-19 22:15:30 to 2026-12-19 22:15:50: 12 action(s) run, 0 skipped, 5 finding(s), 5 new. A Confirmed Defect needs a written requirement and stays a bug dra"
+ },
+ {
+  "id": "U3-04",
+  "result": "Passed",
+  "what": "HTML report: section 8c Safe exploration with findings, sources and scenarios",
+  "detail": ""
+ },
+ {
+  "id": "U3-09",
+  "result": "Passed",
+  "what": "Finish tab: Cross-tab tours table with the five tabs and the X-INV-COUNTS finding",
+  "detail": "Cross-tab tours (Overview, Sales, WO info, Cash, Inventory)2Tour first (2026-12-19 22:16:17)TabReachedScreenFiguresOverviewyes, verifiedDashboard.Overviewov.totalInventoryItem"
+ },
+ {
+  "id": "U3-10",
+  "result": "Passed",
+  "what": "HTML report 8c: cross-tab tour tables and the X-INV-COUNTS finding",
+  "detail": ""
+ },
+ {
+  "id": "U3-05",
+  "result": "Passed",
+  "what": "PDF report builds with section 4c",
+  "detail": "MAC1_Regression_Report_1.2.602_Smoke_ModeB_20261219-2219.pdf"
+ },
+ {
+  "id": "U3-06",
+  "result": "Passed",
+  "what": "Start refused for a run without an execution mode",
+  "detail": "Choose the execution mode of this run first."
+ },
+ {
+  "id": "U3-07",
+  "result": "Passed",
+  "what": "Result route returns the exploration of the run",
+  "detail": "12 scenarios"
+ },
+ {
+  "id": "U3-08",
+  "result": "Passed",
+  "what": "No page script error",
+  "detail": ""
+ }
+]

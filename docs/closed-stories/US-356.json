@@ -1,0 +1,7 @@
+{"story":356,"name":"myShop POS - Demo","folder":"Demo","tag":"Demo",
+"note":"Design update for the Automechanika demo only (Development field).",
+"cases":[
+{"id":"TC-DEMO-001","t":"Show the Select Branch screen with the new design","sec":"1","cat":"Positive","pre":["A user with access to more than one branch","The provided design is available"],"steps":["Log in and open the company","Check the Select Branch screen against the design"],"exp":"The Select Branch screen matches the provided design and selecting a branch opens it."},
+{"id":"TC-DEMO-002","t":"Search by plate number on the filling-style screen","sec":"2","cat":"Positive","pre":["A registered vehicle plate"],"steps":["Open the plate number search","Enter the plate","Compare the screen with the design"],"exp":"The plate search looks like the filling screen in the design and finds the vehicle."},
+{"id":"TC-DEMO-003","t":"Show the matching vehicles result screen","sec":"2","cat":"Positive","pre":["Two vehicles whose plates match the same search"],"steps":["Search with the common part of the plates","Check the results screen against the design","Select one vehicle"],"exp":"The matching vehicles are listed as in the design and the selected vehicle is opened."}
+]}

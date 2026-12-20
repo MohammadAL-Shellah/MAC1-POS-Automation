@@ -1,0 +1,34 @@
+# Live cross-tab tour only: clicks the five dashboard tabs, reads the figures. No database, no other action.
+$ErrorActionPreference = 'Stop'
+$Tool = 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner'
+$script:AppDir = Join-Path $Tool 'app'; $script:Root = $Tool; $script:DataDir = Join-Path $script:AppDir 'data'; $script:ConfigDir = Join-Path $Tool 'config'
+foreach ($f in 'lib\Common.ps1', 'lib\Db.ps1', 'lib\Capture.ps1', 'lib\Mac1.ps1', 'auto\Mac1Screens.ps1', 'auto\Cases.ps1') { . (Join-Path $script:AppDir $f) }
+foreach ($f in @('Intel', 'Dialogs', 'Session', 'Recovery', 'Understand', 'Decide', 'Explore')) { . (Join-Path $script:AppDir "auto\smart\$f.ps1") }
+$script:RRNoDb = $true; $script:Mode = 'B'; $script:DbOk = $false
+$Out = Join-Path $Tool 'test-evidence\phase3\live_tour'; New-Item -ItemType Directory -Force $Out | Out-Null
+$script:AutoDir = $Out
+$script:RRMac.stopFile = Join-Path $Out 'stop.flag'
+Initialize-RRIntel $Out
+$script:Settings = Get-RRSettings
+Initialize-RRLimits
+$script:Ctx = @{ runStart = Get-Date; mac1Version = '1.2.602' }
+$script:RRMac.onLog = { param($t) Write-Host "  $t" }
+# Also keep the full screen texts of each tab (with numbers), to verify the figure labels.
+$script:OrigShot = ${function:Save-RRIntelShot}
+function Save-RRIntelShot([string]$Name) {
+  try { @(Get-RRUi) | Where-Object { $_.Name } | ForEach-Object { "{0}`t{1}`t{2},{3}" -f $_.Type, $_.Name.Trim(), $_.CX, $_.CY } | Set-Content -Encoding UTF8 (Join-Path $Out "$Name.txt") } catch { }
+  & $script:OrigShot $Name
+}
+$found = Find-RRMac1Exe ([string]$script:Settings['mac1Process']) ([string]$script:Settings['mac1Exe'])
+if (-not $found.running) { throw 'MAC1 is not open' }
+$null = Connect-RRMac1 ([string]$script:Settings['mac1Process']) $found.path 60 ([string]$found.aumid)
+Show-RRMac1
+$sc = Assert-RRSession 'before the live tour' -Full
+"session: $($sc.state) $($sc.reason)"
+if ($sc.state -ne 'Authenticated') { throw "session not proven: $($sc.reason)" }
+$script:RRExplore = [ordered]@{ file = (Join-Path $Out 'explore.json'); tours = @(); findings = @(); actions = 0; scenarios = @(); screens = @() }
+$t = Invoke-RRDashboardTour 'live'
+foreach ($tab in $t.tabs.Keys) { $r = $t.tabs[$tab]; "TAB $tab reached=$($r.reached) verified=$($r.verified) screen=$($r.screenId) reason=$($r.reason)"; foreach ($k in $r.figures.Keys) { "   $k = $($r.figures[$k])" } }
+$checks = @(Get-RRCrossChecks $t)
+foreach ($c in $checks) { "CHECK $($c.ruleId) ok=$($c.ok) notVerified=$($c.notVerified) $($c.detail): $($c.actual) / $($c.expected)" }
+ConvertTo-Json -InputObject ([ordered]@{ tour = $t; checks = $checks }) -Depth 10 | Set-Content -Encoding UTF8 (Join-Path $Out 'live_tour.json')

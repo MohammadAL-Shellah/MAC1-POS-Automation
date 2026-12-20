@@ -1,0 +1,8 @@
+Phase 3.7 preflight, 2026-12-19 22:37 (Asia/Amman), read only, nothing clicked
+MAC1: Minerets.Shop.MacOne.exe pid 27540, started 2026-12-17 10:00, responding True
+Version: file 1.2.602, product 1.2.602+848a8699cff6dbf7dd6773d10f4d18e7c5b3a517
+Screen: one display, 1536x864 logical (1920x1080 physical), MAC1 window DPI 120 = 125 % scaling
+Understanding (UI Automation, read only): Dashboard.Overview, High, verified, state Idle, 5 tabs, 0 messages
+Session (header only): Authenticated, QA - Company / Alshellah (matches the settings)
+Device: Windows session LOCKED (LogonUI running, no input desktop, quser state Disc, foreground window 0)
+Result: preflight BLOCKED for the exploration: clicks cannot reach MAC1 on a locked session. No action was run.

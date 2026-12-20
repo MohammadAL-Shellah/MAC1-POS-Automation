@@ -1,0 +1,13 @@
+{
+  "note": "Application settings of the Regression Runner. Shipped with the tool; changed by the tool maintainer only.",
+  "schemaVersion": 1,
+  "mac1Process": "Minerets.Shop.MacOne",
+  "busyCapSec": "90",
+  "recoveryBudgetSec": "180",
+  "dataRiskStop": "2",
+  "mac1RestartPerRun": "3",
+  "secondChancePerCase": "6",
+  "retryRead": "3",
+  "retryNavigation": "3",
+  "retryTyping": "1"
+}

@@ -1,0 +1,1035 @@
+﻿{
+    "generatedAt":  "2026-12-20 16:25:22",
+    "run":  "20261219-1739_1.2.602_Smoke_B",
+    "build":  "SIMB-2",
+    "mode":  "B",
+    "cases":  {
+                  "basis":  "Automated and manual test case results of this run on the MAC1 it ran against (not the exploration, not a simulation)",
+                  "total":  25,
+                  "withResult":  0,
+                  "noResult":  25,
+                  "automatic":  0,
+                  "manual":  0,
+                  "byOutcome":  {
+                                    "Passed":  0,
+                                    "Passed on UI, DB Not Verified":  0,
+                                    "Failed":  0,
+                                    "Blocked":  0,
+                                    "Needs investigation":  0,
+                                    "Not run":  0
+                                },
+                  "failedOrBlocked":  [
+
+                                      ],
+                  "passedWithoutEvidence":  [
+
+                                            ]
+              },
+    "exploration":  {
+                        "basis":  "simulation",
+                        "simulated":  true,
+                        "startedAt":  "2026-12-20 16:23:17",
+                        "finishedAt":  "2026-12-20 16:23:26",
+                        "stoppedReason":  "recovery NotSafe: a confirmation message came after a safe action and no rule says how to answer it",
+                        "actions":  7,
+                        "scenarios":  2,
+                        "executed":  2,
+                        "skipped":  0,
+                        "isolated":  0,
+                        "screens":  [
+                                        {
+                                            "id":  "Dashboard.Inventory",
+                                            "reached":  true,
+                                            "recovery":  ""
+                                        }
+                                    ],
+                        "tours":  [
+                                      {
+                                          "name":  "first",
+                                          "tabs":  [
+                                                       {
+                                                           "tab":  "Overview",
+                                                           "reached":  true,
+                                                           "verified":  true,
+                                                           "screen":  "Dashboard.Overview"
+                                                       },
+                                                       {
+                                                           "tab":  "Sales",
+                                                           "reached":  true,
+                                                           "verified":  false,
+                                                           "screen":  "Dashboard.Sales"
+                                                       },
+                                                       {
+                                                           "tab":  "WO info",
+                                                           "reached":  true,
+                                                           "verified":  true,
+                                                           "screen":  "Dashboard.WOinfo"
+                                                       },
+                                                       {
+                                                           "tab":  "Cash",
+                                                           "reached":  true,
+                                                           "verified":  true,
+                                                           "screen":  "Dashboard.Cash"
+                                                       },
+                                                       {
+                                                           "tab":  "Inventory",
+                                                           "reached":  true,
+                                                           "verified":  true,
+                                                           "screen":  "Dashboard.Inventory"
+                                                       }
+                                                   ],
+                                          "checks":  11,
+                                          "failed":  0
+                                      },
+                                      {
+                                          "name":  "first",
+                                          "tabs":  [
+                                                       {
+                                                           "tab":  "Overview",
+                                                           "reached":  true,
+                                                           "verified":  true,
+                                                           "screen":  "Dashboard.Overview"
+                                                       },
+                                                       {
+                                                           "tab":  "Sales",
+                                                           "reached":  true,
+                                                           "verified":  false,
+                                                           "screen":  "Dashboard.Sales"
+                                                       },
+                                                       {
+                                                           "tab":  "WO info",
+                                                           "reached":  true,
+                                                           "verified":  true,
+                                                           "screen":  "Dashboard.WOinfo"
+                                                       },
+                                                       {
+                                                           "tab":  "Cash",
+                                                           "reached":  true,
+                                                           "verified":  true,
+                                                           "screen":  "Dashboard.Cash"
+                                                       },
+                                                       {
+                                                           "tab":  "Inventory",
+                                                           "reached":  true,
+                                                           "verified":  true,
+                                                           "screen":  "Dashboard.Inventory"
+                                                       }
+                                                   ],
+                                          "checks":  11,
+                                          "failed":  0
+                                      }
+                                  ],
+                        "findings":  [
+                                         {
+                                             "class":  "Unexpected Behavior",
+                                             "ruleId":  "UI-EXPECTED-SCREEN",
+                                             "screen":  "Dashboard.Overview",
+                                             "detail":  "expected Dashboard.Inventory, MAC1 shows Dashboard.Overview",
+                                             "expected":  "Dashboard.Inventory",
+                                             "actual":  "Dashboard.Overview",
+                                             "source":  "The catalog expectation of the action (screen-catalog.json)",
+                                             "confidence":  "High",
+                                             "reproduced":  true,
+                                             "status":  "duplicate of another run",
+                                             "scenario":  "Dashboard.Inventory/inv-chip-low"
+                                         }
+                                     ],
+                        "byClass":  {
+                                        "Confirmed Defect":  0,
+                                        "Unexpected Behavior":  1,
+                                        "Potential Risk":  0,
+                                        "Exploratory Observation":  0,
+                                        "Not Verified":  0
+                                    },
+                        "notRun":  [
+
+                                   ],
+                        "isolatedAreas":  [
+                                              {
+                                                  "screen":  "Dashboard.Inventory",
+                                                  "reason":  "after Dashboard.Inventory/inv-chip-low: a confirmation message came after a safe action and no rule says how to answer it; recovery NotSafe"
+                                              }
+                                          ],
+                        "notCompared":  0,
+                        "known":  0,
+                        "duplicates":  1,
+                        "seenBefore":  0,
+                        "new":  0
+                    },
+    "coverage":  {
+                     "build":  "SIMB-2",
+                     "catalogScenarios":  19,
+                     "exploredOnBuild":  2,
+                     "text":  "2 of 19 catalog scenarios explored on build SIMB-2 on this PC (measured; the catalog covers the dashboard only)",
+                     "notExplored":  [
+                                         {
+                                             "id":  "Dashboard.Inventory/inv-chip-out",
+                                             "screen":  "Dashboard.Inventory",
+                                             "testCases":  "TC-POS-064"
+                                         },
+                                         {
+                                             "id":  "Dashboard.Inventory/inv-chip-negative",
+                                             "screen":  "Dashboard.Inventory",
+                                             "testCases":  "TC-POS-064"
+                                         },
+                                         {
+                                             "id":  "Dashboard.Inventory/inv-chip-all",
+                                             "screen":  "Dashboard.Inventory",
+                                             "testCases":  "TC-POS-064"
+                                         },
+                                         {
+                                             "id":  "Dashboard.Inventory/inv-search/@firstItemNumber",
+                                             "screen":  "Dashboard.Inventory",
+                                             "testCases":  "TC-POS-066"
+                                         },
+                                         {
+                                             "id":  "Dashboard.Inventory/inv-search/@firstItemWord",
+                                             "screen":  "Dashboard.Inventory",
+                                             "testCases":  "TC-POS-066"
+                                         },
+                                         {
+                                             "id":  "Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
+                                             "screen":  "Dashboard.Inventory",
+                                             "testCases":  "TC-POS-066"
+                                         },
+                                         {
+                                             "id":  "Dashboard.Inventory/inv-search/%_\u0027\"\u003c\u003e",
+                                             "screen":  "Dashboard.Inventory",
+                                             "testCases":  "TC-POS-066"
+                                         },
+                                         {
+                                             "id":  "Dashboard.Inventory/inv-search/@long256",
+                                             "screen":  "Dashboard.Inventory",
+                                             "testCases":  "TC-POS-066"
+                                         },
+                                         {
+                                             "id":  "Dashboard.Inventory/inv-search/@arabic",
+                                             "screen":  "Dashboard.Inventory",
+                                             "testCases":  "TC-POS-066"
+                                         },
+                                         {
+                                             "id":  "Dashboard.Inventory/inv-search/  @firstItemNumber  ",
+                                             "screen":  "Dashboard.Inventory",
+                                             "testCases":  "TC-POS-066"
+                                         },
+                                         {
+                                             "id":  "Dashboard.Sales/sales-period-mtd",
+                                             "screen":  "Dashboard.Sales",
+                                             "testCases":  "TC-POS-038"
+                                         },
+                                         {
+                                             "id":  "Dashboard.Sales/sales-period-qtd",
+                                             "screen":  "Dashboard.Sales",
+                                             "testCases":  "TC-POS-038"
+                                         },
+                                         {
+                                             "id":  "Dashboard.Sales/sales-period-ytd",
+                                             "screen":  "Dashboard.Sales",
+                                             "testCases":  "TC-POS-038"
+                                         },
+                                         {
+                                             "id":  "Dashboard.Sales/sales-period-daily",
+                                             "screen":  "Dashboard.Sales",
+                                             "testCases":  "TC-POS-037"
+                                         },
+                                         {
+                                             "id":  "Dashboard.Sales/sales-list-refunds",
+                                             "screen":  "Dashboard.Sales",
+                                             "testCases":  "TC-POS-048"
+                                         },
+                                         {
+                                             "id":  "Dashboard.Sales/sales-list-invoices",
+                                             "screen":  "Dashboard.Sales",
+                                             "testCases":  "TC-POS-048"
+                                         },
+                                         {
+                                             "id":  "Dashboard.Sales/sales-list-all",
+                                             "screen":  "Dashboard.Sales",
+                                             "testCases":  "TC-POS-048"
+                                         }
+                                     ],
+                     "screensWithoutActions":  [
+                                                   {
+                                                       "area":  "Dashboard.WOinfo content",
+                                                       "reason":  "no approved action in the catalog: only its figures are read by the cross-tab tour"
+                                                   },
+                                                   {
+                                                       "area":  "Dashboard.Cash content",
+                                                       "reason":  "no approved action in the catalog: only its figures are read by the cross-tab tour"
+                                                   }
+                                               ],
+                     "excluded":  [
+                                      {
+                                          "area":  "Inventory Filters panel",
+                                          "reason":  "its behaviour and safety are not known on 1.2.602"
+                                      },
+                                      {
+                                          "area":  "Sales, WO info and Cash date pickers and Apply",
+                                          "reason":  "date picker known finding POS-D08; not in the catalog"
+                                      },
+                                      {
+                                          "area":  "Hide Data and Show Data",
+                                          "reason":  "changes what the other checks can read; used only by Show-RRDashboard to show figures"
+                                      },
+                                      {
+                                          "area":  "Export on Sales, WO info and Inventory",
+                                          "reason":  "opens a share or save window outside MAC1"
+                                      },
+                                      {
+                                          "area":  "WO info and Cash lists, filters and search",
+                                          "reason":  "no approved action yet; only the figures are read by the cross-tab tour"
+                                      },
+                                      {
+                                          "area":  "Menu entries (Open Day, Close Day, Workorder, Operations, Cash \u0026 Stock, Customers \u0026 Vehicles, Reports, Administration, System \u0026 Devices)",
+                                          "reason":  "business actions or screens outside the dashboard; never explored"
+                                      },
+                                      {
+                                          "area":  "Work order, payment, return and invoice screens",
+                                          "reason":  "lead to business transactions; never explored"
+                                      }
+                                  ],
+                     "note":  "Counted from the approved catalog only. Screens outside the catalog (work order, payment, returns, reports, settings) are never explored and are not part of these counts."
+                 },
+    "recovery":  {
+                     "attempts":  1,
+                     "byOutcome":  {
+                                       "Recovered":  0,
+                                       "RecoveryFailed":  0,
+                                       "NotSafe":  1,
+                                       "UnknownState":  0,
+                                       "NotResponding":  0,
+                                       "SessionLost":  0
+                                   },
+                     "text":  "0 of 1 recovery attempt(s) recovered and verified",
+                     "repeatRefused":  0,
+                     "list":  [
+                                  {
+                                      "at":  "2026-12-20 16:23:25",
+                                      "context":  "Dashboard.Inventory/inv-chip-low",
+                                      "cause":  "message \u0027Are you sure you want to delete this record?\u0027 of class confirmation, with no rule",
+                                      "strategy":  "none",
+                                      "done":  "nothing pressed",
+                                      "outcome":  "NotSafe",
+                                      "confidence":  "High",
+                                      "after":  "Dashboard.Overview (Blocked)",
+                                      "session":  ""
+                                  }
+                              ],
+                     "caseSecondChances":  0,
+                     "caseDataRisks":  0
+                 },
+    "evidence":  {
+                     "expectedShots":  16,
+                     "missingShots":  0,
+                     "text":  "16 of 16 expected exploration screenshot(s) found on disk",
+                     "missing":  [
+
+                                 ],
+                     "casesPassedWithoutEvidence":  0
+                 },
+    "decisions":  [
+                      {
+                          "what":  "scenario Dashboard.Inventory/inv-chip-instock",
+                          "decision":  "continue",
+                          "reason":  "catalog action \u0027inv-chip-instock\u0027 on Dashboard.Inventory",
+                          "after":  "continue: all checks of this action passed",
+                          "recovery":  ""
+                      },
+                      {
+                          "what":  "scenario Dashboard.Inventory/inv-chip-low",
+                          "decision":  "continue",
+                          "reason":  "catalog action \u0027inv-chip-low\u0027 on Dashboard.Inventory",
+                          "after":  "stop: a confirmation message came after a safe action and no rule says how to answer it",
+                          "recovery":  "NotSafe"
+                      },
+                      {
+                          "what":  "recovery Dashboard.Inventory/inv-chip-low",
+                          "decision":  "strategy none",
+                          "reason":  "message \u0027Are you sure you want to delete this record?\u0027 of class confirmation, with no rule",
+                          "after":  "NotSafe",
+                          "recovery":  "nothing pressed"
+                      }
+                  ],
+    "knowledge":  {
+                      "basis":  "Verified (simulation)",
+                      "reused":  {
+                                     "skippedAsExplored":  0,
+                                     "knownFindings":  0,
+                                     "seenBeforeOnPc":  1,
+                                     "learnedScreensUsed":  0
+                                 },
+                      "newEntries":  2,
+                      "newSample":  [
+                                        "scenario|SIMB-2|Dashboard.Inventory/inv-chip-instock",
+                                        "scenario|SIMB-2|Dashboard.Inventory/inv-chip-low"
+                                    ],
+                      "updated":  12,
+                      "changed":  [
+
+                                  ],
+                      "contradictions":  [
+
+                                         ],
+                      "notReproduced":  [
+                                            "UI-ERROR-AFTER-SAFE-ACTION on Dashboard.Inventory/inv-chip-low"
+                                        ],
+                      "totalEntries":  26,
+                      "error":  ""
+                  },
+    "knowledgeView":  {
+                          "build":  "SIMB-2",
+                          "updatedAt":  "2026-12-20 16:25:20",
+                          "total":  54,
+                          "byKind":  {
+                                         "screen":  {
+                                                        "Verified (real MAC1)":  0,
+                                                        "Verified (simulation)":  0,
+                                                        "Inferred (requirement)":  0,
+                                                        "Historical (revalidate)":  4,
+                                                        "Unknown":  1
+                                                    },
+                                         "navigation":  {
+                                                            "Verified (real MAC1)":  0,
+                                                            "Verified (simulation)":  0,
+                                                            "Inferred (requirement)":  0,
+                                                            "Historical (revalidate)":  4,
+                                                            "Unknown":  1
+                                                        },
+                                         "scenario":  {
+                                                          "Verified (real MAC1)":  0,
+                                                          "Verified (simulation)":  2,
+                                                          "Inferred (requirement)":  0,
+                                                          "Historical (revalidate)":  36,
+                                                          "Unknown":  0
+                                                      },
+                                         "finding":  {
+                                                         "Verified (real MAC1)":  0,
+                                                         "Verified (simulation)":  0,
+                                                         "Inferred (requirement)":  0,
+                                                         "Historical (revalidate)":  4,
+                                                         "Unknown":  0
+                                                     },
+                                         "behavior":  {
+                                                          "Verified (real MAC1)":  0,
+                                                          "Verified (simulation)":  0,
+                                                          "Inferred (requirement)":  0,
+                                                          "Historical (revalidate)":  1,
+                                                          "Unknown":  0
+                                                      },
+                                         "catalog":  {
+                                                         "Verified (real MAC1)":  0,
+                                                         "Verified (simulation)":  0,
+                                                         "Inferred (requirement)":  0,
+                                                         "Historical (revalidate)":  1,
+                                                         "Unknown":  0
+                                                     }
+                                     },
+                          "revalidate":  [
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-chip-instock",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-instock",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:23:27",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-chip-low",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-low",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:23:27",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-chip-negative",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-negative",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:23:27",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-chip-out",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-out",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:23:27",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/%_\u0027\"\u003c\u003e",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/%_\u0027\"\u003c\u003e",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:22:52",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/@arabic",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/@arabic",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:22:52",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/@long256",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/@long256",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:22:52",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-chip-all",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-all",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:23:27",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/  @firstItemNumber  ",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/  @firstItemNumber  ",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:23:27",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/@arabic",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/@arabic",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:23:27",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/@long256",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/@long256",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:23:27",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/@firstItemWord",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/@firstItemWord",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:23:27",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/@firstItemNumber",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/@firstItemNumber",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:23:27",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/%_\u0027\"\u003c\u003e",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/%_\u0027\"\u003c\u003e",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:23:27",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:23:27",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/  @firstItemNumber  ",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/  @firstItemNumber  ",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:22:52",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:22:52",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-chip-low",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-low",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:22:52",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-chip-instock",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-instock",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:22:52",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/@firstItemWord",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/@firstItemWord",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:22:52",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-chip-negative",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-negative",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:22:52",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-chip-out",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-out",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:22:52",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/@firstItemNumber",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/@firstItemNumber",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:22:52",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-chip-all",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-all",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:22:52",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "finding|UI-ERROR-AFTER-SAFE-ACTION|Dashboard.Overview|class error",
+                                                 "kind":  "finding",
+                                                 "subject":  "UI-ERROR-AFTER-SAFE-ACTION on Dashboard.Overview",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "A navigation, filter or search should not raise an error message (no written rule)",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "finding|UI-EXPECTED-SCREEN|Dashboard.Overview|expected Dashboard.Inventory, MAC# shows Dashboard.Overview",
+                                                 "kind":  "finding",
+                                                 "subject":  "UI-EXPECTED-SCREEN on Dashboard.Overview",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "The catalog expectation of the action (screen-catalog.json)",
+                                                 "builds":  "SIMB-1, SIMB-2",
+                                                 "count":  2,
+                                                 "lastSeen":  "2026-12-20 16:23"
+                                             },
+                                             {
+                                                 "key":  "screen|Dashboard.Overview",
+                                                 "kind":  "screen",
+                                                 "subject":  "Dashboard.Overview",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:25:16",
+                                                 "builds":  "SIMB-1, SIMB-2, SIMK-1, SIMK-2, SIMK-3",
+                                                 "count":  16,
+                                                 "lastSeen":  "2026-12-20 16:25"
+                                             },
+                                             {
+                                                 "key":  "screen|Dashboard.WOinfo",
+                                                 "kind":  "screen",
+                                                 "subject":  "Dashboard.WOinfo",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:25:16",
+                                                 "builds":  "SIMB-1, SIMB-2, SIMK-1, SIMK-2, SIMK-3",
+                                                 "count":  16,
+                                                 "lastSeen":  "2026-12-20 16:25"
+                                             },
+                                             {
+                                                 "key":  "finding|INV-CHIP-ROWS|Dashboard.Inventory|the status label of \u0027Low Stock\u0027 rows is not verified on this build",
+                                                 "kind":  "finding",
+                                                 "subject":  "INV-CHIP-ROWS on Dashboard.Inventory",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "TC-POS-064 Expected: each tab shows the correct stock category",
+                                                 "builds":  "SIMK-1",
+                                                 "count":  3,
+                                                 "lastSeen":  "2026-12-20 16:25"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMK-1|Dashboard.Inventory/inv-search/@arabic",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/@arabic",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:24:51",
+                                                 "builds":  "SIMK-1",
+                                                 "count":  4,
+                                                 "lastSeen":  "2026-12-20 16:25"
+                                             },
+                                             {
+                                                 "key":  "catalog|Dashboard.Cash",
+                                                 "kind":  "catalog",
+                                                 "subject":  "Dashboard.Cash",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "screen-catalog.json",
+                                                 "builds":  "SIMK-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-20 16:25"
+                                             },
+                                             {
+                                                 "key":  "screen|Dashboard.Cash",
+                                                 "kind":  "screen",
+                                                 "subject":  "Dashboard.Cash",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:25:16",
+                                                 "builds":  "SIMB-1, SIMB-2, SIMK-1, SIMK-2, SIMK-3",
+                                                 "count":  16,
+                                                 "lastSeen":  "2026-12-20 16:25"
+                                             },
+                                             {
+                                                 "key":  "nav|Dashboard|tab WO info|Dashboard.WOinfo",
+                                                 "kind":  "navigation",
+                                                 "subject":  "tab WO info -\u003e Dashboard.WOinfo",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "cross-tab tour",
+                                                 "builds":  "SIMB-1, SIMB-2, SIMK-1, SIMK-2, SIMK-3",
+                                                 "count":  16,
+                                                 "lastSeen":  "2026-12-20 16:25"
+                                             },
+                                             {
+                                                 "key":  "nav|Dashboard|tab Cash|Dashboard.Cash",
+                                                 "kind":  "navigation",
+                                                 "subject":  "tab Cash -\u003e Dashboard.Cash",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "cross-tab tour",
+                                                 "builds":  "SIMB-1, SIMB-2, SIMK-1, SIMK-2, SIMK-3",
+                                                 "count":  16,
+                                                 "lastSeen":  "2026-12-20 16:25"
+                                             },
+                                             {
+                                                 "key":  "nav|Dashboard|tab Inventory|Dashboard.Inventory",
+                                                 "kind":  "navigation",
+                                                 "subject":  "tab Inventory -\u003e Dashboard.Inventory",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "cross-tab tour",
+                                                 "builds":  "SIMB-1, SIMB-2, SIMK-1, SIMK-2, SIMK-3",
+                                                 "count":  16,
+                                                 "lastSeen":  "2026-12-20 16:25"
+                                             },
+                                             {
+                                                 "key":  "screen|Dashboard.Inventory",
+                                                 "kind":  "screen",
+                                                 "subject":  "Dashboard.Inventory",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:25:16",
+                                                 "builds":  "SIMB-1, SIMB-2, SIMB-3, SIMK-1, SIMK-2, SIMK-3",
+                                                 "count":  23,
+                                                 "lastSeen":  "2026-12-20 16:25"
+                                             },
+                                             {
+                                                 "key":  "nav|Dashboard|tab Overview|Dashboard.Overview",
+                                                 "kind":  "navigation",
+                                                 "subject":  "tab Overview -\u003e Dashboard.Overview",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "cross-tab tour",
+                                                 "builds":  "SIMB-1, SIMB-2, SIMK-1, SIMK-2, SIMK-3",
+                                                 "count":  16,
+                                                 "lastSeen":  "2026-12-20 16:25"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMK-1|Dashboard.Inventory/inv-chip-out",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-out",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:24:51",
+                                                 "builds":  "SIMK-1",
+                                                 "count":  4,
+                                                 "lastSeen":  "2026-12-20 16:25"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMK-1|Dashboard.Inventory/inv-chip-negative",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-negative",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:24:51",
+                                                 "builds":  "SIMK-1",
+                                                 "count":  4,
+                                                 "lastSeen":  "2026-12-20 16:25"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMK-1|Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-20 16:24:51",
+                                                 "builds":  "SIMK-1",
+                                                 "count":  4,
+                                                 "lastSeen":  "2026-12-20 16:25"
+                                             }
+                                         ],
+                          "rules":  [
+                                        {
+                                            "id":  "INV-COLUMNS",
+                                            "strength":  "requirement",
+                                            "status":  "Inferred (requirement)",
+                                            "source":  "TC-POS-065 Expected: grid includes Item Name, Item Number, Store Name, Current Qty, Min Qty, Max Qty, Status",
+                                            "note":  ""
+                                        },
+                                        {
+                                            "id":  "INV-CHIP-ROWS",
+                                            "strength":  "requirement",
+                                            "status":  "Inferred (requirement)",
+                                            "source":  "TC-POS-064 Expected: each tab shows the correct stock category",
+                                            "note":  ""
+                                        },
+                                        {
+                                            "id":  "INV-SEARCH-NOMATCH",
+                                            "strength":  "requirement",
+                                            "status":  "Inferred (requirement)",
+                                            "source":  "TC-POS-066 Expected: a nonexistent value returns no unrelated items",
+                                            "note":  ""
+                                        },
+                                        {
+                                            "id":  "INV-SEARCH-MATCH",
+                                            "strength":  "requirement",
+                                            "status":  "Inferred (requirement)",
+                                            "source":  "TC-POS-066 Expected: matching items are returned for Item Name and Item Number",
+                                            "note":  ""
+                                        },
+                                        {
+                                            "id":  "INV-CHIP-SUM",
+                                            "strength":  "heuristic",
+                                            "status":  "Unknown",
+                                            "source":  "Consistency: All = In Stock + Low Stock + Out of Stock + Negative (seen true on 19/12: 402 = 364 + 2 + 35 + 1); no test case states it",
+                                            "note":  ""
+                                        },
+                                        {
+                                            "id":  "INV-CARD-CHIP",
+                                            "strength":  "heuristic",
+                                            "status":  "Unknown",
+                                            "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                            "note":  ""
+                                        },
+                                        {
+                                            "id":  "SALES-ALL-SUM",
+                                            "strength":  "requirement",
+                                            "status":  "Inferred (requirement)",
+                                            "source":  "TC-POS-048 Expected: All shows invoice and return documents, Refunds only returns, Invoices only invoices (so All = Refunds + Invoices)",
+                                            "note":  ""
+                                        },
+                                        {
+                                            "id":  "SALES-INVNO",
+                                            "strength":  "requirement",
+                                            "status":  "Inferred (requirement)",
+                                            "source":  "TC-POS-043 and TC-POS-048: Invoices No is the count of eligible confirmed invoices, the same documents as the Invoices tab",
+                                            "note":  ""
+                                        },
+                                        {
+                                            "id":  "SALES-COLUMNS",
+                                            "strength":  "requirement",
+                                            "status":  "Inferred (requirement)",
+                                            "source":  "TC-POS-049 Expected: Invoice #/Date, Customer, Customer Type, items, Amount, Method, Status, ZATCA Status, ZATCA Rejection Reason, ZATCA Status Time",
+                                            "note":  ""
+                                        },
+                                        {
+                                            "id":  "UI-ERROR-AFTER-SAFE-ACTION",
+                                            "strength":  "heuristic",
+                                            "status":  "Unknown",
+                                            "source":  "A navigation, filter or search should not raise an error message (no written rule)",
+                                            "note":  ""
+                                        },
+                                        {
+                                            "id":  "UI-EXPECTED-SCREEN",
+                                            "strength":  "heuristic",
+                                            "status":  "Unknown",
+                                            "source":  "The catalog expectation of the action (screen-catalog.json)",
+                                            "note":  ""
+                                        },
+                                        {
+                                            "id":  "X-INV-COUNTS",
+                                            "strength":  "requirement",
+                                            "status":  "Inferred (requirement)",
+                                            "source":  "TC-POS-072 Expected: Overview and the Inventory tab show the same counts for the same store and counting basis",
+                                            "note":  ""
+                                        },
+                                        {
+                                            "id":  "X-INV-VALUE",
+                                            "strength":  "requirement",
+                                            "status":  "Inferred (requirement)",
+                                            "source":  "TC-POS-029 and TC-POS-062 define Inventory Value and Stock Value the same way (current quantity x unit cost)",
+                                            "note":  ""
+                                        },
+                                        {
+                                            "id":  "X-DAILY-SALES",
+                                            "strength":  "requirement",
+                                            "status":  "Inferred (requirement)",
+                                            "source":  "TC-POS-077 Expected: Daily Sales (Incl. VAT) equals the Overview Daily Sales KPI and the Sales tab Total Sales Amount; Daily Net Sales equals the Sales tab Total Net Sales Amount",
+                                            "note":  ""
+                                        },
+                                        {
+                                            "id":  "X-REGISTER",
+                                            "strength":  "requirement",
+                                            "status":  "Inferred (requirement)",
+                                            "source":  "TC-POS-061 Expected: the Cash tab shows the same register and session details as Overview",
+                                            "note":  "Business answer 2026-12-19 (user): Expected Cash Balance is the running total of the earlier days that were not closed. It is NOT Opening + Cash Sales - Cash Refunds of today, so no rule may compare it with that sum. Only the same figure on Overview and Cash is compared."
+                                        },
+                                        {
+                                            "id":  "X-WO-TOTAL",
+                                            "strength":  "heuristic",
+                                            "status":  "Unknown",
+                                            "source":  "Consistency: Overview Total Work Orders (TC-POS-017, today) against WO info Total WOs (TC-POS-053, default period); no test case ties them",
+                                            "note":  ""
+                                        },
+                                        {
+                                            "id":  "X-STABLE",
+                                            "strength":  "observation",
+                                            "status":  "Unknown",
+                                            "source":  "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)",
+                                            "note":  ""
+                                        }
+                                    ],
+                          "error":  ""
+                      },
+    "confidence":  [
+                       {
+                           "class":  "Confirmed Defect",
+                           "meaning":  "A written requirement (its source is shown) is broken, High confidence, seen again on a second read or tour, on a screen verified for this build. A bug draft only; a person saves it."
+                       },
+                       {
+                           "class":  "Unexpected Behavior",
+                           "meaning":  "A consistency rule without a written source is broken, or a requirement break the tool is not fully sure of (not reproduced, Medium confidence)."
+                       },
+                       {
+                           "class":  "Potential Risk",
+                           "meaning":  "Something that could hide a wrong result: a recovery that was not safe, a lost session, MAC1 not responding, a business action with an unknown result."
+                       },
+                       {
+                           "class":  "Exploratory Observation",
+                           "meaning":  "What was seen, with no rule to judge it. Never expected behaviour and never a business rule."
+                       },
+                       {
+                           "class":  "Not Verified",
+                           "meaning":  "The check could not be made: a screen not verified on this build, a figure that could not be read, a database check not made in mode B."
+                       },
+                       {
+                           "class":  "High / Medium / Low",
+                           "meaning":  "High: read from a verified screen or an exact rule. Medium: a screen known only from a test case or by the tab clicked, or a waiting state. Low: the screen could not be understood."
+                       }
+                   ],
+    "health":  {
+                   "explorationDuration":  "9 s",
+                   "explorationStopped":  "recovery NotSafe: a confirmation message came after a safe action and no rule says how to answer it",
+                   "intelRecords":  8,
+                   "intelByClass":  {
+                                        "Verified":  5,
+                                        "Confirmed Defect":  0,
+                                        "Unexpected Behavior":  1,
+                                        "Potential Risk":  1,
+                                        "Exploratory Observation":  0,
+                                        "Not Verified":  1
+                                    },
+                   "sessionChecks":  0,
+                   "sessionPaused":  0,
+                   "notResponding":  0,
+                   "secondChances":  0,
+                   "dataRisks":  0,
+                   "recoveries":  1,
+                   "recovered":  0
+               },
+    "recommendations":  [
+                            {
+                                "priority":  1,
+                                "text":  "Check MAC1 by hand: message \u0027Are you sure you want to delete this record?\u0027 of class confirmation, with no rule.",
+                                "from":  "recovery NotSafe during Dashboard.Inventory/inv-chip-low"
+                            },
+                            {
+                                "priority":  1,
+                                "text":  "Repeat this exploration on the real MAC1 before relying on it.",
+                                "from":  "the exploration ran on a simulation"
+                            },
+                            {
+                                "priority":  2,
+                                "text":  "Find out why the exploration stopped, then run it again.",
+                                "from":  "stopped: recovery NotSafe: a confirmation message came after a safe action and no rule says how to answer it"
+                            },
+                            {
+                                "priority":  2,
+                                "text":  "Check by hand: expected Dashboard.Inventory, MAC1 shows Dashboard.Overview on Dashboard.Overview.",
+                                "from":  "Unexpected Behavior (UI-EXPECTED-SCREEN)"
+                            },
+                            {
+                                "priority":  2,
+                                "text":  "Look at Dashboard.Inventory: its scenarios were isolated.",
+                                "from":  "after Dashboard.Inventory/inv-chip-low: a confirmation message came after a safe action and no rule says how to answer it; recovery NotSafe"
+                            },
+                            {
+                                "priority":  3,
+                                "text":  "Retest the earlier findings that were not reproduced (possibly fixed).",
+                                "from":  "UI-ERROR-AFTER-SAFE-ACTION on Dashboard.Inventory/inv-chip-low"
+                            },
+                            {
+                                "priority":  3,
+                                "text":  "Explore the 17 catalog scenario(s) not explored on build SIMB-2.",
+                                "from":  "2 of 19 catalog scenarios explored on build SIMB-2 on this PC (measured; the catalog covers the dashboard only)"
+                            }
+                        ]
+}

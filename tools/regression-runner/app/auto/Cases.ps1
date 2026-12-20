@@ -35,7 +35,9 @@ function Initialize-RRAutoRun([switch]$KeepScreen, [switch]$DayInPlan) {
     }
     # A branch with a local database keeps MAC1 data on this PC until Sync: sync now, and without a working
     # Sync the DB checks are skipped with the reason instead of failing.
-    try {
+    # Mode B reads no database, so a Sync would only cost time and leave the menu open: it is skipped.
+    if ($script:Mode -eq 'B') { Add-RRLog 'Mode B: the Sync check is skipped (no database is read in this run, so the data does not need to reach it).'; $script:Ctx.syncResult = 'skipped in mode B' }
+    else { try {
       $off = Test-RRBranchOffline
       $script:Ctx.offline = $off
       if ($off) {
@@ -56,7 +58,7 @@ function Initialize-RRAutoRun([switch]$KeepScreen, [switch]$DayInPlan) {
     } catch {
       if ($_.Exception.Message -like 'RR-STOP:*') { throw }
       Add-RRLog "The branch mode (online or local database) was not checked: $($_.Exception.Message)"; try { Show-RRDashboard } catch { }
-    }
+    } }
   }
   Add-RRLog (Get-RRScreenInfo)
   # REG-APP-002 opens the day itself (it is the Open Day case); any other plan gets an open day first.
@@ -303,7 +305,8 @@ function Get-RRAutoCases1 {
             $script:Ctx.printJobsText = (@($new | ForEach-Object { "$($_.DocumentName) on $($_.PrinterName) at $($_.SubmittedTime.ToString('HH:mm:ss'))" }) -join '; ')
           } catch { }
         }
-        ShotFor 'TC-SOC-039' 'After Confirm Payment: Share Options opened and nothing was printed automatically' @($share)
+        $printCap = if ($null -eq $script:Ctx.printJobsAfterSale) { 'print queues could not be read' } elseif ($script:Ctx.printJobsAfterSale -eq 0) { 'no new print job' } else { "$($script:Ctx.printJobsAfterSale) new print job(s): $($script:Ctx.printJobsText)" }
+        ShotFor 'TC-SOC-039' "After Confirm Payment: Share Options $(if ($share) { 'opened' } else { 'not seen' }); $printCap" @($share)
         ShotFor 'TC-WO-050' 'After Confirm Payment: the invoice was saved and Share Options opened (new flow instead of the print question)' @($share)
         $script:Ctx.saleDone = $true
         $inv = Get-RRInvoiceRecord $script:Ctx.woNo
@@ -329,6 +332,7 @@ function Get-RRAutoCases1 {
       } }
 
     @{ code = 'TC-WO-050'; verified = $true; needsDb = $true; flow = 'sale'; run = {
+        if (-not $script:DbOk) { throw 'RR-NOTRUN: Mode B (no database): the invoice number is read from the database; MAC1 does not show it after Confirm Payment.' }
         Need 'invNo' 'Needs the invoice of TC-WO-040 in the same automatic run.'
         Use-RRPending
         $wo = Db 'wo' @{ WoNo = $script:Ctx.woNo }
@@ -343,6 +347,7 @@ function Get-RRAutoCases1 {
       } }
 
     @{ code = 'TC-WO-070'; verified = $true; needsDb = $true; flow = 'sale'; run = {
+        if (-not $script:DbOk) { throw 'RR-NOTRUN: Mode B (no database): the stock movement of the invoice is read from the database.' }
         Need 'invNo' 'Needs the invoice of TC-WO-040 in the same automatic run.'
         Step 1 $true
         $st = DbWait 'invoice-stock' @{ InvNo = $script:Ctx.invNo } 1 20
@@ -361,6 +366,9 @@ function Get-RRAutoCases1 {
       } }
 
     @{ code = 'TC-WO-065'; verified = $true; needsDb = $true; flow = 'sale'; run = {
+        # Checked before the sale for the return is made: without the database the invoice number of that sale
+        # cannot be found, so no sale is made at all (seen 2026-12-20: a 25.00 sale was left, TC-POS-022/005 failed).
+        if (-not $script:DbOk) { throw 'RR-NOTRUN: Mode B (no database): the return needs the invoice number of its sale, which only the database gives. No sale was made.' }
         Need 'fig1' 'Needs the dashboard figures of TC-WO-040 in the same automatic run.'
         # A small cash sale first: MAC1 limits Cash refunds (QA setting), so the return uses a low-price item.
         $inv = $null
@@ -375,7 +383,11 @@ function Get-RRAutoCases1 {
           $sale = Invoke-RRCashSale $wo.woNo 'TC-WO-065'
           if (-not $sale.confirm.ok) { Block "The cash sale for the return could not be made: $($sale.confirm.message)" }
           $inv = Get-RRInvoiceRecord $wo.woNo
-          if (-not $inv) { Block 'The invoice for the return was not found in the database.' }
+          if (-not $inv) {
+            # The sale was made: it still counts in the totals of the run (TC-POS-005 and TC-POS-022 compare them).
+            $script:Ctx.invoices += @{ no = $null; total = $sale.summary.grand; beforeTax = $null; tax = $null; cash = $sale.summary.grand; date = (Get-Date); row = $null; lines = @(); cogs = 0 }
+            Block 'The invoice for the return was not found in the database.'
+          }
           $script:Ctx.invoices += $inv
           Close-RRShareOptions
           $script:Ctx.returnInvoice = $inv.no
@@ -442,6 +454,7 @@ function Get-RRAutoCases1 {
       } }
 
     @{ code = 'TC-POS-031'; verified = $true; needsDb = $true; flow = 'sale'; run = {
+        if (-not $script:DbOk) { throw 'RR-NOTRUN: Mode B (no database): the cost of goods sold comes from the store transactions in the database.' }
         Need 'fig3' 'Needs the sale and the return of this automatic run.'
         Use-RRPending
         $net = 0; $cogs = 0
@@ -489,7 +502,8 @@ function Get-RRAutoCases1 {
         $line = @(Get-RRUi | Where-Object { $_.Type -eq 'Text' -and $_.CX -lt 580 -and $_.CY -gt 470 -and $_.CY -lt 600 -and $_.Name })
         $lineText = ($line | ForEach-Object { $_.Name }) -join ' '
         ExpectTrue 'Payment line on the screen shows Tabby' ([bool]($lineText -match 'Tabby')) $lineText | Out-Null
-        Shot 'After Confirm Payment: Tabby payment line, Remaining 0 and Share Options' @($line)
+        # Share Options covers the payment line, so boxes would sit on the grey overlay: the line is read, not boxed.
+        Shot "After Confirm Payment: Share Options opened; the payment line behind it reads: $lineText" @()
         Close-RRShareOptions
         Step 7 $true
         $inv = Get-RRInvoiceRecord $wo.woNo

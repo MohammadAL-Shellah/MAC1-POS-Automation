@@ -1,0 +1,613 @@
+{
+  "note": "Phase 3.1 screen catalog (Application layer, maintainer). Each screen: signature (what must be on the screen), source and whether it was verified on MAC1 1.2.602 through UI Automation. Phase 3.2 explores ONLY the actions listed here; every action is navigation, filter, input or read (never a business action) and has its expectation and its way back. Selectors use reference coordinates (1920 x 1032). globalActions: the five dashboard tabs, allowed on every screen that shows the dashboard tabs (the cross-tab tour).",
+  "schemaVersion": 1,
+  "screens": [
+    {
+      "id": "SignIn",
+      "signature": {
+        "anyMatch": [
+          "(?i)^\\s*(Login to MAC ?One|Login with username)"
+        ]
+      },
+      "source": "Code Resolve-RRStartScreens; user screenshot 2026-12-17",
+      "verified": true,
+      "actions": []
+    },
+    {
+      "id": "Menu",
+      "signature": {
+        "anyId": [
+          "MenuCloseButton",
+          "MenuSearchEntry"
+        ]
+      },
+      "source": "UI dumps s125 and sysdev, 2026-12-19, 1.2.602",
+      "verified": true,
+      "actions": [
+        {
+          "id": "menu-close",
+          "kind": "navigation",
+          "label": "Close the menu",
+          "target": {
+            "type": "Button",
+            "id": "MenuCloseButton"
+          },
+          "expect": {
+            "screenNot": "Menu"
+          },
+          "revert": null
+        }
+      ]
+    },
+    {
+      "id": "Dashboard.Overview",
+      "signature": {
+        "allNames": [
+          "Executive Summary"
+        ],
+        "tabs": true
+      },
+      "source": "UI dumps dash (2026-12-18) and s125 (2026-12-19), 1.2.602",
+      "verified": true,
+      "actions": [
+        {
+          "id": "tab-inventory",
+          "kind": "navigation",
+          "label": "Open the Inventory tab",
+          "target": {
+            "type": "Text",
+            "name": "Inventory",
+            "maxCY": 360
+          },
+          "expect": {
+            "screen": "Dashboard.Inventory"
+          },
+          "revert": "tab-overview"
+        },
+        {
+          "id": "tab-sales",
+          "kind": "navigation",
+          "label": "Open the Sales tab",
+          "target": {
+            "type": "Text",
+            "name": "Sales",
+            "maxCY": 360
+          },
+          "expect": {
+            "screen": "Dashboard.Sales"
+          },
+          "revert": "tab-overview"
+        },
+        {
+          "id": "menu-open",
+          "kind": "navigation",
+          "label": "Open the menu and close it again",
+          "target": {
+            "type": "Image",
+            "region": [
+              0,
+              60,
+              90,
+              140
+            ]
+          },
+          "expect": {
+            "screen": "Menu"
+          },
+          "revert": "menu-close"
+        }
+      ]
+    },
+    {
+      "id": "Dashboard.Inventory",
+      "signature": {
+        "allNames": [
+          "Stock Value",
+          "Filters"
+        ],
+        "anyMatch": [
+          "^All \\(\\d+\\)$"
+        ],
+        "tabs": true
+      },
+      "source": "Live UI fixture 2026-12-19 19:40, 1.2.602 (read only)",
+      "verified": true,
+      "grid": {
+        "columns": [
+          "Item Name",
+          "Item Number",
+          "Store Name",
+          "CURRENT Qty",
+          "Min Qty",
+          "Max Qty",
+          "Status"
+        ],
+        "statusColumn": "Status",
+        "statusLabels": {
+          "In Stock": "In Stock"
+        },
+        "statusLabelsVerified": [
+          "In Stock"
+        ]
+      },
+      "chips": [
+        "All",
+        "In Stock",
+        "Low Stock",
+        "Out of Stock",
+        "Negative"
+      ],
+      "cards": {
+        "In Stock": "In Stock",
+        "Low Stock": "Low Stock",
+        "Out of Stock": "Out of Stock",
+        "Negative Stock": "Negative"
+      },
+      "search": {
+        "type": "Edit",
+        "prefix": "Search for item name"
+      },
+      "actions": [
+        {
+          "id": "tab-overview",
+          "kind": "navigation",
+          "label": "Back to the Overview tab",
+          "target": {
+            "type": "Text",
+            "name": "Overview",
+            "maxCY": 360
+          },
+          "expect": {
+            "screen": "Dashboard.Overview"
+          },
+          "revert": null
+        },
+        {
+          "id": "inv-chip-instock",
+          "kind": "filter",
+          "label": "Filter In Stock",
+          "target": {
+            "type": "Text",
+            "match": "^In Stock \\(\\d+\\)$"
+          },
+          "expect": {
+            "screen": "Dashboard.Inventory",
+            "rowsStatus": "In Stock"
+          },
+          "revert": "inv-chip-all",
+          "testCases": [
+            "TC-POS-064"
+          ]
+        },
+        {
+          "id": "inv-chip-low",
+          "kind": "filter",
+          "label": "Filter Low Stock",
+          "target": {
+            "type": "Text",
+            "match": "^Low Stock \\(\\d+\\)$"
+          },
+          "expect": {
+            "screen": "Dashboard.Inventory",
+            "rowsStatus": "Low Stock"
+          },
+          "revert": "inv-chip-all",
+          "testCases": [
+            "TC-POS-064"
+          ]
+        },
+        {
+          "id": "inv-chip-out",
+          "kind": "filter",
+          "label": "Filter Out of Stock",
+          "target": {
+            "type": "Text",
+            "match": "^Out of Stock \\(\\d+\\)$"
+          },
+          "expect": {
+            "screen": "Dashboard.Inventory",
+            "rowsStatus": "Out of Stock"
+          },
+          "revert": "inv-chip-all",
+          "testCases": [
+            "TC-POS-064"
+          ]
+        },
+        {
+          "id": "inv-chip-negative",
+          "kind": "filter",
+          "label": "Filter Negative",
+          "target": {
+            "type": "Text",
+            "match": "^Negative \\(\\d+\\)$"
+          },
+          "expect": {
+            "screen": "Dashboard.Inventory",
+            "rowsStatus": "Negative"
+          },
+          "revert": "inv-chip-all",
+          "testCases": [
+            "TC-POS-064"
+          ]
+        },
+        {
+          "id": "inv-chip-all",
+          "kind": "filter",
+          "label": "Filter All",
+          "target": {
+            "type": "Text",
+            "match": "^All \\(\\d+\\)$"
+          },
+          "expect": {
+            "screen": "Dashboard.Inventory"
+          },
+          "revert": null,
+          "testCases": [
+            "TC-POS-064"
+          ]
+        },
+        {
+          "id": "inv-search",
+          "kind": "input",
+          "label": "Search the inventory",
+          "target": {
+            "type": "Edit",
+            "prefix": "Search for item name"
+          },
+          "inputs": [
+            "@firstItemNumber",
+            "@firstItemWord",
+            "QA_NO_MATCH_7Q9Z",
+            "%_'\"<>",
+            "@long256",
+            "@arabic",
+            "  @firstItemNumber  "
+          ],
+          "expect": {
+            "screen": "Dashboard.Inventory",
+            "search": true
+          },
+          "revert": "inv-search-clear",
+          "testCases": [
+            "TC-POS-066"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Dashboard.Sales",
+      "signature": {
+        "anyMatch": [
+          "^Total Sales Amount",
+          "^Invoices \\(\\d+\\)$"
+        ],
+        "tabs": true
+      },
+      "source": "Screenshot hp_ui_02_sales.png 2026-11-25 (older build). Signature, cards and grid header read live on 1.2.602 on 2026-12-19 (test-evidence/phase3/live_tour/tour-live-Sales.txt): all columns shown except ZATCA Rejection Reason (known finding POS-D01); not verified because no grid rows were seen (no invoice that day)",
+      "verified": false,
+      "grid": {
+        "columns": [
+          "Invoice #",
+          "Customer",
+          "Customer Type",
+          "Plate Number",
+          "Items",
+          "Amount",
+          "Method",
+          "Status",
+          "ZATCA Status",
+          "ZATCA Rejection Reason",
+          "ZATCA Status Time"
+        ]
+      },
+      "actions": [
+        {
+          "id": "tab-overview",
+          "kind": "navigation",
+          "label": "Back to the Overview tab",
+          "target": {
+            "type": "Text",
+            "name": "Overview",
+            "maxCY": 360
+          },
+          "expect": {
+            "screen": "Dashboard.Overview"
+          },
+          "revert": null
+        },
+        {
+          "id": "sales-period-mtd",
+          "kind": "filter",
+          "label": "Period MTD",
+          "target": {
+            "type": "Text",
+            "name": "MTD"
+          },
+          "expect": {
+            "screen": "Dashboard.Sales"
+          },
+          "revert": "sales-period-daily",
+          "testCases": [
+            "TC-POS-038"
+          ]
+        },
+        {
+          "id": "sales-period-qtd",
+          "kind": "filter",
+          "label": "Period QTD",
+          "target": {
+            "type": "Text",
+            "name": "QTD"
+          },
+          "expect": {
+            "screen": "Dashboard.Sales"
+          },
+          "revert": "sales-period-daily",
+          "testCases": [
+            "TC-POS-038"
+          ]
+        },
+        {
+          "id": "sales-period-ytd",
+          "kind": "filter",
+          "label": "Period YTD",
+          "target": {
+            "type": "Text",
+            "name": "YTD"
+          },
+          "expect": {
+            "screen": "Dashboard.Sales"
+          },
+          "revert": "sales-period-daily",
+          "testCases": [
+            "TC-POS-038"
+          ]
+        },
+        {
+          "id": "sales-period-daily",
+          "kind": "filter",
+          "label": "Period Daily",
+          "target": {
+            "type": "Text",
+            "name": "Daily"
+          },
+          "expect": {
+            "screen": "Dashboard.Sales"
+          },
+          "revert": null,
+          "testCases": [
+            "TC-POS-037"
+          ]
+        },
+        {
+          "id": "sales-list-refunds",
+          "kind": "filter",
+          "label": "List Refunds",
+          "target": {
+            "type": "Text",
+            "match": "^Refunds \\(\\d+\\)$"
+          },
+          "expect": {
+            "screen": "Dashboard.Sales"
+          },
+          "revert": "sales-list-all",
+          "testCases": [
+            "TC-POS-048"
+          ]
+        },
+        {
+          "id": "sales-list-invoices",
+          "kind": "filter",
+          "label": "List Invoices",
+          "target": {
+            "type": "Text",
+            "match": "^Invoices \\(\\d+\\)$"
+          },
+          "expect": {
+            "screen": "Dashboard.Sales"
+          },
+          "revert": "sales-list-all",
+          "testCases": [
+            "TC-POS-048"
+          ]
+        },
+        {
+          "id": "sales-list-all",
+          "kind": "filter",
+          "label": "List All",
+          "target": {
+            "type": "Text",
+            "match": "^All \\(\\d+\\)$"
+          },
+          "expect": {
+            "screen": "Dashboard.Sales"
+          },
+          "revert": null,
+          "testCases": [
+            "TC-POS-048"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Dashboard.WOinfo",
+      "signature": {
+        "tabs": true,
+        "anyMatch": [
+          "^Total WOs?$"
+        ]
+      },
+      "source": "Read live through UI Automation on 1.2.602, 2026-12-19 (test-evidence/phase3/live_tour/tour-live-WOinfo.txt): Total WOs, Total Customers Served, Pending, Completed, Voided",
+      "verified": true,
+      "actions": []
+    },
+    {
+      "id": "Dashboard.Cash",
+      "signature": {
+        "tabs": true,
+        "anyMatch": [
+          "^Current Cash Register$",
+          "^Total Net Payment Received$",
+          "^Total Payment Received"
+        ]
+      },
+      "source": "Read live through UI Automation on 1.2.602, 2026-12-19 (test-evidence/phase3/live_tour/tour-live-Cash.txt): Current Cash Register, Opening, Cash Sales, Cash Refunds and Expected Cash Balance, Total Net Payment Received",
+      "verified": true,
+      "actions": []
+    },
+    {
+      "id": "CompanyChoice",
+      "signature": {
+        "companyCard": true
+      },
+      "source": "Code Resolve-RRStartScreens",
+      "verified": true,
+      "actions": []
+    },
+    {
+      "id": "WorkOrder",
+      "signature": {
+        "editPrefix": "Search by item name"
+      },
+      "source": "UI dumps cart1, srch1, 2026-12-18, 1.2.602",
+      "verified": true,
+      "actions": []
+    },
+    {
+      "id": "Payment",
+      "signature": {
+        "allNames": [
+          "Confirm Payment"
+        ]
+      },
+      "source": "UI dump tamara, 2026-12-18, 1.2.602",
+      "verified": true,
+      "actions": [],
+      "priority": 1
+    },
+    {
+      "id": "VehiclesList",
+      "signature": {
+        "allNames": [
+          "Vehicles List"
+        ]
+      },
+      "source": "Code Open-RRWorkOrder (Wait-RRUi 'Vehicles List')",
+      "verified": true,
+      "actions": []
+    },
+    {
+      "id": "About",
+      "signature": {
+        "allNames": [
+          "Application version"
+        ]
+      },
+      "source": "Code Read-RRMac1Version",
+      "verified": true,
+      "actions": []
+    }
+  ],
+  "inputs": {
+    "@long256": "A string of 256 characters (Q repeated)",
+    "@arabic": "An Arabic word (Arabic UI text input)",
+    "@firstItemNumber": "The Item Number of the first row on the screen",
+    "@firstItemWord": "The last word of the Item Name of the first row"
+  },
+  "exclusions": [
+    { "area": "Inventory Filters panel", "reason": "its behaviour and safety are not known on 1.2.602" },
+    { "area": "Sales, WO info and Cash date pickers and Apply", "reason": "date picker known finding POS-D08; not in the catalog" },
+    { "area": "Hide Data and Show Data", "reason": "changes what the other checks can read; used only by Show-RRDashboard to show figures" },
+    { "area": "Export on Sales, WO info and Inventory", "reason": "opens a share or save window outside MAC1" },
+    { "area": "WO info and Cash lists, filters and search", "reason": "no approved action yet; only the figures are read by the cross-tab tour" },
+    { "area": "Menu entries (Open Day, Close Day, Workorder, Operations, Cash & Stock, Customers & Vehicles, Reports, Administration, System & Devices)", "reason": "business actions or screens outside the dashboard; never explored" },
+    { "area": "Work order, payment, return and invoice screens", "reason": "lead to business transactions; never explored" }
+  ],
+  "globalActions": [
+    {
+      "id": "tab-overview",
+      "kind": "navigation",
+      "label": "Tab Overview",
+      "target": {
+        "type": "Text",
+        "name": "Overview",
+        "maxCY": 360
+      },
+      "expect": {
+        "screen": "Dashboard.Overview"
+      },
+      "revert": null,
+      "testCases": [
+        "TC-POS-002"
+      ]
+    },
+    {
+      "id": "tab-sales",
+      "kind": "navigation",
+      "label": "Tab Sales",
+      "target": {
+        "type": "Text",
+        "name": "Sales",
+        "maxCY": 360
+      },
+      "expect": {
+        "screen": "Dashboard.Sales"
+      },
+      "revert": null,
+      "testCases": [
+        "TC-POS-002"
+      ]
+    },
+    {
+      "id": "tab-woinfo",
+      "kind": "navigation",
+      "label": "Tab WO info",
+      "target": {
+        "type": "Text",
+        "name": "WO info",
+        "maxCY": 360
+      },
+      "expect": {
+        "screen": "Dashboard.WOinfo"
+      },
+      "revert": null,
+      "testCases": [
+        "TC-POS-002"
+      ]
+    },
+    {
+      "id": "tab-cash",
+      "kind": "navigation",
+      "label": "Tab Cash",
+      "target": {
+        "type": "Text",
+        "name": "Cash",
+        "maxCY": 360
+      },
+      "expect": {
+        "screen": "Dashboard.Cash"
+      },
+      "revert": null,
+      "testCases": [
+        "TC-POS-002"
+      ]
+    },
+    {
+      "id": "tab-inventory",
+      "kind": "navigation",
+      "label": "Tab Inventory",
+      "target": {
+        "type": "Text",
+        "name": "Inventory",
+        "maxCY": 360
+      },
+      "expect": {
+        "screen": "Dashboard.Inventory"
+      },
+      "revert": null,
+      "testCases": [
+        "TC-POS-002"
+      ]
+    }
+  ]
+}

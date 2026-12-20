@@ -1,0 +1,390 @@
+{
+  "note": "Phase 3.3 QA rules (Application layer, maintainer). Every rule names its source. strength 'requirement' = written in a test case or a confirmed business rule: a High-confidence violation seen twice is a Confirmed Defect (a bug DRAFT only; never saved on Azure DevOps). strength 'heuristic' = a consistency the tool notices without a written requirement: at most Unexpected Behavior. The tool never invents an expected value. crossTab: the figures read on each dashboard tab (kind row = label with the amount on its right; card = label with the number below; textCount = a number inside a text; chip = a filter count) and the rules that tie tabs together. 'verified' = the label was read through UI Automation on 1.2.602.",
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "id": "INV-COLUMNS",
+      "screen": "Dashboard.Inventory",
+      "check": "gridColumns",
+      "strength": "requirement",
+      "source": "TC-POS-065 Expected: grid includes Item Name, Item Number, Store Name, Current Qty, Min Qty, Max Qty, Status"
+    },
+    {
+      "id": "INV-CHIP-ROWS",
+      "screen": "Dashboard.Inventory",
+      "check": "rowsStatus",
+      "strength": "requirement",
+      "source": "TC-POS-064 Expected: each tab shows the correct stock category"
+    },
+    {
+      "id": "INV-SEARCH-NOMATCH",
+      "screen": "Dashboard.Inventory",
+      "check": "searchNoMatch",
+      "strength": "requirement",
+      "source": "TC-POS-066 Expected: a nonexistent value returns no unrelated items"
+    },
+    {
+      "id": "INV-SEARCH-MATCH",
+      "screen": "Dashboard.Inventory",
+      "check": "searchMatch",
+      "strength": "requirement",
+      "source": "TC-POS-066 Expected: matching items are returned for Item Name and Item Number"
+    },
+    {
+      "id": "INV-CHIP-SUM",
+      "screen": "Dashboard.Inventory",
+      "check": "chipSum",
+      "strength": "heuristic",
+      "source": "Consistency: All = In Stock + Low Stock + Out of Stock + Negative (seen true on 19/12: 402 = 364 + 2 + 35 + 1); no test case states it"
+    },
+    {
+      "id": "INV-CARD-CHIP",
+      "screen": "Dashboard.Inventory",
+      "check": "cardChip",
+      "strength": "heuristic",
+      "source": "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it"
+    },
+    {
+      "id": "SALES-ALL-SUM",
+      "screen": "Dashboard.Sales",
+      "check": "salesAllSum",
+      "strength": "requirement",
+      "source": "TC-POS-048 Expected: All shows invoice and return documents, Refunds only returns, Invoices only invoices (so All = Refunds + Invoices)"
+    },
+    {
+      "id": "SALES-INVNO",
+      "screen": "Dashboard.Sales",
+      "check": "salesInvoicesNo",
+      "strength": "requirement",
+      "source": "TC-POS-043 and TC-POS-048: Invoices No is the count of eligible confirmed invoices, the same documents as the Invoices tab"
+    },
+    {
+      "id": "SALES-COLUMNS",
+      "screen": "Dashboard.Sales",
+      "check": "gridColumns",
+      "strength": "requirement",
+      "source": "TC-POS-049 Expected: Invoice #/Date, Customer, Customer Type, items, Amount, Method, Status, ZATCA Status, ZATCA Rejection Reason, ZATCA Status Time"
+    },
+    {
+      "id": "UI-ERROR-AFTER-SAFE-ACTION",
+      "screen": "*",
+      "check": "errorDialog",
+      "strength": "heuristic",
+      "source": "A navigation, filter or search should not raise an error message (no written rule)"
+    },
+    {
+      "id": "UI-EXPECTED-SCREEN",
+      "screen": "*",
+      "check": "expectedScreen",
+      "strength": "heuristic",
+      "source": "The catalog expectation of the action (screen-catalog.json)"
+    }
+  ],
+  "knownFindings": [
+    {
+      "id": "POS-D01",
+      "ruleId": "SALES-COLUMNS",
+      "detailMatch": "ZATCA Rejection Reason",
+      "title": "Sales list and export don't have ZATCA Rejection Reason column",
+      "source": "docs/macone-app/pos-dashboard/US-214_POS_Dashboard_Bug_Drafts.md (draft); status on Azure DevOps not re-checked"
+    },
+    {
+      "id": "POS-D02",
+      "ruleId": "",
+      "detailMatch": "Cash Deposit",
+      "title": "Cash tab has no Cash Deposit button",
+      "source": "US-214 bug drafts; status not re-checked"
+    },
+    {
+      "id": "POS-D06",
+      "ruleId": "",
+      "detailMatch": "Inventory Value",
+      "title": "Inventory Value jumps when stock changes in one store",
+      "source": "US-214 bug drafts; status not re-checked"
+    },
+    {
+      "id": "POS-D08",
+      "ruleId": "",
+      "detailMatch": "date is cleared",
+      "title": "Date is cleared when clicked again and Apply gives no message",
+      "source": "US-214 bug drafts; status not re-checked"
+    },
+    {
+      "id": "POS-D09",
+      "ruleId": "",
+      "detailMatch": "refresh",
+      "title": "Dashboard doesn't refresh automatically while open",
+      "source": "US-214 bug drafts; knowledge 03-business-rules.md; status not re-checked"
+    }
+  ],
+  "forbidden": {
+    "note": "Never pressed by exploration or the decision engine, whatever the catalog says (checked by name, case-insensitive).",
+    "names": "(?i)\\b(pay|payment|confirm|invoice|return|refund|void|delete|remove|clear|submit|save|open day|close day|open shift|sync|continue|yes|apply|log ?out|exit|print|share|export|deposit|discount|promotion|checkout|close register)\\b"
+  },
+  "crossTab": {
+    "tabs": [
+      "Overview",
+      "Sales",
+      "WO info",
+      "Cash",
+      "Inventory"
+    ],
+    "figures": [
+      {
+        "id": "ov.totalInventoryItems",
+        "tab": "Overview",
+        "kind": "card",
+        "label": "Total Inventory Items",
+        "verified": true,
+        "source": "UI dump s125 19/12"
+      },
+      {
+        "id": "ov.lowStock",
+        "tab": "Overview",
+        "kind": "textCount",
+        "match": "^(\\d[\\d,]*) Low stock$",
+        "verified": true,
+        "source": "UI dump s125 19/12"
+      },
+      {
+        "id": "ov.outOfStock",
+        "tab": "Overview",
+        "kind": "textCount",
+        "match": "^(\\d[\\d,]*) Out of stock$",
+        "verified": true,
+        "source": "UI dump s125 19/12"
+      },
+      {
+        "id": "ov.negative",
+        "tab": "Overview",
+        "kind": "textCount",
+        "match": "^(\\d[\\d,]*) Negative Stock$",
+        "verified": true,
+        "source": "UI dump s125 19/12"
+      },
+      {
+        "id": "ov.inventoryValue",
+        "tab": "Overview",
+        "kind": "row",
+        "label": "Inventory Value",
+        "verified": true,
+        "source": "Read-RRDashboardFigures, runs of 17 to 18/12"
+      },
+      {
+        "id": "ov.dailySalesKpi",
+        "tab": "Overview",
+        "kind": "card",
+        "label": "Daily Sales Amount (Incl. VAT)",
+        "verified": true,
+        "source": "UI dump s125 19/12"
+      },
+      {
+        "id": "ov.execDailySales",
+        "tab": "Overview",
+        "kind": "row",
+        "label": "Daily Sales (Incl. VAT)",
+        "verified": true,
+        "source": "Read-RRDashboardFigures"
+      },
+      {
+        "id": "ov.execDailyNet",
+        "tab": "Overview",
+        "kind": "row",
+        "label": "Daily Net Sales (Excl. VAT)",
+        "verified": true,
+        "source": "Read-RRDashboardFigures"
+      },
+      {
+        "id": "ov.openingCash",
+        "tab": "Overview",
+        "kind": "row",
+        "label": "Opening Cash Balance",
+        "verified": true,
+        "source": "Read-RRDashboardFigures"
+      },
+      {
+        "id": "ov.expectedCash",
+        "tab": "Overview",
+        "kind": "row",
+        "label": "Expected Cash Balance",
+        "verified": true,
+        "source": "Read-RRDashboardFigures"
+      },
+      {
+        "id": "ov.totalWorkOrders",
+        "tab": "Overview",
+        "kind": "card",
+        "label": "Total Work Orders",
+        "verified": true,
+        "source": "UI dump s125 19/12"
+      },
+      {
+        "id": "inv.all",
+        "tab": "Inventory",
+        "kind": "chip",
+        "label": "All",
+        "verified": true,
+        "source": "live Inventory 19/12"
+      },
+      {
+        "id": "inv.low",
+        "tab": "Inventory",
+        "kind": "chip",
+        "label": "Low Stock",
+        "verified": true,
+        "source": "live Inventory 19/12"
+      },
+      {
+        "id": "inv.out",
+        "tab": "Inventory",
+        "kind": "chip",
+        "label": "Out of Stock",
+        "verified": true,
+        "source": "live Inventory 19/12"
+      },
+      {
+        "id": "inv.neg",
+        "tab": "Inventory",
+        "kind": "chip",
+        "label": "Negative",
+        "verified": true,
+        "source": "live Inventory 19/12"
+      },
+      {
+        "id": "inv.stockValue",
+        "tab": "Inventory",
+        "kind": "card",
+        "label": "Stock Value",
+        "verified": true,
+        "source": "live Inventory 19/12"
+      },
+      {
+        "id": "sales.totalSales",
+        "tab": "Sales",
+        "kind": "card",
+        "match": "^Total Sales Amount",
+        "verified": true,
+        "source": "live tour 2026-12-19, 1.2.602 (test-evidence/phase3/live_tour)"
+      },
+      {
+        "id": "sales.totalNet",
+        "tab": "Sales",
+        "kind": "card",
+        "match": "^Total Net Sales Amount",
+        "verified": true,
+        "source": "live tour 2026-12-19, 1.2.602 (test-evidence/phase3/live_tour)"
+      },
+      {
+        "id": "wo.totalWos",
+        "tab": "WO info",
+        "kind": "card",
+        "match": "^Total WOs?$",
+        "verified": true,
+        "source": "live tour 2026-12-19, 1.2.602 (test-evidence/phase3/live_tour)"
+      },
+      {
+        "id": "cash.openingCash",
+        "tab": "Cash",
+        "kind": "row",
+        "label": "Opening Cash Balance",
+        "verified": true,
+        "source": "live tour 2026-12-19, 1.2.602 (test-evidence/phase3/live_tour)"
+      },
+      {
+        "id": "cash.expectedCash",
+        "tab": "Cash",
+        "kind": "row",
+        "label": "Expected Cash Balance",
+        "verified": true,
+        "source": "live tour 2026-12-19, 1.2.602 (test-evidence/phase3/live_tour)"
+      }
+    ],
+    "rules": [
+      {
+        "id": "X-INV-COUNTS",
+        "strength": "requirement",
+        "source": "TC-POS-072 Expected: Overview and the Inventory tab show the same counts for the same store and counting basis",
+        "pairs": [
+          [
+            "ov.totalInventoryItems",
+            "inv.all"
+          ],
+          [
+            "ov.lowStock",
+            "inv.low"
+          ],
+          [
+            "ov.outOfStock",
+            "inv.out"
+          ],
+          [
+            "ov.negative",
+            "inv.neg"
+          ]
+        ]
+      },
+      {
+        "id": "X-INV-VALUE",
+        "strength": "requirement",
+        "source": "TC-POS-029 and TC-POS-062 define Inventory Value and Stock Value the same way (current quantity x unit cost)",
+        "pairs": [
+          [
+            "ov.inventoryValue",
+            "inv.stockValue"
+          ]
+        ]
+      },
+      {
+        "id": "X-DAILY-SALES",
+        "strength": "requirement",
+        "source": "TC-POS-077 Expected: Daily Sales (Incl. VAT) equals the Overview Daily Sales KPI and the Sales tab Total Sales Amount; Daily Net Sales equals the Sales tab Total Net Sales Amount",
+        "pairs": [
+          [
+            "ov.execDailySales",
+            "ov.dailySalesKpi"
+          ],
+          [
+            "ov.execDailySales",
+            "sales.totalSales"
+          ],
+          [
+            "ov.execDailyNet",
+            "sales.totalNet"
+          ]
+        ]
+      },
+      {
+        "id": "X-REGISTER",
+        "strength": "requirement",
+        "source": "TC-POS-061 Expected: the Cash tab shows the same register and session details as Overview",
+        "note": "Business answer 2026-12-19 (user): Expected Cash Balance is the running total of the earlier days that were not closed. It is NOT Opening + Cash Sales - Cash Refunds of today, so no rule may compare it with that sum. Only the same figure on Overview and Cash is compared.",
+        "pairs": [
+          [
+            "ov.openingCash",
+            "cash.openingCash"
+          ],
+          [
+            "ov.expectedCash",
+            "cash.expectedCash"
+          ]
+        ]
+      },
+      {
+        "id": "X-WO-TOTAL",
+        "strength": "heuristic",
+        "source": "Consistency: Overview Total Work Orders (TC-POS-017, today) against WO info Total WOs (TC-POS-053, default period); no test case ties them",
+        "pairs": [
+          [
+            "ov.totalWorkOrders",
+            "wo.totalWos"
+          ]
+        ]
+      },
+      {
+        "id": "X-STABLE",
+        "strength": "observation",
+        "source": "The figures of the first and the last tour of the session; exploration creates no data, so a change means activity elsewhere or a refresh effect (POS-D09)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+﻿Pane	Non Client Input Sink Window	960,20
+Pane	AppWindow Custom Title Bar	1834,20
+Button	Minimize	1778,20
+Button	Restore	1834,20
+Button	Close	1892,20
+Text	QA - Company	278,123
+Text	Alshellah	426,123
+Text	09:41 PM	530,115
+Text	Sat, Dec 19, 2026	530,134
+Text	Hide Data	698,122
+Text		74,206
+Text	Overview	72,248
+Text		186,206
+Text	Sales	184,248
+Text		298,206
+Text	WO info	296,248
+Text		410,206
+Text	Cash	410,248
+Text		524,206
+Text	Inventory	522,248
+Text	Daily Sales Amount (Incl. VAT)	184,320
+Text		54,358
+Text	0	76,359
+Text	.00	98,351
+Text	↓	54,465
+Text	-100% vs yesterday	126,465
+Text	Refunds	68,499
+Text	:	103,499
+Text		118,499
+Text	0	130,499
+Text	.00	146,494
+Text	Invoices Today	510,319
+Text	0	510,356
+Text	Fully Paid	410,457
+Text	0	452,457
+Text	Fully Refunded	427,494
+Text	0	486,494
+Text	Total Work Orders	838,319
+Text	0	838,356
+Text	0 Pending	838,420
+Text	0 Completed	838,458
+Text	0 Voided	838,494
+Text	Total Inventory Items	1164,319
+Text	402	1164,351
+Text	2 Low stock	1165,425
+Text	35 Out of stock	1165,460
+Text	1 Negative Stock	1165,494
+Text	Top Selling Today (Incl. VAT)	390,577
+Text	Value per payment method	1055,576
+Text	TRANSACTIONS NO	1054,675
+Text	0	1054,707
+Text	Cash	848,819
+Text		884,819
+Text	0	898,819
+Text	.00	912,812
+Text	Credit Card	870,857
+Text		928,857
+Text	0	942,857
+Text	.00	956,851
+Text	Al Rajhi Mokafaa	890,894
+Text		970,894
+Text	0	984,894
+Text	.00	998,888
+Text	Tasheel	858,933
+Text		904,933
+Text	0	918,933
+Text	.00	932,927
+Text	Hala	846,970
+Text		881,970
+Text	0	895,970
+Text	.00	910,964
+Text	Tabby	851,1005
+Text		891,1007
+Text	0	905,1005
+Text	.00	920,1003
+Text	Cash Register	1610,320
+Text	-- · --	1610,343
+Text	Opening Date and Time	1604,405
+Text	--	1870,405
+Text	Opening Cash Balance	1588,447
+Text		1827,446
+Text	0	1846,447
+Text	.00	1865,439
+Text	Expected Cash Balance	1560,497
+Text		1770,498
+Text	15,472	1818,498
+Text	.50	1865,489
+Text	Credit Card, Hala and other electronic payments are excluded from physical cash balance.	1617,541
+Text	Executive Summary	1617,619
+Text	Inventory Value	1566,669
+Text		1783,669
+Text	693,694	1822,669
+Text	.37	1865,664
+Text	Daily Sales (Incl. VAT)	1592,713
+Text		1833,714
+Text	0	1847,713
+Text	.00	1864,709
+Text	Daily Net Sales (Excl. VAT)	1592,758
+Text		1833,758
+Text	0	1847,758
+Text	.00	1864,753
+Text	Gross Profit (Excl. VAT)	1592,802
+Text		1833,803
+Text	0	1847,802
+Text	.00	1864,798
+Text	Gross Margin	1594,846
+Text	0.00%	1850,846
+Text	Output VAT	1592,891
+Text		1833,892
+Text	0	1847,891
+Text	.00	1864,887
+Text	Input VAT	1592,936
+Text		1833,936
+Text	0	1847,936
+Text	.00	1864,931
+Text	Net VAT Payable	1592,980
+Text		1833,981
+Text	0	1847,980
+Text	.00	1864,976

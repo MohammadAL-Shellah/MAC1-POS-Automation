@@ -203,9 +203,19 @@
           "state": "Resolved",
           "at": "2026-12-16T09:22:32.363Z",
           "by": "Alaa Ashour"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-17T08:14:46.76Z",
+          "by": "Ahmad Hayajneh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-17T08:31:46.73Z",
+          "by": "Alaa Ashour"
         }
       ],
-      "refreshedAt": "2026-12-17T10:09:27+03:00"
+      "refreshedAt": "2026-12-19T21:29:45+03:00"
     },
     {
       "source": "claude",

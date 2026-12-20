@@ -214,6 +214,7 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 | G-RR12 | Regression Runner: Stores of the company (for Settings) | InvStore | SELECT | Settings lookup | W E | 2026-12-17 |
 | G-RR13 | Regression Runner: Branches of the company (for Settings) | GenBranch | SELECT | Settings lookup | W E | 2026-12-17 |
 | G-RR14 | Regression Runner: Returns of an invoice (automatic run, TC-WO-065) | SalReturn, SalInvoice | SELECT | Find the RTN of a returned invoice | W E | 2026-12-17 |
+| G-RR15 | Regression Runner: InvStoreBranch keys and the stores of a branch (team readiness Phase 1) | InvStoreBranch, InvStore, sys.columns, sys.indexes, sys.foreign_keys | SELECT | Confirm how stores link to a branch | W E V | 2026-12-19 |
 
 ## Table lookup
 

@@ -1,0 +1,1208 @@
+{
+    "startedAt":  "2026-12-20 16:23:17",
+    "build":  "SIMB-2",
+    "mode":  "B",
+    "maxActions":  50,
+    "budgetSec":  600,
+    "screens":  [
+                    {
+                        "id":  "Dashboard.Inventory",
+                        "reached":  true,
+                        "state":  {
+                                      "state":  "Idle",
+                                      "screen":  "Dashboard.Inventory",
+                                      "confidence":  "High",
+                                      "verified":  true,
+                                      "overlay":  "",
+                                      "messages":  [
+
+                                                   ],
+                                      "tabs":  [
+                                                   "Overview",
+                                                   "Sales",
+                                                   "WO info",
+                                                   "Cash",
+                                                   "Inventory"
+                                               ],
+                                      "chips":  [
+                                                    "Negative (2)",
+                                                    "Low Stock (3)",
+                                                    "In Stock (364)",
+                                                    "All (405)",
+                                                    "Out of Stock (36)"
+                                                ],
+                                      "rows":  8,
+                                      "fields":  "Search for item name, item number, store ...=\u0027\u0027",
+                                      "fingerprint":  "013b4bbd54b96057"
+                                  }
+                    }
+                ],
+    "scenarios":  [
+                      {
+                          "id":  "Dashboard.Inventory/inv-chip-instock",
+                          "screen":  "Dashboard.Inventory",
+                          "action":  "inv-chip-instock",
+                          "label":  "Filter In Stock",
+                          "input":  null,
+                          "testCases":  [
+                                            "TC-POS-064"
+                                        ],
+                          "beyond":  false,
+                          "decision":  "continue",
+                          "reason":  "catalog action \u0027inv-chip-instock\u0027 on Dashboard.Inventory",
+                          "checks":  [
+                                         {
+                                             "ruleId":  "UI-EXPECTED-SCREEN",
+                                             "strength":  "heuristic",
+                                             "source":  "The catalog expectation of the action (screen-catalog.json)",
+                                             "ok":  true,
+                                             "expected":  "Dashboard.Inventory",
+                                             "actual":  "Dashboard.Inventory",
+                                             "detail":  "expected screen shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-COLUMNS",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-065 Expected: grid includes Item Name, Item Number, Store Name, Current Qty, Min Qty, Max Qty, Status",
+                                             "ok":  true,
+                                             "expected":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "actual":  "Item Name, Item Number, Store Name, CURRENT Qty, Min Qty, Max Qty, Status",
+                                             "detail":  "all columns shown",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CHIP-SUM",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: All = In Stock + Low Stock + Out of Stock + Negative (seen true on 19/12: 402 = 364 + 2 + 35 + 1); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "405 (sum of the filters)",
+                                             "actual":  "405",
+                                             "detail":  "All (405) against Negative 2 + Low Stock 3 + In Stock 364 + Out of Stock 36",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "364 (filter In Stock)",
+                                             "actual":  "364 (card In Stock)",
+                                             "detail":  "card In Stock against filter In Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "3 (filter Low Stock)",
+                                             "actual":  "3 (card Low Stock)",
+                                             "detail":  "card Low Stock against filter Low Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "36 (filter Out of Stock)",
+                                             "actual":  "36 (card Out of Stock)",
+                                             "detail":  "card Out of Stock against filter Out of Stock",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CARD-CHIP",
+                                             "strength":  "heuristic",
+                                             "source":  "Consistency: the card count (for example In Stock 364 Items) equals its filter count (In Stock (364)); no test case states it",
+                                             "ok":  true,
+                                             "expected":  "2 (filter Negative)",
+                                             "actual":  "2 (card Negative Stock)",
+                                             "detail":  "card Negative Stock against filter Negative",
+                                             "confidence":  "High"
+                                         },
+                                         {
+                                             "ruleId":  "INV-CHIP-ROWS",
+                                             "strength":  "requirement",
+                                             "source":  "TC-POS-064 Expected: each tab shows the correct stock category",
+                                             "ok":  true,
+                                             "expected":  "every visible row has status \u0027In Stock\u0027",
+                                             "actual":  "5 rows, all \u0027In Stock\u0027",
+                                             "detail":  "status label verified",
+                                             "confidence":  "High"
+                                         }
+                                     ],
+                          "findings":  [
+
+                                       ],
+                          "revert":  "reverted with inv-chip-all",
+                          "evidenceBefore":  "auto/intel/112_explore-before-inv-chip-instock.png",
+                          "evidenceAfter":  "auto/intel/113_explore-after-inv-chip-instock.png",
+                          "ms":  1486,
+                          "postDecision":  "continue",
+                          "postReason":  "all checks of this action passed"
+                      },
+                      {
+                          "id":  "Dashboard.Inventory/inv-chip-low",
+                          "screen":  "Dashboard.Inventory",
+                          "action":  "inv-chip-low",
+                          "label":  "Filter Low Stock",
+                          "input":  null,
+                          "testCases":  [
+                                            "TC-POS-064"
+                                        ],
+                          "beyond":  false,
+                          "decision":  "continue",
+                          "reason":  "catalog action \u0027inv-chip-low\u0027 on Dashboard.Inventory",
+                          "checks":  [
+                                         {
+                                             "ruleId":  "UI-EXPECTED-SCREEN",
+                                             "strength":  "heuristic",
+                                             "source":  "The catalog expectation of the action (screen-catalog.json)",
+                                             "ok":  false,
+                                             "expected":  "Dashboard.Inventory",
+                                             "actual":  "Dashboard.Overview",
+                                             "detail":  "expected Dashboard.Inventory, MAC1 shows Dashboard.Overview",
+                                             "confidence":  "High"
+                                         }
+                                     ],
+                          "findings":  [
+                                           {
+                                               "ruleId":  "UI-EXPECTED-SCREEN",
+                                               "class":  "Unexpected Behavior",
+                                               "screen":  "Dashboard.Overview",
+                                               "expected":  "Dashboard.Inventory",
+                                               "actual":  "Dashboard.Overview",
+                                               "detail":  "expected Dashboard.Inventory, MAC1 shows Dashboard.Overview",
+                                               "source":  "The catalog expectation of the action (screen-catalog.json)",
+                                               "confidence":  "High",
+                                               "reproduced":  true,
+                                               "known":  "",
+                                               "earlier":  "seen before on this PC 2026-12-20 16:22 (1 time(s))",
+                                               "fingerprint":  "UI-EXPECTED-SCREEN|Dashboard.Overview|expected Dashboard.Inventory, MAC# shows Dashboard.Overview",
+                                               "report":  false,
+                                               "scenario":  "Dashboard.Inventory/inv-chip-low"
+                                           }
+                                       ],
+                          "revert":  "revert skipped: a message of class confirmation is in front and no rule says how to answer it: \u0027Are you sure you want to delete this record?\u0027",
+                          "evidenceBefore":  "auto/intel/115_explore-before-inv-chip-low.png",
+                          "evidenceAfter":  "auto/intel/116_explore-after-inv-chip-low.png",
+                          "ms":  1744,
+                          "postDecision":  "stop",
+                          "postReason":  "a confirmation message came after a safe action and no rule says how to answer it",
+                          "recovery":  "NotSafe"
+                      }
+                  ],
+    "findings":  [
+                     {
+                         "ruleId":  "UI-EXPECTED-SCREEN",
+                         "class":  "Unexpected Behavior",
+                         "screen":  "Dashboard.Overview",
+                         "expected":  "Dashboard.Inventory",
+                         "actual":  "Dashboard.Overview",
+                         "detail":  "expected Dashboard.Inventory, MAC1 shows Dashboard.Overview",
+                         "source":  "The catalog expectation of the action (screen-catalog.json)",
+                         "confidence":  "High",
+                         "reproduced":  true,
+                         "known":  "",
+                         "earlier":  "seen before on this PC 2026-12-20 16:22 (1 time(s))",
+                         "fingerprint":  "UI-EXPECTED-SCREEN|Dashboard.Overview|expected Dashboard.Inventory, MAC# shows Dashboard.Overview",
+                         "report":  false,
+                         "scenario":  "Dashboard.Inventory/inv-chip-low"
+                     }
+                 ],
+    "notCompared":  [
+
+                    ],
+    "tours":  [
+                  {
+                      "name":  "first",
+                      "at":  "2026-12-20 16:23:17",
+                      "tabs":  {
+                                   "Overview":  {
+                                                    "reached":  true,
+                                                    "verified":  true,
+                                                    "screenId":  "Dashboard.Overview",
+                                                    "figures":  {
+                                                                    "ov.totalInventoryItems":  405,
+                                                                    "ov.lowStock":  3,
+                                                                    "ov.outOfStock":  36,
+                                                                    "ov.negative":  2,
+                                                                    "ov.inventoryValue":  693694.37,
+                                                                    "ov.dailySalesKpi":  0.00,
+                                                                    "ov.execDailySales":  0.00,
+                                                                    "ov.execDailyNet":  0.00,
+                                                                    "ov.openingCash":  0.00,
+                                                                    "ov.expectedCash":  15472.50,
+                                                                    "ov.totalWorkOrders":  0
+                                                                },
+                                                    "evidence":  "auto/intel/102_tour-first-Overview.png",
+                                                    "reason":  "",
+                                                    "labels":  [
+                                                                   "Alshellah",
+                                                                   "Cash",
+                                                                   "Close",
+                                                                   "Daily Net Sales (Excl. VAT)",
+                                                                   "Daily Sales (Incl. VAT)",
+                                                                   "Daily Sales Amount (Incl. VAT)",
+                                                                   "Executive Summary",
+                                                                   "Expected Cash Balance",
+                                                                   "Hide Data",
+                                                                   "Inventory",
+                                                                   "Inventory Value",
+                                                                   "Minimize",
+                                                                   "Opening Cash Balance",
+                                                                   "Overview",
+                                                                   "QA - Company",
+                                                                   "Restore",
+                                                                   "Sales",
+                                                                   "Total Inventory Items",
+                                                                   "Total Work Orders",
+                                                                   "WO info",
+                                                                   "",
+                                                                   "",
+                                                                   "",
+                                                                   "",
+                                                                   ""
+                                                               ]
+                                                },
+                                   "Sales":  {
+                                                 "reached":  true,
+                                                 "verified":  false,
+                                                 "screenId":  "Dashboard.Sales",
+                                                 "figures":  {
+                                                                 "sales.totalSales":  0.00,
+                                                                 "sales.totalNet":  0.00
+                                                             },
+                                                 "evidence":  "auto/intel/104_tour-first-Sales.png",
+                                                 "reason":  "",
+                                                 "labels":  [
+                                                                "Alshellah",
+                                                                "Amount (Incl. VAT)",
+                                                                "Cash",
+                                                                "Close",
+                                                                "Customer",
+                                                                "Customer Type",
+                                                                "Daily",
+                                                                "Hide Data",
+                                                                "Inventory",
+                                                                "Invoice #",
+                                                                "Invoices No",
+                                                                "Items",
+                                                                "Method",
+                                                                "Minimize",
+                                                                "MTD",
+                                                                "Overview",
+                                                                "Plate Number",
+                                                                "QA - Company",
+                                                                "QTD",
+                                                                "Restore",
+                                                                "Sales",
+                                                                "Status",
+                                                                "Total Net Sales Amount (Excl. VAT)",
+                                                                "Total Sales Amount (Incl. VAT)",
+                                                                "WO info",
+                                                                "YTD",
+                                                                "ZATCA Status",
+                                                                "ZATCA Status Time",
+                                                                "",
+                                                                "",
+                                                                "",
+                                                                "",
+                                                                ""
+                                                            ]
+                                             },
+                                   "WO info":  {
+                                                   "reached":  true,
+                                                   "verified":  true,
+                                                   "screenId":  "Dashboard.WOinfo",
+                                                   "figures":  {
+                                                                   "wo.totalWos":  0
+                                                               },
+                                                   "evidence":  "auto/intel/106_tour-first-WOinfo.png",
+                                                   "reason":  "",
+                                                   "labels":  [
+                                                                  "Alshellah",
+                                                                  "Cash",
+                                                                  "Close",
+                                                                  "Hide Data",
+                                                                  "Inventory",
+                                                                  "Minimize",
+                                                                  "Overview",
+                                                                  "QA - Company",
+                                                                  "Restore",
+                                                                  "Sales",
+                                                                  "Total WOs",
+                                                                  "WO info",
+                                                                  "",
+                                                                  "",
+                                                                  "",
+                                                                  "",
+                                                                  ""
+                                                              ]
+                                               },
+                                   "Cash":  {
+                                                "reached":  true,
+                                                "verified":  true,
+                                                "screenId":  "Dashboard.Cash",
+                                                "figures":  {
+                                                                "cash.openingCash":  0.00,
+                                                                "cash.expectedCash":  15472.50
+                                                            },
+                                                "evidence":  "auto/intel/108_tour-first-Cash.png",
+                                                "reason":  "",
+                                                "labels":  [
+                                                               "Alshellah",
+                                                               "Cash",
+                                                               "Close",
+                                                               "Expected Cash Balance",
+                                                               "Hide Data",
+                                                               "Inventory",
+                                                               "Minimize",
+                                                               "Opening Cash Balance",
+                                                               "Overview",
+                                                               "QA - Company",
+                                                               "Restore",
+                                                               "Sales",
+                                                               "Total Payment Received",
+                                                               "WO info",
+                                                               "",
+                                                               "",
+                                                               "",
+                                                               "",
+                                                               ""
+                                                           ]
+                                            },
+                                   "Inventory":  {
+                                                     "reached":  true,
+                                                     "verified":  true,
+                                                     "screenId":  "Dashboard.Inventory",
+                                                     "figures":  {
+                                                                     "inv.all":  405,
+                                                                     "inv.low":  3,
+                                                                     "inv.out":  36,
+                                                                     "inv.neg":  2,
+                                                                     "inv.stockValue":  693694.37
+                                                                 },
+                                                     "evidence":  "auto/intel/110_tour-first-Inventory.png",
+                                                     "reason":  "",
+                                                     "labels":  [
+                                                                    "--",
+                                                                    "Alshellah",
+                                                                    "Cash",
+                                                                    "Close",
+                                                                    "CURRENT Qty",
+                                                                    "Filters",
+                                                                    "Hide Data",
+                                                                    "In Stock",
+                                                                    "Inventory",
+                                                                    "Item Name",
+                                                                    "Item Number",
+                                                                    "Low Stock",
+                                                                    "Max Qty",
+                                                                    "Min Qty",
+                                                                    "Minimize",
+                                                                    "Mohammad store - Branch Store",
+                                                                    "Negative",
+                                                                    "Negative Stock",
+                                                                    "Out of Stock",
+                                                                    "Overview",
+                                                                    "QA - Company",
+                                                                    "QA_SYN Low Item",
+                                                                    "QA_SYN Negative Item",
+                                                                    "QA_SYN Out Item",
+                                                                    "Restore",
+                                                                    "Sales",
+                                                                    "Status",
+                                                                    "Stock Value",
+                                                                    "Store Name",
+                                                                    "WO info",
+                                                                    "",
+                                                                    "",
+                                                                    "",
+                                                                    "",
+                                                                    "",
+                                                                    ""
+                                                                ]
+                                                 }
+                               },
+                      "checks":  [
+                                     {
+                                         "ruleId":  "X-INV-COUNTS",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-072 Expected: Overview and the Inventory tab show the same counts for the same store and counting basis",
+                                         "ok":  true,
+                                         "expected":  "inv.all = 405 (Inventory)",
+                                         "actual":  "ov.totalInventoryItems = 405 (Overview)",
+                                         "detail":  "Overview ov.totalInventoryItems against Inventory inv.all",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-INV-COUNTS",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-072 Expected: Overview and the Inventory tab show the same counts for the same store and counting basis",
+                                         "ok":  true,
+                                         "expected":  "inv.low = 3 (Inventory)",
+                                         "actual":  "ov.lowStock = 3 (Overview)",
+                                         "detail":  "Overview ov.lowStock against Inventory inv.low",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-INV-COUNTS",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-072 Expected: Overview and the Inventory tab show the same counts for the same store and counting basis",
+                                         "ok":  true,
+                                         "expected":  "inv.out = 36 (Inventory)",
+                                         "actual":  "ov.outOfStock = 36 (Overview)",
+                                         "detail":  "Overview ov.outOfStock against Inventory inv.out",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-INV-COUNTS",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-072 Expected: Overview and the Inventory tab show the same counts for the same store and counting basis",
+                                         "ok":  true,
+                                         "expected":  "inv.neg = 2 (Inventory)",
+                                         "actual":  "ov.negative = 2 (Overview)",
+                                         "detail":  "Overview ov.negative against Inventory inv.neg",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-INV-VALUE",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-029 and TC-POS-062 define Inventory Value and Stock Value the same way (current quantity x unit cost)",
+                                         "ok":  true,
+                                         "expected":  "inv.stockValue = 693694.37 (Inventory)",
+                                         "actual":  "ov.inventoryValue = 693694.37 (Overview)",
+                                         "detail":  "Overview ov.inventoryValue against Inventory inv.stockValue",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-DAILY-SALES",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-077 Expected: Daily Sales (Incl. VAT) equals the Overview Daily Sales KPI and the Sales tab Total Sales Amount; Daily Net Sales equals the Sales tab Total Net Sales Amount",
+                                         "ok":  true,
+                                         "expected":  "ov.dailySalesKpi = 0.00 (Overview)",
+                                         "actual":  "ov.execDailySales = 0.00 (Overview)",
+                                         "detail":  "Overview ov.execDailySales against Overview ov.dailySalesKpi",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-DAILY-SALES",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-077 Expected: Daily Sales (Incl. VAT) equals the Overview Daily Sales KPI and the Sales tab Total Sales Amount; Daily Net Sales equals the Sales tab Total Net Sales Amount",
+                                         "ok":  true,
+                                         "expected":  "sales.totalSales = 0.00 (Sales)",
+                                         "actual":  "ov.execDailySales = 0.00 (Overview)",
+                                         "detail":  "Overview ov.execDailySales against Sales sales.totalSales",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  false
+                                     },
+                                     {
+                                         "ruleId":  "X-DAILY-SALES",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-077 Expected: Daily Sales (Incl. VAT) equals the Overview Daily Sales KPI and the Sales tab Total Sales Amount; Daily Net Sales equals the Sales tab Total Net Sales Amount",
+                                         "ok":  true,
+                                         "expected":  "sales.totalNet = 0.00 (Sales)",
+                                         "actual":  "ov.execDailyNet = 0.00 (Overview)",
+                                         "detail":  "Overview ov.execDailyNet against Sales sales.totalNet",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  false
+                                     },
+                                     {
+                                         "ruleId":  "X-REGISTER",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-061 Expected: the Cash tab shows the same register and session details as Overview",
+                                         "ok":  true,
+                                         "expected":  "cash.openingCash = 0.00 (Cash)",
+                                         "actual":  "ov.openingCash = 0.00 (Overview)",
+                                         "detail":  "Overview ov.openingCash against Cash cash.openingCash",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-REGISTER",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-061 Expected: the Cash tab shows the same register and session details as Overview",
+                                         "ok":  true,
+                                         "expected":  "cash.expectedCash = 15472.50 (Cash)",
+                                         "actual":  "ov.expectedCash = 15472.50 (Overview)",
+                                         "detail":  "Overview ov.expectedCash against Cash cash.expectedCash",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-WO-TOTAL",
+                                         "strength":  "heuristic",
+                                         "source":  "Consistency: Overview Total Work Orders (TC-POS-017, today) against WO info Total WOs (TC-POS-053, default period); no test case ties them",
+                                         "ok":  true,
+                                         "expected":  "wo.totalWos = 0 (WO info)",
+                                         "actual":  "ov.totalWorkOrders = 0 (Overview)",
+                                         "detail":  "Overview ov.totalWorkOrders against WO info wo.totalWos",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "name":  "first",
+                      "at":  "2026-12-20 16:23:17",
+                      "tabs":  {
+                                   "Overview":  {
+                                                    "reached":  true,
+                                                    "verified":  true,
+                                                    "screenId":  "Dashboard.Overview",
+                                                    "figures":  {
+                                                                    "ov.totalInventoryItems":  405,
+                                                                    "ov.lowStock":  3,
+                                                                    "ov.outOfStock":  36,
+                                                                    "ov.negative":  2,
+                                                                    "ov.inventoryValue":  693694.37,
+                                                                    "ov.dailySalesKpi":  0.00,
+                                                                    "ov.execDailySales":  0.00,
+                                                                    "ov.execDailyNet":  0.00,
+                                                                    "ov.openingCash":  0.00,
+                                                                    "ov.expectedCash":  15472.50,
+                                                                    "ov.totalWorkOrders":  0
+                                                                },
+                                                    "evidence":  "auto/intel/102_tour-first-Overview.png",
+                                                    "reason":  "",
+                                                    "labels":  [
+                                                                   "Alshellah",
+                                                                   "Cash",
+                                                                   "Close",
+                                                                   "Daily Net Sales (Excl. VAT)",
+                                                                   "Daily Sales (Incl. VAT)",
+                                                                   "Daily Sales Amount (Incl. VAT)",
+                                                                   "Executive Summary",
+                                                                   "Expected Cash Balance",
+                                                                   "Hide Data",
+                                                                   "Inventory",
+                                                                   "Inventory Value",
+                                                                   "Minimize",
+                                                                   "Opening Cash Balance",
+                                                                   "Overview",
+                                                                   "QA - Company",
+                                                                   "Restore",
+                                                                   "Sales",
+                                                                   "Total Inventory Items",
+                                                                   "Total Work Orders",
+                                                                   "WO info",
+                                                                   "",
+                                                                   "",
+                                                                   "",
+                                                                   "",
+                                                                   ""
+                                                               ]
+                                                },
+                                   "Sales":  {
+                                                 "reached":  true,
+                                                 "verified":  false,
+                                                 "screenId":  "Dashboard.Sales",
+                                                 "figures":  {
+                                                                 "sales.totalSales":  0.00,
+                                                                 "sales.totalNet":  0.00
+                                                             },
+                                                 "evidence":  "auto/intel/104_tour-first-Sales.png",
+                                                 "reason":  "",
+                                                 "labels":  [
+                                                                "Alshellah",
+                                                                "Amount (Incl. VAT)",
+                                                                "Cash",
+                                                                "Close",
+                                                                "Customer",
+                                                                "Customer Type",
+                                                                "Daily",
+                                                                "Hide Data",
+                                                                "Inventory",
+                                                                "Invoice #",
+                                                                "Invoices No",
+                                                                "Items",
+                                                                "Method",
+                                                                "Minimize",
+                                                                "MTD",
+                                                                "Overview",
+                                                                "Plate Number",
+                                                                "QA - Company",
+                                                                "QTD",
+                                                                "Restore",
+                                                                "Sales",
+                                                                "Status",
+                                                                "Total Net Sales Amount (Excl. VAT)",
+                                                                "Total Sales Amount (Incl. VAT)",
+                                                                "WO info",
+                                                                "YTD",
+                                                                "ZATCA Status",
+                                                                "ZATCA Status Time",
+                                                                "",
+                                                                "",
+                                                                "",
+                                                                "",
+                                                                ""
+                                                            ]
+                                             },
+                                   "WO info":  {
+                                                   "reached":  true,
+                                                   "verified":  true,
+                                                   "screenId":  "Dashboard.WOinfo",
+                                                   "figures":  {
+                                                                   "wo.totalWos":  0
+                                                               },
+                                                   "evidence":  "auto/intel/106_tour-first-WOinfo.png",
+                                                   "reason":  "",
+                                                   "labels":  [
+                                                                  "Alshellah",
+                                                                  "Cash",
+                                                                  "Close",
+                                                                  "Hide Data",
+                                                                  "Inventory",
+                                                                  "Minimize",
+                                                                  "Overview",
+                                                                  "QA - Company",
+                                                                  "Restore",
+                                                                  "Sales",
+                                                                  "Total WOs",
+                                                                  "WO info",
+                                                                  "",
+                                                                  "",
+                                                                  "",
+                                                                  "",
+                                                                  ""
+                                                              ]
+                                               },
+                                   "Cash":  {
+                                                "reached":  true,
+                                                "verified":  true,
+                                                "screenId":  "Dashboard.Cash",
+                                                "figures":  {
+                                                                "cash.openingCash":  0.00,
+                                                                "cash.expectedCash":  15472.50
+                                                            },
+                                                "evidence":  "auto/intel/108_tour-first-Cash.png",
+                                                "reason":  "",
+                                                "labels":  [
+                                                               "Alshellah",
+                                                               "Cash",
+                                                               "Close",
+                                                               "Expected Cash Balance",
+                                                               "Hide Data",
+                                                               "Inventory",
+                                                               "Minimize",
+                                                               "Opening Cash Balance",
+                                                               "Overview",
+                                                               "QA - Company",
+                                                               "Restore",
+                                                               "Sales",
+                                                               "Total Payment Received",
+                                                               "WO info",
+                                                               "",
+                                                               "",
+                                                               "",
+                                                               "",
+                                                               ""
+                                                           ]
+                                            },
+                                   "Inventory":  {
+                                                     "reached":  true,
+                                                     "verified":  true,
+                                                     "screenId":  "Dashboard.Inventory",
+                                                     "figures":  {
+                                                                     "inv.all":  405,
+                                                                     "inv.low":  3,
+                                                                     "inv.out":  36,
+                                                                     "inv.neg":  2,
+                                                                     "inv.stockValue":  693694.37
+                                                                 },
+                                                     "evidence":  "auto/intel/110_tour-first-Inventory.png",
+                                                     "reason":  "",
+                                                     "labels":  [
+                                                                    "--",
+                                                                    "Alshellah",
+                                                                    "Cash",
+                                                                    "Close",
+                                                                    "CURRENT Qty",
+                                                                    "Filters",
+                                                                    "Hide Data",
+                                                                    "In Stock",
+                                                                    "Inventory",
+                                                                    "Item Name",
+                                                                    "Item Number",
+                                                                    "Low Stock",
+                                                                    "Max Qty",
+                                                                    "Min Qty",
+                                                                    "Minimize",
+                                                                    "Mohammad store - Branch Store",
+                                                                    "Negative",
+                                                                    "Negative Stock",
+                                                                    "Out of Stock",
+                                                                    "Overview",
+                                                                    "QA - Company",
+                                                                    "QA_SYN Low Item",
+                                                                    "QA_SYN Negative Item",
+                                                                    "QA_SYN Out Item",
+                                                                    "Restore",
+                                                                    "Sales",
+                                                                    "Status",
+                                                                    "Stock Value",
+                                                                    "Store Name",
+                                                                    "WO info",
+                                                                    "",
+                                                                    "",
+                                                                    "",
+                                                                    "",
+                                                                    "",
+                                                                    ""
+                                                                ]
+                                                 }
+                               },
+                      "checks":  [
+                                     {
+                                         "ruleId":  "X-INV-COUNTS",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-072 Expected: Overview and the Inventory tab show the same counts for the same store and counting basis",
+                                         "ok":  true,
+                                         "expected":  "inv.all = 405 (Inventory)",
+                                         "actual":  "ov.totalInventoryItems = 405 (Overview)",
+                                         "detail":  "Overview ov.totalInventoryItems against Inventory inv.all",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-INV-COUNTS",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-072 Expected: Overview and the Inventory tab show the same counts for the same store and counting basis",
+                                         "ok":  true,
+                                         "expected":  "inv.low = 3 (Inventory)",
+                                         "actual":  "ov.lowStock = 3 (Overview)",
+                                         "detail":  "Overview ov.lowStock against Inventory inv.low",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-INV-COUNTS",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-072 Expected: Overview and the Inventory tab show the same counts for the same store and counting basis",
+                                         "ok":  true,
+                                         "expected":  "inv.out = 36 (Inventory)",
+                                         "actual":  "ov.outOfStock = 36 (Overview)",
+                                         "detail":  "Overview ov.outOfStock against Inventory inv.out",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-INV-COUNTS",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-072 Expected: Overview and the Inventory tab show the same counts for the same store and counting basis",
+                                         "ok":  true,
+                                         "expected":  "inv.neg = 2 (Inventory)",
+                                         "actual":  "ov.negative = 2 (Overview)",
+                                         "detail":  "Overview ov.negative against Inventory inv.neg",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-INV-VALUE",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-029 and TC-POS-062 define Inventory Value and Stock Value the same way (current quantity x unit cost)",
+                                         "ok":  true,
+                                         "expected":  "inv.stockValue = 693694.37 (Inventory)",
+                                         "actual":  "ov.inventoryValue = 693694.37 (Overview)",
+                                         "detail":  "Overview ov.inventoryValue against Inventory inv.stockValue",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-DAILY-SALES",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-077 Expected: Daily Sales (Incl. VAT) equals the Overview Daily Sales KPI and the Sales tab Total Sales Amount; Daily Net Sales equals the Sales tab Total Net Sales Amount",
+                                         "ok":  true,
+                                         "expected":  "ov.dailySalesKpi = 0.00 (Overview)",
+                                         "actual":  "ov.execDailySales = 0.00 (Overview)",
+                                         "detail":  "Overview ov.execDailySales against Overview ov.dailySalesKpi",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-DAILY-SALES",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-077 Expected: Daily Sales (Incl. VAT) equals the Overview Daily Sales KPI and the Sales tab Total Sales Amount; Daily Net Sales equals the Sales tab Total Net Sales Amount",
+                                         "ok":  true,
+                                         "expected":  "sales.totalSales = 0.00 (Sales)",
+                                         "actual":  "ov.execDailySales = 0.00 (Overview)",
+                                         "detail":  "Overview ov.execDailySales against Sales sales.totalSales",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  false
+                                     },
+                                     {
+                                         "ruleId":  "X-DAILY-SALES",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-077 Expected: Daily Sales (Incl. VAT) equals the Overview Daily Sales KPI and the Sales tab Total Sales Amount; Daily Net Sales equals the Sales tab Total Net Sales Amount",
+                                         "ok":  true,
+                                         "expected":  "sales.totalNet = 0.00 (Sales)",
+                                         "actual":  "ov.execDailyNet = 0.00 (Overview)",
+                                         "detail":  "Overview ov.execDailyNet against Sales sales.totalNet",
+                                         "confidence":  "Medium",
+                                         "verifiedScreens":  false
+                                     },
+                                     {
+                                         "ruleId":  "X-REGISTER",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-061 Expected: the Cash tab shows the same register and session details as Overview",
+                                         "ok":  true,
+                                         "expected":  "cash.openingCash = 0.00 (Cash)",
+                                         "actual":  "ov.openingCash = 0.00 (Overview)",
+                                         "detail":  "Overview ov.openingCash against Cash cash.openingCash",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-REGISTER",
+                                         "strength":  "requirement",
+                                         "source":  "TC-POS-061 Expected: the Cash tab shows the same register and session details as Overview",
+                                         "ok":  true,
+                                         "expected":  "cash.expectedCash = 15472.50 (Cash)",
+                                         "actual":  "ov.expectedCash = 15472.50 (Overview)",
+                                         "detail":  "Overview ov.expectedCash against Cash cash.expectedCash",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     },
+                                     {
+                                         "ruleId":  "X-WO-TOTAL",
+                                         "strength":  "heuristic",
+                                         "source":  "Consistency: Overview Total Work Orders (TC-POS-017, today) against WO info Total WOs (TC-POS-053, default period); no test case ties them",
+                                         "ok":  true,
+                                         "expected":  "wo.totalWos = 0 (WO info)",
+                                         "actual":  "ov.totalWorkOrders = 0 (Overview)",
+                                         "detail":  "Overview ov.totalWorkOrders against WO info wo.totalWos",
+                                         "confidence":  "High",
+                                         "verifiedScreens":  true
+                                     }
+                                 ]
+                  }
+              ],
+    "recoveries":  [
+                       {
+                           "at":  "2026-12-20 16:23:25",
+                           "context":  "Dashboard.Inventory/inv-chip-low",
+                           "why":  "decision after the action: stop (a confirmation message came after a safe action and no rule says how to answer it)",
+                           "expected":  "Dashboard.Inventory",
+                           "before":  {
+                                          "state":  "Blocked",
+                                          "screen":  "Dashboard.Overview",
+                                          "confidence":  "High",
+                                          "verified":  true,
+                                          "overlay":  "Menu",
+                                          "messages":  [
+                                                           {
+                                                               "text":  "Are you sure you want to delete this record?",
+                                                               "class":  "confirmation",
+                                                               "confidence":  "Medium",
+                                                               "buttons":  [
+                                                                               "Delete [business]",
+                                                                               " [safe]"
+                                                                           ]
+                                                           }
+                                                       ],
+                                          "tabs":  [
+                                                       "Overview",
+                                                       "Sales",
+                                                       "WO info",
+                                                       "Cash",
+                                                       "Inventory"
+                                                   ],
+                                          "chips":  {
+
+                                                    },
+                                          "rows":  {
+
+                                                   },
+                                          "fields":  "Search=\u0027\u0027",
+                                          "fingerprint":  "77e1713cf8e053fd"
+                                      },
+                           "cause":  "message \u0027Are you sure you want to delete this record?\u0027 of class confirmation, with no rule",
+                           "strategy":  "none",
+                           "detail":  "an unknown, error, confirmation or business message is never answered by the engine",
+                           "done":  "nothing pressed",
+                           "after":  {
+                                         "state":  "Blocked",
+                                         "screen":  "Dashboard.Overview",
+                                         "confidence":  "High",
+                                         "verified":  true,
+                                         "overlay":  "Menu",
+                                         "messages":  [
+                                                          {
+                                                              "text":  "Are you sure you want to delete this record?",
+                                                              "class":  "confirmation",
+                                                              "confidence":  "Medium",
+                                                              "buttons":  [
+                                                                              "Delete [business]",
+                                                                              " [safe]"
+                                                                          ]
+                                                          }
+                                                      ],
+                                         "tabs":  [
+                                                      "Overview",
+                                                      "Sales",
+                                                      "WO info",
+                                                      "Cash",
+                                                      "Inventory"
+                                                  ],
+                                         "chips":  {
+
+                                                   },
+                                         "rows":  {
+
+                                                  },
+                                         "fields":  "Search=\u0027\u0027",
+                                         "fingerprint":  "77e1713cf8e053fd"
+                                     },
+                           "outcome":  "NotSafe",
+                           "verified":  false,
+                           "session":  "",
+                           "confidence":  "High",
+                           "evidenceBefore":  "auto/intel/118_recovery-before.png",
+                           "evidenceAfter":  "auto/intel/119_recovery-after.png",
+                           "ms":  652,
+                           "repeatRefused":  false
+                       }
+                   ],
+    "isolated":  [
+                     {
+                         "screen":  "Dashboard.Inventory",
+                         "reason":  "after Dashboard.Inventory/inv-chip-low: a confirmation message came after a safe action and no rule says how to answer it; recovery NotSafe"
+                     }
+                 ],
+    "actions":  7,
+    "stoppedReason":  "recovery NotSafe: a confirmation message came after a safe action and no rule says how to answer it",
+    "finishedAt":  "2026-12-20 16:23:26",
+    "simulated":  true,
+    "evidenceBasis":  "simulation",
+    "summary":  {
+                    "scenarios":  2,
+                    "executed":  2,
+                    "skipped":  0,
+                    "findings":  1,
+                    "newFindings":  0,
+                    "notCompared":  0,
+                    "byClass":  {
+                                    "Confirmed Defect":  0,
+                                    "Unexpected Behavior":  1,
+                                    "Potential Risk":  0,
+                                    "Exploratory Observation":  0,
+                                    "Not Verified":  0
+                                },
+                    "actions":  7,
+                    "recoveries":  1,
+                    "recovered":  0,
+                    "isolated":  1
+                },
+    "knowledge":  {
+                      "build":  "SIMB-2",
+                      "basis":  "Verified (simulation)",
+                      "newEntries":  [
+                                         "scenario|SIMB-2|Dashboard.Inventory/inv-chip-instock",
+                                         "scenario|SIMB-2|Dashboard.Inventory/inv-chip-low"
+                                     ],
+                      "updated":  12,
+                      "changed":  [
+
+                                  ],
+                      "contradictions":  [
+
+                                         ],
+                      "duplicates":  [
+                                         {
+                                             "fingerprint":  "UI-EXPECTED-SCREEN|Dashboard.Overview|expected Dashboard.Inventory, MAC# shows Dashboard.Overview",
+                                             "ruleId":  "UI-EXPECTED-SCREEN",
+                                             "class":  "Unexpected Behavior",
+                                             "otherRuns":  [
+                                                               "SIM-RUN-1"
+                                                           ],
+                                             "firstSeen":  "2026-12-20 16:23"
+                                         }
+                                     ],
+                      "notReproduced":  [
+                                            "UI-ERROR-AFTER-SAFE-ACTION on Dashboard.Inventory/inv-chip-low"
+                                        ],
+                      "reused":  {
+                                     "skippedAsExplored":  0,
+                                     "knownFindings":  0,
+                                     "seenBeforeOnPc":  1,
+                                     "learnedScreensUsed":  0
+                                 },
+                      "unexplored":  {
+                                         "build":  "SIMB-2",
+                                         "catalogScenarios":  19,
+                                         "exploredOnBuild":  2,
+                                         "notExplored":  [
+                                                             {
+                                                                 "id":  "Dashboard.Inventory/inv-chip-out",
+                                                                 "screen":  "Dashboard.Inventory",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-064"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Inventory/inv-chip-negative",
+                                                                 "screen":  "Dashboard.Inventory",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-064"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Inventory/inv-chip-all",
+                                                                 "screen":  "Dashboard.Inventory",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-064"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Inventory/inv-search/@firstItemNumber",
+                                                                 "screen":  "Dashboard.Inventory",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-066"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Inventory/inv-search/@firstItemWord",
+                                                                 "screen":  "Dashboard.Inventory",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-066"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
+                                                                 "screen":  "Dashboard.Inventory",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-066"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Inventory/inv-search/%_\u0027\"\u003c\u003e",
+                                                                 "screen":  "Dashboard.Inventory",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-066"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Inventory/inv-search/@long256",
+                                                                 "screen":  "Dashboard.Inventory",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-066"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Inventory/inv-search/@arabic",
+                                                                 "screen":  "Dashboard.Inventory",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-066"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Inventory/inv-search/  @firstItemNumber  ",
+                                                                 "screen":  "Dashboard.Inventory",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-066"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Sales/sales-period-mtd",
+                                                                 "screen":  "Dashboard.Sales",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-038"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Sales/sales-period-qtd",
+                                                                 "screen":  "Dashboard.Sales",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-038"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Sales/sales-period-ytd",
+                                                                 "screen":  "Dashboard.Sales",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-038"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Sales/sales-period-daily",
+                                                                 "screen":  "Dashboard.Sales",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-037"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Sales/sales-list-refunds",
+                                                                 "screen":  "Dashboard.Sales",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-048"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Sales/sales-list-invoices",
+                                                                 "screen":  "Dashboard.Sales",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-048"
+                                                                               ]
+                                                             },
+                                                             {
+                                                                 "id":  "Dashboard.Sales/sales-list-all",
+                                                                 "screen":  "Dashboard.Sales",
+                                                                 "testCases":  [
+                                                                                   "TC-POS-048"
+                                                                               ]
+                                                             }
+                                                         ],
+                                         "screensWithoutActions":  [
+                                                                       {
+                                                                           "area":  "Dashboard.WOinfo content",
+                                                                           "reason":  "no approved action in the catalog: only its figures are read by the cross-tab tour"
+                                                                       },
+                                                                       {
+                                                                           "area":  "Dashboard.Cash content",
+                                                                           "reason":  "no approved action in the catalog: only its figures are read by the cross-tab tour"
+                                                                       }
+                                                                   ],
+                                         "excluded":  [
+                                                          {
+                                                              "area":  "Inventory Filters panel",
+                                                              "reason":  "its behaviour and safety are not known on 1.2.602"
+                                                          },
+                                                          {
+                                                              "area":  "Sales, WO info and Cash date pickers and Apply",
+                                                              "reason":  "date picker known finding POS-D08; not in the catalog"
+                                                          },
+                                                          {
+                                                              "area":  "Hide Data and Show Data",
+                                                              "reason":  "changes what the other checks can read; used only by Show-RRDashboard to show figures"
+                                                          },
+                                                          {
+                                                              "area":  "Export on Sales, WO info and Inventory",
+                                                              "reason":  "opens a share or save window outside MAC1"
+                                                          },
+                                                          {
+                                                              "area":  "WO info and Cash lists, filters and search",
+                                                              "reason":  "no approved action yet; only the figures are read by the cross-tab tour"
+                                                          },
+                                                          {
+                                                              "area":  "Menu entries (Open Day, Close Day, Workorder, Operations, Cash \u0026 Stock, Customers \u0026 Vehicles, Reports, Administration, System \u0026 Devices)",
+                                                              "reason":  "business actions or screens outside the dashboard; never explored"
+                                                          },
+                                                          {
+                                                              "area":  "Work order, payment, return and invoice screens",
+                                                              "reason":  "lead to business transactions; never explored"
+                                                          }
+                                                      ],
+                                         "note":  "Counted from the approved catalog only. Screens outside the catalog (work order, payment, returns, reports, settings) are never explored and are not part of these counts."
+                                     },
+                      "totalEntries":  26
+                  }
+}

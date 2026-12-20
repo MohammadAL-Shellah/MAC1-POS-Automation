@@ -1,0 +1,13 @@
+Regression suites after Phase 3.4-3.6, 2026-12-19 22:26
+== p3_tests
+Passed 51 of 51
+== p2_fixtures
+Passed 16 of 16
+== p2_22_tests
+Passed 20 of 20
+== p2_rest_tests
+Passed 38 of 38
+== p1_config_tests
+Passed 36 of 36
+== p2_guards_real
+guards installed: 9 of 9; originals kept unchanged: 9

@@ -1,0 +1,44 @@
+// Phase 3 page tests: Explore button, exploration card on the Finish tab, HTML section 8c, PDF section 4c,
+// the start route refusing unsafe starts. The exploration itself is NOT started (it would drive MAC1).
+const { chromium } = require('C:/Users/m.alshellah/MAC1-POS-Automation/node_modules/@playwright/test');
+const fs = require('fs');
+const url = fs.readFileSync(process.argv[2], 'utf8').match(/http:\/\/localhost:\d+\/\?t=[0-9a-f]+/)[0];
+const out = process.argv[3];
+const RUN = '20261219-P3TEST_1.2.602_Smoke_B';
+const RD = `C:/Users/m.alshellah/MAC1-POS-Automation/tools/regression-runner/runs/${RUN}`;
+const res = []; const ok = (id, what, c, d) => res.push({ id, result: c ? 'Passed' : 'FAILED', what, detail: d || '' });
+(async () => {
+  try { fs.unlinkSync(`${RD}/auto/status.json`); } catch { }
+  const b = await chromium.launch();
+  const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+  const errors = []; p.on('pageerror', e => errors.push(e.message));
+  let dlg = ''; p.on('dialog', d => { dlg = d.message(); d.dismiss(); });   // dismiss: the exploration must not start
+  await p.goto(url); await p.waitForSelector('text=Runs on this PC');
+  await p.evaluate(id => openRun(id), RUN); await p.waitForSelector('.tab:has-text("2. Execute")');
+  const panel = await p.textContent('#autoPanel');
+  ok('U3-01', 'Automatic panel shows the Explore MAC1 (safe) button', /Explore MAC1 \(safe\)/.test(panel));
+  await p.click('#autoPanel button:has-text("Explore MAC1 (safe)")'); await p.waitForTimeout(600);
+  ok('U3-02', 'Explore asks first, explains the limits (tabs, filters, search, menu; no business action; no database), and Cancel starts nothing', /never pays/.test(dlg) && /no database connection/.test(dlg) && !fs.existsSync(`${RD}/auto/status.json`), dlg.slice(0, 120));
+  await p.click('.tab:has-text("4. Finish")'); await p.waitForSelector('text=Download PDF report');
+  const fin = await p.textContent('#app');
+  ok('U3-03', 'Finish tab: Safe exploration card with the findings and their classes', /Safe exploration/.test(fin) && /Confirmed Defect/.test(fin) && /INV-SEARCH-NOMATCH/.test(fin) && /TC-POS-066/.test(fin), (fin.match(/Safe exploration.{0,160}/) || [''])[0]);
+  await p.screenshot({ path: `${out}/T-3_ui_finish_exploration.png`, fullPage: true });
+  await p.click('button:has-text("HTML report")'); await p.waitForTimeout(1500);
+  const html = fs.readFileSync(`${RD}/report.html`, 'utf8');
+  ok('U3-04', 'HTML report: section 8c Safe exploration with findings, sources and scenarios', /8c\. Safe exploration/.test(html) && /INV-SEARCH-NOMATCH/.test(html) && /TC-POS-066/.test(html) && /Scenarios/.test(html));
+  ok('U3-09', 'Finish tab: Cross-tab tours table with the five tabs and the X-INV-COUNTS finding', /Cross-tab tours/.test(fin) && /WO info/.test(fin) && /Cash/.test(fin) && /X-INV-COUNTS/.test(fin), (fin.match(/Cross-tab tours.{0,160}/) || [''])[0]);
+  ok('U3-10', 'HTML report 8c: cross-tab tour tables and the X-INV-COUNTS finding', /Cross-tab tour first/.test(html) && /X-INV-COUNTS/.test(html) && /ov\.lowStock/.test(html));
+  const pdf = await p.evaluate(async id => { const r = await fetch(`/api/run/pdf?id=${encodeURIComponent(id)}`, { method: 'POST', headers: { 'X-RR': '1' }, body: JSON.stringify({ suggestion: { text: 'test', reasons: [] } }) }); return r.json(); }, RUN);
+  ok('U3-05', 'PDF report builds with section 4c', pdf.ok && /\.pdf$/.test(pdf.file), pdf.file || pdf.error);
+  if (pdf.ok) fs.copyFileSync(`${RD}/${pdf.file}`, `${out}/T-3_pdf_with_exploration.pdf`);
+  // The start route refuses a run with no mode, and a run that is already working.
+  const r1 = await p.evaluate(async () => { const r = await fetch(`/api/explore/start?id=20261217-1302_1.2.602_Smoke`, { method: 'POST', headers: { 'X-RR': '1' }, body: '{}' }); return { s: r.status, j: await r.json() }; });
+  ok('U3-06', 'Start refused for a run without an execution mode', r1.s >= 400 && /mode/.test(r1.j.error || ''), r1.j.error);
+  const ex = await p.evaluate(async id => { const r = await fetch(`/api/explore/result?id=${encodeURIComponent(id)}`); return r.json(); }, RUN);
+  ok('U3-07', 'Result route returns the exploration of the run', ex.ok && ex.explore && Array.isArray(ex.explore.scenarios), `${ex.explore ? ex.explore.scenarios.length : 0} scenarios`);
+  ok('U3-08', 'No page script error', errors.length === 0, errors.join(' | '));
+  fs.writeFileSync(`${out}/T-3_ui-tests.json`, JSON.stringify(res, null, 1));
+  for (const r of res) console.log(`${r.id}  ${r.result}  ${r.what}  ${r.detail}`);
+  console.log(`Passed ${res.filter(r => r.result === 'Passed').length} of ${res.length}`);
+  await b.close();
+})().catch(e => { console.error('ERROR', e.message); process.exit(1); });

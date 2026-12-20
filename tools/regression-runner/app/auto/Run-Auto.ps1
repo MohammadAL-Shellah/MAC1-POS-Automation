@@ -7,7 +7,9 @@ param(
   [Parameter(Mandatory = $true)][string]$RunId,
   [string]$Build = '',
   [string]$Tester = '',
-  [Parameter(Mandatory = $true)][string]$Codes
+  [Parameter(Mandatory = $true)][string]$Codes,
+  # A = Execute Full Regression (UI and DB checks), B = Execute Without DB Checks (no database connection).
+  [Parameter(Mandatory = $true)][ValidateSet('A', 'B')][string]$Mode
 )
 $ErrorActionPreference = 'Stop'
 $script:AppDir = Split-Path $PSScriptRoot -Parent
@@ -20,6 +22,13 @@ $script:ConfigDir = Join-Path $script:Root 'config'
 . (Join-Path $script:AppDir 'lib\Mac1.ps1')
 . (Join-Path $PSScriptRoot 'Mac1Screens.ps1')
 . (Join-Path $PSScriptRoot 'Cases.ps1')
+# Phase 2 step 2.1: situation analyser and Execution Intelligence Log (observe only, auto\intel.jsonl).
+. (Join-Path $PSScriptRoot 'smart\Intel.ps1')
+# Phase 2 step 2.2: message-specific dialog actions (only the rules of dialog-rules.json messageRules).
+. (Join-Path $PSScriptRoot 'smart\Dialogs.ps1')
+# Phase 2 steps 2.3 to 2.6: Session Manager, Wait and Verify, Business Action Guard, Recovery Engine.
+. (Join-Path $PSScriptRoot 'smart\Session.ps1')
+. (Join-Path $PSScriptRoot 'smart\Recovery.ps1')
 
 $Host.UI.RawUI.WindowTitle = 'MAC1 Regression Runner: automatic run (do not use the PC)'
 $script:AutoDir = Join-Path $RunDir 'auto'
@@ -27,6 +36,7 @@ if (-not (Test-Path $script:AutoDir)) { New-Item -ItemType Directory -Force -Pat
 $script:StatusFile = Join-Path $script:AutoDir 'status.json'
 $script:ResultsFile = Join-Path $script:AutoDir 'results.json'
 $script:RRMac.stopFile = Join-Path $script:AutoDir 'stop.flag'
+Initialize-RRIntel $script:AutoDir
 Remove-Item -LiteralPath $script:RRMac.stopFile -ErrorAction SilentlyContinue
 
 $script:Settings = Get-RRSettings
@@ -42,9 +52,17 @@ if (Test-Path -LiteralPath $loginFile) {
 $script:CaseInfo = @{}
 $casesDoc = (Read-RRText (Join-Path $RunDir 'run.json')) | ConvertFrom-Json
 foreach ($c in @($casesDoc.cases)) { $script:CaseInfo[[string]$c.code] = $c }
+$script:RunDoc = $casesDoc
+# The business helpers get their guards (same names, same parameters; the helpers themselves are unchanged).
+Initialize-RRLimits
+Enable-RRBusinessGuards
+$script:RRMac1Restarts = 0
 
 $script:Status = [ordered]@{ state = 'running'; pid = $PID; startedAt = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss'); updatedAt = ''; current = ''; currentTitle = ''
-  total = 0; finished = 0; codes = @(); log = @(); message = '' }
+  total = 0; finished = 0; codes = @(); log = @(); message = ''; mode = $Mode }
+# Mode B: no database connection at all. The switch in lib\Db.ps1 refuses every connection of this process.
+$script:Mode = $Mode
+if ($Mode -eq 'B') { $script:RRNoDb = $true }
 $script:Results = [ordered]@{}
 $prev = Read-RRText $script:ResultsFile
 if ($prev) {
@@ -100,6 +118,7 @@ function Format-RRValue2($Value) {
 # Without the QA database (not reachable from this PC) the DB checks are skipped, not failed.
 $script:DbOk = $true
 $script:DbWhy = ''
+if ($Mode -eq 'B') { $script:DbOk = $false; $script:DbWhy = 'mode B, Execute Without DB Checks: no database connection is made' }
 function Skip-RRDbCheck([string]$What) {
   if ($script:DbOk -or $What -notlike 'DB *') { return $false }
   $script:Cur.skipped += $What
@@ -240,19 +259,35 @@ function Complete-RRCase($Result, [string]$Outcome, [string]$Reason, [bool]$Veri
   if (-not $Outcome) {
     if ($bad.Count -and -not $Verified) { $Outcome = 'Needs investigation'; $Reason = 'This automatic case was not tried on MAC1 yet, so a mismatch can come from the automation itself: check it by hand.' }
     elseif ($bad.Count) { $Outcome = 'Failed' }
+    # Mode B and only database checks: nothing was wrong on the screen and nothing could be verified, so the
+    # case is Not run in this mode (it was 'Needs investigation', which read like a problem; changed 2026-12-20).
+    elseif (-not $checks.Count -and $script:Mode -eq 'B' -and $Result.skipped.Count) { $Outcome = 'Not run'; $Reason = "Mode B: every check of this case is a database check, so it needs mode A. Not Verified: $(@($Result.skipped) -join ', ')." }
     elseif (-not $checks.Count) { $Outcome = 'Needs investigation'; $Reason = 'The automatic case made no check.' }
     elseif (-not $Result.evidence.Count -and -not $Result.db.Count) { $Outcome = 'Needs investigation'; $Reason = 'No evidence was collected.' }
+    elseif ($Result.skipped.Count -and $script:Mode -eq 'B') { $Outcome = 'Passed on UI, DB Not Verified'; $Reason = "Mode B: every screen check passed. $(@($Result.skipped).Count) database validation(s) are Not Verified, because mode B makes no database connection: $(@($Result.skipped) -join ', ')." }
     elseif ($Result.skipped.Count) { $Outcome = 'Needs investigation'; $Reason = 'The screen checks passed, but the DB checks could not be made, so the case is not verified (a Pass needs the database too).' }
     else { $Outcome = 'Passed' }
+  }
+  # Phase 2: recovery never turns a case into Passed. An uncertain business action, or a non-benign message
+  # closed by the second chance during the case, leaves the case at Needs investigation at best.
+  if ($Result.Contains('dataRisk') -and @($Result.dataRisk).Count -and $Outcome -notin @('Not run', 'Blocked')) {
+    $Outcome = 'Needs investigation'; $Reason = "Data risk: $(@($Result.dataRisk) -join '; '). The action was not repeated. Check the document in MAC1 before running this flow again."
+  } elseif ($Result.Contains('unexpected') -and @($Result.unexpected).Count -and $Outcome -in @('Passed', 'Passed on UI, DB Not Verified')) {
+    $Outcome = 'Needs investigation'; $Reason = "Unexpected Behavior: a message appeared during the case and was closed by the recovery ($(@($Result.unexpected) -join '; ')). The case is not counted as Passed."
   }
   if ($Outcome -eq 'partial') { $Outcome = '' }
   $lines = @("Automatic run $((Get-Date).ToString('yyyy-MM-dd HH:mm')), build $Build." + $(if ($script:Ctx.mac1Version -and $script:Ctx.mac1Version -ne $Build) { " MAC1 About shows $($script:Ctx.mac1Version), not $Build." } else { '' }))
   if ($Reason) { $lines += $Reason }
   if ($Result.notes.Count) { $lines += ($Result.notes -join ' ') }
   if ($Result.skipped.Count) { $lines += "$($Result.skipped.Count) DB check(s) were not made: $($script:DbWhy). Screen checks only." }
+  # Database validation coverage of the case, kept apart from the screen result.
+  $dbCmp = @($checks | Where-Object { ([string]$_.what) -match '^DB ' })
+  $Result.coverage = [ordered]@{ mode = $script:Mode; uiChecks = ($checks.Count - $dbCmp.Count); uiChecksOk = @($checks | Where-Object { $_.ok -and ([string]$_.what) -notmatch '^DB ' }).Count
+    dbQueries = @($Result.db).Count; dbChecks = $dbCmp.Count; dbChecksOk = @($dbCmp | Where-Object { $_.ok }).Count; notVerified = @($Result.skipped); uiReplaced = 0 }
   if ($bad.Count) { $lines += 'Mismatch: ' + (($bad | ForEach-Object { "$($_.what): expected $($_.expected), actual $($_.actual)" }) -join '; ') + '.' }
   $good = @($checks | Where-Object { $_.ok })
   if ($good.Count) { $lines += 'Checked OK: ' + (($good | ForEach-Object { "$($_.what) $($_.actual)" }) -join '; ') + '.' }
+  if ($Result.Contains('secondChances') -and $Result.secondChances) { $lines += "Recovery: $($Result.secondChances) analysed second chance(s) during the case (see the Execution intelligence log)." }
   $Result.outcome = $Outcome
   $Result.comment = ($lines -join "`n")   # one fact per line: easier to read on the page and in the report
   $Result.finishedAt = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
@@ -281,7 +316,16 @@ function Invoke-RRAutoCase($Def) {
   $script:Status.currentTitle = $(if ($info) { $info.title } else { '' })
   Add-RRLog "Case $code $($script:Status.currentTitle)"
   $outcome = ''; $reason = ''
-  if ($Def.needsDb -and -not $script:DbOk) {
+  # Phase 2 step 2.5: a flow with an uncertain business action is not continued (no duplicate documents).
+  $risk = @($script:RRDataRisks | Where-Object { $_.flow -and $_.flow -eq $Def.flow })[0]
+  if ($risk) {
+    Add-RRLog "  Blocked: the flow '$($Def.flow)' has an uncertain business action ($($risk.action) in $($risk.case))."
+    Write-RRIntel 'case blocked' "case $code" ([ordered]@{ flow = $Def.flow; risk = $risk }) 'an earlier case of this flow left an uncertain business action' 'block the case' 'none' 'blocked' 'High' 'Continuing could repeat or build on an unknown result.' | Out-Null
+    Complete-RRCase $script:Cur 'Blocked' "An earlier case of this flow ($($risk.case)) ended with an uncertain business action: $($risk.action), $($risk.detail). This case is not run, to avoid a duplicate or a result built on an unknown document." ($Def.verified -ne $false)
+    return
+  }
+  # Mode B runs every case through the screen; only mode A keeps the rule that a database case needs the database.
+  if ($Def.needsDb -and -not $script:DbOk -and $script:Mode -ne 'B') {
     Add-RRLog '  Not run: this case needs the QA database.'
     Complete-RRCase $script:Cur 'Not run' "This case needs the QA database: $($script:DbWhy)." ($Def.verified -ne $false)
     return
@@ -299,8 +343,10 @@ function Invoke-RRAutoCase($Def) {
       $outcome = 'Needs investigation'
       $reason = "The automatic run could not finish the case: $msg"
       if ($Def.verified -eq $false) { $reason += ' (this automatic case was not tried on MAC1 yet)' }
+      if ($script:Mode -eq 'B' -and @($script:Cur.skipped).Count) { $reason += " Mode B: this case reads data that only the database gives ($(@($script:Cur.skipped) -join ', ')), so the stop can come from the missing data: Not Verified." }
       $where = ($_.ScriptStackTrace -split "`n" | Select-Object -First 3) -join ' | '
       Add-RRLog "  Script position: $where"
+      Watch-RRSituation 'case stopped' "case $code" 'the next step of the case' $msg | Out-Null
       try { Shot "Screen when the automatic run stopped: $msg" } catch { }
     }
     Add-RRLog "  $outcome : $reason"
@@ -350,19 +396,33 @@ Add-RRLog "Automatic run of $($plan.Count) case(s): $($script:Status.codes -join
 if (-not $plan.Count) { $script:Status.state = 'error'; $script:Status.message = 'None of the chosen cases is an automatic case.'; Save-RRStatus; exit 1 }
 
 try {
+  # The settings this mode needs, checked before MAC1 is touched.
+  Add-RRLog $(if ($Mode -eq 'B') { 'Execution mode B: Execute Without DB Checks. No database connection is made; database validations are reported as Not Verified.' } else { 'Execution mode A: Execute Full Regression (screen and database checks).' })
+  $cfg = Test-RRConfig $script:Settings $Mode
+  foreach ($w in @($cfg.warnings)) { Add-RRLog "Settings warning: $w" }
+  if (-not $cfg.ok) { throw ("RR-STOP: The settings are not complete for mode $Mode`: " + (@($cfg.errors) -join ' ')) }
   $found = Find-RRMac1Exe ([string]$script:Settings['mac1Process']) ([string]$script:Settings['mac1Exe'])
   if (-not $found.found) { throw "RR-NOAPP: MAC1 is not installed on this PC. The tool looked in: $($found.searched -join ', ')." }
   Add-RRLog "MAC1 found ($($found.how)): $($found.path)"
   if ($found.path -and $found.path -ne [string]$script:Settings['mac1Exe']) { try { Save-RRSettings ([pscustomobject]@{ mac1Exe = $found.path }) } catch { } }
-  try {
-    $db = Test-RRConnection $script:Settings 8
+  if ($Mode -eq 'A') {
+    # Mode A needs the database: without it the run does not start (choose mode B for a run without it).
+    try { $db = Test-RRConnection $script:Settings 8 }
+    catch { throw ("RR-STOP: Mode A needs the QA database, and it is not reachable from this PC (" + (Get-RRDbErrorText $_.Exception.Message) + '). Start a new run in mode B (Execute Without DB Checks), or fix the database settings.') }
     Add-RRLog "QA database: $($db.database) on $($db.server)."
-  } catch {
-    $script:DbOk = $false
-    $script:DbWhy = 'the QA database is not reachable from this PC (' + (Get-RRDbErrorText $_.Exception.Message) + ')'
-    Add-RRLog "DB checks are skipped: $($script:DbWhy). The cases run with screen checks only."
+    # The stores of the tester must belong to the tester's branch (InvStoreBranch).
+    $bs = Test-RRBranchStores $script:Settings
+    foreach ($w in @($bs.warnings)) { Add-RRLog "Settings warning: $w" }
+    if (@($bs.errors).Count) { throw ('RR-STOP: ' + (@($bs.errors) -join ' ') + ' Fix the branch and stores in Settings, then run again.') }
+    Add-RRLog "Branch $($bs.info.branchName): $(@($bs.info.stores).Count) store(s) linked in the database; the settings use $(@(([string]$script:Settings['storeIds']) -split '[,;\s]+' | Where-Object { $_ }).Count)."
+  } else {
+    Add-RRLog 'Mode B: the QA database is not used. DB checks are Not Verified; every case still runs through MAC1.'
+    $dbCases = @($plan | Where-Object { $_.needsDb } | ForEach-Object { $_.code })
+    if ($dbCases.Count) { Add-RRLog "Mode B: these cases depend on the database and end Not run or partly checked: $($dbCases -join ', '). Run them in mode A for a full result." }
   }
   $script:Status.dbOk = $script:DbOk
+  # The PC check (print queue, free space, MAC1 windows): warnings are logged, the run goes on.
+  try { foreach ($it in @((Test-RRPcReady $script:Settings $RunDir).items)) { Add-RRLog "$(if ($it.ok) { 'PC check' } else { 'WARNING, PC check' }), $($it.name): $($it.text)" } } catch { Add-RRLog "The PC check was not made: $($_.Exception.Message)" }
   $info = Connect-RRMac1 ([string]$script:Settings['mac1Process']) $found.path 180 ([string]$found.aumid)
   if ($info.started) { Add-RRLog 'MAC1 was started. Waiting for it to load.'; Show-RRMac1; Add-RRLog ("MAC1 is ready: " + (Wait-RRMac1Ready 90)) }
   Show-RRMac1
@@ -373,6 +433,13 @@ try {
   $resume = $first -and $flowStart -and ($first.code -ne $flowStart.code) -and (Test-Path -LiteralPath $script:CtxFile)
   Initialize-RRAutoRun -KeepScreen:$resume -DayInPlan:(@($plan | ForEach-Object { $_.code }) -contains 'REG-APP-002')
   if ($resume -and -not (Import-RRContext)) { Add-RRLog "No saved context: the cases need the start of their flow ($($flowStart.code))." }
+  # Phase 2 step 2.1: the state at the start of the cases, with the header company and branch.
+  $s0 = Watch-RRSituation 'run start' 'before the first case' "dashboard of $($script:Settings['companyLabel']), branch $($script:Settings['branchLabel'])" ''
+  if ($s0 -and $s0.Contains('header')) { Add-RRLog ("Header now: company '{0}', branch '{1}' (expected '{2}', '{3}')." -f $s0.header.company, $s0.header.branch, $script:Settings['companyLabel'], $script:Settings['branchLabel']) }
+  # Phase 2 step 2.3: prove the session before the run (sign-in, company and branch of the run).
+  $sc = Assert-RRSession 'before the run' -Full
+  if ($sc.state -eq 'Unknown') { $sc = Wait-RRSessionFix $sc 'before the run' }
+  if ($sc.state -eq 'Mac1Closed') { throw 'RR-STOP: MAC1 closed before the first case.' }
   $stuck = 0
   foreach ($def in $plan) {
     Assert-RRNotStopped
@@ -387,12 +454,29 @@ try {
       catch { if ($_.Exception.Message -like 'RR-STOP:*') { throw }; Add-RRLog "Recovery did not work ($($_.Exception.Message)); the case is tried anyway." }
     }
     $script:RRLastMessage = $null
+    # Phase 2 step 2.3: the session before each case (company and branch; a wrong one pauses the run).
+    $sc = Assert-RRSession "before $($def.code)"
+    if ($sc.state -eq 'Unknown') { $sc = Wait-RRSessionFix $sc "before $($def.code)" }
     Invoke-RRAutoCase $def
-    if ($script:Cur.outcome -notin @('Passed', '', 'Not run')) {
+    if ($script:Cur.outcome -notin @('Passed', 'Passed on UI, DB Not Verified', '', 'Not run')) {
       # The case did not pass: put MAC1 back in a clean state so the next case does not fail for the same reason.
-      try { $did = Resolve-RRScreen; Add-RRLog ("Screen made ready for the next case" + $(if ($did) { ": $did" } else { '.' })); $stuck = 0 }
+      # Phase 2 step 2.6: the recovery has a budget of 3 minutes; afterwards the session is proven again.
+      try {
+        Start-RRRecoveryBudget
+        $did = Resolve-RRScreen; Add-RRLog ("Screen made ready for the next case" + $(if ($did) { ": $did" } else { '.' })); $stuck = 0
+        if ($did -match 'MAC1 was closed') {
+          $script:RRMac1Restarts++
+          if ($script:RRMac1Restarts -ge $script:RRLimits.mac1RestartPerRun) { throw "RR-STOP: MAC1 closed $($script:RRMac1Restarts) times in this run. Look at MAC1 before running again." }
+        }
+        Watch-RRSituation 'after recovery' 'Resolve-RRScreen (existing recovery)' 'the dashboard' $(if ($did) { $did } else { 'nothing to do' }) | Out-Null
+        Stop-RRRecoveryBudget
+        $sc = Assert-RRSession "after the recovery of $($def.code)" -Full
+        if ($sc.state -eq 'Unknown') { $null = Wait-RRSessionFix $sc "after the recovery of $($def.code)" }
+      }
       catch {
+        Stop-RRRecoveryBudget
         if ($_.Exception.Message -like 'RR-STOP:*') { throw }
+        if ($_.Exception.Message -like 'RR-BUDGET:*') { Write-RRIntel 'recovery budget' "recovery after $($def.code)" $null $_.Exception.Message 'give up this recovery; the next case starts' 'none' 'not recovered' 'High' 'The recovery budget of the case was used.' -Shot | Out-Null }
         $stuck++
         Add-RRLog "The screen could not be made ready: $($_.Exception.Message)"
         # Three cases in a row on a screen the tool cannot leave: stop, so the other cases are not spent on it.
@@ -400,6 +484,8 @@ try {
       }
     } else { $stuck = 0 }
     try { Save-RRContext } catch { Add-RRLog "Context not saved: $($_.Exception.Message)" }
+    # Phase 2 step 2.6: two uncertain business actions make the results of the run untrustworthy.
+    if (@($script:RRDataRisks).Count -ge $script:RRLimits.dataRiskStop) { throw "RR-STOP: $(@($script:RRDataRisks).Count) business actions in this run have an unknown result ($((@($script:RRDataRisks | ForEach-Object { "$($_.action) in $($_.case)" })) -join '; ')). Check these documents in MAC1 before running again." }
   }
   if (Get-Command Complete-RRAutoRun -ErrorAction SilentlyContinue) { try { Complete-RRAutoRun } catch { Add-RRLog "Closing step: $($_.Exception.Message)" } }
   try { Save-RRContext } catch { }
@@ -413,6 +499,7 @@ try {
   Add-RRLog "Stopped: $($script:Status.message)"
 } finally {
   $script:Status.current = ''
+  try { if ($script:RRIntel.file -and $script:RRIntel.counts.Count) { Add-RRLog ('Execution intelligence (observe only): ' + (($script:RRIntel.counts.GetEnumerator() | Sort-Object Name | ForEach-Object { "$($_.Name) $($_.Value)" }) -join ', ') + ". Records in auto\intel.jsonl, screenshots in auto\intel.") } } catch { }
   Save-RRStatus
   Remove-Item -LiteralPath $script:RRMac.stopFile -ErrorAction SilentlyContinue
 }

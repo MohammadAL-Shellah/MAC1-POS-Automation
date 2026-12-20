@@ -283,3 +283,20 @@ details.more[open] > summary::before { content: '- '; }
 .ready-text { flex: 1; min-width: 0; }
 .ready-text .small { overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 1100px) { .level-tiles { grid-template-columns: 1fr; } .continue { flex-wrap: wrap; } }
+
+/* Mode B: passed on the screen, database validations Not Verified (counted apart from Passed). */
+:root { --uiok: #0e7490; --uiok-soft: #e0f2f7; }
+.st.uiok { background: var(--uiok-soft); color: var(--uiok); } .dot.uiok { background: var(--uiok); border-color: var(--uiok); }
+.fchip.uiok .fchip-n { background: var(--uiok-soft); color: var(--uiok); } .result-card.uiok { border-left-color: var(--uiok); }
+.pill.uiok { background: var(--uiok); color: #fff; border: 0; } .oc.uiok.on { background: var(--uiok); border-color: var(--uiok); color: #fff; }
+/* Execution mode */
+.mode-chip { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.mode-chip.A { background: #e3ecfb; color: #2459c7; } .mode-chip.B { background: #fdf1dc; color: #9a5b00; } .mode-chip.none { background: #eef0f3; color: #667085; }
+.mode-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; }
+.mode-tile { display: block; border: 1.5px solid var(--line2); border-radius: 10px; padding: 10px 12px; cursor: pointer; background: #fff; }
+.mode-tile input { margin-right: 6px; } .mode-tile.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.mode-tile .mt-name { font-weight: 700; } .mode-tile .mt-text { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.mode-banner { border: 1px solid #f1c27d; background: #fdf6e8; color: #7a4a00; border-radius: 8px; padding: 8px 12px; font-size: 13px; margin: 8px 0; }
+.cov-line { font-size: 12.5px; color: var(--muted); margin: 6px 0 2px; } .cov-line b { color: var(--text, #1d2430); }
+.layer-tag { font-size: 11px; font-weight: 600; color: var(--muted); background: #eef0f3; border-radius: 8px; padding: 0 6px; margin-left: 6px; }
+.team-list { font-size: 12.5px; columns: 2; column-gap: 24px; margin: 0 0 8px; padding: 0; list-style: none; } .team-list li { break-inside: avoid; padding: 1px 0; }

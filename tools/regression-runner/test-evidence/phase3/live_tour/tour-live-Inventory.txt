@@ -1,0 +1,86 @@
+﻿Pane	Non Client Input Sink Window	960,20
+Pane	AppWindow Custom Title Bar	1834,20
+Button	Minimize	1778,20
+Button	Restore	1834,20
+Button	Close	1892,20
+Text	QA - Company	278,123
+Text	Alshellah	426,123
+Text	09:41 PM	530,115
+Text	Sat, Dec 19, 2026	530,134
+Text	Hide Data	698,122
+Text		74,206
+Text	Overview	72,248
+Text		186,206
+Text	Sales	184,248
+Text		298,206
+Text	WO info	296,248
+Text		410,206
+Text	Cash	410,248
+Text		524,206
+Text	Inventory	522,248
+Text	Stock Value	244,322
+Text		59,352
+Text	693,694	120,353
+Text	.37	181,345
+Text	In Stock	128,385
+Text	364 Items	102,416
+Text	Low Stock	724,322
+Text	2 Items	724,353
+Text	Out of Stock	1196,322
+Text	35 Items	1196,353
+Text	Negative Stock	1666,322
+Text	1 Items	1666,353
+Text	All (402)	112,515
+Text	In Stock (364)	261,515
+Text	Low Stock (2)	430,515
+Text	Out of Stock (35)	608,515
+Text	Negative (1)	782,515
+Text	Filters	1796,515
+Edit	Search for item name, item number, store ...	1328,514
+Text	Item Name	265,587
+Text	Item Number	597,587
+Text	Store Name	842,587
+Text	CURRENT Qty	1088,587
+Text	Min Qty	1313,587
+Text	Max Qty	1537,587
+Text	Status	1762,587
+ListItem	Microsoft.Maui.Controls.Platform.ItemTemplateContext	959,657
+Text	45251-T2G-A00YMC - FRONT BRAKE ROTORS	264,657
+Text	45251-T2G-A00YMC	595,657
+Text	Mohammad store - Branch Store	840,657
+Text	300	1087,657
+Text	--	1312,657
+Text	--	1536,657
+Text	In Stock	1760,657
+ListItem	Microsoft.Maui.Controls.Platform.ItemTemplateContext	959,736
+Text	45251-T2G-A00YMC - FRONT BRAKE ROTORS	264,735
+Text	45251-T2G-A00YMC	595,735
+Text	Mohammad Store Branch - 2	840,735
+Text	30	1087,735
+Text	10	1312,735
+Text	100	1536,735
+Text	In Stock	1760,735
+ListItem	Microsoft.Maui.Controls.Platform.ItemTemplateContext	959,814
+Text	45258886441-T2G-A00YMC - FRONT BRAKE ROTORS	264,814
+Text	45288851-T2G-A00YMC	595,814
+Text	Mohammad store - Branch Store	840,814
+Text	97	1087,814
+Text	--	1312,814
+Text	--	1536,814
+Text	In Stock	1760,814
+ListItem	Microsoft.Maui.Controls.Platform.ItemTemplateContext	959,893
+Text	45258886441-T2G-A00YMC - FRONT BRAKE ROTORS	264,892
+Text	45288851-T2G-A00YMC	595,892
+Text	Mohammad Store Branch - 2	840,892
+Text	200	1087,892
+Text	5	1312,892
+Text	--	1536,892
+Text	In Stock	1760,892
+ListItem	Microsoft.Maui.Controls.Platform.ItemTemplateContext	959,972
+Text	Air Filter 041	264,972
+Text	NEW-ITEM-0041	595,972
+Text	Mohammad store - Branch Store	840,972
+Text	100	1087,972
+Text	--	1312,972
+Text	--	1536,972
+Text	In Stock	1760,972

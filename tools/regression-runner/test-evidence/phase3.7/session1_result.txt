@@ -1,0 +1,10 @@
+﻿Phase 3.7 live session 1, 2026-12-20 09:20 (Asia/Amman), MAC1 1.2.602, run 20261220-P37S1_1.2.602_Smoke_B, mode B
+Scope: Dashboard.Inventory only, -NoTour, MaxActions 15, BudgetSec 300 (scratch wrapper p37_session1.ps1; Explore-Run.ps1 unchanged, SHA256 A1FC7774...4A3A)
+Result: STOPPED before the first action. Actions run: 0. Clicks on MAC1: 0 (only Show-RRMac1 focus).
+Session check: PAUSED as WrongContext: actual company '<icon glyph>' and branch 'Sales'; MAC1 really showed QA - Company / Alshellah (screenshot).
+Cause (read-only UIA dump after the stop):
+  Two monitors now: DISPLAY2 primary 0..1920, DISPLAY1 1920..3840. MAC1 maximised on DISPLAY1 (rect 1912,-8,3848,1040), not on the 125 % main screen of the preflight.
+  Header row CY 92-106; tab icons CY 163 and tab labels CY 198 fall inside the header band of Get-RRHeaderActual (CY 60-200, CX 120-800).
+  Sorted by CX the first texts are the tab icon at CX 148 and 'Sales' at 148, before 'QA - Company' at 224.
+Verdict: false WrongContext (the safeguard failed safe: no step ran). Runner defect in Session.ps1 Get-RRHeaderActual, depends on window placement.
+Stopped by: stop.flag written by Claude at 09:31 (the run waited for Resume).

@@ -1,0 +1,36 @@
+// Phase 3.6 page tests: the Quality intelligence card (Finish tab), HTML section 8d, PDF section 4d, all from
+// /api/run/quality. The run folder holds a SIMULATED exploration (p3b_tests.ps1). No exploration is started.
+const { chromium } = require('C:/Users/m.alshellah/MAC1-POS-Automation/node_modules/@playwright/test');
+const fs = require('fs');
+const url = fs.readFileSync(process.argv[2], 'utf8').match(/http:\/\/localhost:\d+\/\?t=[0-9a-f]+/)[0];
+const out = process.argv[3];
+const RUN = '20261219-P3BTEST_1.2.602_Smoke_B';
+const RD = `C:/Users/m.alshellah/MAC1-POS-Automation/tools/regression-runner/runs/${RUN}`;
+const res = []; const ok = (id, what, c, d) => res.push({ id, result: c ? 'Passed' : 'FAILED', what, detail: d || '' });
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+(async () => {
+  const b = await chromium.launch();
+  const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+  const errors = []; p.on('pageerror', e => errors.push(e.message)); p.on('dialog', d => d.dismiss());
+  await p.goto(url); await p.waitForSelector('text=Runs on this PC');
+  await p.evaluate(id => openRun(id), RUN); await p.waitForSelector('.tab:has-text("2. Execute")');
+  const q = (await p.evaluate(async id => (await (await fetch(`/api/run/quality?id=${encodeURIComponent(id)}`)).json()), RUN)).quality;
+  ok('U36-01', 'Quality route returns the object with its parts (cases, exploration, coverage, recovery, evidence, knowledge, health, recommendations)', q && q.cases && q.exploration && q.coverage && q.recovery && q.evidence && q.knowledge && q.health && Array.isArray(q.recommendations), q ? `${q.recovery.text}; ${q.coverage.text}` : '');
+  await p.click('.tab:has-text("4. Finish")'); await p.waitForSelector('text=Download PDF report');
+  const fin = await p.textContent('#app');
+  ok('U36-02', 'Finish tab: Quality intelligence card; the exploration is marked SIMULATION; recovery and coverage texts shown', /Quality intelligence/.test(fin) && /SIMULATION/.test(fin) && fin.includes(q.recovery.text) && fin.includes(q.coverage.text), (fin.match(/Quality intelligence.{0,200}/) || [''])[0]);
+  ok('U36-03', 'Finish tab: test case results and exploration findings in separate rows with their basis', fin.includes('Automated and manual test cases') && fin.includes('Autonomous exploration') && fin.includes('Verified defects (Confirmed Defect)'));
+  await p.screenshot({ path: `${out}/T-3b_ui_finish_quality.png`, fullPage: true });
+  await p.click('button:has-text("HTML report")'); await p.waitForTimeout(1500);
+  const html = fs.readFileSync(`${RD}/report.html`, 'utf8');
+  ok('U36-04', 'HTML report: section 8d with the same counted texts as the quality object', /8d\. Quality intelligence/.test(html) && html.includes(esc(q.recovery.text)) && html.includes(esc(q.coverage.text)) && html.includes(esc(q.evidence.text)));
+  ok('U36-05', 'HTML report: recommendations, decision log, confidence levels, health, knowledge and areas not explored', ['Risk-based recommendations', 'Decision log', 'Confidence levels', 'Execution health', 'Knowledge reuse and learning', 'Areas not explored', 'Evidence quality', 'Recovery'].every(t => html.includes(t)));
+  const pdf = await p.evaluate(async id => { const r = await fetch(`/api/run/pdf?id=${encodeURIComponent(id)}`, { method: 'POST', headers: { 'X-RR': '1' }, body: JSON.stringify({ suggestion: { text: 'test', reasons: [] } }) }); return r.json(); }, RUN);
+  ok('U36-06', 'PDF report builds with section 4d', pdf.ok && /\.pdf$/.test(pdf.file), pdf.file || pdf.error);
+  if (pdf.ok) fs.copyFileSync(`${RD}/${pdf.file}`, `${out}/T-3b_pdf_quality_from_page.pdf`);
+  ok('U36-07', 'No page script error', errors.length === 0, errors.join(' | '));
+  fs.writeFileSync(`${out}/T-3b_ui-tests.json`, JSON.stringify(res, null, 1));
+  for (const r of res) console.log(`${r.id}  ${r.result}  ${r.what}  ${r.detail}`);
+  console.log(`Passed ${res.filter(r => r.result === 'Passed').length} of ${res.length}`);
+  await b.close();
+})().catch(e => { console.error('ERROR', e.message); process.exit(1); });

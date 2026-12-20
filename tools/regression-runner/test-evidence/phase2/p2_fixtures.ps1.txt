@@ -1,0 +1,71 @@
+# Phase 2 step 2.1 fixture tests: the analyser on real MAC1 screens saved as UI dumps (2026-12-17 to 19).
+# Dump format per element: Type|Name|AutomationId|CX,CY WxH (a name can span lines).
+$ErrorActionPreference = 'Stop'
+$Tool = 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner'
+$script:AppDir = Join-Path $Tool 'app'; $script:DataDir = Join-Path $script:AppDir 'data'; $script:ConfigDir = Join-Path $Tool 'config'
+. (Join-Path $script:AppDir 'lib\Common.ps1')
+. (Join-Path $script:AppDir 'auto\smart\Intel.ps1')
+$script:Settings = @{ companyLabel = 'QA - Company'; branchLabel = 'Alshellah' }
+$script:RRMac = @{ proc = (Get-Process -Id $PID); pid = $PID }
+function Get-RRForegroundPid { return $PID }
+$FxDir = 'C:\Users\m.alshellah\AppData\Local\Temp\claude\s\948576513546\scratchpad'
+function Read-Dump([string]$File) {
+  $txt = [IO.File]::ReadAllText($File).TrimStart([char]0xFEFF)
+  $out = @()
+  foreach ($m in [regex]::Matches($txt, '(?ms)^(\w+)\|(.*?)\|([^|\r\n]*)\|(-?\d+),(-?\d+) (\d+)x(\d+)\s*$')) {
+    $w = [int]$m.Groups[6].Value; $h = [int]$m.Groups[7].Value; $cx = [int]$m.Groups[4].Value; $cy = [int]$m.Groups[5].Value
+    $out += [pscustomobject]@{ Type = $m.Groups[1].Value; Name = $m.Groups[2].Value; Id = $m.Groups[3].Value; CX = $cx; CY = $cy; W = $w; H = $h; X = $cx - [int]($w / 2); Y = $cy - [int]($h / 2) }
+  }
+  return $out
+}
+$results = New-Object System.Collections.ArrayList
+function Add-Fix([string]$Id, [string]$What, [bool]$Ok, [string]$Detail) { [void]$results.Add([pscustomobject]@{ Id = $Id; Result = $(if ($Ok) { 'Passed' } else { 'FAILED' }); What = $What; Detail = $Detail }) }
+function Show-D($s) { (@($s.dialogs | ForEach-Object { "$($_.kind):$($_.class)/$($_.confidence) '$($_.text)' [$((@($_.buttons | ForEach-Object { "$($_.name):$($_.group)" })) -join ', ')]" }) -join ' || ') }
+
+$sw = [Diagnostics.Stopwatch]::StartNew(); $n = 0
+$cases = @(
+  @{ f = 'sync1';  id = 'F-01'; what = 'Sync failure box (Server Error)'; check = { param($s) $d = @($s.dialogs | ? kind -eq 'dialog')[0]; $d -and $d.class -eq 'error' -and $d.confidence -eq 'High' -and @($d.buttons | ? { $_.name -eq 'View Details' }).Count } },
+  @{ f = 'leave1'; id = 'F-02'; what = 'Leave work order question'; check = { param($s) $d = @($s.dialogs | ? kind -eq 'dialog')[0]; $d -and $d.class -eq 'leaveWo' -and $d.confidence -eq 'High' -and @($d.buttons | ? { $_.name -eq 'Delete it' -and $_.group -eq 'business' }).Count -and @($d.buttons | ? { $_.name -eq 'Save as Draft' -and $_.group -eq 'business' }).Count } },
+  @{ f = 'open1';  id = 'F-03'; what = 'Vehicle already has an open work order'; check = { param($s) $d = @($s.dialogs | ? kind -eq 'dialog')[0]; $d -and $d.class -eq 'info' -and $d.confidence -eq 'High' -and @($d.buttons | ? { $_.name -eq 'Continue' }).Count } },
+  @{ f = 'disc1';  id = 'F-04'; what = 'Discounts side panel'; check = { param($s) @($s.dialogs | ? { $_.kind -eq 'panel' -and $_.text -eq 'Discounts' }).Count -and -not @($s.dialogs | ? kind -eq 'dialog').Count } },
+  @{ f = 'dash';   id = 'F-05'; what = 'Dashboard Overview, no dialog'; check = { param($s) -not @($s.dialogs).Count -and $s.screen -like 'Dashboard (Overview*' -and $s.header.company -and $s.header.branch } },
+  @{ f = 's125';   id = 'F-06'; what = 'Menu open over the dashboard (125 percent), no dialog'; check = { param($s) -not @($s.dialogs | ? kind -eq 'dialog').Count -and $s.screen -match 'menu open|Menu' } },
+  @{ f = 'cart1';  id = 'F-07'; what = 'Work order screen with cart, no dialog'; check = { param($s) -not @($s.dialogs | ? kind -eq 'dialog').Count -and $s.screen -like 'WorkOrder*' } },
+  @{ f = 'tamara'; id = 'F-08'; what = 'Payment screen, no dialog'; check = { param($s) -not @($s.dialogs | ? kind -eq 'dialog').Count -and $s.screen -like 'Payment*' } },
+  @{ f = 'sysdev'; id = 'F-09'; what = 'Menu with System and Devices open, no dialog'; check = { param($s) -not @($s.dialogs | ? kind -eq 'dialog').Count } },
+  @{ f = 'srch1';  id = 'F-10'; what = 'Item search on the work order screen, no dialog'; check = { param($s) -not @($s.dialogs | ? kind -eq 'dialog').Count } }
+)
+foreach ($c in $cases) {
+  $file = Join-Path $FxDir "$($c.f).txt"
+  if (-not (Test-Path $file)) { Add-Fix $c.id $c.what $false "fixture $($c.f).txt missing"; continue }
+  $ui = Read-Dump $file
+  $s = Get-RRSituation $ui; $n++
+  Add-Fix $c.id $c.what ([bool](& $c.check $s)) "$($ui.Count) el; $($s.situation); $($s.screen); $(Show-D $s)"
+}
+# Synthetic fixture (from the screenshot of 19/12 17:58, no dump exists): Sync Completed over the dashboard with the menu open.
+$base = @(Read-Dump (Join-Path $FxDir 's125.txt'))
+$syn = $base + @([pscustomobject]@{ Type = 'Button'; Name = ''; Id = ''; CX = 1176; CY = 461; W = 46; H = 46; X = 1153; Y = 438 },
+                 [pscustomobject]@{ Type = 'Text'; Name = 'Sync Completed'; Id = ''; CX = 960; CY = 533; W = 190; H = 26; X = 865; Y = 520 },
+                 [pscustomobject]@{ Type = 'Button'; Name = 'Ok'; Id = ''; CX = 960; CY = 600; W = 174; H = 54; X = 873; Y = 573 })
+$s = Get-RRSituation $syn; $n++
+$d = @($s.dialogs | ? kind -eq 'dialog')[0]
+Add-Fix 'F-11' 'Sync Completed (synthetic from the 19/12 screenshot)' ([bool]($d -and $d.class -eq 'success' -and $d.confidence -eq 'High')) (Show-D $s)
+# An unknown dialog: text with no rule word, one Ok button.
+$syn2 = @(Read-Dump (Join-Path $FxDir 'dash.txt')) + @([pscustomobject]@{ Type = 'Text'; Name = 'Printer POS-80C is offline'; Id = ''; CX = 960; CY = 520; W = 260; H = 22; X = 830; Y = 509 },
+                 [pscustomobject]@{ Type = 'Button'; Name = 'Ok'; Id = ''; CX = 960; CY = 590; W = 174; H = 44; X = 873; Y = 568 })
+$s = Get-RRSituation $syn2; $n++
+$d = @($s.dialogs | ? kind -eq 'dialog')[0]
+Add-Fix 'F-12' 'Unknown message is still seen by structure (synthetic)' ([bool]($d -and $d.class -eq 'unknown' -and $d.confidence -eq 'Low')) (Show-D $s)
+# Classifier and button groups
+Add-Fix 'F-13' 'Button groups: Confirm Payment and Delete are business, Ok safe, Cancel neutral' ((Get-RRButtonGroup 'Confirm Payment') -eq 'business' -and (Get-RRButtonGroup 'Delete') -eq 'business' -and (Get-RRButtonGroup 'Ok') -eq 'safe' -and (Get-RRButtonGroup 'Cancel') -eq 'neutral') ''
+$m = @('Only one payment method other than Cash and Credit Card is allowed', 'Holder Mobile Number is required', 'Please open the day first', 'Your session has expired, please log in again', 'Are you sure you want to void this work order?', 'The invoice was saved')
+$exp = @('validation', 'validation', 'day', 'session', 'confirmation', 'success')
+$got = @($m | ForEach-Object { (Get-RRMessageClass $_).id })
+Add-Fix 'F-14' 'Message classes of known MAC1 texts' ((($got -join ',') -eq ($exp -join ','))) ("got " + ($got -join ', '))
+$ms = [int]($sw.Elapsed.TotalMilliseconds / [Math]::Max(1, $n))
+Add-Fix 'F-15' 'Analysis time per screen under 300 ms (no extra screen read)' ($ms -lt 300) "$ms ms per screen"
+# Observe only: the analyser code holds no click, key or DB call.
+$src = Get-Content (Join-Path $script:AppDir 'auto\smart\Intel.ps1') -Raw
+Add-Fix 'F-16' 'Intel.ps1 has no click, typing or database call' (-not ($src -match 'Invoke-RRClick|Send-RRKeys|Send-RRText|Invoke-RRWheel|New-RRConnection|Invoke-RRCheck|\bDb\b ')) ''
+$results | Format-Table -AutoSize -Wrap | Out-String -Width 260
+"Passed $(@($results | ? Result -eq 'Passed').Count) of $($results.Count)"

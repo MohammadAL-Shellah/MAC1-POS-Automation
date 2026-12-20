@@ -1,0 +1,4 @@
+C22-01 foreground before 'Code' (67210), after (67210): unchanged = True; MAC1 was in front: False
+C22-02 MAC1 window rect before -9,-9,1929,1029 after -9,-9,1929,1029: unchanged = True
+C22-03 picture: 1920 x 1020 (visible frame 1920 x 1020) in 185 ms
+C22-04 no window handle: returns null = True

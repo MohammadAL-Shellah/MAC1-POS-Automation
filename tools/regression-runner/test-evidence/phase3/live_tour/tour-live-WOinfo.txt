@@ -1,0 +1,59 @@
+﻿Pane	Non Client Input Sink Window	960,20
+Pane	AppWindow Custom Title Bar	1834,20
+Button	Minimize	1778,20
+Button	Restore	1834,20
+Button	Close	1892,20
+Text	QA - Company	278,123
+Text	Alshellah	426,123
+Text	09:41 PM	530,115
+Text	Sat, Dec 19, 2026	530,134
+Text	Hide Data	698,122
+Text		74,206
+Text	Overview	72,248
+Text		186,206
+Text	Sales	184,248
+Text		298,206
+Text	WO info	296,248
+Text		410,206
+Text	Cash	410,248
+Text		524,206
+Text	Inventory	522,248
+Text	Daily	86,331
+Text	MTD	164,331
+Text	QTD	237,331
+Text	YTD	309,331
+Text	From	1364,330
+Text	19/12/2026	1438,330
+Text	–	1560,330
+Text	To	1602,330
+Text	19/12/2026	1668,330
+Text	Apply	1830,331
+Text	Total WOs	144,421
+Text	Total Customers Served	376,421
+Text	0	144,455
+Text	0	448,455
+Text	Pending	616,421
+Text	Pending Rate	884,421
+Text	0	616,455
+Text	0.0%	902,455
+Text	Completed	1088,421
+Text	Completion Rate	1346,421
+Text	0	1088,455
+Text	0.0%	1374,455
+Text	Voided	1562,421
+Text	Void Rate	1842,421
+Text	0	1562,455
+Text	0.0%	1847,455
+Text	All (0)	103,554
+Text	Pending (0)	234,554
+Text	Completed (0)	395,554
+Text	Voided (0)	553,554
+Edit	Search by WO #, Customer, Tech, Bay, VIN...	1224,555
+Text	Export	1827,555
+Text	WO No.	187,621
+Text	Customer	520,621
+Text	Plate Number	842,621
+Text	Bay Name	1084,621
+Text	Amount (Incl. VAT)	1351,623
+Text	Status	1628,621
+Text	Actions	1814,621

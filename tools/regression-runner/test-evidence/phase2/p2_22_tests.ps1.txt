@@ -1,0 +1,121 @@
+# Phase 2 step 2.2 tests: message rules, the generic handler policy, panel bounds. No MAC1 click: the screen
+# reads come from saved MAC1 screens (UI dumps) and the clicks are recorded by a stand-in function.
+$ErrorActionPreference = 'Stop'
+$Tool = 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner'
+$script:AppDir = Join-Path $Tool 'app'; $script:DataDir = Join-Path $script:AppDir 'data'; $script:ConfigDir = Join-Path $Tool 'config'
+Add-Type -AssemblyName System.Drawing
+. (Join-Path $script:AppDir 'lib\Common.ps1')
+. (Join-Path $script:AppDir 'lib\Mac1.ps1')
+. (Join-Path $script:AppDir 'auto\Mac1Screens.ps1')
+. (Join-Path $script:AppDir 'auto\smart\Intel.ps1')
+. (Join-Path $script:AppDir 'auto\smart\Dialogs.ps1')
+$script:Settings = @{ companyLabel = 'QA - Company'; branchLabel = 'Alshellah' }
+$script:RRMac = @{ proc = (Get-Process -Id $PID); pid = $PID; hwnd = [IntPtr]::Zero }
+$script:Mode = 'B'
+$FxDir = 'C:\Users\m.alshellah\AppData\Local\Temp\claude\s\948576513546\scratchpad'
+$tmp = Join-Path $env:TEMP ('rr_p22_' + [guid]::NewGuid().ToString('N').Substring(0, 6)); New-Item -ItemType Directory $tmp | Out-Null
+Initialize-RRIntel $tmp
+function Read-Dump([string]$File) {
+  $txt = [IO.File]::ReadAllText($File).TrimStart([char]0xFEFF)
+  $out = @()
+  foreach ($m in [regex]::Matches($txt, '(?ms)^(\w+)\|(.*?)\|([^|\r\n]*)\|(-?\d+),(-?\d+) (\d+)x(\d+)\s*$')) {
+    $w = [int]$m.Groups[6].Value; $h = [int]$m.Groups[7].Value; $cx = [int]$m.Groups[4].Value; $cy = [int]$m.Groups[5].Value
+    $out += [pscustomobject]@{ Type = $m.Groups[1].Value; Name = $m.Groups[2].Value; Id = $m.Groups[3].Value; CX = $cx; CY = $cy; W = $w; H = $h; X = $cx - [int]($w / 2); Y = $cy - [int]($h / 2) }
+  }
+  return $out
+}
+function El([string]$Type, [string]$Name, [int]$CX, [int]$CY, [int]$W, [int]$H) { [pscustomobject]@{ Type = $Type; Name = $Name; Id = ''; CX = $CX; CY = $CY; W = $W; H = $H; X = $CX - [int]($W / 2); Y = $CY - [int]($H / 2) } }
+# Stand-ins: the screen is a queue of UI lists; a click is recorded and, when $script:AfterClick is set, the
+# next screen read returns it.
+$script:Screen = @(); $script:Clicks = New-Object System.Collections.ArrayList; $script:AfterClick = $null
+function Get-RRUi { return $script:Screen }
+function Invoke-RRClickAt([int]$X, [int]$Y, [int]$WaitMs = -1) {
+  $hit = @($script:Screen | Where-Object { $_.Type -eq 'Button' -and [Math]::Abs($_.CX - $X) -le 2 -and [Math]::Abs($_.CY - $Y) -le 2 })[0]
+  [void]$script:Clicks.Add($(if ($hit) { if ($hit.Name) { $hit.Name } else { '(X)' } } else { "($X,$Y)" }))
+  if ($null -ne $script:AfterClick) { $script:Screen = $script:AfterClick }
+}
+function Write-RRAutoLog($t) { }
+function Get-RRMac1ImageQuiet { $b = New-Object System.Drawing.Bitmap 60, 60; $g = [System.Drawing.Graphics]::FromImage($b); $g.Clear([System.Drawing.Color]::SteelBlue); $g.FillRectangle([System.Drawing.Brushes]::White, 10, 10, 20, 20); $g.Dispose(); return $b }
+function Start-Sleep { }   # no waiting in the tests
+$results = New-Object System.Collections.ArrayList
+function Add-T([string]$Id, [string]$What, [bool]$Ok, [string]$Detail) { [void]$results.Add([pscustomobject]@{ Id = $Id; Result = $(if ($Ok) { 'Passed' } else { 'FAILED' }); What = $What; Detail = $Detail }) }
+function Reset([object[]]$Ui, $After) { $script:Screen = $Ui; $script:Clicks.Clear(); $script:AfterClick = $After; $script:RRDialogTries = @{} }
+
+$wo = @(Read-Dump (Join-Path $FxDir 'open1.txt'))          # WO screen with the open work order box at the end
+$woBase = @($wo | Select-Object -First ($wo.Count - 2))      # the same WO screen without the box
+$dash = @(Read-Dump (Join-Path $FxDir 'dash.txt'))
+$sync = @(Read-Dump (Join-Path $FxDir 'sync1.txt'))
+$syncBase = @($sync | Select-Object -First ($sync.Count - 3))
+
+# 1. The exact open work order message: Continue by its rule, checked afterwards.
+Reset $wo $woBase
+$r = Close-RRMessage
+Add-T 'T22-01' 'Open work order box (exact text): Continue pressed by rule open-wo-info' ($script:Clicks.Count -eq 1 -and $script:Clicks[0] -eq 'Continue' -and $r -eq 'The vehicle you have chosen already has an open work order.') "clicks: $($script:Clicks -join ', ')"
+$rec = @(Get-Content (Join-Path $tmp 'intel.jsonl') | ForEach-Object { $_ | ConvertFrom-Json } | Where-Object { $_.event -eq 'message rule' })[-1]
+Add-T 'T22-02' 'Rule record: evidence before and after, result verified (dialog gone, WorkOrder shown)' ($rec -and @($rec.evidence).Count -eq 2 -and $rec.result -like 'dialog gone, WorkOrder shown*' -and $rec.confidence -eq 'High') "result '$($rec.result)', evidence $(@($rec.evidence) -join ' + ')"
+# 2. The same text, but MAC1 does not show the work order screen afterwards: recorded as not verified.
+Reset $wo $dash
+$null = Close-RRMessage
+$rec = @(Get-Content (Join-Path $tmp 'intel.jsonl') | ForEach-Object { $_ | ConvertFrom-Json } | Where-Object { $_.event -eq 'message rule' })[-1]
+Add-T 'T22-03' 'Open work order box, wrong screen afterwards: recorded as not verified' ($rec.result -like 'dialog gone, but MAC1 shows Dashboard*' -and $rec.confidence -eq 'Medium') $rec.result
+# 3. Similar but not exact texts: Continue never pressed.
+foreach ($t in @('The vehicle has an open work order', 'The vehicle you have chosen already has an open work order', 'The customer you have chosen already has an open work order.')) {
+  $ui = $woBase + @((El 'Text' $t 960 545 433 20), (El 'Button' 'Continue' 960 597 433 44))
+  Reset $ui $woBase
+  $null = Close-RRMessage
+  $okT = -not ($script:Clicks -contains 'Continue')
+  Add-T 'T22-04' "Not the exact text: '$t'" $okT "clicks: $(if ($script:Clicks.Count) { $script:Clicks -join ', ' } else { 'none' })"
+}
+# 4. Unrelated messages with a Continue button.
+$ui = $dash + @((El 'Text' 'Do you want to continue without printing the invoice?' 960 520 420 22), (El 'Button' 'Continue' 880 590 160 44), (El 'Button' 'Cancel' 1048 590 160 44))
+Reset $ui $dash; $null = Close-RRMessage
+Add-T 'T22-05' 'Unrelated question with Continue and Cancel: Continue not pressed (Cancel by the old safe rule)' (-not ($script:Clicks -contains 'Continue')) "clicks: $($script:Clicks -join ', ')"
+$ui = $dash + @((El 'Text' 'Warning: the item price changed' 960 520 320 22), (El 'Button' 'Continue' 960 590 220 44))
+Reset $ui $dash; $null = Close-RRMessage
+Add-T 'T22-06' 'Unrelated warning with only Continue: nothing pressed' ($script:Clicks.Count -eq 0) "clicks: $(if ($script:Clicks.Count) { $script:Clicks -join ', ' } else { 'none' })"
+# 5. The exact text without its Continue button: the rule does not press anything else.
+$ui = $woBase + @((El 'Text' 'The vehicle you have chosen already has an open work order.' 960 545 433 20), (El 'Button' 'Ok' 960 597 200 44))
+Reset $ui $woBase; $null = Close-RRMessage
+$rec = @(Get-Content (Join-Path $tmp 'intel.jsonl') | ForEach-Object { $_ | ConvertFrom-Json } | Where-Object { $_.event -eq 'rule not applied' })[-1]
+Add-T 'T22-07' 'Exact text but no Continue button: rule not applied and recorded' ($rec -and $rec.analysis -like "*'Continue'*not in this dialog*" -and -not ($script:Clicks -contains 'Continue')) "clicks: $($script:Clicks -join ', ') ; $($rec.analysis)"
+# 6. Sync Completed and Server Error.
+$ui = $dash + @((El 'Button' '' 1176 461 46 46), (El 'Text' 'Sync Completed' 960 533 190 26), (El 'Button' 'Ok' 960 600 174 54))
+Reset $ui $dash; $r = Close-RRMessage
+Add-T 'T22-08' 'Sync Completed: Ok pressed by rule sync-completed' ($script:Clicks.Count -eq 1 -and $script:Clicks[0] -eq 'Ok' -and $r -eq 'Sync Completed') "clicks: $($script:Clicks -join ', ')"
+Reset $sync $syncBase; $r = Close-RRMessage
+Add-T 'T22-09' 'Server Error box (real screen): the X pressed by rule sync-server-error, not View Details' ($script:Clicks.Count -eq 1 -and $script:Clicks[0] -eq '(X)') "clicks: $($script:Clicks -join ', ')"
+# 7. Print prompt: Cancel, never Ok.
+$ui = $dash + @((El 'Text' 'Do you want to print invoice INV - TO_11000460?' 960 520 420 22), (El 'Button' 'Ok' 880 590 160 44), (El 'Button' 'Cancel' 1048 590 160 44))
+Reset $ui $dash; $null = Close-RRMessage
+Add-T 'T22-10' 'Print prompt (rule from the 14/11 knowledge): Cancel pressed, Ok not' ($script:Clicks.Count -eq 1 -and $script:Clicks[0] -eq 'Cancel') "clicks: $($script:Clicks -join ', ')"
+# 8. A dialog that stays after its button: 2 tries, then left to the old handler; no loop.
+$ui = $dash + @((El 'Button' '' 1176 461 46 46), (El 'Text' 'Sync Completed' 960 533 190 26), (El 'Button' 'Ok' 960 600 174 54))
+Reset $ui $null
+$null = Close-RRMessage; $null = Close-RRMessage; $n2 = $script:Clicks.Count
+$null = Close-RRMessage
+$skip = @(Get-Content (Join-Path $tmp 'intel.jsonl') | ForEach-Object { $_ | ConvertFrom-Json } | Where-Object { $_.event -eq 'rule not applied' -and $_.analysis -like '*2 tries*' }).Count
+Add-T 'T22-11' 'Dialog that stays: the rule presses at most 2 times in 60 s, then records and hands over' ($n2 -eq 2 -and $skip -ge 1) "clicks after 2 calls: $n2, after the 3rd: $($script:Clicks.Count) (old handler), skip records: $skip"
+# 9. Business buttons in the generic handler.
+$ui = $dash + @((El 'Text' 'Are you sure you want to delete this line?' 960 520 380 22), (El 'Button' 'Delete' 880 590 160 44), (El 'Button' 'Yes' 1048 590 160 44))
+Reset $ui $dash; $null = Close-RRMessage
+Add-T 'T22-12' 'Confirmation with Delete and Yes only: nothing pressed' ($script:Clicks.Count -eq 0) "clicks: $(if ($script:Clicks.Count) { $script:Clicks -join ', ' } else { 'none' })"
+# 10. Panel bounds (Discounts, real screen of 18/12) and nearby elements.
+$disc = @(Read-Dump (Join-Path $FxDir 'disc1.txt'))
+$p = @(Get-RRDialogs $disc | Where-Object { $_.kind -eq 'panel' })[0]
+$names = @($p.buttons | ForEach-Object { $_.name })
+Add-T 'P22-01' 'Discounts panel: Payment (WO cart, x 1757) is not a panel button' (-not ($names -contains 'Payment')) "panel buttons: $($names -join ', '); $($p.rule)"
+Add-T 'P22-02' 'Discounts panel: Cancel and Apply are panel buttons' (($names -contains 'Cancel') -and ($names -contains 'Apply')) ($names -join ', ')
+$b = $p.bounds
+$near = $disc + @((El 'Button' 'EdgeIn' ($b.right - 40) 700 60 40), (El 'Button' 'EdgeOut' ($b.right + 35) 700 60 40), (El 'Button' 'Overlap' ($b.right) 760 60 40), (El 'Button' 'AboveTitle' 400 ($b.top - 30) 60 30))
+$p2 = @(Get-RRDialogs $near | Where-Object { $_.kind -eq 'panel' })[0]
+$n2s = @($p2.buttons | ForEach-Object { $_.name })
+Add-T 'P22-03' 'Nearby elements: inside the edge in; outside, overlapping the edge, and above the title out' (($n2s -contains 'EdgeIn') -and -not ($n2s -contains 'EdgeOut') -and -not ($n2s -contains 'Overlap') -and -not ($n2s -contains 'AboveTitle')) ($n2s -join ', ')
+$narrow = $woBase + @((El 'Text' 'Discounts' 400 60 120 18), (El 'Button' 'Apply' 420 990 200 44))
+$p3 = @(Get-RRDialogs $narrow | Where-Object { $_.kind -eq 'panel' })[0]
+Add-T 'P22-04' 'A narrow title: bounds assumed, confidence Low, Payment still outside' ($p3.confidence -eq 'Low' -and -not (@($p3.buttons | ForEach-Object { $_.name }) -contains 'Payment')) "$($p3.rule); buttons $(@($p3.buttons | ForEach-Object { $_.name }) -join ', ')"
+# 11. Policy facts.
+Add-T 'S22-01' 'Continue is a business button everywhere except the open-wo-info rule' ((Get-RRButtonGroup 'Continue') -eq 'business' -and @((Get-RRDialogRules).messageRules | Where-Object { $_.button -eq 'Continue' }).Count -eq 1) ''
+Add-T 'S22-02' 'Dialogs.ps1 presses only the button its rule names; Intel.ps1 presses nothing' (-not ((Get-Content (Join-Path $script:AppDir 'auto\smart\Intel.ps1') -Raw) -match 'Invoke-RRClick')) ''
+Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
+$results | Format-Table -AutoSize -Wrap | Out-String -Width 260
+"Passed $(@($results | Where-Object Result -eq 'Passed').Count) of $($results.Count)"

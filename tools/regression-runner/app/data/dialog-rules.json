@@ -1,0 +1,178 @@
+{
+  "note": "Phase 2 Dialog and situation rules (Application layer, maintainer). Classes are tried in order; the first class whose pattern matches the dialog text wins. 'exact' texts give High confidence, 'pattern' gives Medium. Button groups say who may press a button: the engine presses only 'safe' buttons (and 'neutral' ones for a confirmation the tool did not ask for); 'business' buttons are pressed only by the flow step that names them. messageRules (step 2.2) are the ONLY actions of the engine: exact text (or fixed start), one named button, checked afterwards. Every other dialog is left to the existing handler, which never presses a business button.",
+  "schemaVersion": 1,
+  "classes": [
+    {
+      "id": "leaveWo",
+      "exact": [
+        "You are leaving this WO, do you want to save it?"
+      ],
+      "pattern": "^You are leaving this WO"
+    },
+    {
+      "id": "session",
+      "exact": [],
+      "pattern": "(?i)(session (has )?expired|session is (no longer|not) valid|unauthori[sz]ed|log ?in again|sign ?in again|token (has )?expired)"
+    },
+    {
+      "id": "day",
+      "exact": [],
+      "pattern": "(?i)(open the day|open a day|open day first|day is not open|day not open|day is closed|no (open|active) (working |business )?day|working day is not|business day is not|shift is not open|open (a|the) shift)"
+    },
+    {
+      "id": "error",
+      "exact": [
+        "Server Error"
+      ],
+      "pattern": "(?i)(server error|\\berror\\b|failed|went wrong|try again|unexpected|cannot be (saved|processed)|not (be )?completed|no internet|connection (lost|failed|error))"
+    },
+    {
+      "id": "validation",
+      "exact": [],
+      "pattern": "(?i)(is required|required\\b|invalid|not valid|must be|must not|format|digits|only one|not allowed|exceed|more than|less than)"
+    },
+    {
+      "id": "confirmation",
+      "exact": [],
+      "pattern": "(?i)(are you sure|do you want|want to (delete|void|clear|remove|cancel|close|save)|confirm)"
+    },
+    {
+      "id": "success",
+      "exact": [
+        "Sync Completed",
+        "Return Completed",
+        "Shared successfully"
+      ],
+      "pattern": "(?i)(completed|success|successfully|saved|was saved|done\\b|synced)"
+    },
+    {
+      "id": "info",
+      "exact": [
+        "The vehicle you have chosen already has an open work order.",
+        "The vehicle you have chosen already has an open work order, would like to continue with it?"
+      ],
+      "pattern": "(?i)(already has|already|please note|information|note:)"
+    },
+    {
+      "id": "warning",
+      "exact": [],
+      "pattern": "(?i)(warning|attention|caution|not available|unavailable|denied|permission)"
+    }
+  ],
+  "panels": [
+    {
+      "title": "Discounts",
+      "kind": "panel"
+    },
+    {
+      "title": "Share Options",
+      "kind": "panel"
+    },
+    {
+      "title": "Payment Methods",
+      "kind": "panel"
+    }
+  ],
+  "buttons": {
+    "safe": [
+      "Ok",
+      "OK",
+      "Close",
+      "Done",
+      "Dismiss",
+      "Later",
+      "Not now",
+      "Skip",
+      "Back",
+      "View Details"
+    ],
+    "neutral": [
+      "Cancel",
+      "No"
+    ],
+    "business": [
+      "Delete",
+      "Delete it",
+      "Void",
+      "Remove",
+      "Clear cart",
+      "Confirm",
+      "Confirm Payment",
+      "Pay",
+      "Payment",
+      "Yes",
+      "Save",
+      "Save as Draft",
+      "Submit",
+      "Return",
+      "Refund",
+      "Close Day",
+      "Open Day",
+      "Sync",
+      "Continue",
+      "Apply"
+    ]
+  },
+  "busy": {
+    "names": [
+      "Loading",
+      "Please wait",
+      "Processing",
+      "Syncing"
+    ],
+    "types": [
+      "ProgressBar"
+    ]
+  },
+  "screens": {
+    "signIn": "(?i)^\\s*(Login to MAC ?One|Login with username)",
+    "workOrder": "Search by item name",
+    "payment": "Confirm Payment",
+    "dashboardTabs": [
+      "Overview",
+      "Sales",
+      "WO info",
+      "Cash",
+      "Inventory"
+    ]
+  },
+  "messageRules": [
+    {
+      "id": "open-wo-info",
+      "exact": "The vehicle you have chosen already has an open work order.",
+      "button": "Continue",
+      "expectScreen": "WorkOrder",
+      "source": "UI dump open1, 2026-12-18, MAC1 1.2.602; the existing handler pressed Continue in the runs of 2026-12-18",
+      "verified": true
+    },
+    {
+      "id": "open-wo-continue",
+      "exact": "The vehicle you have chosen already has an open work order, would like to continue with it?",
+      "button": "Continue",
+      "expectScreen": "WorkOrder",
+      "source": "Run 20261220-1110_1.2.604_Full_A, intel 017_message.png, 2026-12-20, MAC1 1.2.604: buttons Delete it and Continue, no X; seen when the vehicle's open work order was saved as a draft. Continue only reopens the work order; the flow still refuses a work order the run did not make",
+      "verified": false
+    },
+    {
+      "id": "sync-completed",
+      "exact": "Sync Completed",
+      "button": "Ok",
+      "source": "Screenshot 2026-12-19 17:58 and closed with Ok at 18:33, MAC1 1.2.602",
+      "verified": true
+    },
+    {
+      "id": "sync-server-error",
+      "startsWith": "Server Error",
+      "button": "X",
+      "source": "UI dump sync1, 2026-12-18, MAC1 1.2.602 (Sync of a branch with a local database); the existing handler closed it with the X",
+      "verified": true
+    },
+    {
+      "id": "print-invoice-prompt",
+      "startsWith": "Do you want to print invoice",
+      "button": "Cancel",
+      "source": "knowledge/02-macone-app-map.md 2.1.1 step 10 (2026-11-14, MAC1 1.2.48x): Ok prints, Cancel skips printing. Not seen on 1.2.602 (Share Options shows instead)",
+      "verified": false
+    }
+  ]
+}

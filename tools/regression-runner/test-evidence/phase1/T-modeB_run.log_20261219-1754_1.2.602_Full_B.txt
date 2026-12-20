@@ -1,0 +1,14 @@
+17:54:41  Automatic run of 4 case(s): TC-WO-001, TC-POS-013, TC-POS-019, TC-POS-009
+17:54:41  Execution mode B: Execute Without DB Checks. No database connection is made; database validations are reported as Not Verified.
+17:54:41  MAC1 found (MAC1 is open): C:\Users\m.alshellah\Downloads\MacOne\Minerets.Shop.MacOne.exe
+17:54:41  Mode B: the QA database is not used. DB checks are Not Verified; every case still runs through MAC1.
+17:54:41  Note: Screen 1920 x 1080, scale 125 percent (MAC1 gets 1536 x 816). The automatic cases run, adapted to this size, but they were tried on MAC1 only on Full HD at scale 100 percent: check the screenshots of the results.
+17:54:41  Vehicle 5281DRB, bay Bay - 01, service 'Car Wash', product 'Tire - Item', return item 'QA_SST Brake Check'.
+17:55:03  The dashboard was not reached at the start: The MAC1 dashboard could not be reached (Back, Esc and closing the messages did not help).
+17:55:25  MAC1 version not read: The MAC1 dashboard could not be reached (Back, Esc and closing the messages did not help).
+17:55:50  This branch works with a local database (Sync is in the MAC1 menu): MAC1 data reaches the QA database only through Sync. Pressing Sync now.
+17:55:51  Menu: System & Devices > Sync
+17:57:53  Sync: no message from MAC1
+17:58:15  The branch mode (online or local database) was not checked: The MAC1 dashboard could not be reached (Back, Esc and closing the messages did not help).
+17:58:37  MAC1 window 1920 x 1020 pixels, display scale 125 percent, layout 1536 x 816: mapped to the reference 1920 x 1032 by edges (this size is not tried on MAC1 yet)
+17:58:55  Stopped: Stopped by the user.

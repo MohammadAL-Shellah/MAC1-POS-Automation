@@ -1,0 +1,113 @@
+{
+ "runId": "20261219-1907_1.2.602_Smoke_B",
+ "res": [
+  {
+   "id": "U-01",
+   "result": "Passed",
+   "what": "Bootstrap: settings come with layers, no password value",
+   "detail": "layers 39, sqlPasswordState saved"
+  },
+  {
+   "id": "U-02",
+   "result": "Passed",
+   "what": "Upgrade on this PC: own settings kept (branch, stores, passwords readable)",
+   "detail": "branch Alshellah, import: 2026-12-19 17:39:47: Imported from version 1.1 settings (a saved password decrypts for this Windows user)."
+  },
+  {
+   "id": "U-03",
+   "result": "Passed",
+   "what": "Settings check: mode A and B ready",
+   "detail": "{\"A\":[],\"B\":[],\"warn\":[]}"
+  },
+  {
+   "id": "U-04",
+   "result": "Passed",
+   "what": "Home: mode tiles shown, none preselected",
+   "detail": ""
+  },
+  {
+   "id": "U-05",
+   "result": "Passed",
+   "what": "Settings window: My settings, This PC, Team (read only), Application",
+   "detail": ""
+  },
+  {
+   "id": "U-06",
+   "result": "Passed",
+   "what": "Settings: Stores of my branch lists the InvStoreBranch stores",
+   "detail": "Branch Alshellah: 3 store(s) linked in the database (InvStoreBranch)."
+  },
+  {
+   "id": "U-07",
+   "result": "Passed",
+   "what": "Start without a mode is refused",
+   "detail": ""
+  },
+  {
+   "id": "U-08",
+   "result": "Passed",
+   "what": "Mode B run: mode stored in run.json, no database name",
+   "detail": "run 20261219-1907_1.2.602_Smoke_B, mode B, database ''"
+  },
+  {
+   "id": "U-09",
+   "result": "Passed",
+   "what": "Run header: mode chip shown",
+   "detail": ""
+  },
+  {
+   "id": "U-10",
+   "result": "Passed",
+   "what": "Mode B precheck: no database test",
+   "detail": "Mode B: the database is not used."
+  },
+  {
+   "id": "U-11",
+   "result": "Passed",
+   "what": "Mode B run: a DB check request is refused",
+   "detail": "Mode B (Execute Without DB Checks): this run makes no database query."
+  },
+  {
+   "id": "U-12",
+   "result": "Passed",
+   "what": "The mode of a run cannot change",
+   "detail": "The execution mode of this run is B and cannot change. Start a new run for the other mode."
+  },
+  {
+   "id": "U-13",
+   "result": "Passed",
+   "what": "Finish tab: mode banner and the new result column",
+   "detail": ""
+  },
+  {
+   "id": "U-14",
+   "result": "Passed",
+   "what": "PDF report from the page route",
+   "detail": "MAC1_Regression_Report_1.2.602_Smoke_ModeB_20261219-1907.pdf"
+  },
+  {
+   "id": "U-15",
+   "result": "Passed",
+   "what": "HTML report: execution mode, banner and coverage section",
+   "detail": ""
+  },
+  {
+   "id": "U-16",
+   "result": "Passed",
+   "what": "Export (results.tsv) written",
+   "detail": ""
+  },
+  {
+   "id": "U-17",
+   "result": "Passed",
+   "what": "Old run opens: results kept, mode shown as not recorded",
+   "detail": ""
+  },
+  {
+   "id": "U-18",
+   "result": "Passed",
+   "what": "No page script error",
+   "detail": ""
+  }
+ ]
+}

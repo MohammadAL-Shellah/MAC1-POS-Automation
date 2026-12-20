@@ -3,6 +3,8 @@
 
 const OUTCOMES = [
   { key: 'Passed', cls: 'pass', tsv: 'Passed' },
+  // Mode B only: every screen check passed, some database validations are Not Verified. Never counted as Passed.
+  { key: 'Passed on UI, DB Not Verified', cls: 'uiok', tsv: 'Inconclusive' },
   { key: 'Failed', cls: 'fail', tsv: 'Failed' },
   { key: 'Blocked', cls: 'block', tsv: 'Blocked' },
   { key: 'Needs investigation', cls: 'inv', tsv: 'Inconclusive' },
@@ -11,6 +13,138 @@ const OUTCOMES = [
 const OC = Object.fromEntries(OUTCOMES.map(o => [o.key, o]));
 const LEVEL_SETS = { Smoke: ['Smoke'], Core: ['Smoke', 'Core'], Full: ['Smoke', 'Core', 'Full'] };
 const SEVERITIES = ['1 - Critical', '2 - High', '3 - Medium', '4 - Low'];
+const UIOK = 'Passed on UI, DB Not Verified';
+const MODES = {
+  A: { name: 'Mode A: Execute Full Regression', short: 'Mode A', text: 'All cases through MAC1, with the screen checks and the database checks. Needs your SQL login and access to the QA database.' },
+  B: { name: 'Mode B: Execute Without DB Checks', short: 'Mode B', text: 'All cases through MAC1 with screen checks only. No database connection is made; database validations are reported as Not Verified.' },
+};
+function modeOf(run) { return run && (run.mode === 'A' || run.mode === 'B') ? run.mode : ''; }
+function modeChip(m) { return h('span', { class: 'mode-chip ' + (m || 'none'), title: m ? MODES[m].name : 'Run made before the execution modes' }, m ? MODES[m].short : 'Mode not recorded'); }
+// Database validation coverage of a case (from the automatic run).
+function coverageOf(r) { return (r && r.auto && r.auto.coverage) || null; }
+// Phase 2: the Execution Intelligence Log of the run (auto\intel.jsonl), loaded from the server.
+const INTEL_CLASSES = ['Verified', 'Exploratory Observation', 'Unexpected Behavior', 'Potential Risk', 'Not Verified'];
+const INTEL_CLS = { 'Verified': 'pass', 'Exploratory Observation': 'notrun', 'Unexpected Behavior': 'block', 'Potential Risk': 'fail', 'Not Verified': 'inv' };
+async function loadIntel() {
+  if (!S.run) return;
+  try { const r = await api(`/api/auto/intel?id=${encodeURIComponent(S.run.id)}`); S.intel = { runId: S.run.id, records: r.records || [] }; } catch { }
+}
+function intelFor(code) { return (S.intel && S.run && S.intel.runId === S.run.id) ? S.intel.records.filter(x => !code || x.case === code) : []; }
+function intelCounts(list) { const c = {}; for (const k of INTEL_CLASSES) c[k] = 0; for (const x of list) c[x.classification || 'Exploratory Observation'] = (c[x.classification || 'Exploratory Observation'] || 0) + 1; return c; }
+function intelTable(list) {
+  return h('table', { class: 't' }, h('thead', null, h('tr', null, ['Time', 'Event', 'Observed and analysis', 'Decision and action', 'Result', 'Confidence', 'Class', 'Evidence'].map(x => h('th', null, x)))),
+    h('tbody', null, list.map(x => h('tr', null,
+      h('td', { class: 'nowrap small' }, (x.at || '').slice(11)), h('td', { class: 'small' }, x.event, x.action ? h('div', { class: 'faint' }, x.action) : null),
+      h('td', { class: 'small' }, x.analysis || ''), h('td', { class: 'small' }, x.decision || '', x.actionTaken && x.actionTaken !== 'none' ? h('div', { class: 'faint' }, x.actionTaken) : null),
+      h('td', { class: 'small' }, x.result || ''), h('td', { class: 'small' }, x.confidence || ''),
+      h('td', null, h('span', { class: 'st ' + (INTEL_CLS[x.classification] || 'notrun') }, x.classification || '')),
+      h('td', { class: 'small' }, (x.evidence || []).filter(e => /^auto\//.test(e)).map(e => h('a', { href: `/runs/${encodeURIComponent(S.run.id)}/${e}`, target: '_blank', style: 'display:block' }, e.split('/').pop())))))));
+}
+// Phase 3: the safe exploration of the run (auto\explore.json).
+async function loadExplore() {
+  if (!S.run) return;
+  try { const r = await api(`/api/explore/result?id=${encodeURIComponent(S.run.id)}`); S.explore = { runId: S.run.id, data: r.explore }; } catch { }
+  await loadQuality();
+}
+function exploreData() { return (S.explore && S.run && S.explore.runId === S.run.id) ? S.explore.data : null; }
+// Phase 3.6: quality intelligence of the run (/api/run/quality, the same object as the PDF report section 4d).
+async function loadQuality() {
+  if (!S.run) return;
+  try { const r = await api(`/api/run/quality?id=${encodeURIComponent(S.run.id)}`); S.quality = { runId: S.run.id, data: r.quality }; } catch { }
+}
+function qualityData() { return (S.quality && S.run && S.quality.runId === S.run.id) ? S.quality.data : null; }
+const kv = o => Object.entries(o || {}).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(', ');
+// Neutral blocks (title, text, table) rendered both on the Finish tab and in the HTML report.
+function qualityBlocks(q) {
+  if (!q) return [];
+  const B = [], c = q.cases || {}, e = q.exploration;
+  B.push({ title: 'Results and their basis', text: 'Counted from the run files; nothing estimated. Test case results and exploration findings are kept apart.',
+    head: ['Part', 'Basis', 'Counted result'], rows: [
+      ['Automated and manual test cases', c.basis, `${c.withResult} of ${c.total} with a result (${c.automatic} automatic, ${c.manual} manual): ${kv(c.byOutcome)}`],
+      e ? ['Autonomous exploration', e.simulated ? 'SIMULATION (not real MAC1)' : e.basis, `${e.executed} action(s) run, ${e.skipped} skipped, ${e.isolated} isolated; findings: ${Object.entries(e.byClass || {}).map(([k, v]) => `${k} ${v}`).join(', ')}`]
+        : ['Autonomous exploration', 'none in this run', '']] });
+  if (e) B.push({ title: 'Exploration findings', head: ['Findings', 'Count', 'Meaning'], rows: [
+    ['Verified defects (Confirmed Defect)', e.byClass['Confirmed Defect'], 'written requirement, reproduced, verified screen; bug drafts only'],
+    ['Unexpected Behavior', e.byClass['Unexpected Behavior'], 'no written rule, or not fully sure'],
+    ['Potential Risks', e.byClass['Potential Risk'], ''],
+    ['Unverified observations (Observation, Not Verified)', (e.byClass['Exploratory Observation'] || 0) + (e.byClass['Not Verified'] || 0), 'not judged as defects'],
+    ['Known issues, duplicates, seen before, new', `${e.known}, ${e.duplicates}, ${e.seenBefore}, ${e.new}`, 'known issues and duplicates are not reported again']] });
+  if (q.coverage) {
+    B.push({ title: 'Exploration coverage', text: q.coverage.text, head: ['Not explored on this build', 'Screen', 'Related cases'], rows: (q.coverage.notExplored || []).slice(0, 30).map(x => [x.id, x.screen, x.testCases]) });
+    B.push({ title: 'Areas not explored', head: ['Area', 'Reason'], rows: [...(q.coverage.screensWithoutActions || []), ...(q.coverage.excluded || [])].map(x => [x.area, x.reason]) });
+  }
+  const r = q.recovery || {};
+  B.push({ title: 'Recovery', text: `${r.text}. Outcomes: ${Object.entries(r.byOutcome || {}).map(([k, v]) => `${k} ${v}`).join(', ')}. Repeats refused: ${r.repeatRefused}. Second chances in the cases: ${r.caseSecondChances}; data risks: ${r.caseDataRisks}.`,
+    head: ['Context', 'Cause', 'Strategy and action', 'Outcome', 'After'], rows: (r.list || []).slice(0, 40).map(x => [x.context, x.cause, `${x.strategy}: ${x.done}`, x.outcome, x.after]) });
+  const ev = q.evidence || {};
+  B.push({ title: 'Evidence quality', text: `${ev.text}. Cases passed without a screenshot: ${ev.casesPassedWithoutEvidence}.`, head: ['Item', 'Missing evidence'], rows: (ev.missing || []).slice(0, 30).map(x => [x.item, x.missing]) });
+  if (q.knowledge) { const k = q.knowledge, u = k.reused || {}; const j = a => (a && a.length) ? a.join('; ') : 'none';
+    B.push({ title: 'Knowledge reuse and learning', head: ['Knowledge', 'Value'], rows: [
+      ['Scenarios skipped as already explored on this build', u.skippedAsExplored], ['Known findings recognised (qa-rules.json)', u.knownFindings], ['Findings seen before on this PC', u.seenBeforeOnPc],
+      ['New knowledge entries / entries updated', `${k.newEntries} / ${k.updated}`], ['Screen changes since an older build', j(k.changed)], ['Catalog definitions contradicted by MAC1', j(k.contradictions)], ['Earlier findings not reproduced (possibly fixed)', j(k.notReproduced)]] }); }
+  const kvw = q.knowledgeView;
+  if (kvw && kvw.total) { const sts = ['Verified (real MAC1)', 'Verified (simulation)', 'Inferred (requirement)', 'Historical (revalidate)', 'Unknown'];
+    B.push({ title: `Knowledge of this PC (${kvw.total} entries; status for build ${kvw.build})`, head: ['Kind', ...sts], rows: Object.entries(kvw.byKind || {}).map(([k, v]) => [k, ...sts.map(x => v[x])]) }); }
+  const hh = q.health || {};
+  B.push({ title: 'Execution health', head: ['Indicator', 'Value'], rows: [['Exploration duration', hh.explorationDuration || '-'], ['Exploration stopped', hh.explorationStopped || 'no'], ['Recoveries (recovered)', `${hh.recoveries} (${hh.recovered})`],
+    ['MAC1 not responding', hh.notResponding], ['Session checks / pauses', `${hh.sessionChecks} / ${hh.sessionPaused}`], ['Second chances / data risks (cases)', `${hh.secondChances} / ${hh.dataRisks}`], ['Intelligence records by class', Object.entries(hh.intelByClass || {}).map(([k, v]) => `${k} ${v}`).join(', ')]] });
+  B.push({ title: 'Confidence levels', head: ['Class or level', 'Meaning'], rows: (q.confidence || []).map(x => [x.class, x.meaning]) });
+  B.push({ title: 'Risk-based recommendations', text: (q.recommendations || []).length ? '' : 'No recommendation: nothing counted calls for one.', head: ['Priority', 'Recommendation', 'Based on'], rows: (q.recommendations || []).map(x => [x.priority, x.text, x.from]) });
+  if ((q.decisions || []).length) B.push({ title: 'Decision log', head: ['Item', 'Decision', 'Reason', 'After'], rows: q.decisions.slice(0, 60).map(x => [x.what, x.decision, x.reason, x.after + (x.recovery ? ` (recovery: ${x.recovery})` : '')]) });
+  return B;
+}
+function qualityCard() {
+  const q = qualityData(); if (!q) return null;
+  const B = qualityBlocks(q);
+  return h('div', { class: 'card' }, h('h2', null, 'Quality intelligence'),
+    h('p', { class: 'muted small', style: 'margin-top:-6px' }, q.exploration && q.exploration.simulated ? 'The exploration of this run is a SIMULATION, not the real MAC1.' : 'Counted from the run files; the same figures as the PDF report.'),
+    B.map((b, i) => section('q' + i, b.title, b.rows && b.rows.length ? String(b.rows.length) : '', i < 2, b.text ? h('p', { class: 'small' }, b.text) : null,
+      b.rows && b.rows.length ? h('table', { class: 't' }, h('thead', null, h('tr', null, b.head.map(t => h('th', null, t)))), h('tbody', null, b.rows.map(rw => h('tr', null, rw.map(v => h('td', { class: 'small' }, String(v ?? ''))))))) : null)));
+}
+function qualityReportHtml() {
+  const q = qualityData(); if (!q) return '<p class="faint">No quality data.</p>';
+  return qualityBlocks(q).map(b => `<h3>${esc(b.title)}</h3>${b.text ? `<p>${esc(b.text)}</p>` : ''}${b.rows && b.rows.length ? `<table class="t"><tr>${b.head.map(t => `<th>${esc(t)}</th>`).join('')}</tr>${b.rows.map(rw => `<tr>${rw.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</table>` : ''}`).join('');
+}
+const FIND_CLS = { 'Confirmed Defect': 'fail', 'Unexpected Behavior': 'block', 'Potential Risk': 'fail', 'Exploratory Observation': 'notrun', 'Not Verified': 'inv', 'Verified': 'pass' };
+async function startExplore() {
+  if (S.auto.alive) return;
+  if (!modeOf(S.run)) { toast('Choose the execution mode of this run first (Run automatic cases asks for it).', true); return; }
+  const ok = confirm('Safe exploration of MAC1\n\nThe tool clicks only the dashboard tabs, the Inventory and Sales filters, the search fields and the menu, and reads the screen after each action. ' +
+    'It never pays, invoices, returns, voids, opens or closes the day, syncs, saves or deletes, and it makes no database connection.\n\n' +
+    'MAC1 must be open on the dashboard of your branch. At most 50 actions, 10 minutes. Scenarios already explored on this build are skipped.\n\nDo not use the mouse or keyboard until it finishes. Continue?');
+  if (!ok) return;
+  try {
+    await api(`/api/explore/start?id=${encodeURIComponent(S.run.id)}`, { build: S.run.build });
+    S.auto.alive = true; S.auto.wasAlive = true;
+    toast('Exploration started. Keep your hands off the mouse and keyboard.');
+    drawAutoPanel(); S.auto.timer = setTimeout(pollAuto, 1500);
+  } catch (e) { toast('Could not start the exploration: ' + e.message, true); }
+}
+function exploreCard() {
+  const x = exploreData();
+  if (!x) return null;
+  const s = x.summary || {};
+  const fl = (x.findings || []);
+  const rows = fl.map(f => h('tr', null, h('td', null, h('span', { class: 'st ' + (FIND_CLS[f.class] || 'notrun') }, f.class)), h('td', { class: 'small' }, f.ruleId), h('td', { class: 'small' }, f.screen),
+    h('td', { class: 'small' }, f.detail, h('div', { class: 'faint' }, `expected ${f.expected}; actual ${f.actual}`)), h('td', { class: 'small' }, f.known || f.earlier || (f.report ? 'new' : '')), h('td', { class: 'small' }, f.source)));
+  const sc = (x.scenarios || []).map(c => h('tr', null, h('td', { class: 'small' }, c.label, c.input ? h('div', { class: 'faint' }, String(c.input).slice(0, 40)) : null), h('td', { class: 'small' }, c.decision), h('td', { class: 'small' }, c.reason),
+    h('td', { class: 'small' }, (c.checks || []).length ? `${(c.checks || []).filter(k => k.ok).length}/${(c.checks || []).length} OK` : ''), h('td', { class: 'small' }, (c.testCases || []).join(', ') + (c.beyond ? ' (beyond the cases)' : ''))));
+  const tours = (x.tours || []).map(t => h('div', { style: 'margin:6px 0' }, h('b', { class: 'small' }, `Tour ${t.name} (${t.at})`),
+    h('table', { class: 't' }, h('thead', null, h('tr', null, ['Tab', 'Reached', 'Screen', 'Figures'].map(c => h('th', null, c)))),
+      h('tbody', null, Object.entries(t.tabs || {}).map(([tab, v]) => h('tr', null, h('td', null, tab), h('td', null, v.reached ? (v.verified ? 'yes, verified' : 'yes, not verified') : 'no'),
+        h('td', { class: 'small' }, v.screenId || v.reason || ''), h('td', { class: 'small' }, Object.entries(v.figures || {}).map(([k, n]) => `${k}=${n === null ? '?' : n}`).join(', '))))))));
+  return h('div', { class: 'card' }, h('h2', null, 'Safe exploration'),
+    h('p', { class: 'muted small', style: 'margin-top:-6px' }, `${x.startedAt} to ${x.finishedAt || '...'}: ${s.executed || 0} action(s) run, ${s.skipped || 0} skipped, ${s.findings || 0} finding(s), ${s.newFindings || 0} new.${x.stoppedReason ? ' Stopped: ' + x.stoppedReason : ''} A Confirmed Defect needs a written requirement and stays a bug draft.`),
+    h('div', { class: 'chips' }, Object.entries(s.byClass || {}).map(([k, v]) => h('span', { class: 'st ' + (FIND_CLS[k] || 'notrun'), style: 'margin-right:6px' }, `${k}: ${v}`))),
+    fl.length ? section('exFind', 'Findings', String(fl.length), true, h('table', { class: 't' }, h('thead', null, h('tr', null, ['Class', 'Rule', 'Screen', 'Detail', 'Known or new', 'Source'].map(t => h('th', null, t)))), h('tbody', null, rows))) : h('p', { class: 'small muted' }, 'No finding.'),
+    tours.length ? section('exTour', 'Cross-tab tours (Overview, Sales, WO info, Cash, Inventory)', String(tours.length), true, ...tours) : null,
+    section('exSc', 'Scenarios', String((x.scenarios || []).length), false, h('table', { class: 't' }, h('thead', null, h('tr', null, ['Scenario', 'Decision', 'Reason', 'Checks', 'Related cases'].map(t => h('th', null, t)))), h('tbody', null, sc))));
+}
+function coverageTotals() {
+  const t = { cases: 0, dbQueries: 0, dbChecks: 0, notVerified: 0, uiChecks: 0, withNotVerified: 0 };
+  for (const c of S.run.cases) { const v = coverageOf(S.run.results[c.id]); if (!v) continue; t.cases++; t.dbQueries += v.dbQueries || 0; t.dbChecks += v.dbChecks || 0; t.uiChecks += v.uiChecks || 0; const n = (v.notVerified || []).length; t.notVerified += n; if (n) t.withNotVerified++; }
+  return t;
+}
 
 const S = { boot: null, run: null, view: 'home', tab: 'execute', caseId: null, filterText: '', filterStatus: 'all',
             activeCheck: {}, dirty: false, saveTimer: null, saving: false, busy: false,
@@ -113,6 +247,7 @@ function suggestion() {
     if (l !== 'Smoke' && s.Failed) reasons.push(`${l}: ${s.Failed} case(s) failed. The release decision is the manager's.`);
     if (s.Blocked) reasons.push(`${l}: ${s.Blocked} case(s) blocked.`);
     if (s['Needs investigation']) reasons.push(`${l}: ${s['Needs investigation']} case(s) need investigation.`);
+    if (s[UIOK]) reasons.push(`${l}: ${s[UIOK]} case(s) passed on the screen only; their database validations are Not Verified (mode B). The QA lead accepts them in the release decision.`);
     if (s['Not run']) reasons.push(`${l}: ${s['Not run']} case(s) not run.`);
     if (s.noEvidence.length) reasons.push(`${l}: ${s.noEvidence.length} passed case(s) have no evidence attached.`);
   }
@@ -129,6 +264,7 @@ function summaryOf() {
     id: S.run.id, createdAt: S.run.createdAt, updatedAt: S.run.updatedAt, tester: S.run.tester, build: S.run.build, portal: S.run.portal,
     level: S.run.level, total: all.total, done: all.done, passed: all.Passed, failed: all.Failed, blocked: all.Blocked,
     smokeFailed: sm.Failed, decision: S.run.decision.final || '', company: S.run.company,
+    mode: modeOf(S.run), uiPassed: all[UIOK], branch: S.run.branch, environment: S.run.environment,
   };
 }
 function markDirty() {
@@ -165,6 +301,7 @@ function renderTop() {
     h('span', null, 'Build ', h('b', null, S.run.build)),
     h('span', null, h('b', null, S.boot.flow.levels.find(l => l.key === S.run.level).name)),
     h('span', null, `${S.run.company}, ${S.run.branch}`),
+    modeChip(modeOf(S.run)),
     bar, h('span', null, `${st.done} of ${st.total} (${pct}%)`),
   );
 }
@@ -191,23 +328,40 @@ function renderHome() {
     }));
   };
   drawLevels();
+  // The execution mode: nothing preselected, the tester chooses for every run.
+  const md = { value: '' };
+  const modeBox = h('div', { class: 'mode-tiles' });
+  const drawModes = () => {
+    const ck = (set._check || {});
+    modeBox.replaceChildren(...['A', 'B'].map(m => {
+      const c = ck[m];
+      return h('label', { class: 'mode-tile' + (md.value === m ? ' sel' : '') },
+        h('div', { class: 'mt-name' }, h('input', { type: 'radio', name: 'mode', checked: md.value === m, onchange: () => { md.value = m; drawModes(); } }), MODES[m].name),
+        h('div', { class: 'mt-text' }, MODES[m].text),
+        c && !c.ok ? h('div', { class: 'mt-text', style: 'color:var(--fail)' }, `Settings missing: ${c.errors.length}. Open Settings to see them.`) : null);
+    }));
+  };
+  drawModes();
   const f = {
     tester: h('input', { value: set.testerName || '', placeholder: 'Your name' }),
     build: h('input', { class: 'big-input', placeholder: 'For example 1.2.602' }),
     portal: h('input', { placeholder: 'For example 2026.12.17.1' }),
-    vehicles: h('input', { value: '5281DRB, 5282GZT' }),
+    vehicles: h('input', { value: [set.autoPlate, set.autoPlate2].filter(Boolean).join(', ') }),
     notes: h('textarea', { placeholder: 'Optional: why this run, what changed in the build' }),
   };
   const start = async () => {
     const build = f.build.value.trim();
     if (!build) { toast('Enter the MAC1 build from System & Devices > About.', true); f.build.focus(); return; }
     if (!f.tester.value.trim()) { toast('Enter the tester name.', true); f.tester.focus(); return; }
+    if (!md.value) { toast('Choose the execution mode: A (with database checks) or B (without database checks).', true); return; }
+    const ck = (set._check || {})[md.value];
+    if (ck && !ck.ok) { settingsProblem(md.value, ck); return; }
     const d = new Date();
-    const id = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}_${build.replace(/[^A-Za-z0-9.]/g, '')}_${lv.value}`;
+    const id = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}_${build.replace(/[^A-Za-z0-9.]/g, '')}_${lv.value}_${md.value}`;
     S.run = {
-      schema: 1, id, createdAt: nowText(), updatedAt: nowText(), tester: f.tester.value.trim(), build, portal: f.portal.value.trim(),
+      schema: 1, id, mode: md.value, createdAt: nowText(), updatedAt: nowText(), tester: f.tester.value.trim(), build, portal: f.portal.value.trim(),
       level: lv.value, vehicles: f.vehicles.value.trim(), notes: f.notes.value.trim(),
-      company: set.companyLabel, branch: set.branchLabel, environment: set.environmentLabel, database: set.sqlDatabase, server: set.sqlServer,
+      company: set.companyLabel, branch: set.branchLabel, environment: set.environmentLabel, database: md.value === 'B' ? '' : set.sqlDatabase, server: md.value === 'B' ? '' : set.sqlServer,
       computer: S.boot.computer, windowsUser: S.boot.windowsUser,
       casesSource: { generatedAt: cs.generatedAt, source: cs.source, planVersion: (S.boot.planInfo || {}).planVersion || '' },
       cases: buildRunCases(lv.value), results: {}, prep: {}, figures: [], figureChecks: [], lastParams: {},
@@ -232,6 +386,7 @@ function renderHome() {
       h('td', { class: 'nowrap' }, when(r.createdAt)),
       h('td', { class: 'nowrap' }, h('b', null, r.build)),
       h('td', null, h('span', { class: 'badge ' + r.level }, r.level)),
+      h('td', null, modeChip(r.mode)),
       h('td', { class: 'nowrap' }, h('span', { class: 'mini-bar' }, h('span', { style: `width:${pct}%` })), h('span', { class: 'small muted' }, ` ${r.done}/${r.total}`)),
       h('td', { class: 'num' }, r.failed ? h('span', { class: 'st fail' }, r.smokeFailed ? `${r.failed} (Smoke ${r.smokeFailed})` : String(r.failed)) : h('span', { class: 'faint' }, '0')),
       h('td', null, r.decision ? h('span', { class: 'st ' + decisionCls(r.decision) }, r.decision) : h('span', { class: 'faint' }, 'open')),
@@ -241,7 +396,7 @@ function renderHome() {
     h('div', { class: 'card-head' }, h('h2', null, 'Runs on this PC'), h('span', { class: 'sec-badge' }, String(runs.length)), h('span', { class: 'spacer' }),
       h('button', { class: 'btn small', onclick: () => api('/api/open-folder', {}).catch(e => toast(e.message, true)) }, 'Open runs folder')),
     runs.length ? h('table', { class: 't runs' },
-      h('thead', null, h('tr', null, ['Started', 'Build', 'Level', 'Progress', 'Failed', 'Decision', ''].map(x => h('th', null, x)))),
+      h('thead', null, h('tr', null, ['Started', 'Build', 'Level', 'Mode', 'Progress', 'Failed', 'Decision', ''].map(x => h('th', null, x)))),
       h('tbody', null, runRows)) : h('div', { class: 'empty small' }, 'No runs on this PC yet. Start one on the left.'),
     runs.length > 6 ? h('div', { class: 'row', style: 'justify-content:center;margin-top:8px' },
       h('button', { class: 'btn link', onclick: () => { S.homeAllRuns = !showAll; renderHome(); } }, showAll ? 'Show the last 6 only' : `Show all ${runs.length} runs`)) : null);
@@ -270,18 +425,24 @@ function renderHome() {
       : item('bad', 'MAC1', 'Not installed on this PC. Automatic cases cannot run; guided cases can.', h('button', { class: 'btn small', onclick: openSettings }, 'Settings'));
     const db = !rd ? item('wait', 'QA database', 'Testing the connection...')
       : rd.error ? item('warn', 'QA database', 'Not checked.')
-      : rd.db.ok ? item('ok', 'QA database', `Connected: ${rd.db.database}`)
-      : item('warn', 'QA database', `Not reachable: ${rd.db.message}. Cases still run, without DB checks.`, h('button', { class: 'btn small', onclick: openSettings }, 'Settings'));
+      : rd.db.ok ? item('ok', 'QA database', `Connected: ${rd.db.database}. Mode A and mode B can run.`)
+      : rd.db.skipped ? item('warn', 'QA database', `${rd.db.message}`, h('button', { class: 'btn small', onclick: openSettings }, 'Settings'))
+      : item('warn', 'QA database', `Not reachable: ${rd.db.message}. Only mode B (Execute Without DB Checks) can run.`, h('button', { class: 'btn small', onclick: openSettings }, 'Settings'));
+    const cfgItem = !rd || rd.error || !rd.config ? null : (() => {
+      const a = rd.config.A, b = rd.config.B;
+      const txt = `Mode A: ${a.ok ? 'ready' : a.errors.length + ' setting(s) missing'}. Mode B: ${b.ok ? 'ready' : b.errors.length + ' setting(s) missing'}.` + ((b.warnings || []).length ? ` ${b.warnings.length} warning(s).` : '');
+      return item(b.ok ? (a.ok ? 'ok' : 'warn') : 'bad', 'Settings', txt, h('button', { class: 'btn small', onclick: openSettings }, 'Settings'));
+    })();
     const cases = !cs ? item('bad', 'Test cases', 'No case list found.')
       : item(age > 7 ? 'warn' : 'ok', 'Test cases', `Smoke ${cs.counts.Smoke}, Core ${cs.counts.Core}, Full ${cs.counts.Full}, from Azure DevOps on ${when(cs.generatedAt)}${age > 7 ? ` (${age} days old: update before a release run)` : ''}.`,
         h('button', { class: 'btn small', title: 'Read only. Needs access to Azure DevOps with your Windows account.', onclick: refreshCases }, 'Update'));
     const screen = !rd || rd.error || !rd.screen ? null : rd.screen.ok ? item(rd.screen.tried ? 'ok' : 'warn', 'Screen', rd.screen.text) : item('bad', 'Screen', rd.screen.text);
-    readyBox.replaceChildren(...[mac1, screen, db, cases].filter(Boolean));
+    readyBox.replaceChildren(...[mac1, screen, cfgItem, db, cases].filter(Boolean));
   };
   drawReady();
   const recheck = async () => {
     S.ready = null; drawReady();
-    try { const r = await api('/api/auto/precheck', {}); S.ready = { at: Date.now(), mac1: r.mac1, db: r.db, screen: r.screen }; }
+    try { const r = await api('/api/auto/precheck', {}); S.ready = { at: Date.now(), mac1: r.mac1, db: r.db, screen: r.screen, config: r.config }; }
     catch (e) { S.ready = { at: Date.now(), error: e.message }; }
     if (S.view === 'home') drawReady();
   };
@@ -300,6 +461,7 @@ function renderHome() {
     h('div', { class: 'field' }, h('label', null, '1. MAC1 build'), f.build, h('div', { class: 'hint' }, 'In MAC1: Menu > System & Devices > About, Application version. The automatic run reads it too and warns when it differs.')),
     h('div', { class: 'field' }, h('label', null, '2. Tester'), f.tester),
     h('div', { class: 'field', style: 'margin-bottom:4px' }, h('label', null, '3. Level')), levelBox,
+    h('div', { class: 'field', style: 'margin:12px 0 4px' }, h('label', null, '4. Execution mode (choose one)')), modeBox,
     more,
     h('div', { class: 'row', style: 'margin-top:16px' }, h('button', { class: 'btn primary big', onclick: start }, 'Start run'),
       h('span', { class: 'small muted' }, 'Results stay on this PC. Nothing is written to Azure DevOps.')));
@@ -309,7 +471,7 @@ function renderHome() {
       h('div', null, h('h1', null, 'Release regression'), h('div', { class: 'muted' }, 'Run the regression cases of a MAC1 build and send the report.')),
       h('span', { class: 'spacer' }),
       h('div', { class: 'env-chips' },
-        h('span', { class: 'env-chip strong', title: 'Environment' }, set.environmentLabel || 'QA'), h('span', { class: 'env-chip', title: 'Company' }, set.companyLabel), h('span', { class: 'env-chip', title: `Database ${set.sqlDatabase}` }, `Branch ${set.branchLabel}`))),
+        h('span', { class: 'env-chip strong', title: 'Environment' }, set.environmentLabel || 'QA'), h('span', { class: 'env-chip', title: 'Company' }, set.companyLabel), h('span', { class: 'env-chip', title: `Database ${set.sqlDatabase}` }, `Branch ${set.branchLabel || 'not set'}`))),
     cont,
     h('div', { class: 'grid2' }, h('div', null, newRun), h('div', null, readyCard, runsCard))));
 }
@@ -333,26 +495,46 @@ async function openRun(id) {
     S.tab = 'execute';
     clearTimeout(S.auto.timer);
     S.auto = { timer: null, alive: false, wasAlive: false, status: null };
+    await loadIntel(); await loadExplore();
     renderRun();
     pollAuto();
   } catch (e) { toast(e.message, true); }
 }
 
 /* ------------------------------------------------------------------ settings */
+// The settings a mode still needs, shown before a run starts.
+function settingsProblem(mode, ck) {
+  modal(h('div', null, h('h2', null, `Settings missing for ${MODES[mode].name}`),
+    h('ul', null, ck.errors.map(e => h('li', null, e))),
+    (ck.warnings || []).length ? h('div', { class: 'box warn small' }, h('b', null, 'Warnings: '), ck.warnings.join(' ')) : null,
+    h('div', { class: 'row', style: 'margin-top:10px' }, h('span', { class: 'spacer' }),
+      h('button', { class: 'btn', onclick: closeModal }, 'Close'), h('button', { class: 'btn primary', onclick: () => { closeModal(); openSettings(); } }, 'Open Settings'))));
+}
+
+// Settings in layers: My settings (this Windows user), This PC, Team (shipped with the tool, read only),
+// Application (read only). Team and Application values are changed in app\data by the QA lead.
 function openSettings() {
   const s = S.boot.settings;
+  const layers = s._layers || {};
   const inp = (k, ph) => h('input', { value: s[k] || '', placeholder: ph || '', 'data-k': k });
   const fields = {};
   const F = (label, k, ph, hint) => { fields[k] = inp(k, ph); return h('div', { class: 'field' }, h('label', null, label), fields[k], hint ? h('div', { class: 'hint' }, hint) : null); };
-  const pw = h('input', { type: 'password', placeholder: s.sqlPasswordSaved ? 'Saved (leave empty to keep it)' : 'Enter the database password', autocomplete: 'new-password' });
+  const pwState = st => st === 'saved' ? 'Saved (leave empty to keep it)' : st === 'unreadable' ? 'Saved by another Windows user or PC: enter it again' : '';
+  const pw = h('input', { type: 'password', placeholder: pwState(s.sqlPasswordState) || 'Only for mode A: the database password', autocomplete: 'new-password' });
+  const mpw = h('input', { type: 'password', placeholder: pwState(s.mac1PasswordState) || 'Only needed if MAC1 asks to sign in', autocomplete: 'new-password' });
+  const clear = { sql: false, mac1: false };
   const out = h('div');
-  const mpw = h('input', { type: 'password', placeholder: s.mac1PasswordSaved ? 'Saved (leave empty to keep it)' : 'Only needed if MAC1 asks to sign in', autocomplete: 'new-password' });
-  const collect = () => { const o = {}; for (const [k, el] of Object.entries(fields)) o[k] = el.value.trim(); if (pw.value) o.sqlPassword = pw.value; if (mpw.value) o.mac1Password = mpw.value; return o; };
+  const collect = () => {
+    const o = {};
+    for (const [k, el] of Object.entries(fields)) o[k] = el.value.trim();
+    if (pw.value) o.sqlPassword = pw.value; if (mpw.value) o.mac1Password = mpw.value;
+    if (clear.sql) o.clearPassword = true; if (clear.mac1) o.clearMac1Password = true;
+    return o;
+  };
   const save = async (quiet) => {
     const r = await api('/api/settings', collect());
-    S.boot.settings = r.settings; pw.value = ''; mpw.value = '';
-    pw.placeholder = r.settings.sqlPasswordSaved ? 'Saved (leave empty to keep it)' : 'Enter the database password';
-    if (!quiet) { toast('Settings saved.'); closeModal(); if (S.view === 'home') renderHome(); else renderRun(); }
+    S.boot.settings = r.settings; pw.value = ''; mpw.value = ''; clear.sql = false; clear.mac1 = false;
+    if (!quiet) { toast('Settings saved for your Windows user.'); closeModal(); if (S.view === 'home') renderHome(); else renderRun(); }
   };
   const test = async () => {
     out.replaceChildren(h('p', { class: 'muted' }, 'Connecting...'));
@@ -371,48 +553,59 @@ function openSettings() {
       out.replaceChildren(...r.queries.map(q => dbTable(q, 200)));
     } catch (e) { out.replaceChildren(h('div', { class: 'box alert' }, e.message)); }
   };
+  const myStores = async () => {
+    out.replaceChildren(h('p', { class: 'muted' }, 'Reading the stores of your branch...'));
+    try {
+      await save(true);
+      const r = await api('/api/config/branch-stores', {});
+      const ids = (r.info.stores || []).map(x => x.id);
+      out.replaceChildren(h('div', { class: 'box small' },
+        h('div', null, h('b', null, `Branch ${r.info.branchName || '(not found)'}: `), `${ids.length} store(s) linked in the database (InvStoreBranch).`),
+        h('ul', null, (r.info.stores || []).map(x => h('li', null, `${x.name}${x.isDefault ? ' (default)' : ''}: ${x.id}`))),
+        r.errors.length ? h('div', { style: 'color:var(--fail)' }, r.errors.join(' ')) : null,
+        r.warnings.length ? h('div', { class: 'muted' }, r.warnings.join(' ')) : null,
+        ids.length ? h('button', { class: 'btn small', onclick: () => { fields.storeIds.value = ids.join(', '); toast('Store IDs filled. Press Save.'); } }, 'Use these stores') : null));
+    } catch (e) { out.replaceChildren(h('div', { class: 'box alert' }, e.message)); }
+  };
+  const ro = keys => h('ul', { class: 'team-list' }, keys.map(k => h('li', null, h('span', { class: 'muted' }, `${k}: `), h('b', null, s[k] || '(empty)'))));
+  const teamKeys = Object.keys(layers).filter(k => layers[k] === 'team');
+  const appKeys = Object.keys(layers).filter(k => layers[k] === 'app');
+  const ck = s._check || {};
+  const checkBox = m => { const c = ck[m]; if (!c) return null; return h('div', { class: 'box small ' + (c.ok ? '' : 'warn'), style: 'margin:4px 0' }, h('b', null, `${MODES[m].name}: `), c.ok ? 'ready.' : c.errors.join(' ')); };
+  const notes = [...(s._notes || [])];
   modal(h('div', null,
     h('h2', null, 'Settings'),
-    h('h4', { style: 'margin:4px 0 8px' }, '1. Tester'),
-    F('Tester name', 'testerName', 'Your name'),
-    h('h4', { style: 'margin:10px 0 8px' }, '2. Database (read only SQL login)'),
+    s._importNote ? h('div', { class: 'box small' }, h('b', null, 'Earlier settings: '), s._importNote) : null,
+    notes.length ? h('div', { class: 'box warn small' }, h('b', null, 'Notes: '), notes.join(' ')) : null,
+    checkBox('A'), checkBox('B'),
+    h('h4', { style: 'margin:10px 0 8px' }, '1. My settings', h('span', { class: 'layer-tag' }, 'this Windows user only')),
+    h('div', { class: 'small muted', style: 'margin-top:-4px;margin-bottom:6px' }, `Saved in ${s._userDir}. Another Windows user does not see or use them.`),
     h('div', { class: 'fields2' },
-      F('SQL Server', 'sqlServer', 'server,port'),
-      F('Database (company)', 'sqlDatabase', 'MacOne_...', 'Each company has its own database. Use the same company as in MAC1 and the Portal.'),
-      F('Company name shown on reports', 'companyLabel'),
-      F('Environment', 'environmentLabel', 'QA'),
-      F('SQL login', 'sqlUser'),
-      h('div', { class: 'field' }, h('label', null, 'SQL password'), pw, h('div', { class: 'hint' }, 'Saved encrypted for your Windows user on this PC only.'))),
-    h('div', { class: 'row', style: 'margin-bottom:12px' }, h('button', { class: 'btn', onclick: test }, 'Test connection')),
-    h('h4', { style: 'margin:10px 0 8px' }, '3. Branch used by the DB checks'),
-    h('div', { class: 'fields2' },
-      F('Branch ID', 'branchId', 'GUID of the branch of your MAC1 terminal'),
-      F('Branch name shown on reports', 'branchLabel'),
-      F('Branch store IDs (comma separated)', 'storeIds', 'GUID, GUID', 'Used by the stock status check.'),
-      F('MAC1 process name', 'mac1Process', 'Minerets.Shop.MacOne', 'Used by Capture MAC1.')),
-    h('div', { class: 'row', style: 'margin-bottom:12px' },
-      h('button', { class: 'btn small', onclick: () => lookup('branches') }, 'List branches'),
-      h('button', { class: 'btn small', onclick: () => lookup('stores') }, 'List stores')),
-    h('h4', { style: 'margin:10px 0 8px' }, '4. Automatic run on MAC1'),
-    h('div', { class: 'fields2' },
-      F('MAC1 program file', 'mac1Exe', 'C:\\...\\Minerets.Shop.MacOne.exe', 'Used to start MAC1 when it is not open. Filled by itself after the first automatic run with MAC1 open.'),
-      F('QA vehicle (plate)', 'autoPlate', '5281DRB', 'A QA vehicle of the company with no open work order.'),
-      F('Second QA vehicle', 'autoPlate2', '5282GZT', 'Used when the first vehicle has an open work order or is not found.'),
+      F('Tester name', 'testerName', 'Your name'),
+      F('Branch name (as MAC1 shows it in its header)', 'branchLabel', 'Your branch, as MAC1 shows it', 'Each QA engineer works on their own branch. Do not share a branch during a run.'),
+      F('Branch ID', 'branchId', 'GUID of your branch', 'Mode A only: the DB checks read this branch. List branches shows them.'),
+      F('Store IDs of my branch (comma separated)', 'storeIds', 'GUID, GUID', 'Mode A only. Stores of my branch fills them from the database.'),
+      F('Bay', 'autoBay', 'Bay - 01', 'A bay of your branch; the first free bay is used when it is busy.'),
       F('MAC1 user (for sign-in)', 'mac1User', 'QA user', 'Used only when MAC1 shows the sign-in screen during an automatic run.'),
-      h('div', { class: 'field' }, h('label', null, 'MAC1 password'), mpw, h('div', { class: 'hint' }, 'Saved encrypted for your Windows user on this PC only.')),
-      F('Bay', 'autoBay', 'Bay - 01'),
-      F('Service item', 'autoService', 'Car Wash'),
-      F('Product item (stock)', 'autoProduct', 'Tire - Item'),
-      F('Item for the return case', 'autoReturnItem', 'QA_SST Brake Check', 'A low-price item: MAC1 limits Cash refunds.'),
-      F('Start cash for Open Day', 'autoOpeningCash', '500'),
-      F('VIS vehicle (plate)', 'autoVisPlate', '1111BBB', 'A vehicle that returns Vehicle Advisory data, with no open work order.'),
-      F('Vehicle with a customer price list', 'autoPricePlate', '4114BDR'),
-      F('Item on that price list', 'autoPriceItem', 'QA_INT Service 1114')),
-    h('h4', { style: 'margin:10px 0 8px' }, '5. Azure DevOps (read only, for Update cases)'),
-    h('div', { class: 'fields2' },
-      F('Project URL', 'devopsUrl'), F('Test Plan', 'planId'),
-      F('Smoke suite', 'suiteSmoke'), F('Core suite', 'suiteCore'), F('Full suite', 'suiteFull')),
+      h('div', { class: 'field' }, h('label', null, 'MAC1 password'), mpw, h('div', { class: 'hint' }, 'Encrypted for your Windows user on this PC only. ',
+        s.mac1PasswordState !== 'none' ? h('button', { class: 'btn link danger', onclick: e => { clear.mac1 = true; mpw.placeholder = 'Will be removed when you press Save'; e.currentTarget.disabled = true; } }, 'Remove the saved MAC1 password') : null)),
+      F('SQL login (mode A)', 'sqlUser', 'Read only SQL login'),
+      h('div', { class: 'field' }, h('label', null, 'SQL password (mode A)'), pw, h('div', { class: 'hint' }, 'Encrypted for your Windows user on this PC only. ',
+        s.sqlPasswordState !== 'none' ? h('button', { class: 'btn link danger', onclick: e => { clear.sql = true; pw.placeholder = 'Will be removed when you press Save'; e.currentTarget.disabled = true; } }, 'Remove the saved SQL password') : null))),
+    h('div', { class: 'row', style: 'margin-bottom:12px;gap:6px' },
+      h('button', { class: 'btn', onclick: test }, 'Test connection'),
+      h('button', { class: 'btn small', onclick: () => lookup('branches') }, 'List branches'),
+      h('button', { class: 'btn small', onclick: myStores }, 'Stores of my branch'),
+      h('span', { class: 'small muted' }, 'These three use the database (mode A users only).')),
     out,
+    h('h4', { style: 'margin:10px 0 8px' }, '2. This PC', h('span', { class: 'layer-tag' }, 'this PC')),
+    h('div', { class: 'fields2' },
+      F('MAC1 program file', 'mac1Exe', 'C:\\...\\Minerets.Shop.MacOne.exe', `Filled by itself when MAC1 is found. Saved in ${s._machineDir}.`)),
+    h('h4', { style: 'margin:10px 0 8px' }, '3. Team settings', h('span', { class: 'layer-tag' }, 'shipped with the tool, read only')),
+    h('div', { class: 'small muted', style: 'margin-top:-4px;margin-bottom:6px' }, 'The same for every QA engineer. The QA lead changes them in app\\data\\team.json and rebuilds the ZIP. The vehicles are shared by everyone.'),
+    ro(teamKeys),
+    h('h4', { style: 'margin:10px 0 8px' }, '4. Application', h('span', { class: 'layer-tag' }, 'read only')),
+    ro(appKeys),
     h('div', { class: 'row', style: 'margin-top:14px' }, h('span', { class: 'spacer' }),
       h('button', { class: 'btn', onclick: closeModal }, 'Cancel'),
       h('button', { class: 'btn primary', onclick: () => save(false).catch(e => toast(e.message, true)) }, 'Save'))));
@@ -546,6 +739,7 @@ function renderCase(c) {
       h('div', { class: 'row nav-mini' }, h('span', { class: 'small muted' }, `${idx + 1} / ${S.run.cases.length}`),
         h('button', { class: 'btn small', disabled: idx === 0, onclick: () => go(-1) }, 'Previous'), h('button', { class: 'btn small', disabled: idx === S.run.cases.length - 1, onclick: () => go(1) }, 'Next'))),
     renderOutcome(c, r),
+    intelFor(c.code).length ? section('intel', 'Execution intelligence (recovery and decisions)', String(intelFor(c.code).length), intelFor(c.code).some(x => ['Potential Risk', 'Unexpected Behavior'].includes(x.classification)), intelTable(intelFor(c.code))) : null,
     renderEvidence(c, r),
     renderDb(c, r),
     c.steps && c.steps.length ? section('steps', 'Steps', stepsDone ? `${stepsDone} of ${c.steps.length} marked` : `${c.steps.length}`, !r.outcome && !d, renderSteps(c, r)) : null,
@@ -563,12 +757,32 @@ function autoFlowUpTo(code) {
   const list = (S.boot.auto || []).filter(a => a.flow === d.flow);
   return list.slice(0, list.findIndex(a => a.code === code) + 1).map(a => a.code);
 }
+// A run made before the execution modes gets its mode once, before its first automatic run.
+function askRunMode() {
+  return new Promise(resolve => {
+    let done = false;
+    const finish = v => { if (done) return; done = true; S.modalCleanup = null; closeModal(); resolve(v); };
+    S.modalCleanup = () => finish('');
+    modal(h('div', null, h('h2', null, 'Choose the execution mode of this run'),
+      h('p', { class: 'small muted' }, 'This run was made before the execution modes. The mode is saved with the run and cannot change later.'),
+      ['A', 'B'].map(m => h('div', { class: 'mode-tile', style: 'margin:6px 0' }, h('div', { class: 'mt-name' }, MODES[m].name), h('div', { class: 'mt-text' }, MODES[m].text),
+        h('button', { class: 'btn small primary', style: 'margin-top:6px', onclick: () => finish(m) }, `Use ${MODES[m].short}`))),
+      h('div', { class: 'row', style: 'margin-top:10px' }, h('span', { class: 'spacer' }), h('button', { class: 'btn', onclick: () => finish('') }, 'Cancel'))));
+  });
+}
 async function startAuto(codes) {
   if (!codes.length || S.auto.alive) return;
-  const plate = S.boot.settings.autoPlate || '5281DRB';
+  if (!modeOf(S.run)) {
+    const m = await askRunMode();
+    if (!m) return;
+    S.run.mode = m; if (m === 'B') { S.run.database = ''; S.run.server = ''; }
+    S.dirty = true; await saveRun(); renderRun();
+  }
+  const mode = modeOf(S.run);
+  const plate = S.boot.settings.autoPlate || '';
   // First: is MAC1 installed on this PC (and where), and can the QA database be reached?
   let pre;
-  toast('Looking for MAC1 on this PC and testing the database...');
+  toast(mode === 'B' ? 'Looking for MAC1 on this PC (mode B: no database)...' : 'Looking for MAC1 on this PC and testing the database...');
   try { pre = await api(`/api/auto/precheck?id=${encodeURIComponent(S.run.id)}`, {}); }
   catch (e) { toast('The check before the automatic run failed: ' + e.message, true); return; }
   if (!pre.mac1.found) {
@@ -576,6 +790,15 @@ async function startAuto(codes) {
       h('p', null, 'The tool did not find the MAC1 application on this computer, so the automatic cases cannot run.'),
       h('p', { class: 'small muted' }, 'Looked in: ' + (pre.mac1.searched || []).join(', ') + '.'),
       h('p', null, 'Install MAC1, or open Settings and enter its program file (Minerets.Shop.MacOne.exe), then try again. The guided cases can still be done by hand.'),
+      h('div', { class: 'row', style: 'margin-top:10px' }, h('span', { class: 'spacer' }), h('button', { class: 'btn', onclick: () => { closeModal(); openSettings(); } }, 'Open Settings'), h('button', { class: 'btn primary', onclick: closeModal }, 'OK'))));
+    return;
+  }
+  const ck = (pre.config || {})[mode];
+  if (ck && !ck.ok) { settingsProblem(mode, ck); return; }
+  if (mode === 'A' && !pre.db.ok) {
+    modal(h('div', null, h('h2', null, 'Mode A needs the QA database'),
+      h('p', null, `The database cannot be used from this PC: ${pre.db.message}`),
+      h('p', null, 'This run is in mode A (Execute Full Regression), so it cannot start. Fix the database settings, or start a new run in mode B (Execute Without DB Checks).'),
       h('div', { class: 'row', style: 'margin-top:10px' }, h('span', { class: 'spacer' }), h('button', { class: 'btn', onclick: () => { closeModal(); openSettings(); } }, 'Open Settings'), h('button', { class: 'btn primary', onclick: closeModal }, 'OK'))));
     return;
   }
@@ -589,11 +812,13 @@ async function startAuto(codes) {
       h('div', { class: 'row', style: 'margin-top:10px' }, h('span', { class: 'spacer' }), h('button', { class: 'btn primary', onclick: closeModal }, 'OK'))));
     return;
   }
+  const pcWarn = ((pre.pc || {}).items || []).filter(x => !x.ok).map(x => `WARNING, ${x.name}: ${x.text}`);
+  const pcLine = pcWarn.length ? `\n${pcWarn.join('\n')}\n` : '';
   const appLine = `MAC1: ${pre.mac1.path || 'found'} (${pre.mac1.running ? 'open' : 'the tool opens it'}).`;
-  const dbLine = pre.db.ok ? `Database: ${pre.db.database}, DB checks on.`
-    : `The QA database is not reachable from this PC (${pre.db.message}). The cases still run with screen checks only: DB checks are skipped, and cases that need the database are marked Not run.`;
-  const ok = confirm(`The tool will now drive MAC1 by itself for ${codes.length} case(s):\n${codes.join(', ')}\n\n${appLine}\n${dbLine}\n${screenLine}\n` +
-    `It works on the QA vehicle ${plate} (work orders, invoices and returns in the QA environment) and checks the screen${pre.db.ok ? ' and the database' : ''}.\n\n` +
+  const dbLine = mode === 'B' ? 'Mode B, Execute Without DB Checks: no database connection is made. Every case runs through MAC1; database validations are reported as Not Verified.'
+    : `Mode A, Execute Full Regression. Database: ${pre.db.database}, DB checks on.`;
+  const ok = confirm(`The tool will now drive MAC1 by itself for ${codes.length} case(s):\n${codes.join(', ')}\n\n${appLine}\n${dbLine}\n${screenLine}${pcLine}\n` +
+    `It works on the QA vehicle ${plate} (work orders, invoices and returns in the QA environment) and checks the screen${mode === 'A' ? ' and the database' : ''}.\n\n` +
     'Do not use the mouse or keyboard until it finishes: using them stops the run. Continue?');
   if (!ok) return;
   S.dirty = true; await saveRun();
@@ -655,6 +880,8 @@ async function pollAuto() {
   S.auto.status = j.status; S.auto.alive = j.alive;
   const changed = mergeAuto(j.results);
   if (S.view === 'run') { if (changed) rerenderCase(); else drawAutoPanel(); }
+  S.auto.polls = (S.auto.polls || 0) + 1;
+  if (j.alive && S.auto.polls % 10 === 0) loadIntel();
   if (j.alive) { S.auto.wasAlive = true; S.auto.timer = setTimeout(pollAuto, 2000); }
   else if (S.auto.wasAlive) {
     S.auto.wasAlive = false;
@@ -662,7 +889,7 @@ async function pollAuto() {
     if (st.state === 'noapp') modal(h('div', null, h('h2', null, 'MAC1 is not installed on this PC'), h('p', null, st.message),
       h('div', { class: 'row', style: 'margin-top:10px' }, h('span', { class: 'spacer' }), h('button', { class: 'btn primary', onclick: closeModal }, 'OK'))));
     else if (st.state === 'starting') toast('The automatic run could not start. Close the tool, start it again and retry.', true);
-    else offerWordReport(st);
+    else { await loadIntel(); await loadExplore(); offerWordReport(st); }
     if (S.view === 'run') rerenderCase();
   }
 }
@@ -685,7 +912,7 @@ function mergeAuto(results) {
       r.db.unshift(d);
     }
     if (x.outcome === 'Failed' && x.bug) r.bug = { title: x.bug.title, severity: x.bug.severity };
-    r.auto = { finishedAt: x.finishedAt, startedAt: x.startedAt, checks: x.checks || [] };
+    r.auto = { finishedAt: x.finishedAt, startedAt: x.startedAt, checks: x.checks || [], coverage: x.coverage || null };
     r.updatedAt = nowText();
     changed = true;
   }
@@ -698,6 +925,20 @@ function fillAutoPanel(box) {
   const codes = autoCodesInRun();
   const st = S.auto.status;
   const notTried = codes.filter(k => !autoDef(k).verified).length;
+  if (S.auto.alive && st && st.paused) {
+    // Phase 2 step 2.3: wrong company or branch. The run waits for the user and checks again on Resume.
+    const p = st.paused;
+    box.className = 'auto-panel live paused';
+    box.replaceChildren(
+      h('div', { class: 'ap-main' },
+        h('div', { class: 'ap-title' }, h('span', { class: 'pulse' }), 'Automatic run paused: wrong company or branch'),
+        h('div', { class: 'small' }, h('b', null, 'Expected: '), `${p.expectedCompany}, branch ${p.expectedBranch}`, '   ', h('b', null, 'MAC1 shows: '), `${p.actualCompany || '?'}, branch ${p.actualBranch || '?'}`),
+        h('div', { class: 'small muted' }, p.reason), h('div', { class: 'small muted' }, p.explain)),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn small primary', onclick: async () => { try { await api(`/api/auto/resume?id=${encodeURIComponent(S.run.id)}`, {}); toast('Checking the session again...'); } catch (e) { toast(e.message, true); } } }, 'Resume'),
+        h('button', { class: 'btn small danger', onclick: stopAuto }, 'Stop')));
+    return;
+  }
   if (S.auto.alive) {
     const last = st && st.log ? (st.log[st.log.length - 1] || '').replace(/^\d\d:\d\d:\d\d\s+/, '') : '';
     const paused = /^Paused/.test(last);
@@ -716,6 +957,7 @@ function fillAutoPanel(box) {
         h('div', { class: 'ap-line muted', title: lastTxt }, lastTxt)),
       h('div', { class: 'row' },
         st ? h('button', { class: 'btn small', onclick: showAutoLog }, 'Log') : null,
+        h('button', { class: 'btn small', title: 'Phase 3: tabs, filters, search and menu only; no business action, no database', onclick: startExplore }, 'Explore MAC1 (safe)'),
         h('button', { class: 'btn primary', disabled: !codes.length, onclick: () => startAuto(codes) }, 'Run automatic cases')));
   }
 }function showAutoLog() {
@@ -770,6 +1012,7 @@ function renderOutcome(c, r) {
       d ? h('button', { class: 'btn small primary', disabled: S.auto.alive, title: upTo.length > 1 ? `Runs ${upTo.join(', ')}: the cases of its flow up to this one` : 'Runs this case on MAC1', onclick: () => startAuto(upTo) },
         upTo.length > 1 ? `Run automatically (${upTo.length})` : 'Run automatically') : null),
     bad.length ? h('ul', { class: 'mismatch' }, bad.map(k => h('li', null, h('b', null, k.what), ` expected ${k.expected}, actual ${k.actual}`))) : null,
+    coverageLine(r),
     d && d.partial ? h('div', { class: 'small muted' }, 'The tool does the automatic part; finish the remaining step by hand and set the result.') : null,
     h('div', { class: 'outcomes' }, OUTCOMES.map(x => h('button', { class: `oc ${x.cls}` + (o === x.key ? ' on' : ''),
       onclick: () => {
@@ -783,6 +1026,16 @@ function renderOutcome(c, r) {
     h('div', { class: 'field', style: 'margin-bottom:0' }, h('label', null, needsReason ? 'Actual result and reason (required)' : 'Actual result and notes'), comment),
     failBox,
     checkTable ? section('checks', 'All checks of the automatic run', String(checks.length), bad.length > 0, checkTable) : null);
+}
+// UI result and database coverage side by side, never merged into one Pass.
+function coverageLine(r) {
+  const v = coverageOf(r);
+  if (!v) return null;
+  const nv = v.notVerified || [];
+  return h('div', { class: 'cov-line' }, h('b', null, 'Database validation coverage: '),
+    v.mode === 'B' ? 'mode B, no database connection. ' : '',
+    `${v.uiChecks} screen check(s), ${v.dbChecks} database check(s) made (${v.dbQueries} quer${v.dbQueries === 1 ? 'y' : 'ies'})`,
+    nv.length ? h('span', null, ', ', h('b', { style: 'color:var(--uiok)' }, `${nv.length} Not Verified`), `: ${nv.join(', ')}.`) : '.');
 }
 function renderEvidence(c, r) {
   const cap = h('input', { class: 'input', placeholder: 'Caption: what the next screenshot shows or what to check', value: S.captionDraft || '', oninput: e => { S.captionDraft = e.target.value; } });
@@ -1008,13 +1261,24 @@ function renderFinish() {
   const failed = S.run.cases.filter(c => outcomeOf(c.id) === 'Failed');
   const missingReason = S.run.cases.filter(c => ['Failed', 'Blocked', 'Needs investigation', 'Not run'].includes(outcomeOf(c.id)) && !(rget(c.id).comment || '').trim());
   const goto = c => h('button', { class: 'btn link', onclick: () => { S.caseId = c.id; S.tab = 'execute'; renderRun(); } }, c.code);
+  const ctf = coverageTotals();
   return h('div', { class: 'page' },
+    h('div', { class: 'row', style: 'gap:8px;margin-bottom:6px' }, modeChip(modeOf(S.run)), h('span', { class: 'small muted' },
+      `Database validation coverage: ${ctf.dbChecks} database check(s) made, ${ctf.notVerified} Not Verified in ${ctf.withNotVerified} case(s).`)),
+    modeOf(S.run) === 'B' ? h('div', { class: 'mode-banner' }, `Mode B: no database connection was made. Cases that passed on the screen are "${UIOK}" and are counted apart from Passed.`) : null,
     h('div', { class: 'stat-row' },
       h('div', { class: 'stat' }, h('div', { class: 'v' }, String(all.total)), h('div', { class: 'l' }, 'Cases in this run')),
       OUTCOMES.map(o => h('div', { class: 'stat', style: `border-top-color:var(--${o.cls})` }, h('div', { class: 'v', style: `color:var(--${o.cls})` }, String(all[o.key])), h('div', { class: 'l' }, o.key)))),
     h('div', { class: 'grid2' },
       h('div', null,
         h('div', { class: 'card' }, h('h2', null, '1. Results per level'), table),
+        exploreCard(),
+        qualityCard(),
+        intelFor(null).length ? h('div', { class: 'card' }, h('h2', null, 'Execution intelligence'),
+          h('p', { class: 'muted small', style: 'margin-top:-6px' }, 'Recovery and decision records of the automatic run. The tool never records a Confirmed Defect: that needs a known requirement and a human decision.'),
+          h('div', { class: 'chips' }, Object.entries(intelCounts(intelFor(null))).map(([k, v]) => h('span', { class: 'st ' + INTEL_CLS[k], style: 'margin-right:6px' }, `${k}: ${v}`))),
+          intelFor(null).filter(x => ['Potential Risk', 'Unexpected Behavior', 'Not Verified'].includes(x.classification)).length
+            ? section('intelRisk', 'Risks, unexpected behaviour and not verified', String(intelFor(null).filter(x => ['Potential Risk', 'Unexpected Behavior', 'Not Verified'].includes(x.classification)).length), true, intelTable(intelFor(null).filter(x => ['Potential Risk', 'Unexpected Behavior', 'Not Verified'].includes(x.classification)))) : null) : null,
         h('div', { class: 'card' }, h('h2', null, '2. Check before the report'),
           missingReason.length ? h('div', { class: 'box warn small' }, h('b', null, 'Reason missing: '), missingReason.map(goto)) : null,
           all.noEvidence.length ? h('div', { class: 'box warn small' }, h('b', null, 'Passed without evidence: '), all.noEvidence.map(goto)) : null,
@@ -1027,9 +1291,9 @@ function renderFinish() {
           h('div', { class: 'field' }, h('label', null, 'Reason'), reason),
           h('div', { class: 'field' }, h('label', null, 'Decided by'), by)),
         h('div', { class: 'card' }, h('h2', null, '4. Report'),
-          h('p', { class: 'muted', style: 'margin-top:0' }, 'The Word report, the HTML report, the results file and all evidence are saved in the run folder. Zip the folder to send it.'),
+          h('p', { class: 'muted', style: 'margin-top:0' }, 'The PDF report, the HTML report, the results file and all evidence are saved in the run folder. Zip the folder to send it.'),
           h('div', { class: 'row' },
-            h('button', { class: 'btn primary', onclick: ev => downloadWordReport(ev.currentTarget) }, 'Download Word report'),
+            h('button', { class: 'btn primary', onclick: ev => downloadWordReport(ev.currentTarget) }, 'Download PDF report'),
             h('button', { class: 'btn', onclick: createReport }, 'HTML report'),
             h('button', { class: 'btn', onclick: async () => { try { await saveRun(); await createReport(null, true); const r = await api(`/api/run/zip?id=${encodeURIComponent(S.run.id)}`, {}); toast('Zip created: ' + r.zip); } catch (e) { toast(e.message, true); } } }, 'Zip the run folder'),
             h('button', { class: 'btn', onclick: () => api(`/api/open-folder?id=${encodeURIComponent(S.run.id)}`, {}).catch(e => toast(e.message, true)) }, 'Open run folder'))))));
@@ -1054,7 +1318,13 @@ function reportHtml() {
     }
   }
   const failed = run.cases.filter(c => outcomeOf(c.id) === 'Failed');
-  const other = run.cases.filter(c => ['Blocked', 'Needs investigation', 'Not run'].includes(outcomeOf(c.id)));
+  const other = run.cases.filter(c => [UIOK, 'Blocked', 'Needs investigation', 'Not run'].includes(outcomeOf(c.id)));
+  const mode = modeOf(run);
+  const ct = coverageTotals();
+  const covRows = run.cases.filter(c => coverageOf(S.run.results[c.id])).map(c => { const r = rget(c.id); const v = coverageOf(r); const nv = v.notVerified || [];
+    return `<tr><td><b>${esc(c.code)}</b> ${esc(c.title)}</td><td>${ocSpan(r.outcome)}</td><td class="num">${v.uiChecks}</td><td class="num">${v.dbChecks}</td><td class="num">${v.dbQueries}</td><td>${nv.length ? '<span class="st uiok">Not Verified</span> ' + esc(nv.join(', ')) : '<span class="faint">none</span>'}</td></tr>`; }).join('');
+  const modeText = mode ? MODES[mode].name : 'Not recorded (run made before the execution modes)';
+  const banner = mode === 'B' ? `<div class="banner">Mode B, Execute Without DB Checks: the Regression Runner made no database connection and ran no SQL query in this run. ${ct.notVerified} database validation(s) in ${ct.withNotVerified} case(s) are Not Verified; cases that passed on the screen are reported as "${UIOK}", counted apart from Passed.</div>` : '';
   const open = run.cases.filter(c => !outcomeOf(c.id));
   const failedStep = c => { const r = rget(c.id); const i = Object.keys(r.steps).filter(k => r.steps[k] === 'fail').map(k => Number(k) + 1); return i.length ? i.join(', ') : ''; };
   const imgs = (r, max) => r.evidence.slice(0, max || 99).map(e => `<figure><a href="${esc(e.file)}"><img src="${esc(e.file)}" alt=""></a><figcaption>${esc(e.file.split('/').pop())}${e.caption ? ': ' + esc(e.caption) : ''}</figcaption></figure>`).join('');
@@ -1090,19 +1360,21 @@ body{font:13.5px/1.45 "Segoe UI",system-ui,sans-serif;color:#1d2430;margin:0;bac
 h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid #e3e6ea}h3{font-size:14.5px;margin:16px 0 8px}h4{font-size:12.5px;margin:12px 0 4px;color:#5d6675;text-transform:uppercase;letter-spacing:.04em}
 .faint{color:#8b93a1}.pre{white-space:pre-wrap}table.t{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}table.t th{text-align:left;color:#5d6675;border-bottom:1px solid #cfd4db;padding:5px 7px;white-space:nowrap}
 table.t td{border-bottom:1px solid #eceef1;padding:5px 7px;vertical-align:top}td.code{white-space:nowrap}.num{text-align:right;font-variant-numeric:tabular-nums}table.kv td:first-child{width:130px;color:#5d6675}
-.st{display:inline-block;padding:0 7px;border-radius:9px;font-size:11.5px;font-weight:600;white-space:nowrap}.st.pass{background:#e3f4ea;color:#1f8a4c}.st.fail{background:#fbe7e7;color:#c62f2f}.st.block{background:#fbf0dd;color:#b7791f}.st.inv{background:#efe9fb;color:#6b46c1}.st.notrun{background:#eceef1;color:#6b7280}.st.none{border:1px dashed #cfd4db;color:#8b93a1}
+.st{display:inline-block;padding:0 7px;border-radius:9px;font-size:11.5px;font-weight:600;white-space:nowrap}.st.pass{background:#e3f4ea;color:#1f8a4c}.st.fail{background:#fbe7e7;color:#c62f2f}.st.block{background:#fbf0dd;color:#b7791f}.st.inv{background:#efe9fb;color:#6b46c1}.st.notrun{background:#eceef1;color:#6b7280}.st.uiok{background:#e0f2f7;color:#0e7490}.banner{border:1px solid #f1c27d;background:#fdf6e8;color:#7a4a00;border-radius:8px;padding:10px 14px;margin:12px 0;font-weight:600}.st.none{border:1px dashed #cfd4db;color:#8b93a1}
 .dec{padding:12px 14px;border-radius:8px;font-weight:600;margin:8px 0}.dec.go{background:#e3f4ea;color:#1f8a4c}.dec.cond{background:#fbf0dd;color:#8a5a10}.dec.nogo{background:#fbe7e7;color:#c62f2f}.dec.open{background:#eceef1;color:#5d6675}.dec ul{margin:6px 0 0 18px;padding:0;font-weight:400}
 .figs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}figure{margin:0;width:340px}figure img{width:100%;border:1px solid #d3d7dd;border-radius:4px}figcaption{font-size:11.5px;color:#5d6675}
 .draft,.ev{border:1px solid #e3e6ea;border-radius:8px;padding:4px 16px 12px;margin:12px 0;page-break-inside:avoid}.failstep{color:#c62f2f;font-weight:600}
 .db{border:1px solid #e3e6ea;border-radius:6px;margin:8px 0}.dbh{background:#f6f7f9;padding:6px 10px;font-size:12.5px}.dbq{padding:6px 10px}.tw{overflow-x:auto}.tw td{white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis}
 tr.delta td{color:#5d6675;font-size:12px;background:#fafbfc}@media print{main{padding:0}a{color:inherit;text-decoration:none}}
 </style></head><body><main>
-<h1>Release Regression Report</h1><div class="faint">MAC1 build ${esc(run.build)}, ${esc(S.boot.flow.levels.find(l => l.key === run.level).name)}, created ${esc(nowText())} by the Regression Runner ${esc(S.boot.version)}</div>
+<h1>Release Regression Report</h1><div class="faint">MAC1 build ${esc(run.build)}, ${esc(S.boot.flow.levels.find(l => l.key === run.level).name)}, ${esc(modeText)}, created ${esc(nowText())} by the Regression Runner ${esc(S.boot.version)}</div>${banner}
 <h2>1. Run information</h2><table class="t kv">
+<tr><td>Execution mode</td><td><b>${esc(modeText)}</b></td></tr>
 <tr><td>MAC1 build</td><td>${esc(run.build)}</td></tr><tr><td>Portal version</td><td>${esc(run.portal || 'Not entered')}</td></tr>
 <tr><td>Level</td><td>${esc(S.boot.flow.levels.find(l => l.key === run.level).name)} (${all.total} cases)</td></tr>
 <tr><td>Environment</td><td>${esc(run.environment)} environment, ${esc(run.company)}, branch ${esc(run.branch)}</td></tr>
-<tr><td>Database</td><td>${esc(run.database)} on ${esc(run.server)}</td></tr>
+<tr><td>Database</td><td>${mode === 'B' ? 'Not used (mode B)' : `${esc(run.database)} on ${esc(run.server)}`}</td></tr>
+<tr><td>Database validation coverage</td><td>${ct.cases} automatic case(s): ${ct.uiChecks} screen checks, ${ct.dbChecks} database checks made (${ct.dbQueries} queries), ${ct.notVerified} database validation(s) Not Verified</td></tr>
 <tr><td>Tester</td><td>${esc(run.tester)}, PC ${esc(run.computer)}</td></tr><tr><td>Started and last change</td><td>${esc(run.createdAt)} to ${esc(run.updatedAt)}</td></tr>
 <tr><td>Test vehicles</td><td>${esc(run.vehicles)}</td></tr><tr><td>Cases source</td><td>${esc(run.casesSource.source)}, read ${esc(run.casesSource.generatedAt)}; regression plan ${esc(run.casesSource.planVersion)}</td></tr>
 ${run.notes ? `<tr><td>Notes</td><td class="pre">${esc(run.notes)}</td></tr>` : ''}</table>
@@ -1111,10 +1383,21 @@ ${run.notes ? `<tr><td>Notes</td><td class="pre">${esc(run.notes)}</td></tr>` : 
 <h2>3. Results per level</h2><table class="t"><tr><th>Level</th><th class="num">Cases</th>${OUTCOMES.map(o => `<th class="num">${o.key}</th>`).join('')}<th class="num">No result</th></tr>${levelRows}</table>
 <h2>4. Results per flow</h2><table class="t"><tr><th>Level</th><th>Flow</th><th class="num">Cases</th>${OUTCOMES.map(o => `<th class="num">${o.key}</th>`).join('')}<th class="num">No result</th></tr>${flowRows.join('')}</table>
 <h2>5. Failed cases</h2>${failed.length ? `<table class="t"><tr><th>Case</th><th>Level</th><th>Failed step</th><th>Actual result</th><th>Severity</th></tr>${failed.map(c => `<tr><td><b>${esc(c.code)}</b> ${esc(c.title)}</td><td>${esc(c.level)}</td><td>${esc(failedStep(c))}</td><td class="pre">${esc(rget(c.id).comment || '')}</td><td>${esc(rget(c.id).bug.severity || '')}</td></tr>`).join('')}</table>` : '<p class="faint">None.</p>'}
-<h2>6. Blocked, needs investigation, not run and no result</h2>${listCases(other.concat(open))}
+<h2>6. Passed on UI only, blocked, needs investigation, not run and no result</h2>${listCases(other.concat(open))}
 <h2>7. Bug drafts (not opened on Azure DevOps)</h2>${drafts || '<p class="faint">None.</p>'}
 <h2>8. Executive Summary figures</h2>${run.figures.length ? `<table class="t"><tr><th>Snapshot</th>${names.map(n => `<th class="num">${esc(n)}</th>`).join('')}</tr>${figRows}</table>` : '<p class="faint">Not recorded.</p>'}
 ${run.figureChecks.length ? `<h3>Database figures</h3>${run.figureChecks.map(dbBlock).join('')}` : ''}
+<h2>8a. Database validation coverage</h2><p class="faint">Screen results and database coverage are reported apart. Not Verified: the validation was not made (in mode B no database connection is made).</p>${covRows ? `<table class="t"><tr><th>Case</th><th>Result</th><th class="num">Screen checks</th><th class="num">DB checks</th><th class="num">DB queries</th><th>Not Verified</th></tr>${covRows}</table>` : '<p class="faint">No automatic case result.</p>'}
+<h2>8b. Execution intelligence</h2>${(() => { const all = intelFor(null); if (!all.length) return '<p class="faint">No automatic run record.</p>';
+  const cnt = intelCounts(all); const show = all.filter(x => x.classification !== 'Exploratory Observation' || x.event !== 'session check');
+  return `<p class="faint">Recovery and decision records of the automatic run (auto/intel.jsonl). Verified outcomes, unverified observations and risks are kept apart; the tool never records a Confirmed Defect.</p><p>${INTEL_CLASSES.map(k => `<span class="st ${INTEL_CLS[k]}">${esc(k)}: ${cnt[k]}</span>`).join(' ')}</p>
+  <table class="t"><tr><th>Time</th><th>Case</th><th>Event</th><th>Analysis</th><th>Decision</th><th>Result</th><th>Confidence</th><th>Class</th></tr>${show.map(x => `<tr><td class="code">${esc((x.at || '').slice(11))}</td><td class="code">${esc(x.case || '')}</td><td>${esc(x.event)}</td><td>${esc(x.analysis || '')}</td><td>${esc(x.decision || '')}</td><td>${esc(x.result || '')}</td><td>${esc(x.confidence || '')}</td><td><span class="st ${INTEL_CLS[x.classification] || 'notrun'}">${esc(x.classification || '')}</span></td></tr>`).join('')}</table>`; })()}
+<h2>8c. Safe exploration</h2>${(() => { const x = exploreData(); if (!x) return '<p class="faint">No exploration in this run.</p>'; const s = x.summary || {};
+  return `<p>${esc(x.startedAt)} to ${esc(x.finishedAt || '')}: ${s.executed || 0} action(s) run, ${s.skipped || 0} skipped, ${s.findings || 0} finding(s), ${s.newFindings || 0} new.${x.stoppedReason ? ' Stopped: ' + esc(x.stoppedReason) : ''}</p><p class="faint">Only catalog actions (tabs, filters, search, menu); no business action and no database connection. A Confirmed Defect needs a written requirement (the rule source is shown) and stays a bug draft.</p>
+  <table class="t"><tr><th>Class</th><th>Rule</th><th>Screen</th><th>Detail</th><th>Known or new</th><th>Source</th></tr>${(x.findings || []).map(f => `<tr><td><span class="st ${FIND_CLS[f.class] || 'notrun'}">${esc(f.class)}</span></td><td>${esc(f.ruleId)}</td><td>${esc(f.screen)}</td><td>${esc(f.detail)}<br><span class="faint">expected ${esc(f.expected)}; actual ${esc(f.actual)}</span></td><td>${esc(f.known || f.earlier || (f.report ? 'new' : ''))}</td><td>${esc(f.source)}</td></tr>`).join('') || '<tr><td colspan="6" class="faint">No finding.</td></tr>'}</table>
+  ${(x.tours || []).map(t => `<h3>Cross-tab tour ${esc(t.name)} (${esc(t.at)})</h3><table class="t"><tr><th>Tab</th><th>Reached</th><th>Screen</th><th>Figures</th></tr>${Object.entries(t.tabs || {}).map(([tab, v]) => `<tr><td>${esc(tab)}</td><td>${v.reached ? (v.verified ? 'yes, verified' : 'yes, not verified') : 'no'}</td><td>${esc(v.screenId || v.reason || '')}</td><td>${esc(Object.entries(v.figures || {}).map(([k, n]) => `${k}=${n === null ? '?' : n}`).join(', '))}</td></tr>`).join('')}</table>`).join('')}
+  <h3>Scenarios</h3><table class="t"><tr><th>Scenario</th><th>Decision</th><th>Reason</th><th>Checks</th><th>Related cases</th></tr>${(x.scenarios || []).map(c => `<tr><td>${esc(c.label)}${c.input ? '<br><span class="faint">' + esc(String(c.input).slice(0, 40)) + '</span>' : ''}</td><td>${esc(c.decision)}</td><td>${esc(c.reason)}</td><td>${(c.checks || []).length ? (c.checks || []).filter(k => k.ok).length + '/' + (c.checks || []).length + ' OK' : ''}</td><td>${esc((c.testCases || []).join(', '))}${c.beyond ? ' (beyond the cases)' : ''}</td></tr>`).join('')}</table>`; })()}
+<h2>8d. Quality intelligence</h2>${qualityReportHtml()}
 <h2>9. All cases</h2><table class="t"><tr><th>Level</th><th>Flow</th><th>Case</th><th class="num">DevOps</th><th>Title</th><th>Result</th><th>Actual result and notes</th><th class="num">Shots</th><th class="num">DB</th></tr>${allRows}</table>
 <h2>10. Preparation</h2><table class="t"><tr><th>State</th><th>Item</th><th>Note</th></tr>${prep}</table>
 <h2>11. Evidence</h2><p class="faint">Screenshots carry a caption band with the case, build and date; the original image is kept next to each one (_raw). Each DB check links to the exact SQL that ran and to the full result (CSV).</p>${evidence || '<p class="faint">None.</p>'}
@@ -1126,44 +1409,44 @@ function resultsTsv() {
   for (const c of S.run.cases) {
     const r = S.run.results[c.id];
     if (!r || !r.outcome) continue;
-    const comment = (r.comment || '').replace(/[\t\r\n]+/g, ' ').trim() + (r.evidence.length ? ` [${r.evidence.length} screenshot(s)]` : '') + (r.db.length ? ` [${r.db.length} DB check(s)]` : '');
+    const comment = (r.outcome === UIOK ? `[${UIOK}] ` : '') + (r.comment || '').replace(/[\t\r\n]+/g, ' ').trim() + (r.evidence.length ? ` [${r.evidence.length} screenshot(s)]` : '') + (r.db.length ? ` [${r.db.length} DB check(s)]` : '');
     lines.push(`${c.code}\t${c.id}\t${OC[r.outcome].tsv}\t${comment}`);
   }
   return lines.join('\r\n') + '\r\n';
 }
 
-/* ------------------------------------------------------------------ Word report */
+/* ------------------------------------------------------------------ PDF report (was the Word report) */
 async function flushSave() {
   for (let i = 0; i < 60 && S.run && (S.saving || S.dirty); i++) {
     if (!S.saving) { clearTimeout(S.saveTimer); await saveRun(); } else await new Promise(r => setTimeout(r, 150));
   }
 }
-// Builds the Word report on the server from the saved run and downloads it.
+// Builds the PDF report on the server from the saved run (Microsoft Edge prints it, no Office needed) and downloads it.
 async function downloadWordReport(btn) {
-  if (btn) { btn.disabled = true; btn.textContent = 'Creating the report...'; }
+  if (btn) { btn.disabled = true; btn.textContent = 'Creating the PDF...'; }
   try {
     await flushSave();
-    const r = await api(`/api/run/word?id=${encodeURIComponent(S.run.id)}`, { suggestion: suggestion() });
+    const r = await api(`/api/run/pdf?id=${encodeURIComponent(S.run.id)}`, { suggestion: suggestion() });
     const a = h('a', { href: r.url, download: r.file, style: 'display:none' });
     document.body.append(a); a.click(); a.remove();
-    toast(`Word report downloaded: ${r.file}. A copy is in the run folder.`);
+    toast(`PDF report downloaded: ${r.file}. A copy is in the run folder.`);
     return r;
-  } catch (e) { toast('Word report failed: ' + e.message, true); return null; }
-  finally { if (btn) { btn.disabled = false; btn.textContent = 'Download Word report'; } }
+  } catch (e) { toast('PDF report failed: ' + e.message, true); return null; }
+  finally { if (btn) { btn.disabled = false; btn.textContent = 'Download PDF report'; } }
 }
 // Popup at the end of an automatic run (finished, stopped or ended with an error).
 function offerWordReport(st) {
   const state = st.state || '';
   const title = state === 'done' ? 'The automatic run finished' : state === 'stopped' ? 'The automatic run was stopped' : 'The automatic run ended';
   const all = stats(null);
-  const yes = h('button', { class: 'btn primary', onclick: async () => { const r = await downloadWordReport(yes); if (r) closeModal(); } }, 'Download Word report');
+  const yes = h('button', { class: 'btn primary', onclick: async () => { const r = await downloadWordReport(yes); if (r) closeModal(); } }, 'Download PDF report');
   modal(h('div', { class: 'word-offer' },
     h('h2', null, title),
     st.message ? h('p', { class: 'muted' }, st.message) : null,
     h('div', { class: 'stat-row compact' },
       OUTCOMES.map(o => h('div', { class: 'stat', style: `border-top-color:var(--${o.cls})` }, h('div', { class: 'v', style: `color:var(--${o.cls})` }, String(all[o.key])), h('div', { class: 'l' }, o.key))),
       h('div', { class: 'stat' }, h('div', { class: 'v' }, String(all.open)), h('div', { class: 'l' }, 'No result'))),
-    h('p', null, 'Download a Word report of this run? It lists what the automatic run did, every result with its checks, the screenshots and the database checks.'),
+    h('p', null, 'Download a PDF report of this run? It lists what the automatic run did, every result with its checks, the screenshots and the database checks.'),
     h('p', { class: 'faint small' }, 'You can also create it later from the Finish tab.'),
     h('div', { class: 'row', style: 'margin-top:12px' }, h('span', { class: 'spacer' }),
       h('button', { class: 'btn', onclick: closeModal }, 'Not now'), yes)));

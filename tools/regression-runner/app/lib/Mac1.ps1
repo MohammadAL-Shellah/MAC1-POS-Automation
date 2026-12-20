@@ -40,7 +40,11 @@ $script:UIA = [System.Windows.Automation.AutomationElement]
 function Write-RRAutoLog([string]$Text) { if ($script:RRMac.onLog) { & $script:RRMac.onLog $Text } }
 
 function Test-RRStopRequested { return ($script:RRMac.stopFile -and (Test-Path -LiteralPath $script:RRMac.stopFile)) }
-function Assert-RRNotStopped { if (Test-RRStopRequested) { throw 'RR-STOP: Stopped by the user.' } }
+function Assert-RRNotStopped {
+  if (Test-RRStopRequested) { throw 'RR-STOP: Stopped by the user.' }
+  # Phase 2 step 2.6: the recovery budget of a case (set only while the runner recovers).
+  if ($script:RRRecoveryDeadline -and (Get-Command Assert-RRRecoveryBudget -ErrorAction SilentlyContinue)) { Assert-RRRecoveryBudget }
+}
 
 function Get-RRForegroundPid {
   $fpid = [uint32]0
@@ -340,6 +344,41 @@ function Test-RRScreenSize {
     else { "Screen $($scr.Bounds.Width) x $($scr.Bounds.Height), scale $pct percent (MAC1 gets $w x $hh). This is too small for the automatic cases (at least 1280 x 700 is needed). Lower the scale (Settings > System > Display > Scale), or with Remote Desktop set the display of the connection to 1920 x 1080." }
   return @{ ok = $ok; tried = $tried; width = $scr.Bounds.Width; height = $scr.Bounds.Height; text = $text }
 }
+# Before a run: the things of this PC that slowed or stopped earlier runs. Read only; nothing is changed.
+# Returns @{ items = @(@{ name; ok; text }) ; warnings = count }.
+function Test-RRPcReady($Settings = $null, [string]$RunsDir = '') {
+  $items = @()
+  $get = { param($k, $d) $v = ''; if ($Settings) { try { $v = [string]$Settings[$k] } catch { } }; if ($v) { $v.Trim() } else { $d } }
+  # 1. Print queue: MAC1 sends print jobs after every payment; a long queue (or an unplugged printer) slows MAC1.
+  try {
+    $jobs = @(Get-CimInstance -ClassName Win32_PrintJob -ErrorAction Stop -OperationTimeoutSec 5)
+    $limit = 20; $lv = & $get 'printQueueWarn' '20'; if ($lv -match '^\d+$') { $limit = [int]$lv }
+    $by = (@($jobs | ForEach-Object { ([string]$_.Name -split ',')[0] } | Group-Object | ForEach-Object { "$($_.Name) $($_.Count)" })) -join ', '
+    if ($jobs.Count -gt $limit) { $items += @{ name = 'Print queue'; ok = $false; text = "$($jobs.Count) print job(s) are waiting ($by). MAC1 sends print jobs after every payment, and a long queue slows it: clear the queue (Settings > Printers) or switch the printer on before the run." } }
+    else { $items += @{ name = 'Print queue'; ok = $true; text = "$($jobs.Count) print job(s) waiting$(if ($by) { " ($by)" }): OK" } }
+  } catch { $items += @{ name = 'Print queue'; ok = $true; text = "The print queue could not be read ($($_.Exception.Message)); not checked." } }
+  # 2. Keyboard layout: the runner types with Unicode input, so any layout works; it is shown for the record.
+  try {
+    $langs = @([System.Windows.Forms.InputLanguage]::InstalledInputLanguages | ForEach-Object { $_.Culture.Name }) -join ', '
+    $items += @{ name = 'Keyboard'; ok = $true; text = "Layouts ${langs}: the runner types with Unicode input, so the active layout (also Arabic) does not change the text: OK" }
+  } catch { }
+  # 3. Free space for the screenshots of the run.
+  try {
+    $root = if ($RunsDir) { [System.IO.Path]::GetPathRoot($RunsDir) } else { [System.IO.Path]::GetPathRoot($script:AppDir) }
+    $free = [Math]::Round((New-Object System.IO.DriveInfo $root).AvailableFreeSpace / 1GB, 1)
+    $items += @{ name = 'Free disk space'; ok = ($free -ge 1); text = "$free GB free on $root$(if ($free -lt 1) { ': less than 1 GB, the screenshots of a full run may not fit' } else { ': OK' })" }
+  } catch { }
+  # 4. MAC1 window: the runner maximises it itself; a second MAC1 window would confuse it.
+  try {
+    $pn = [string](& $get 'mac1Process' 'Minerets.Shop.MacOne')
+    $ps = @(Get-Process -Name $pn -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero })
+    if ($ps.Count -gt 1) { $items += @{ name = 'MAC1 window'; ok = $false; text = "$($ps.Count) MAC1 windows are open: close all but one before the run." } }
+    elseif ($ps.Count -eq 1) { $sc = [System.Windows.Forms.Screen]::FromHandle($ps[0].MainWindowHandle); $items += @{ name = 'MAC1 window'; ok = $true; text = "MAC1 is open on $($sc.DeviceName -replace '^\\\\\.\\', '') ($($sc.Bounds.Width) x $($sc.Bounds.Height)); the runner maximises it: OK" } }
+    else { $items += @{ name = 'MAC1 window'; ok = $true; text = 'MAC1 is not open: the runner opens it.' } }
+  } catch { }
+  return @{ items = $items; warnings = @($items | Where-Object { -not $_.ok }).Count }
+}
+
 # The middle of the window where MAC1 shows its message boxes and dialogs (reference coordinates). They are
 # centred, so on another size they move against the edge mapping: the band is wider there.
 function Get-RRCenterBand([int]$X1, [int]$X2, [int]$Y1, [int]$Y2) {
@@ -424,14 +463,22 @@ function Get-RRUiLabel([string]$Name, [string]$Prefix, [string]$Match) {
 
 # Waits until an element shows up; throws a readable message when it does not.
 function Wait-RRUi([string]$Name, [string]$Prefix, [string]$Match, [string]$Type, $Region, [int]$Index = 0, [int]$TimeoutSec = 20, [switch]$Optional) {
-  $deadline = (Get-Date).AddSeconds($TimeoutSec)
-  do {
-    Assert-RRNotStopped
-    $e = Find-RRUi -Name $Name -Prefix $Prefix -Match $Match -Type $Type -Region $Region -Index $Index
-    if ($e) { return $e }
-    Start-Sleep -Milliseconds 500
-  } while ((Get-Date) -lt $deadline)
-  if ($Optional) { return $null }
+  for ($round = 0; $round -lt 2; $round++) {
+    $deadline = (Get-Date).AddSeconds($TimeoutSec)
+    do {
+      Assert-RRNotStopped
+      $e = Find-RRUi -Name $Name -Prefix $Prefix -Match $Match -Type $Type -Region $Region -Index $Index
+      if ($e) { return $e }
+      Start-Sleep -Milliseconds 500
+    } while ((Get-Date) -lt $deadline)
+    if ($Optional) { return $null }
+    # Phase 2 step 2.4: one analysed second chance (a dialog in front, a busy screen, lost focus), never more.
+    if ($round -eq 0 -and (Get-Command Invoke-RRWaitSecondChance -ErrorAction SilentlyContinue)) {
+      if (-not (Invoke-RRWaitSecondChance (Get-RRUiLabel $Name $Prefix $Match) $TimeoutSec)) { break }
+    } else { break }
+  }
+  # Phase 2 step 2.1 (observe only): record what the screen shows instead of the expected element.
+  if (Get-Command Watch-RRSituation -ErrorAction SilentlyContinue) { Watch-RRSituation 'not found' "wait for $(Get-RRUiLabel $Name $Prefix $Match)" (Get-RRUiLabel $Name $Prefix $Match) "not found after $TimeoutSec s" | Out-Null }
   throw ("Not found on the MAC1 screen after {0} s: {1}" -f $TimeoutSec, (Get-RRUiLabel $Name $Prefix $Match))
 }
 
@@ -469,11 +516,41 @@ function Invoke-RRWheel([int]$X, [int]$Y, [int]$Delta) {
   [RRInput]::mouse_event(0x0800, 0, 0, $Delta, 0); Set-RRActionTick; Start-Sleep -Milliseconds 500
 }
 
-# Types literal text (SendKeys special characters are escaped).
+# Types literal text as Unicode characters (SendInput KEYEVENTF_UNICODE), so the text arrives as written
+# whatever keyboard layout Windows has for MAC1. SendKeys used the active layout: with Arabic active
+# (seen live 2026-12-20, layout 0x0401) the plate 5281DRB arrived with Arabic letters and was not found.
+if (-not ('RRUniInput' -as [type])) {
+  Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public static class RRUniInput {
+  [StructLayout(LayoutKind.Sequential)] public struct KEYBDINPUT { public ushort wVk; public ushort wScan; public uint dwFlags; public uint time; public IntPtr dwExtraInfo; }
+  [StructLayout(LayoutKind.Sequential)] public struct MOUSEINPUT { public int dx; public int dy; public uint mouseData; public uint dwFlags; public uint time; public IntPtr dwExtraInfo; }
+  [StructLayout(LayoutKind.Explicit)] public struct INPUTUNION { [FieldOffset(0)] public MOUSEINPUT mi; [FieldOffset(0)] public KEYBDINPUT ki; }
+  [StructLayout(LayoutKind.Sequential)] public struct INPUT { public uint type; public INPUTUNION u; }
+  [DllImport("user32.dll", SetLastError = true)] public static extern uint SendInput(uint n, INPUT[] inputs, int size);
+  public static uint TypeChar(char c) {
+    INPUT[] a = new INPUT[2];
+    a[0].type = 1; a[0].u.ki.wScan = (ushort)c; a[0].u.ki.dwFlags = 0x0004;
+    a[1].type = 1; a[1].u.ki.wScan = (ushort)c; a[1].u.ki.dwFlags = 0x0004 | 0x0002;
+    return SendInput(2, a, Marshal.SizeOf(typeof(INPUT)));
+  }
+}
+"@
+}
 function Send-RRText([string]$Text) {
   Assert-RRMac1Front
-  $escaped = [regex]::Replace($Text, '[+^%~(){}\[\]]', { param($m) '{' + $m.Value + '}' })
-  [System.Windows.Forms.SendKeys]::SendWait($escaped); Set-RRActionTick
+  $sent = $true
+  foreach ($ch in $Text.ToCharArray()) {
+    if ([RRUniInput]::TypeChar($ch) -ne 2) { $sent = $false; break }
+    Start-Sleep -Milliseconds 25
+  }
+  if (-not $sent) {
+    # SendInput refused (another desktop or a blocked input): the old way, as before.
+    $escaped = [regex]::Replace($Text, '[+^%~(){}\[\]]', { param($m) '{' + $m.Value + '}' })
+    [System.Windows.Forms.SendKeys]::SendWait($escaped)
+  }
+  Set-RRActionTick
   Start-Sleep -Milliseconds 300
 }
 
@@ -518,6 +595,53 @@ function Get-RRMac1WindowRect {
 function Get-RRMac1Image {
   Assert-RRMac1Front
   return Copy-RRScreen (Get-RRMac1WindowRect)
+}
+
+# Phase 2 step 2.2: a picture of the MAC1 window WITHOUT bringing it to the front, moving or resizing it:
+# PrintWindow with PW_RENDERFULLCONTENT (2) asks the window to draw itself into a bitmap, so the picture is
+# right even when another window (VS Code) covers MAC1. Tried on MAC1 1.2.602 on 2026-12-19: the foreground
+# window stayed the same. Returns $null when it cannot work (MAC1 minimised, or an empty picture), so the
+# caller records "no screenshot" instead of stealing the focus. Used for the Execution Intelligence Log;
+# the case screenshots (Shot) keep Get-RRMac1Image.
+if (-not ('RRPw' -as [type])) {
+  Add-Type @'
+using System; using System.Runtime.InteropServices;
+public static class RRPw {
+  [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);
+  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+  [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr h);
+  [DllImport("dwmapi.dll")] public static extern int DwmGetWindowAttribute(IntPtr h, int a, out RECT r, int size);
+  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left, Top, Right, Bottom; }
+}
+'@
+}
+function Get-RRMac1ImageQuiet {
+  $h = $script:RRMac.hwnd
+  if (-not $h -or $h -eq [IntPtr]::Zero -or [RRPw]::IsIconic($h)) { return $null }
+  $wr = New-Object RRPw+RECT
+  if (-not [RRPw]::GetWindowRect($h, [ref]$wr)) { return $null }
+  $w = $wr.Right - $wr.Left; $hh = $wr.Bottom - $wr.Top
+  if ($w -lt 50 -or $hh -lt 50) { return $null }
+  $full = New-Object System.Drawing.Bitmap $w, $hh
+  $g = [System.Drawing.Graphics]::FromImage($full); $hdc = $g.GetHdc()
+  $ok = $false
+  try { $ok = [RRPw]::PrintWindow($h, $hdc, 2) } finally { $g.ReleaseHdc($hdc); $g.Dispose() }
+  if (-not $ok) { $full.Dispose(); return $null }
+  # The window rectangle includes the invisible resize border: cut the picture to the visible frame (DWM).
+  $fr = New-Object RRPw+RECT
+  $crop = $null
+  if ([RRPw]::DwmGetWindowAttribute($h, 9, [ref]$fr, [System.Runtime.InteropServices.Marshal]::SizeOf($fr)) -eq 0) {
+    $cx = [Math]::Max(0, $fr.Left - $wr.Left); $cy = [Math]::Max(0, $fr.Top - $wr.Top)
+    $cw = [Math]::Min($w - $cx, $fr.Right - $fr.Left); $ch = [Math]::Min($hh - $cy, $fr.Bottom - $fr.Top)
+    if ($cw -gt 50 -and $ch -gt 50 -and ($cw -lt $w -or $ch -lt $hh)) { $crop = New-Object System.Drawing.Rectangle $cx, $cy, $cw, $ch }
+  }
+  $img = $full
+  if ($crop) { $img = $full.Clone($crop, $full.PixelFormat); $full.Dispose() }
+  # An empty picture (one colour) means the window did not draw itself: no screenshot.
+  $set = @{}
+  for ($x = 5; $x -lt $img.Width; $x += [Math]::Max(1, [int]($img.Width / 30))) { for ($y = 5; $y -lt $img.Height; $y += [Math]::Max(1, [int]($img.Height / 20))) { $set[$img.GetPixel($x, $y).ToArgb()] = 1 } }
+  if ($set.Count -lt 4) { $img.Dispose(); return $null }
+  return $img
 }
 
 $script:RROcr = $null

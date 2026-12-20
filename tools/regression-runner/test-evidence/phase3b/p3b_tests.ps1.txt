@@ -1,0 +1,228 @@
+# Phase 3.4 to 3.6 tests on a SIMULATED MAC1 (the harness of p3_tests.ps1: real Inventory screen of 19/12,
+# synthetic Overview, Sales, WO info, Cash; real saved dumps for the dialogs, the menu and the work order).
+# Nothing touches the real MAC1 or a database. Every result here is a simulation result.
+$Here = Split-Path -Parent $MyInvocation.MyCommand.Path
+. (Join-Path $Here 'p3_harness.ps1')
+. (Join-Path $script:AppDir 'lib\Quality.ps1')
+. (Join-Path $script:AppDir 'lib\WordReport.ps1')
+$script:RRSimulated = $true
+$script:RRLimits.busyCapSec = 2
+$Out = 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\test-evidence\phase3b'
+New-Item -ItemType Directory -Force $Out | Out-Null
+
+$script:CasesHash = (Get-FileHash 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\app\data\cases.json').Hash
+$script:DbConnCount = 0
+${function:New-RRConnectionBase} = ${function:New-RRConnection}
+function New-RRConnection { $script:DbConnCount++; throw 'test: no database connection is allowed' }
+# ---------------------------------------------------------------- extra simulated screens
+$script:X = @{ loadingLeft = 0; respondLeft = 0; branch = 'Alshellah'; afterClick = ''; afterClickMatch = ''; closeCalls = 0; cashUnknown = $false; woExtra = $false; fg = $PID; salesTabToInv = $false }
+$dumpSync = Read-Dump (Join-Path $Dumps 'sync1.txt')
+$dumpMenu = Read-Dump (Join-Path $Dumps 's125.txt')
+$dumpCart = Read-Dump (Join-Path $Dumps 'cart1.txt')
+$dumpUnknown = @($dumpSync | ForEach-Object { if ($_.Name -like 'Server Error*') { El 'Text' 'Are you sure you want to delete this record?' $_.CX $_.CY $_.W $_.H } elseif ($_.Name -eq 'View Details') { El 'Button' 'Delete' $_.CX $_.CY $_.W $_.H } else { $_ } })
+$signIn = @((El 'Text' 'Login to MAC One' 960 300 300 30), (El 'Edit' 'Username' 960 400 400 44), (El 'Button' 'Login' 960 520 400 44))
+${function:Get-SimUiBase} = ${function:Get-SimUi}
+function Get-SimUi {
+  switch ($script:Sim.screen) {
+    'Dialog.Rule' { return $dumpSync }
+    'Dialog.Unknown' { return $dumpUnknown }
+    'MenuOpen' { return $dumpMenu }
+    'WorkOrder' { return $dumpCart }
+    'SignIn' { return $signIn }
+  }
+  if ($script:Sim.screen -eq 'Dashboard.Cash' -and $script:X.cashUnknown) { $ui = @($hdr) + @((El 'Text' 'A new cash layout' 600 400 300 30)) }
+  else { $ui = @(Get-SimUiBase) }
+  if ($script:Sim.screen -eq 'Dashboard.WOinfo' -and $script:X.woExtra) { $ui += El 'Text' 'Total Customers Served' 376 421 200 22 }
+  if ($script:X.loadingLeft -gt 0) { $script:X.loadingLeft--; $ui = @($ui) + @(El 'ProgressBar' '' 960 500 100 10) }
+  if ($script:X.branch -ne 'Alshellah') { $ui = @($ui | ForEach-Object { if ($_.Name -eq 'Alshellah') { El $_.Type $script:X.branch $_.CX $_.CY $_.W $_.H } else { $_ } }) }
+  return $ui
+}
+${function:Invoke-RRClickAtBase} = ${function:Invoke-RRClickAt}
+function Invoke-RRClickAt([int]$X, [int]$Y, [int]$WaitMs = -1) {
+  $hit = @(Get-SimUi | Where-Object { [Math]::Abs($_.CX - $X) -le 2 -and [Math]::Abs($_.CY - $Y) -le 2 })[0]
+  $n = if ($hit) { [string]$hit.Name } else { '' }
+  if ($script:Sim.screen -in @('Dialog.Rule', 'Dialog.Unknown', 'MenuOpen', 'WorkOrder', 'SignIn')) { [void]$script:Sim.clicks.Add("ON $($script:Sim.screen): $n"); return }
+  if ($script:X.salesTabToInv -and $n -eq 'Sales') { [void]$script:Sim.clicks.Add('Sales'); $script:Sim.screen = 'Dashboard.Inventory'; return }
+  Invoke-RRClickAtBase $X $Y $WaitMs
+  if ($script:X.afterClick -and $n -match $script:X.afterClickMatch) { $script:Sim.screen = $script:X.afterClick; $script:X.afterClick = '' }
+}
+function Close-RRMessage([switch]$Named) { $script:X.closeCalls++; if ($script:Sim.screen -eq 'Dialog.Rule') { $script:Sim.screen = 'Dashboard.Overview'; return 'Server Error' }; return $null }
+function Show-RRDashboard { if ($script:Sim.screen -in @('WorkOrder', 'SignIn', 'Dialog.Unknown')) { throw 'test: Show-RRDashboard must not be called on this screen' }; $script:Sim.screen = 'Dashboard.Overview'; $script:Sim.chip = 'All'; $script:Sim.search = '' }
+function Show-RRMac1 { $script:X.fg = $PID }
+function Get-RRForegroundPid { return $script:X.fg }
+$realProc = $script:RRMac.proc
+$fake = [pscustomobject]@{ HasExited = $false; Responding = $false; Id = $PID }
+$fake | Add-Member -MemberType ScriptMethod -Name Refresh -Value { if ($script:X.respondLeft -gt 0) { $script:X.respondLeft-- }; $this.Responding = ($script:X.respondLeft -le 0) }
+function Reset-All { Reset-Sim; $script:X.loadingLeft = 0; $script:X.respondLeft = 0; $script:X.branch = 'Alshellah'; $script:X.afterClick = ''; $script:X.closeCalls = 0; $script:X.cashUnknown = $false; $script:X.woExtra = $false; $script:X.fg = $PID; $script:X.salesTabToInv = $false; $script:RRMac.proc = $realProc; Reset-RRSmartRecovery }
+function New-SimRun([string]$Name) {
+  $d = Join-Path $TmpDir "runs\$Name"; New-Item -ItemType Directory -Force (Join-Path $d 'auto') | Out-Null
+  Copy-Item 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\runs\20261219-1739_1.2.602_Smoke_B\run.json' (Join-Path $d 'run.json')
+  $script:AutoDir = Join-Path $d 'auto'; Initialize-RRIntel $script:AutoDir; $script:RRIntel.shots = 0; $script:RRIntel.maxShots = 160
+  return $d
+}
+
+# ================================================================ 3.4 Smart Recovery: one state each
+$null = New-SimRun 'REC'
+function Test-Rec([string]$Id, [string]$What, [scriptblock]$Setup, [string]$Expected, [string]$WantOutcome, [string]$WantStrategy, [scriptblock]$Extra = { $true }) {
+  Reset-All; & $Setup
+  $c0 = $script:Sim.clicks.Count
+  $r = Invoke-RRSmartRecovery "test $Id" $Expected 'test'
+  $ok = ($r.outcome -eq $WantOutcome -and $r.strategy -eq $WantStrategy -and (& $Extra $r $c0))
+  Add-T $Id $What $ok "$($r.outcome), strategy $($r.strategy): $($r.cause); done: $($r.done); after $($r.after.screen) ($($r.after.state)); session $($r.session)"
+  return $r
+}
+$null = Test-Rec 'R34-01' 'Known dialog (Server Error, exact rule sync-server-error): closed by its rule, dashboard verified, Recovered' { $script:Sim.screen = 'Dialog.Rule' } '' 'Recovered' 'dialog-rule' { param($r, $c0) $script:X.closeCalls -eq 1 -and $r.verified -and $r.session -like 'Authenticated*' }
+$null = Test-Rec 'R34-02' 'Unknown confirmation dialog (delete?): NotSafe, nothing pressed, no click, no close' { $script:Sim.screen = 'Dialog.Unknown' } '' 'NotSafe' 'none' { param($r, $c0) $script:X.closeCalls -eq 0 -and $script:Sim.clicks.Count -eq $c0 }
+$null = Test-Rec 'R34-03' 'Loading indicator for 3 reads: waited while busy, then Recovered on the dashboard' { $script:X.loadingLeft = 3 } '' 'Recovered' 'wait-idle'
+$null = Test-Rec 'R34-04' 'MAC1 not responding for 3 reads, then responding: wait only, Recovered' { $script:RRMac.proc = $fake; $script:X.respondLeft = 3; $fake.Responding = $false } '' 'Recovered' 'wait-responsive' { param($r, $c0) $script:Sim.clicks.Count -eq $c0 }
+$null = Test-Rec 'R34-05' 'MAC1 never responds within the limit: NotResponding, nothing pressed' { $script:RRMac.proc = $fake; $script:X.respondLeft = 1000000000; $fake.Responding = $false } '' 'NotResponding' 'wait-responsive' { param($r, $c0) $script:Sim.clicks.Count -eq $c0 }
+$null = Test-Rec 'R34-06' 'Sign-in screen: SessionLost, the engine never signs in (no click, no typing)' { $script:Sim.screen = 'SignIn' } '' 'SessionLost' 'none' { param($r, $c0) $script:Sim.clicks.Count -eq $c0 -and $script:Sim.typed.Count -eq 0 }
+$null = Test-Rec 'R34-07' 'Work order screen (a document): NotSafe, never left by recovery (Show-RRDashboard not called)' { $script:Sim.screen = 'WorkOrder' } '' 'NotSafe' 'none'
+$null = Test-Rec 'R34-08' 'Menu open over the dashboard: closed, Recovered' { $script:Sim.screen = 'MenuOpen' } '' 'Recovered' 'dashboard'
+$null = Test-Rec 'R34-09' 'Another window in front: MAC1 brought back, Recovered' { $script:X.fg = 99999 } '' 'Recovered' 'focus'
+$null = Test-Rec 'R34-10' 'Wrong dashboard screen (Sales instead of Inventory): catalog navigation, Recovered on Inventory' { $script:Sim.screen = 'Dashboard.Sales' } 'Dashboard.Inventory' 'Recovered' 'navigate' { param($r, $c0) $r.after.screen -eq 'Dashboard.Inventory' }
+$null = Test-Rec 'R34-11' 'Branch changed in the header (Riyadh Branch): context lost, SessionLost' { $script:Sim.screen = 'Dashboard.Sales'; $script:X.branch = 'Riyadh Branch' } 'Dashboard.Inventory' 'SessionLost' 'navigate'
+$null = Test-Rec 'R34-12' 'Unknown screen with no dashboard tabs: UnknownState, nothing pressed' { $script:Sim.screen = 'Unknown' } '' 'UnknownState' 'none' { param($r, $c0) $script:Sim.clicks.Count -eq $c0 }
+# No blind retry: the same strategy on the same screen runs once.
+Reset-All; $script:Sim.screen = 'Dashboard.Inventory'; $script:X.salesTabToInv = $true
+$a1 = Invoke-RRSmartRecovery 'retry test' 'Dashboard.Sales' 'tab leads elsewhere'
+$script:Sim.screen = 'Dashboard.Inventory'
+$a2 = Invoke-RRSmartRecovery 'retry test' 'Dashboard.Sales' 'tab leads elsewhere'
+Add-T 'R34-13' 'Navigation that does not reach the screen: RecoveryFailed; the same strategy on the same screen is refused the second time (no blind retry)' ($a1.outcome -eq 'RecoveryFailed' -and $a2.outcome -eq 'RecoveryFailed' -and $a2.repeatRefused) "first $($a1.outcome) ($($a1.done)); second $($a2.outcome) repeatRefused=$($a2.repeatRefused)"
+$recs = @(Get-Content (Join-Path $script:AutoDir 'intel.jsonl') | ForEach-Object { $_ | ConvertFrom-Json } | Where-Object { $_.event -eq 'smart recovery' })
+Add-T 'R34-14' 'Every attempt recorded (event smart recovery) with cause, strategy, result, confidence and two screenshots' ($recs.Count -ge 14 -and -not @($recs | Where-Object { @($_.evidence).Count -lt 2 -or -not $_.confidence -or -not $_.result }).Count) "$($recs.Count) records; classes $((@($recs | ForEach-Object { $_.classification }) | Sort-Object -Unique) -join ', ')"
+Add-T 'R34-15' 'Record classes: Recovered = Verified, NotSafe and SessionLost = Potential Risk, UnknownState = Not Verified, never Confirmed Defect' (-not @($recs | Where-Object { $_.classification -eq 'Confirmed Defect' }).Count -and @($recs | Where-Object { $_.result -eq 'Recovered' -and $_.classification -ne 'Verified' }).Count -eq 0 -and @($recs | Where-Object { $_.result -eq 'NotSafe' -and $_.classification -ne 'Potential Risk' }).Count -eq 0) ''
+Reset-All; $script:Sim.screen = 'Dialog.Unknown'
+Add-T 'R34-16' 'Consequences: Recovered continue; NotResponding and SessionLost stop; NotSafe on a dialog stop (not safe to continue); RecoveryFailed on an idle dashboard isolate' ((Get-RRRecoveryConsequence @{ outcome = 'Recovered' }) -eq 'continue' -and (Get-RRRecoveryConsequence @{ outcome = 'SessionLost' }) -eq 'stop' -and (Get-RRRecoveryConsequence @{ outcome = 'NotSafe' }) -eq 'stop' -and $(Reset-All; (Get-RRRecoveryConsequence @{ outcome = 'RecoveryFailed' }) -eq 'isolate')) ''
+
+# ================================================================ 3.4 inside exploration sessions
+$R1 = New-SimRun 'SIM-RUN-1'
+Reset-All; $script:X.afterClick = 'Dialog.Rule'; $script:X.afterClickMatch = '^Low Stock \('
+$xs1 = Invoke-RRExploreSession (Join-Path $R1 'auto\explore.json') -Build 'SIMB-1' -Screens @('Dashboard.Inventory')
+$lowSc = @($xs1.scenarios | Where-Object { $_.action -eq 'inv-chip-low' })[0]
+Add-T 'I34-01' 'Exploration: a known message after a filter click is recovered by its rule; the next independent scenarios still run' ($lowSc.recovery -eq 'Recovered' -and @($xs1.scenarios | Where-Object { $_.decision -eq 'continue' }).Count -ge 10 -and -not $xs1.stoppedReason) "Low Stock: post $($lowSc.postDecision), recovery $($lowSc.recovery); executed $(@($xs1.scenarios | Where-Object { $_.decision -eq 'continue' }).Count); recoveries $(@($xs1.recoveries).Count)"
+$R2 = New-SimRun 'SIM-RUN-2'
+Reset-All; $script:X.afterClick = 'Dialog.Unknown'; $script:X.afterClickMatch = '^Low Stock \('
+$c0 = $script:Sim.clicks.Count
+$xs2 = Invoke-RRExploreSession (Join-Path $R2 'auto\explore.json') -Build 'SIMB-2' -Screens @('Dashboard.Inventory') -Force
+$after = @($script:Sim.clicks | Select-Object -Skip $c0)
+$idx = [array]::IndexOf($after, @($after | Where-Object { $_ -like 'Low Stock (*' })[0])
+Add-T 'I34-02' 'Exploration: an unknown dialog after an action: NotSafe, the screen is isolated, the session stops, nothing is clicked after it, no last tour' ($xs2.stoppedReason -like 'recovery NotSafe*' -and @($xs2.isolated).Count -ge 1 -and $idx -ge 0 -and $idx -eq $after.Count - 1 -and $script:X.closeCalls -eq 0 -and -not @($xs2.tours | Where-Object { $_.name -eq 'last' }).Count) "stopped: $($xs2.stoppedReason); clicks after the dialog: $($after.Count - 1 - $idx); tours $((@($xs2.tours | ForEach-Object { $_.name })) -join ",")"
+$R3 = New-SimRun 'SIM-RUN-3'
+Reset-All; $script:X.salesTabToInv = $true
+$xs3 = Invoke-RRExploreSession (Join-Path $R3 'auto\explore.json') -Build 'SIMB-3' -Screens @('Dashboard.Sales', 'Dashboard.Inventory') -NoTour -Force
+Add-T 'I34-03' 'Exploration: Sales not reached: isolated with its reason; the independent Inventory scenarios run afterwards' (@($xs3.isolated | Where-Object { $_.screen -eq 'Dashboard.Sales' }).Count -eq 1 -and @($xs3.scenarios | Where-Object { $_.screen -eq 'Dashboard.Inventory' -and $_.decision -eq 'continue' }).Count -ge 10) "$(@($xs3.isolated)[0].reason); Inventory executed $(@($xs3.scenarios | Where-Object { $_.screen -eq 'Dashboard.Inventory' -and $_.decision -eq 'continue' }).Count)"
+Add-T 'I34-04' 'No business or forbidden control was clicked in any recovery or session (clicks only on tabs, filters, the search field, X of the known message)' (-not @($script:Sim.clicks | Where-Object { $_ -match '(?i)payment|delete|void|refund|return|sync|open day|close day|save|exit app|login' }).Count) "$(@($script:Sim.clicks).Count) clicks"
+
+# ================================================================ 3.5 Knowledge
+$kn = Read-RRKnowledge
+$byKind = @{}; foreach ($e in @($kn.entries)) { $byKind[[string]$e.kind] = 1 + [int]$byKind[[string]$e.kind] }
+Add-T 'K35-01' 'Knowledge store written: screens, navigation paths, scenarios (simulation only: no entry claims the real MAC1)' ($byKind['screen'] -ge 4 -and $byKind['navigation'] -ge 5 -and $byKind['scenario'] -ge 10 -and -not @($kn.entries | Where-Object { $_.verification -eq 'Verified (real MAC1)' }).Count) "$((@($byKind.Keys | ForEach-Object { "$_ $($byKind[$_])" })) -join ', ')"
+$navs = @($kn.entries | Where-Object { $_.kind -eq 'navigation' } | ForEach-Object { $_.facts.to } | Sort-Object -Unique)
+Add-T 'K35-02' 'Navigation paths: the five tabs lead to their screens' (@('Dashboard.Overview', 'Dashboard.Sales', 'Dashboard.WOinfo', 'Dashboard.Cash', 'Dashboard.Inventory' | Where-Object { $navs -contains $_ }).Count -eq 5) ($navs -join ', ')
+$txt = [IO.File]::ReadAllText((Get-RRKnowledgeFile))
+Add-T 'K35-03' 'No sensitive or typed data: no item number typed, no 256-character input, no Arabic input, no figure value, no password text' ($txt -notmatch '45251-T2G-A00YMC' -and $txt -notmatch 'Q{50}' -and $txt -notmatch [string]::new([char[]]@(0x0641, 0x0644)) -and $txt -notmatch '693,694' -and $txt -notmatch '(?i)password') "file $([int]($txt.Length / 1024)) KB"
+# Duplicates across runs and observations kept apart.
+$R4 = New-SimRun 'SIM-RUN-4'; Reset-All; $script:Sim.bugChipLow = $true
+$xk1 = Invoke-RRExploreSession (Join-Path $R4 'auto\explore.json') -Build 'SIMK-1' -Screens @('Dashboard.Inventory') -Force
+$R5 = New-SimRun 'SIM-RUN-5'; Reset-All; $script:Sim.bugChipLow = $true
+$xk2 = Invoke-RRExploreSession (Join-Path $R5 'auto\explore.json') -Build 'SIMK-1' -Screens @('Dashboard.Inventory') -Force
+Add-T 'K35-04' 'The same finding in a second run is detected as a duplicate of the first run' (@($xk2.knowledge.duplicates | Where-Object { @($_.otherRuns) -contains 'SIM-RUN-4' }).Count -ge 1) "$((@($xk2.knowledge.duplicates | ForEach-Object { "$($_.ruleId) (other runs $(@($_.otherRuns) -join ','))" })) -join '; ')"
+$R6 = New-SimRun 'SIM-RUN-6'; Reset-All
+$xk3 = Invoke-RRExploreSession (Join-Path $R6 'auto\explore.json') -Build 'SIMK-1' -Screens @('Dashboard.Inventory') -Force
+$fe = @((Read-RRKnowledge).entries | Where-Object { $_.kind -eq 'finding' -and $_.facts.ruleId -eq 'INV-CHIP-ROWS' })[0]
+Add-T 'K35-05' 'The same scenario without the defect: the earlier finding is marked not reproduced and needs revalidation (never deleted, never called fixed)' (@($xk3.knowledge.notReproduced).Count -ge 1 -and $fe -and (Get-RRKnowledgeStatus $fe 'SIMK-1') -eq 'Historical (revalidate)' -and @($fe.history | Where-Object { $_.change -eq 'not reproduced' }).Count) "$(@($xk3.knowledge.notReproduced) -join '; ')"
+$R6b = New-SimRun 'SIM-RUN-6B'; Reset-All; $script:Sim.bugChipLow = $true
+$xk3b = Invoke-RRExploreSession (Join-Path $R6b 'auto\explore.json') -Build 'SIMK-1' -Screens @('Dashboard.Inventory') -Force
+$fe2 = @((Read-RRKnowledge).entries | Where-Object { $_.kind -eq 'finding' -and $_.facts.ruleId -eq 'INV-CHIP-ROWS' })[0]
+Add-T 'K35-05b' 'The defect seen again later: the not-reproduced mark is resolved (seen again), the entry is current again' ((Get-RRKnowledgeStatus $fe2 'SIMK-1') -eq 'Verified (simulation)' -and @($fe2.history | Where-Object { $_.resolved -like 'seen again*' }).Count -and @($xk3b.knowledge.changed | Where-Object { $_ -like '*seen again*' }).Count) "$(@($xk3b.knowledge.changed) -join '; ')"
+# Contradicted catalog and changed labels.
+$R7 = New-SimRun 'SIM-RUN-7'; Reset-All; $script:Sim.bugStable = $true
+$xk4 = Invoke-RRExploreSession (Join-Path $R7 'auto\explore.json') -Build 'SIMK-2' -Screens @() -Force
+$beh = @((Read-RRKnowledge).entries | Where-Object { $_.kind -eq 'behavior' })
+Add-T 'K35-06' 'An observation (a figure that changed between tours) is stored as behaviour, marked "observation only: not a rule", never as a finding or rule' ($beh.Count -ge 1 -and -not @($beh | Where-Object { $_.facts.ruleStatus -notlike 'observation only*' }).Count) "$($beh.Count) behaviour entr(ies): $($beh[0].facts.ruleStatus)"
+$R8 = New-SimRun 'SIM-RUN-8'; Reset-All; $script:X.cashUnknown = $true; $script:X.woExtra = $true
+$xk5 = Invoke-RRExploreSession (Join-Path $R8 'auto\explore.json') -Build 'SIMK-3' -Screens @() -Force
+$cat = @((Read-RRKnowledge).entries | Where-Object { $_.key -eq 'catalog|Dashboard.Cash' })[0]
+Add-T 'K35-07' 'A verified catalog screen that the current MAC1 contradicts (Cash content changed): recorded as contradicted, status Historical (revalidate)' ($cat -and (Get-RRKnowledgeStatus $cat 'SIMK-3') -eq 'Historical (revalidate)' -and @($xk5.knowledge.contradictions).Count -ge 1) "$(@($xk5.knowledge.contradictions) -join '; ')"
+Add-T 'K35-08' 'Labels of a screen changed since an older build (WO info: Total Customers Served added): change recorded with the builds' (@($xk5.knowledge.changed | Where-Object { $_ -like '*Dashboard.WOinfo*' }).Count -ge 1) "$(@($xk5.knowledge.changed) -join '; ')"
+$csCash = Get-RRCatalogScreen 'Dashboard.Cash'
+Reset-All; $script:Sim.screen = 'Dashboard.Cash'; $stc = Get-RRAppState
+Add-T 'K35-09' 'Historical knowledge never overrides current evidence: the catalog and the screen still decide (Cash read as Dashboard.Cash from the catalog after the contradiction)' ($stc.screen.id -eq 'Dashboard.Cash' -and $stc.screen.source -ne 'knowledge') "$($stc.screen.id) source $($stc.screen.source)"
+# Verification precedence rules.
+$Kt = [ordered]@{ entries = @() }
+$null = Add-RRKnowledgeEntry $Kt 'screen|T' 'screen' 'T' @{} 'Verified (real MAC1)' 's' @() 'B1' 'r1'
+$null = Add-RRKnowledgeEntry $Kt 'screen|T' 'screen' 'T' @{} 'Verified (simulation)' 's' @() 'B1' 'r2'
+$v1 = [string](@($Kt.entries)[0].verification)
+$Kt2 = [ordered]@{ entries = @() }
+foreach ($i in 1..5) { $null = Add-RRKnowledgeEntry $Kt2 'behavior|T' 'behavior' 'T' @{} 'Unknown' 's' @() 'B1' "r$i" }
+$v2 = [string](@($Kt2.entries)[0].verification)
+$null = Add-RRKnowledgeEntry $Kt2 'behavior|T' 'behavior' 'T' @{} 'Verified (simulation)' 's' @() 'B1' 'r9'
+$v3 = [string](@($Kt2.entries)[0].verification)
+Add-T 'K35-10' 'Verification: a simulation never replaces real evidence; repetition (5 times) never raises Unknown; new evidence raises it' ($v1 -eq 'Verified (real MAC1)' -and $v2 -eq 'Unknown' -and $v3 -eq 'Verified (simulation)') "$v1 / $v2 / $v3"
+Add-T 'K35-11' 'Knowledge verified on an older build is Historical (revalidate) on a new build' ((Get-RRKnowledgeStatus ([pscustomobject]@{ verification = 'Verified (real MAC1)'; lastVerifiedBuild = '1.2.602'; history = @() }) '1.2.603') -eq 'Historical (revalidate)') ''
+$un = $xk3.knowledge.unexplored
+Add-T 'K35-12' 'Unexplored areas: measured from the catalog (n of m), the screens without actions and the 7 excluded areas, with reasons' ($un.catalogScenarios -gt 0 -and $un.exploredOnBuild -le $un.catalogScenarios -and @($un.excluded).Count -eq 7 -and @($un.screensWithoutActions).Count -ge 2 -and @($un.notExplored).Count -eq ($un.catalogScenarios - $un.exploredOnBuild)) "$($un.exploredOnBuild) of $($un.catalogScenarios); not explored: $((@($un.notExplored | Select-Object -First 4 | ForEach-Object { $_.id })) -join ', ')..."
+$kv = Get-RRKnowledgeView 'SIMK-3'
+Add-T 'K35-13' 'Knowledge view: counts per kind and status, the entries to revalidate, the QA rules with their basis (requirement rules Inferred)' ($kv.total -gt 0 -and @($kv.revalidate).Count -ge 1 -and @($kv.rules | Where-Object { $_.strength -eq 'requirement' -and $_.status -ne 'Inferred (requirement)' }).Count -eq 0) "$($kv.total) entries, $(@($kv.revalidate).Count) to revalidate, $(@($kv.rules).Count) rules"
+
+# ================================================================ 3.6 Quality intelligence
+$q1 = New-RRQuality $R1
+Add-T 'Q36-01' 'Results apart with their basis: test cases (run.json) and exploration (SIMULATION), with counted figures' ($q1.cases.total -gt 0 -and $q1.exploration.simulated -and $q1.exploration.basis -eq 'simulation' -and $q1.cases.basis -like 'Automated and manual*') "cases $($q1.cases.withResult)/$($q1.cases.total); exploration $($q1.exploration.basis), $($q1.exploration.executed) run"
+Add-T 'Q36-02' 'Coverage measured as "n of m catalog scenarios", no percentage anywhere in the generated texts' ($q1.coverage.text -match '^\d+ of \d+ catalog scenarios' -and "$($q1.coverage.text) $($q1.recovery.text) $($q1.evidence.text)" -notmatch '%') $q1.coverage.text
+Add-T 'Q36-03' 'Recovery counted from the session: attempts, outcomes, "n of m recovered"' ($q1.recovery.attempts -eq @($xs1.recoveries).Count -and $q1.recovery.byOutcome['Recovered'] -ge 1 -and $q1.recovery.text -match '^\d+ of \d+ recovery') $q1.recovery.text
+Add-T 'Q36-04' 'Evidence quality checked on disk: every expected exploration screenshot found' ($q1.evidence.expectedShots -gt 0 -and $q1.evidence.missingShots -eq 0) $q1.evidence.text
+$sc1 = @($xs1.scenarios | Where-Object { $_.decision -eq 'continue' })[0]
+Remove-Item -LiteralPath (Join-Path $R1 ($sc1.evidenceAfter -replace '/', '\'))
+$q1b = New-RRQuality $R1
+Add-T 'Q36-05' 'A missing screenshot is reported as missing evidence (item and what is missing)' ($q1b.evidence.missingShots -eq 1 -and $q1b.evidence.missing[0].item -like "scenario $($sc1.id)") "$($q1b.evidence.missing[0].item): $($q1b.evidence.missing[0].missing)"
+$q2 = New-RRQuality $R2
+Add-T 'Q36-06' 'Recommendations come from counted facts: simulation, the NotSafe recovery, the stop, cases not run on the UI in mode A' (@($q2.recommendations | Where-Object { $_.from -eq 'the exploration ran on a simulation' }).Count -and @($q2.recommendations | Where-Object { $_.from -like 'recovery NotSafe*' }).Count -and @($q2.recommendations | Where-Object { $_.from -like 'stopped:*' }).Count) "$(@($q2.recommendations).Count) recommendation(s): $((@($q2.recommendations | Select-Object -First 3 | ForEach-Object { $_.text })) -join ' | ')"
+$q5 = New-RRQuality $R5
+Add-T 'Q36-07' 'Duplicates and known issues counted apart from new findings' ($q5.exploration.duplicates -ge 1 -and @($q5.exploration.findings | Where-Object { $_.status -eq 'duplicate of another run' }).Count -ge 1) "known $($q5.exploration.known), duplicates $($q5.exploration.duplicates), seen before $($q5.exploration.seenBefore), new $($q5.exploration.new)"
+Add-T 'Q36-08' 'Decision log: every scenario and recovery with its decision and reason' (@($q2.decisions).Count -eq (@($xs2.scenarios).Count + @($xs2.recoveries).Count)) "$(@($q2.decisions).Count) rows"
+Add-T 'Q36-09' 'Knowledge part: reused (skipped, known, seen before), new and updated entries, changes, contradictions' ($q5.knowledge -and $null -ne $q5.knowledge.reused.seenBeforeOnPc -and $q5.knowledge.updated -ge 1) "new $($q5.knowledge.newEntries), updated $($q5.knowledge.updated), seen before $($q5.knowledge.reused.seenBeforeOnPc)"
+Add-T 'Q36-10' 'Health indicators counted (duration, stop, recoveries, not responding, session checks, second chances, data risks)' ($q2.health.recoveries -ge 1 -and $q2.health.explorationStopped -and $null -ne $q2.health.secondChances) "duration $($q2.health.explorationDuration); stopped: $($q2.health.explorationStopped)"
+# PDF builder: section 4d from the same object.
+${function:Write-RRTextBase} = ${function:Write-RRText}
+$script:PrintHtml = ''
+function Write-RRText([string]$Path, [string]$Text, [switch]$Bom) { if ($Path -like '*.print.html') { $script:PrintHtml = $Text }; Write-RRTextBase $Path $Text -Bom:$Bom }
+$pdfR = $null; try { $pdfR = New-RRPdfReport $R2 @{ text = 'test'; reasons = @() } } catch { $script:PrintHtml = "ERROR $($_.Exception.Message)" }
+$bt = $script:PrintHtml
+if ($pdfR) { Copy-Item (Join-Path $R2 $pdfR.file) (Join-Path $Out 'T-3b_pdf_quality.pdf') -Force }
+Add-T 'Q36-11' 'PDF body has section 4d with the same counted texts as the quality object (coverage, recovery, evidence)' ($bt -match '4d\. Quality intelligence' -and $bt.Contains([Net.WebUtility]::HtmlEncode($q2.recovery.text)) -and $bt.Contains([Net.WebUtility]::HtmlEncode($q2.evidence.text))) $(if ($bt -like 'ERROR*') { $bt } else { "PDF $($pdfR.file), html $($bt.Length) chars" })
+$q0 = New-RRQuality 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\runs\20261219-1739_1.2.602_Smoke_B'
+Add-T 'Q36-12' 'A run without exploration (real run 1739, read only): no exploration and no coverage claimed, test case results only' ($null -eq $q0.exploration -and $null -eq $q0.coverage -and $q0.cases.total -gt 0 -and $q0.recovery.text -eq 'no recovery was needed') "cases $($q0.cases.withResult) of $($q0.cases.total)"
+
+# ================================================================ integration of the six components (one traced finding)
+$R9 = New-SimRun 'SIM-RUN-9'; Reset-All; $script:Sim.bugOvLow = $true; $script:X.afterClick = 'Dialog.Rule'; $script:X.afterClickMatch = '^Negative \('
+$xi = Invoke-RRExploreSession (Join-Path $R9 'auto\explore.json') -Build 'SIMI-1' -Screens @('Dashboard.Inventory') -Force
+$fx = @($xi.findings | Where-Object { $_.ruleId -eq 'X-INV-COUNTS' })[0]
+$ke = @((Read-RRKnowledge).entries | Where-Object { $_.key -eq "finding|$($fx.fingerprint)" })[0]
+$q9 = New-RRQuality $R9
+$qf = @($q9.exploration.findings | Where-Object { $_.ruleId -eq 'X-INV-COUNTS' })[0]
+$intel9 = @(Get-Content (Join-Path $R9 'auto\intel.jsonl') | ForEach-Object { $_ | ConvertFrom-Json })
+Add-T 'INT-01' 'Understand (verified tabs) -> Explore (tour) -> Decide (Confirmed Defect, TC-POS-072) -> Knowledge (finding entry, same fingerprint) -> Quality (finding row, bug-draft recommendation)' ($fx.class -eq 'Confirmed Defect' -and $ke -and $ke.facts.class -eq 'Confirmed Defect' -and $qf.class -eq 'Confirmed Defect' -and @($q9.recommendations | Where-Object { $_.text -like 'Prepare a bug draft for X-INV-COUNTS*' }).Count) "$($fx.class) $($fx.fingerprint) -> knowledge $($ke.verification) -> report $($qf.status)"
+$rv9 = @($xi.recoveries | Where-Object { $_.outcome -eq 'Recovered' })
+Add-T 'INT-02' 'Recover inside the same session (known message after the Negative filter), the session goes on; the recovery is in the report and the intelligence log' ($rv9.Count -ge 1 -and $q9.recovery.byOutcome['Recovered'] -ge 1 -and @($intel9 | Where-Object { $_.event -eq 'smart recovery' -and $_.classification -eq 'Verified' }).Count -ge 1 -and -not $xi.stoppedReason) "$($q9.recovery.text)"
+Add-T 'INT-03' 'The predefined test cases are untouched: cases.json is not written by the sessions (same hash before and after)' ($script:CasesHash -eq (Get-FileHash 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\app\data\cases.json').Hash) ''
+Add-T 'INT-04' 'Mode B guarantee: the session and the reports made no database connection (no connection object created)' ($script:DbConnCount -eq 0) "connections: $($script:DbConnCount)"
+
+# ================================================================ end
+Copy-Item (Join-Path $R1 'auto\explore.json') (Join-Path $Out 'T-3b_sim_explore_known_dialog.json') -Force
+Copy-Item (Join-Path $R2 'auto\explore.json') (Join-Path $Out 'T-3b_sim_explore_unknown_dialog.json') -Force
+Copy-Item (Join-Path $R5 'auto\explore.json') (Join-Path $Out 'T-3b_sim_explore_duplicate.json') -Force
+Copy-Item (Get-RRKnowledgeFile) (Join-Path $Out 'T-3b_sim_knowledge.json') -Force
+ConvertTo-Json -InputObject $q2 -Depth 10 | Set-Content -Encoding UTF8 (Join-Path $Out 'T-3b_sim_quality_unknown_dialog.json')
+# Page test runs: two run folders the page test opens (removed by the page test).
+$RunsRoot = 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\runs'
+foreach ($p in @(, @($R2, '20261219-P3BTEST_1.2.602_Smoke_B'))) {
+  $dst = Join-Path $RunsRoot $p[1]; if (Test-Path $dst) { Remove-Item $dst -Recurse -Force }
+  Copy-Item 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\runs\20261219-1739_1.2.602_Smoke_B' $dst -Recurse
+  foreach ($f in 'run.json', 'summary.json') { $pp = Join-Path $dst $f; [IO.File]::WriteAllText($pp, ((Get-Content -Raw $pp) -replace '20261219-1739_1.2.602_Smoke_B', $p[1]), (New-Object Text.UTF8Encoding $false)) }
+  Copy-Item (Join-Path $p[0] 'auto') $dst -Recurse -Force
+}
+$tests | Format-Table -AutoSize -Wrap Id, Kind, Result, What, Detail | Out-String -Width 260 | Write-Output
+"Passed $(@($tests | Where-Object { $_.Result -eq 'Passed' }).Count) of $($tests.Count)"
+$tests | ConvertTo-Json -Depth 3 | Set-Content -Encoding UTF8 (Join-Path $Out 'T-3b_tests.json')
+Remove-Item $TmpDir, $env:RR_MACHINE_DIR -Recurse -Force -ErrorAction SilentlyContinue

@@ -1,0 +1,4 @@
+live state in 1391 ms: screen Dashboard.Inventory (High, verified True) overlay '' state Idle
+window: running True, responding True, foreground False, minimized False
+tabs: Overview, Sales, WO info, Cash, Inventory; chips: All (402), In Stock (364), Low Stock (2), Out of Stock (35), Negative (1); rows: 5; messages: 0; buttons: 0 (0 forbidden)
+foreground unchanged: True

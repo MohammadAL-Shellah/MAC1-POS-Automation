@@ -1,0 +1,22 @@
+$ErrorActionPreference = 'Stop'
+$Tool = 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner'
+$script:AppDir = Join-Path $Tool 'app'; $script:DataDir = Join-Path $script:AppDir 'data'
+Add-Type -AssemblyName System.Drawing
+. (Join-Path $script:AppDir 'lib\Mac1.ps1')
+$p = Get-Process Minerets.Shop.MacOne | Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero } | Select-Object -First 1
+$script:RRMac.hwnd = $p.MainWindowHandle; $script:RRMac.pid = $p.Id
+$res = @()
+$fg0 = [RRInput]::GetForegroundWindow(); $r0 = New-Object RRPw+RECT; [void][RRPw]::GetWindowRect($script:RRMac.hwnd, [ref]$r0)
+$sw = [Diagnostics.Stopwatch]::StartNew()
+$img = Get-RRMac1ImageQuiet
+$ms = $sw.ElapsedMilliseconds
+$fg1 = [RRInput]::GetForegroundWindow(); $r1 = New-Object RRPw+RECT; [void][RRPw]::GetWindowRect($script:RRMac.hwnd, [ref]$r1)
+$fgName = (Get-Process | Where-Object { $_.MainWindowHandle -eq $fg0 } | Select-Object -First 1).ProcessName
+$fr = New-Object RRPw+RECT; [void][RRPw]::DwmGetWindowAttribute($script:RRMac.hwnd, 9, [ref]$fr, 16)
+$res += "C22-01 foreground before '$fgName' ($fg0), after ($fg1): unchanged = $($fg0 -eq $fg1); MAC1 was in front: $($fg0 -eq $script:RRMac.hwnd)"
+$res += "C22-02 MAC1 window rect before $($r0.Left),$($r0.Top),$($r0.Right),$($r0.Bottom) after $($r1.Left),$($r1.Top),$($r1.Right),$($r1.Bottom): unchanged = $(($r0.Left -eq $r1.Left) -and ($r0.Top -eq $r1.Top) -and ($r0.Right -eq $r1.Right) -and ($r0.Bottom -eq $r1.Bottom))"
+$res += "C22-03 picture: $(if ($img) { "$($img.Width) x $($img.Height) (visible frame $($fr.Right - $fr.Left) x $($fr.Bottom - $fr.Top)) in $ms ms" } else { 'none' })"
+if ($img) { $img.Save('C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\test-evidence\phase2\T-2.2_quiet_capture_cropped.png'); $img.Dispose() }
+$script:RRMac.hwnd = [IntPtr]::Zero
+$res += "C22-04 no window handle: returns null = $($null -eq (Get-RRMac1ImageQuiet))"
+$res

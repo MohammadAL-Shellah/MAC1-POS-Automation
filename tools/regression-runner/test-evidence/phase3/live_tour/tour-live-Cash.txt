@@ -1,0 +1,78 @@
+﻿Pane	Non Client Input Sink Window	960,20
+Pane	AppWindow Custom Title Bar	1834,20
+Button	Minimize	1778,20
+Button	Restore	1834,20
+Button	Close	1892,20
+Text	QA - Company	278,123
+Text	Alshellah	426,123
+Text	09:41 PM	530,115
+Text	Sat, Dec 19, 2026	530,134
+Text	Hide Data	698,122
+Text		74,206
+Text	Overview	72,248
+Text		186,206
+Text	Sales	184,248
+Text		298,206
+Text	WO info	296,248
+Text		410,206
+Text	Cash	410,248
+Text		524,206
+Text	Inventory	522,248
+Text	Current Cash Register	860,324
+Text	-- · -- · Alshellah	101,348
+Text	Opening Date and Time	1762,335
+Text	--	1864,335
+Text	Opening Cash Balance	928,408
+Text		1822,408
+Text	0	1842,408
+Text	.00	1863,399
+Text	Cash Sales Balance	928,472
+Text		1822,471
+Text	0	1842,472
+Text	.00	1863,463
+Text	Cash Refunds Balance	928,536
+Text		1822,535
+Text	0	1842,536
+Text	.00	1863,527
+Text	Expected Cash Balance	896,599
+Text		1758,599
+Text	15,472	1810,599
+Text	.50	1863,590
+Text	Credit Card, Hala and other electronic payments are excluded from physical cash balance.	960,639
+Text	Daily	92,739
+Text	MTD	168,739
+Text	QTD	242,739
+Text	YTD	314,739
+Text	From	1358,738
+Text	19/12/2026	1434,738
+Text	–	1555,738
+Text	To	1597,738
+Text	19/12/2026	1664,738
+Text	Apply	1824,739
+Text	Total Net Payment Received	348,833
+Text		84,866
+Text	0	108,867
+Text	.00	128,859
+Text	Received 0.00	118,899
+Text	·	172,899
+Text	Refund 0.00	220,899
+Text	Net Cash Received	914,833
+Text	Cash Sales %	1192,833
+Text		696,866
+Text	0	718,867
+Text	.00	740,859
+Text	0%	1222,866
+Text	Received 0.00	729,899
+Text	·	784,899
+Text	Refund 0.00	832,899
+Text	Net Electronic Payments Received	1510,833
+Text	Other Payments %	1786,833
+Text		1308,866
+Text	0	1329,867
+Text	.00	1351,859
+Text	0%	1833,866
+Text	Received 0.00	1341,899
+Text	·	1395,899
+Text	Refund 0.00	1442,899
+Text	Payment Methods	960,963
+Text	Received, refunded and net amounts per payment method	960,986

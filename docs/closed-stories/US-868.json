@@ -1,0 +1,8 @@
+{"story":868,"name":"myShop POS - WO - Service Package details (chosen service(s)/items(s))","folder":"Service Package","tag":"Service Package",
+"note":"",
+"cases":[
+{"id":"TC-SPD-001","t":"Show the selected services and items of the package on the WO","sec":"Story","cat":"Positive","pre":["A WO with a completed service package"],"steps":["Open the package details on the WO"],"exp":"The chosen services and their selected items are displayed with quantities."},
+{"id":"TC-SPD-002","t":"Change the quantity of an item whose quantity is editable","sec":"Story (restrictions)","cat":"Positive","pre":["The package has an item with Editable Qty = Yes"],"steps":["Change the item quantity in the package details","Check the WO totals and save"],"exp":"The new quantity is accepted and the WO totals are recalculated."},
+{"id":"TC-SPD-003","t":"Block changing the quantity of an item that is not editable","sec":"Story (restrictions)","cat":"Negative","pre":["The package has an item with Editable Qty = No"],"steps":["Try to change the item quantity"],"exp":"The quantity cannot be changed."},
+{"id":"TC-SPD-004","t":"Keep the package details after saving and reopening the WO","sec":"Story","cat":"Integration","pre":["A WO with a package and changed quantities"],"steps":["Save the WO","Reopen it and open the package details","Check the WO lines in the database"],"exp":"The same services, items and quantities are shown and stored."}
+]}

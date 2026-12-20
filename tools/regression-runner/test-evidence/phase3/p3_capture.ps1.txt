@@ -1,0 +1,21 @@
+# Read-only capture of the current MAC1 screen: UI Automation list (mapped to the reference layout) and a
+# quiet screenshot. No focus change, no click.
+param([string]$Name)
+$ErrorActionPreference = 'Stop'
+$Tool = 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner'
+$script:AppDir = Join-Path $Tool 'app'; $script:DataDir = Join-Path $script:AppDir 'data'
+Add-Type -AssemblyName System.Drawing
+. (Join-Path $script:AppDir 'lib\Capture.ps1')
+. (Join-Path $script:AppDir 'lib\Mac1.ps1')
+$p = Get-Process Minerets.Shop.MacOne | Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero } | Select-Object -First 1
+$script:RRMac.proc = $p; $script:RRMac.pid = $p.Id; $script:RRMac.hwnd = $p.MainWindowHandle
+$fg0 = [RRInput]::GetForegroundWindow()
+Update-RRTransform
+$ui = Get-RRUi
+$out = @($ui | ForEach-Object { [ordered]@{ Type = $_.Type; Name = $_.Name; Id = $_.Id; Value = $_.Value; X = $_.X; Y = $_.Y; W = $_.W; H = $_.H; CX = $_.CX; CY = $_.CY } })
+$dir = 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\test-evidence\phase3\fixtures'
+New-Item -ItemType Directory -Force $dir | Out-Null
+[IO.File]::WriteAllText((Join-Path $dir "$Name.json"), (ConvertTo-Json -InputObject $out -Depth 4), (New-Object Text.UTF8Encoding $false))
+$img = Get-RRMac1ImageQuiet; if ($img) { $img.Save((Join-Path $dir "$Name.png")); $img.Dispose() }
+$fg1 = [RRInput]::GetForegroundWindow()
+"$Name : $($out.Count) elements; transform scale $($script:RRXf.scale) mode $($script:RRXf.mode); foreground unchanged $($fg0 -eq $fg1)"

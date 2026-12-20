@@ -1,0 +1,111 @@
+# Phase 3.1 to 3.3 tests. Understanding: real saved MAC1 screens. Exploration and decisions: a SIMULATED
+# MAC1 built from the real Inventory screen read on 19/12 (Overview and Sales are synthetic: the Sales
+# signature comes from the screenshot of 25/11). Stand-in clicks and typing; nothing touches MAC1 or a database.
+$ErrorActionPreference = 'Stop'
+$Tool = 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner'
+$script:AppDir = Join-Path $Tool 'app'; $script:DataDir = Join-Path $script:AppDir 'data'; $script:ConfigDir = Join-Path $Tool 'config'
+$env:RR_MACHINE_DIR = Join-Path $env:TEMP ('rr_p3m_' + [guid]::NewGuid().ToString('N').Substring(0, 6))
+Add-Type -AssemblyName System.Drawing
+foreach ($f in 'lib\Common.ps1', 'lib\Db.ps1', 'lib\Mac1.ps1', 'auto\Mac1Screens.ps1', 'auto\Cases.ps1') { . (Join-Path $script:AppDir $f) }
+foreach ($f in 'Intel', 'Dialogs', 'Session', 'Recovery', 'Understand', 'Decide', 'Explore', 'SmartRecovery', 'Knowledge') { . (Join-Path $script:AppDir "auto\smart\$f.ps1") }
+$script:Settings = @{ companyLabel = 'QA - Company'; branchLabel = 'Alshellah' }
+$script:RRMac = @{ proc = (Get-Process -Id $PID); pid = $PID; hwnd = [IntPtr]::Zero; stopFile = $null; onLog = $null }
+$script:Mode = 'B'; $script:Ctx = @{ mac1Version = '1.2.602' }; $script:Cur = $null
+$TmpDir = Join-Path $env:TEMP ('rr_p3_' + [guid]::NewGuid().ToString('N').Substring(0, 6)); New-Item -ItemType Directory $TmpDir | Out-Null
+$script:AutoDir = $TmpDir; Initialize-RRIntel $TmpDir
+$Fx = 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner\test-evidence\phase3\fixtures'
+$Dumps = 'C:\Users\m.alshellah\AppData\Local\Temp\claude\s\948576513546\scratchpad'
+function Read-Dump([string]$File) {
+  $txt = [IO.File]::ReadAllText($File).TrimStart([char]0xFEFF); $out = @()
+  foreach ($m in [regex]::Matches($txt, '(?ms)^(\w+)\|(.*?)\|([^|\r\n]*)\|(-?\d+),(-?\d+) (\d+)x(\d+)\s*$')) {
+    $w = [int]$m.Groups[6].Value; $h = [int]$m.Groups[7].Value; $cx = [int]$m.Groups[4].Value; $cy = [int]$m.Groups[5].Value
+    $out += [pscustomobject]@{ Type = $m.Groups[1].Value; Name = $m.Groups[2].Value; Id = $m.Groups[3].Value; Value = $null; CX = $cx; CY = $cy; W = $w; H = $h; X = $cx - [int]($w / 2); Y = $cy - [int]($h / 2) }
+  }
+  return $out
+}
+function Read-Json([string]$File) { $arr = ([IO.File]::ReadAllText($File)) | ConvertFrom-Json; $out = @(); foreach ($e in $arr) { $out += [pscustomobject]@{ Type = [string]$e.Type; Name = [string]$e.Name; Id = [string]$e.Id; Value = $e.Value; X = [int]$e.X; Y = [int]$e.Y; W = [int]$e.W; H = [int]$e.H; CX = [int]$e.CX; CY = [int]$e.CY } }; return $out }
+function El([string]$Type, [string]$Name, [int]$CX, [int]$CY, [int]$W, [int]$H, [string]$Id = '', $Value = $null) { [pscustomobject]@{ Type = $Type; Name = $Name; Id = $Id; Value = $Value; CX = $CX; CY = $CY; W = $W; H = $H; X = $CX - [int]($W / 2); Y = $CY - [int]($H / 2) } }
+$tests = New-Object System.Collections.ArrayList
+function Add-T([string]$Id, [string]$What, [bool]$Ok, [string]$Detail, [string]$Kind = 'Simulated') { [void]$tests.Add([pscustomobject]@{ Id = $Id; Kind = $Kind; Result = $(if ($Ok) { 'Passed' } else { 'FAILED' }); What = $What; Detail = $Detail }) }
+
+$live = Read-Json (Join-Path $Fx 'live_20261219_inventory_menu.json')
+# ================================================================ simulated MAC1 for 3.2 and 3.3
+$hdr = @($live | Where-Object { $_.CY -lt 280 -or $_.Type -eq 'Image' })
+$invStatic = @($live | Where-Object { $_.CY -ge 280 -and $_.CY -lt 560 -and $_.Type -ne 'Image' })
+$cols = @{ 'Item Name' = 264; 'Item Number' = 595; 'Store Name' = 840; 'CURRENT Qty' = 1087; 'Min Qty' = 1312; 'Max Qty' = 1536; 'Status' = 1760 }
+$colHdr = @($live | Where-Object { $_.CY -ge 580 -and $_.CY -le 595 -and $_.Type -eq 'Text' })
+$rowsReal = @(); foreach ($li in @($live | Where-Object { $_.Type -eq 'ListItem' })) { $cells = [ordered]@{}; foreach ($t in @($live | Where-Object { $_.Type -eq 'Text' -and $_.Name -and $_.CY -ge $li.Y -and $_.CY -le $li.Y + $li.H })) { $k = @($cols.Keys | Sort-Object { [Math]::Abs($cols[$_] - $t.CX) })[0]; $cells[$k] = $t.Name.Trim() }; $rowsReal += $cells }
+$rowsSyn = @(
+  [ordered]@{ 'Item Name' = 'QA_SYN Low Item'; 'Item Number' = 'SYN-LOW-1'; 'Store Name' = 'Mohammad store - Branch Store'; 'CURRENT Qty' = '2'; 'Min Qty' = '5'; 'Max Qty' = '--'; 'Status' = 'Low Stock' },
+  [ordered]@{ 'Item Name' = 'QA_SYN Out Item'; 'Item Number' = 'SYN-OUT-1'; 'Store Name' = 'Mohammad store - Branch Store'; 'CURRENT Qty' = '0'; 'Min Qty' = '--'; 'Max Qty' = '--'; 'Status' = 'Out of Stock' },
+  [ordered]@{ 'Item Name' = 'QA_SYN Negative Item'; 'Item Number' = 'SYN-NEG-1'; 'Store Name' = 'Mohammad store - Branch Store'; 'CURRENT Qty' = '-3'; 'Min Qty' = '--'; 'Max Qty' = '--'; 'Status' = 'Negative' })
+$script:Sim = @{ screen = 'Dashboard.Overview'; chip = 'All'; search = ''; focus = $false; bugChipLow = $false; bugSearchIgnored = $false; bugChipSum = $false; bugTabToUnknown = $false; bugOvLow = $false; bugSalesTotal = $false; bugWoTotal = $false; bugCashMissing = $false; bugStable = $false; ovRenders = 0; clicks = (New-Object System.Collections.ArrayList); typed = (New-Object System.Collections.ArrayList) }
+function Build-Rows {
+  $rows = @($rowsReal + $rowsSyn)
+  $c = $script:Sim.chip
+  if ($c -ne 'All') { $want = $c; if ($script:Sim.bugChipLow -and $c -eq 'Low Stock') { $want = 'In Stock' }; $rows = @($rows | Where-Object { $_['Status'] -eq $want }) }
+  $q = $script:Sim.search.Trim()
+  if ($q -and -not $script:Sim.bugSearchIgnored) { $rows = @($rows | Where-Object { $r = $_; @($r.Keys | Where-Object { ([string]$r[$_]).IndexOf($q, [StringComparison]::OrdinalIgnoreCase) -ge 0 }).Count }) }
+  $out = @(); $y = 657
+  foreach ($r in ($rows | Select-Object -First 8)) { $out += El 'ListItem' 'Microsoft.Maui.Controls.Platform.ItemTemplateContext' 959 $y 1866 79; foreach ($k in $r.Keys) { $out += El 'Text' $r[$k] $cols[$k] $y 200 22 }; $y += 79 }
+  return $out
+}
+function Get-SimUi {
+  switch ($script:Sim.screen) {
+    'Dashboard.Overview' {
+      $script:Sim.ovRenders++
+      $exp = if ($script:Sim.bugStable -and $script:Sim.ovRenders -gt 6) { '15,500' } else { '15,472' }
+      return @($hdr) + @((El 'Text' 'Executive Summary' 1614 610 550 30),
+        (El 'Text' 'Daily Sales Amount (Incl. VAT)' 184 320 285 25), (El 'Text' '0' 76 359 15 31), (El 'Text' '.00' 98 351 26 21),
+        (El 'Text' 'Total Work Orders' 838 319 285 22), (El 'Text' '0' 838 356 285 31), (El 'Text' '0 Pending' 838 420 265 19),
+        (El 'Text' 'Total Inventory Items' 1164 319 285 22), (El 'Text' '405' 1164 356 285 31), (El 'Text' "$(if ($script:Sim.bugOvLow) { '4' } else { '3' }) Low stock" 1168 420 279 17), (El 'Text' '36 Out of stock' 1168 454 279 17), (El 'Text' '2 Negative Stock' 1168 488 279 17),
+        (El 'Text' 'Opening Cash Balance' 1450 442 180 22), (El 'Text' '0' 1840 442 15 22), (El 'Text' '.00' 1862 437 20 14),
+        (El 'Text' 'Expected Cash Balance' 1460 491 200 22), (El 'Text' $exp 1810 491 80 25), (El 'Text' '.50' 1862 486 20 14),
+        (El 'Text' 'Inventory Value' 1414 661 120 22), (El 'Text' '693,694' 1810 661 80 22), (El 'Text' '.37' 1862 656 20 14),
+        (El 'Text' 'Daily Sales (Incl. VAT)' 1440 705 180 22), (El 'Text' '0' 1840 705 15 22), (El 'Text' '.00' 1862 700 20 14),
+        (El 'Text' 'Daily Net Sales (Excl. VAT)' 1450 749 200 22), (El 'Text' '0' 1840 749 15 22), (El 'Text' '.00' 1862 744 20 14))
+    }
+    'Dashboard.WOinfo' { return @($hdr) + @((El 'Text' 'Total WOs' 150 320 100 22), (El 'Text' "$(if ($script:Sim.bugWoTotal) { '3' } else { '0' })" 130 356 20 31)) }
+    'Dashboard.Cash' {
+      $x = @($hdr) + @((El 'Text' 'Total Payment Received' 200 320 250 22), (El 'Text' 'Expected Cash Balance' 300 550 200 22), (El 'Text' '15,472' 700 550 80 22), (El 'Text' '.50' 752 545 20 14))
+      if (-not $script:Sim.bugCashMissing) { $x += @((El 'Text' 'Opening Cash Balance' 300 500 180 22), (El 'Text' '0' 700 500 15 22), (El 'Text' '.00' 722 495 20 14)) }
+      return $x
+    }
+    'Dashboard.Inventory' {
+      $chips = @($invStatic | Where-Object { $_.Name -notmatch '^(All|In Stock|Low Stock|Out of Stock|Negative) \(\d+\)$' -and $_.Type -ne 'Edit' })
+      $n = @{ 'All' = 405; 'In Stock' = 364; 'Low Stock' = 3; 'Out of Stock' = 36; 'Negative' = 2 }   # 402 real + 3 synthetic rows
+      if ($script:Sim.bugChipSum) { $n['All'] = 410 }
+      $cx = @{ 'All' = 112; 'In Stock' = 261; 'Low Stock' = 430; 'Out of Stock' = 608; 'Negative' = 782 }
+      $chipEls = @(foreach ($k in $n.Keys) { El 'Text' "$k ($($n[$k]))" $cx[$k] 515 100 20 })
+      $cards = @($chips | ForEach-Object { if ($_.Name -eq '2 Items') { El 'Text' '3 Items' $_.CX $_.CY $_.W $_.H } elseif ($_.Name -eq '35 Items') { El 'Text' '36 Items' $_.CX $_.CY $_.W $_.H } elseif ($_.Name -eq '1 Items') { El 'Text' '2 Items' $_.CX $_.CY $_.W $_.H } else { $_ } })
+      return @($hdr) + $cards + $chipEls + @(El 'Edit' 'Search for item name, item number, store ...' 1328 514 782 48 '' $script:Sim.search) + @($colHdr) + @(Build-Rows)
+    }
+    'Dashboard.Sales' {
+      return @($hdr) + @((El 'Text' 'Daily' 72 201 50 20), (El 'Text' 'MTD' 137 201 40 20), (El 'Text' 'QTD' 200 201 40 20), (El 'Text' 'YTD' 262 201 40 20),
+        (El 'Text' 'Total Sales Amount (Incl. VAT)' 130 277 200 20), (El 'Text' "$(if ($script:Sim.bugSalesTotal) { '5' } else { '0' })" 66 309 15 31), (El 'Text' '.00' 88 301 26 21),
+        (El 'Text' 'Total Net Sales Amount (Excl. VAT)' 615 277 250 20), (El 'Text' '0' 540 309 15 31), (El 'Text' '.00' 562 301 26 21),
+        (El 'Text' 'Invoices No' 420 277 90 20), (El 'Text' '1' 448 309 20 30),
+        (El 'Text' 'All (2)' 93 408 60 20), (El 'Text' 'Refunds (1)' 206 408 90 20), (El 'Text' 'Invoices (1)' 338 408 90 20),
+        (El 'Text' 'Invoice #' 90 471 80 20), (El 'Text' 'Customer' 322 471 80 20), (El 'Text' 'Customer Type' 599 471 120 20), (El 'Text' 'Plate Number' 729 471 110 20), (El 'Text' 'Items' 861 471 50 20),
+        (El 'Text' 'Amount (Incl. VAT)' 1035 471 150 20), (El 'Text' 'Method' 1212 471 60 20), (El 'Text' 'Status' 1368 471 60 20), (El 'Text' 'ZATCA Status' 1552 471 110 20), (El 'Text' 'ZATCA Status Time' 1731 471 150 20))
+    }
+    'Unknown' { return @((El 'Text' 'Something else' 900 400 300 30)) }
+  }
+}
+function Get-RRUi { return (Get-SimUi) }
+function Invoke-RRClickAt([int]$X, [int]$Y, [int]$WaitMs = -1) {
+  $hit = @(Get-SimUi | Where-Object { [Math]::Abs($_.CX - $X) -le 2 -and [Math]::Abs($_.CY - $Y) -le 2 })[0]
+  $n = if ($hit) { [string]$hit.Name } else { "($X,$Y)" }
+  [void]$script:Sim.clicks.Add($n)
+  if ($n -in @('Overview', 'Inventory', 'Sales', 'WO info', 'Cash')) { $script:Sim.screen = $(if ($script:Sim.bugTabToUnknown -and $n -eq 'Inventory') { 'Unknown' } else { "Dashboard.$($n -replace ' ', '')" }); $script:Sim.chip = 'All'; $script:Sim.search = '' }
+  elseif ($n -match '^(All|In Stock|Low Stock|Out of Stock|Negative) \(\d+\)$' -and $script:Sim.screen -eq 'Dashboard.Inventory') { $script:Sim.chip = $Matches[1] }
+  elseif ($hit -and $hit.Type -eq 'Edit') { $script:Sim.focus = $true }
+}
+function Send-RRText([string]$Text) { [void]$script:Sim.typed.Add($Text); if ($script:Sim.focus) { $script:Sim.search = $Text } }
+function Clear-RREdit($El) { $script:Sim.search = ''; return $true }
+function Show-RRDashboard { $script:Sim.screen = 'Dashboard.Overview'; $script:Sim.chip = 'All'; $script:Sim.search = '' }
+function Close-RRMessage([switch]$Named) { return $null }
+function Get-RRMac1ImageQuiet { $b = New-Object System.Drawing.Bitmap 40, 40; $g = [System.Drawing.Graphics]::FromImage($b); $g.Clear([System.Drawing.Color]::Gray); $g.FillRectangle([System.Drawing.Brushes]::White, 5, 5, 10, 10); $g.Dispose(); return $b }
+function Start-Sleep { }
+function Get-RRForegroundPid { return $PID }
+function Reset-Sim { $script:Sim.screen = 'Dashboard.Overview'; $script:Sim.chip = 'All'; $script:Sim.search = ''; foreach ($k in @('bugChipLow', 'bugSearchIgnored', 'bugChipSum', 'bugTabToUnknown', 'bugOvLow', 'bugSalesTotal', 'bugWoTotal', 'bugCashMissing', 'bugStable')) { $script:Sim[$k] = $false }; $script:Sim.ovRenders = 0; $script:Sim.clicks.Clear(); $script:Sim.typed.Clear() }

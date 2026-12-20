@@ -1,0 +1,40 @@
+  Open the menu
+session: Authenticated header matches; the menu shows its signed-in content
+  Dashboard tab: Overview
+TAB Overview reached=True verified=True screen=Dashboard.Overview reason=
+   ov.totalInventoryItems = 402
+   ov.lowStock = 2
+   ov.outOfStock = 35
+   ov.negative = 1
+   ov.inventoryValue = 693694.37
+   ov.dailySalesKpi = 0.00
+   ov.execDailySales = 0.00
+   ov.execDailyNet = 0.00
+   ov.openingCash = 0.00
+   ov.expectedCash = 15472.50
+   ov.totalWorkOrders = 0
+TAB Sales reached=True verified=False screen=Dashboard.Sales reason=
+   sales.totalSales = 0.00
+   sales.totalNet = 0.00
+TAB WO info reached=True verified=False screen=Dashboard.WOinfo reason=
+   wo.totalWos = 0
+TAB Cash reached=True verified=False screen=Dashboard.Cash (by its tab) reason=
+   cash.openingCash = 0.00
+   cash.expectedCash = 15472.50
+TAB Inventory reached=True verified=True screen=Dashboard.Inventory reason=
+   inv.all = 402
+   inv.low = 2
+   inv.out = 35
+   inv.neg = 1
+   inv.stockValue = 693694.37
+CHECK X-INV-COUNTS ok=True notVerified= Overview ov.totalInventoryItems against Inventory inv.all: ov.totalInventoryItems = 402 (Overview) / inv.all = 402 (Inventory)
+CHECK X-INV-COUNTS ok=True notVerified= Overview ov.lowStock against Inventory inv.low: ov.lowStock = 2 (Overview) / inv.low = 2 (Inventory)
+CHECK X-INV-COUNTS ok=True notVerified= Overview ov.outOfStock against Inventory inv.out: ov.outOfStock = 35 (Overview) / inv.out = 35 (Inventory)
+CHECK X-INV-COUNTS ok=True notVerified= Overview ov.negative against Inventory inv.neg: ov.negative = 1 (Overview) / inv.neg = 1 (Inventory)
+CHECK X-INV-VALUE ok=True notVerified= Overview ov.inventoryValue against Inventory inv.stockValue: ov.inventoryValue = 693694.37 (Overview) / inv.stockValue = 693694.37 (Inventory)
+CHECK X-DAILY-SALES ok=True notVerified= Overview ov.execDailySales against Overview ov.dailySalesKpi: ov.execDailySales = 0.00 (Overview) / ov.dailySalesKpi = 0.00 (Overview)
+CHECK X-DAILY-SALES ok=True notVerified= Overview ov.execDailySales against Sales sales.totalSales: ov.execDailySales = 0.00 (Overview) / sales.totalSales = 0.00 (Sales)
+CHECK X-DAILY-SALES ok=True notVerified= Overview ov.execDailyNet against Sales sales.totalNet: ov.execDailyNet = 0.00 (Overview) / sales.totalNet = 0.00 (Sales)
+CHECK X-REGISTER ok=True notVerified= Overview ov.openingCash against Cash cash.openingCash: ov.openingCash = 0.00 (Overview) / cash.openingCash = 0.00 (Cash)
+CHECK X-REGISTER ok=True notVerified= Overview ov.expectedCash against Cash cash.expectedCash: ov.expectedCash = 15472.50 (Overview) / cash.expectedCash = 15472.50 (Cash)
+CHECK X-WO-TOTAL ok=True notVerified= Overview ov.totalWorkOrders against WO info wo.totalWos: ov.totalWorkOrders = 0 (Overview) / wo.totalWos = 0 (WO info)

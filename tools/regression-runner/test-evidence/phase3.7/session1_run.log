@@ -1,0 +1,3 @@
+09:20:54  Safe exploration, mode B (no database connection), at most 15 actions in 300 s. Only dashboard tabs, filters, search fields and the menu are used.
+09:20:55  PAUSED (before the exploration): MAC1 shows company '' instead of 'QA - Company' and branch 'Sales' instead of 'Alshellah'. Expected company 'QA - Company', branch 'Alshellah'. Switch MAC1 back, then press Resume on the page.
+09:31:02  Stopped: Stopped by the user while the run was paused for the wrong company or branch.

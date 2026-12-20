@@ -1,0 +1,3 @@
+guards installed: 9 of 9; originals kept unchanged: 9
+Invoke-RRFullReturn parameters after the guard: InvoiceNo,Reason,ListMethods
+limits: busyCapSec=90, dataRiskStop=2, mac1RestartPerRun=3, recoveryBudgetSec=180, secondChancePerCase=6

@@ -6,10 +6,11 @@ $script:Drawer = @(0, 40, 380, 1040)      # the side menu, left edge of the wind
 
 function Test-RRDashboard { return [bool](Find-RRUi -Name 'Executive Summary') -and [bool](Find-RRUi -Name 'Overview') }
 
-# The dashboard on any of its tabs (Overview, Sales, WO info, Cash, Inventory): the tab row under the header.
+# The dashboard on any of its tabs (Overview, Sales, WO info, Cash, Inventory): the tab row under the header
+# (above y 360, as in Understand.ps1 and the catalog; on 1.2.602 maximised the tabs sit at y 248).
 function Test-RRDashboardShell {
   $ui = Get-RRUi
-  $tabs = @($ui | Where-Object { $_.Type -eq 'Text' -and $_.CY -lt 240 -and $_.Name -and $_.Name.Trim() -in @('Overview', 'Sales', 'WO info', 'Cash', 'Inventory') })
+  $tabs = @($ui | Where-Object { $_.Type -eq 'Text' -and $_.CY -lt 360 -and $_.Name -and $_.Name.Trim() -in @('Overview', 'Sales', 'WO info', 'Cash', 'Inventory') })
   return (@($tabs | ForEach-Object { $_.Name.Trim() } | Select-Object -Unique).Count -ge 4)
 }
 $script:RRCompanyClicks = 0
@@ -45,6 +46,12 @@ function Clear-RROverlays {
     if ($done -and @(Select-RRUi $ui -Name 'Return Completed').Count) { Write-RRAutoLog 'Close Return Completed'; Invoke-RRClickAt $done.CX $done.CY 1500; continue }
     if (@(Select-RRUi $ui -Name 'Share Options').Count) { Close-RRShareOptions; continue }
     if (Resolve-RRLeaveWo $ui) { continue }
+    # The Filter Items panel of the work order catalog (left side, 'Price Range'): its X closes it without
+    # changing the filter (seen 2026-12-20: left open, Back could not leave the work order).
+    if (@(Select-RRUi $ui -Name 'Price Range' -Type Text -Region @(0, 80, 380, 140)).Count) {
+      $fx = @($ui | Where-Object { $_.Type -eq 'Button' -and $_.CX -gt 300 -and $_.CX -lt 380 -and $_.CY -lt 90 } | Sort-Object CY)[0]
+      if ($fx) { Write-RRAutoLog 'Close the Filter Items panel'; Invoke-RRClickAt $fx.CX $fx.CY 1000; continue }
+    }
     # A side panel or dialog with Cancel (Discounts, Type list, confirmations): Cancel changes nothing.
     $cancel = @(Select-RRUi $ui -Name 'Cancel' -Type Button)[0]
     if ($cancel) { Write-RRAutoLog 'Cancel the open panel'; Invoke-RRClickAt $cancel.CX $cancel.CY 1200; continue }
@@ -57,6 +64,8 @@ function Clear-RROverlays {
       $lastMsg = $m
       continue
     }
+    # Phase 2 step 2.1 (observe only): a dialog the handlers above did not see is recorded, not touched.
+    if (Get-Command Watch-RRUnhandled -ErrorAction SilentlyContinue) { Watch-RRUnhandled $ui 'Clear-RROverlays' }
     return
   }
 }
@@ -81,8 +90,40 @@ function Resolve-RRLeaveWo($Ui) {
   return $true
 }
 
+# MAC1 1.2.604 can hang on a Loading box for minutes after payments and voids (seen 2026-12-20: 6 min,
+# 3 min; the header clock stops). Returns $true when MAC1 is responsive now: Loading gone and the header clock
+# current. Waits up to hangCapSec (Settings, default 600) while it is not. Never clicks.
+function Test-RRMac1Hung($Ui) {
+  if (@(@($Ui) | Where-Object { $_.Name -and $_.Name.Trim() -in @('Loading', 'Please wait', 'Processing') }).Count) { return $true }
+  $clock = @(@($Ui) | Where-Object { $_.Type -eq 'Text' -and $_.Name -and $_.CY -le 300 -and $_.Name.Trim() -match '^\d{1,2}:\d{2}\s*(AM|PM)$' })[0]
+  if (-not $clock) { return $false }
+  $t = [datetime]::MinValue
+  if (-not [datetime]::TryParseExact($clock.Name.Trim(), 'h:mm tt', [Globalization.CultureInfo]::InvariantCulture, 'None', [ref]$t)) { return $false }
+  $shown = (Get-Date).Date.Add($t.TimeOfDay)
+  $lag = ((Get-Date) - $shown).TotalMinutes
+  if ($lag -lt -720) { $lag += 1440 }
+  return ($lag -ge 2)
+}
+function Wait-RRMac1Responsive([string]$Why = '') {
+  $cap = 600; $v = [string]$script:Settings['hangCapSec']; if ($v -match '^\d+$') { $cap = [int]$v }
+  if (-not (Test-RRMac1Hung (Get-RRUi))) { return $true }
+  Write-RRAutoLog "MAC1 is busy (Loading, or its clock stopped)$(if ($Why) { " $Why" }): waiting up to $cap s without clicking."
+  $t0 = Get-Date
+  while (((Get-Date) - $t0).TotalSeconds -lt $cap) {
+    Assert-RRNotStopped
+    Start-Sleep -Seconds 5
+    try { $script:RRMac.proc.Refresh(); if ($script:RRMac.proc.HasExited) { return $false } } catch { return $false }
+    if (-not (Test-RRMac1Hung (Get-RRUi))) { Write-RRAutoLog "MAC1 is responsive again after $([int]((Get-Date) - $t0).TotalSeconds) s."; Start-Sleep -Seconds 2; return $true }
+  }
+  Write-RRAutoLog "MAC1 stayed busy for $cap s."
+  return $false
+}
+
 function Open-RRMenu {
-  for ($i = 0; $i -lt 4; $i++) {
+  # Navigation limit of Phase 2: at most 3 attempts. A hung MAC1 (Loading, clock stopped) is waited for first,
+  # without clicking, and the clicks are not counted while it is hung.
+  [void](Wait-RRMac1Responsive 'before opening the menu')
+  for ($i = 0; $i -lt 3; $i++) {
     if (Test-RRMenuOpen) { [void](Show-RRMenuTop); return }
     Clear-RROverlays
     $icon = Find-RRUi -Type Image -Region @(0, 60, 90, 140)
@@ -92,6 +133,23 @@ function Open-RRMenu {
     Invoke-RRClickAt $icon.CX $icon.CY 1200
     if (Wait-RRUi -Name 'Quick Access' -TimeoutSec 4 -Optional) { return }
     if (Test-RRMenuOpen) { [void](Show-RRMenuTop); return }
+  }
+  # The hang may have started just before (the clock lags only after a minute): look for it for up to 75 s,
+  # then wait for MAC1 and try the 3 attempts once more.
+  $t0 = Get-Date; $hung = $false
+  while (((Get-Date) - $t0).TotalSeconds -lt 75 -and -not $hung) { Assert-RRNotStopped; $hung = Test-RRMac1Hung (Get-RRUi); if (-not $hung) { Start-Sleep -Seconds 5 } }
+  if ($hung -and (Wait-RRMac1Responsive 'after the menu did not open')) {
+    for ($i = 0; $i -lt 3; $i++) {
+      if (Test-RRMenuOpen) { [void](Show-RRMenuTop); return }
+      Clear-RROverlays
+      $icon = Find-RRUi -Type Image -Region @(0, 60, 90, 140)
+      if (-not $icon) { $icon = Find-RRUi -Type Button -Region @(0, 40, 90, 140) }
+      if (-not $icon) { break }
+      Write-RRAutoLog 'Open the menu (after MAC1 was busy)'
+      Invoke-RRClickAt $icon.CX $icon.CY 1200
+      if (Wait-RRUi -Name 'Quick Access' -TimeoutSec 4 -Optional) { return }
+      if (Test-RRMenuOpen) { [void](Show-RRMenuTop); return }
+    }
   }
   throw 'The MAC1 menu did not open.'
 }
@@ -141,8 +199,12 @@ function Show-RRDashboard {
   for ($i = 0; $i -lt 8; $i++) {
     Clear-RROverlays
     if (Test-RRMenuOpen) {
-      $menuClose = Find-RRUi -Type Button -Region @(300, 60, 380, 140)
-      if ($menuClose) { Invoke-RRClickAt $menuClose.CX $menuClose.CY 900; continue }
+      # The menu's own close button (UIA Id MenuCloseButton) first: on 1.2.604 the menu is wider and its X
+      # sits at x 404 (seen 2026-12-20), outside the old region 300-380, so the menu stayed open.
+      $menuClose = @(Get-RRUi | Where-Object { $_.Id -eq 'MenuCloseButton' })[0]
+      if (-not $menuClose) { $menuClose = Find-RRUi -Type Button -Region @(300, 60, 470, 140) }
+      if ($menuClose) { Write-RRAutoLog 'Close the menu'; Invoke-RRClickAt $menuClose.CX $menuClose.CY 900; continue }
+      Write-RRAutoLog 'Press Esc (menu)'; Send-RRKeys '{ESC}'; Start-Sleep -Milliseconds 900; continue
     }
     if (Test-RRDashboard) {
       $script:RRCompanyClicks = 0
@@ -153,7 +215,7 @@ function Show-RRDashboard {
     }
     if (Test-RRDashboardShell) {
       # The dashboard on another tab (Cash, Sales, ...): go back to Overview.
-      $ov = @(Select-RRUi (Get-RRUi) -Name 'Overview' -Type Text | Where-Object { $_.CY -lt 240 })[0]
+      $ov = @(Select-RRUi (Get-RRUi) -Name 'Overview' -Type Text | Where-Object { $_.CY -lt 360 } | Sort-Object CY)[0]
       if ($ov) { Write-RRAutoLog 'Dashboard tab: Overview'; Invoke-RRClickAt $ov.CX $ov.CY 2000; continue }
     }
     if (Resolve-RRStartScreens) { continue }
@@ -169,6 +231,13 @@ function Show-RRDashboard {
 # -Named: only a safe button with a text (Ok, Close, Cancel, ...), for a message whose X did not close it.
 function Close-RRMessage([switch]$Named) {
   $ui = Get-RRUi
+  # Phase 2 step 2.2: a dialog that matches a message rule (exact text, one named button) is handled by its
+  # rule, with screenshots before and after and a check of the result. The return value is the same.
+  if (Get-Command Invoke-RRDialogRule -ErrorAction SilentlyContinue) {
+    $rr = $null
+    try { $rr = Invoke-RRDialogRule $ui } catch { if ($_.Exception.Message -like 'RR-*') { throw }; Write-RRAutoLog "Message rule not applied: $($_.Exception.Message)" }
+    if ($rr) { $script:RRLastMessage = $rr.text; return $rr.text }
+  }
   $b = Get-RRCenterBand 420 1500 220 840
   $msg = @($ui | Where-Object { $_.Type -eq 'Text' -and $_.Name -and $_.CX -gt $b[0] -and $_.CX -lt $b[1] -and $_.CY -gt $b[2] -and $_.CY -lt $b[3] -and $_.H -ge 20 -and
       ($_.Name -match $script:RRMessagePattern -or $_.Name -match $script:RRDayPattern) })[0]
@@ -179,17 +248,27 @@ function Close-RRMessage([switch]$Named) {
   # first: behind a box on the work order screen the catalog cards have unnamed buttons that look like the X.
   # Buttons that change data are never pressed here.
   $x = $null
-  if ($msg.Name -match $script:RRInfoContinue) {
-    # An information box whose only button is Continue (for example: the vehicle already has an open work order).
+  # The Continue of the open work order box is pressed only by its message rule (open-wo-info in
+  # dialog-rules.json, exact text). Without the rule engine the old behaviour stays.
+  if ($msg.Name -match $script:RRInfoContinue -and -not (Get-Command Invoke-RRDialogRule -ErrorAction SilentlyContinue)) {
     $x = @($ui | Where-Object { $_.Type -eq 'Button' -and $_.Name -and $_.Name.Trim() -eq 'Continue' -and [Math]::Abs($_.CX - $msg.CX) -le 420 -and $_.CY -gt $msg.CY -and $_.CY -lt $msg.CY + 200 })[0]
   }
   if (-not $x) {
     $x = @($ui | Where-Object { $_.Type -eq 'Button' -and $_.Name -and $_.Name.Trim() -match $script:RRSafeButtons -and [Math]::Abs($_.CX - $msg.CX) -le 420 -and $_.CY -gt $msg.CY -and $_.CY -lt $msg.CY + 260 } | Sort-Object CY)[0]
   }
-  if (-not $x -and -not $Named) {
+  # The open work order box has no X: when its rule did not apply, an X search would hit the catalog behind it.
+  $noX = ($msg.Name -match $script:RRInfoContinue -and (Get-Command Invoke-RRDialogRule -ErrorAction SilentlyContinue))
+  if (-not $x -and -not $Named -and -not $noX) {
     # The X: an unnamed button up to 170 px above the text and right of its centre, the nearest one.
     $x = @(Select-RRUi $ui -Type Button -Region @($msg.CX, ($msg.CY - 170), ($msg.CX + 340), ($msg.CY - 10)) | Where-Object { -not $_.Name -and $_.W -le 70 -and $_.H -le 70 } | Sort-Object { $msg.CY - $_.CY })[0]
   }
+  # The policy: the generic handler never presses a business button (Delete, Confirm, Continue, Yes, ...).
+  if ($x -and $x.Name -and (Get-Command Get-RRButtonGroup -ErrorAction SilentlyContinue) -and (Get-RRButtonGroup $x.Name) -eq 'business') {
+    Write-RRAutoLog "Message '$($msg.Name)': button '$($x.Name)' not pressed (business button, no message rule)"
+    $x = $null
+  }
+  # Phase 2 step 2.1 (observe only): record the message, its class and the button really pressed.
+  if (Get-Command Watch-RRHandledMessage -ErrorAction SilentlyContinue) { Watch-RRHandledMessage $ui $msg.Name $(if ($x) { [string]$x.Name } else { '' }) }
   if ($x) { Write-RRAutoLog "Close message: $($msg.Name)"; Invoke-RRClickAt $x.CX $x.CY 900 }
   else { Write-RRAutoLog "Message without a close button: $($msg.Name)"; if ($Named) { return $null } }
   return $msg.Name
@@ -297,12 +376,13 @@ function Invoke-RRMac1Sync([int]$TimeoutSec = 120) {
     break
   }
   Write-RRAutoLog ("Sync: " + $(if ($null -eq $res.ok) { 'no message from MAC1' } elseif ($res.ok) { "done ($($res.message))" } else { "failed ($($res.message))" }))
+  if (Get-Command Watch-RRSituation -ErrorAction SilentlyContinue) { Watch-RRSituation 'sync result' 'Menu > System & Devices > Sync' 'a Sync result message' $(if ($null -eq $res.ok) { 'no message read' } else { $res.message }) | Out-Null }
   Show-RRDashboard
   return $res
 }
 
 # Words of the messages MAC1 shows, the day-not-open texts, and the buttons that only close a message.
-$script:RRMessagePattern = '(not allowed|is allowed|only one|Please|sure|error|failed|success|saved|cannot|can not|must|required|invalid|unable|not available|unavailable|denied|permission|exceed|already|warning|no internet|connection|try again|went wrong|want to|print|update|new version|environment)'
+$script:RRMessagePattern = '(not allowed|is allowed|only one|Please|sure|error|failed|success|complete|saved|cannot|can not|must|required|invalid|unable|not available|unavailable|denied|permission|exceed|already|warning|no internet|connection|try again|went wrong|want to|print|update|new version|environment)'
 $script:RRDayPattern = '(open the day|open a day|open day first|day is not open|day not open|day is closed|not opened|no (open|active) (working |business )?day|working day is not|business day is not|shift is not open|open (a|the) shift)'
 $script:RRInfoContinue = '(already has an open work order)'
 $script:RRSafeButtons = '^(Ok|OK|Close|Cancel|No|Later|Not now|Skip|Dismiss|Back)$'

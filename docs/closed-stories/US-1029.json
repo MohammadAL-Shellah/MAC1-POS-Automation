@@ -1,0 +1,9 @@
+{"story":1029,"name":"myShop POS - Open Drawer","folder":"Open Drawer","tag":"Open Drawer",
+"note":"Which level wins when OpenCashDrawerMode is set on several levels (Company/Branch/Terminal/User) is not described in the story.",
+"cases":[
+{"id":"TC-DRW-001","t":"Open the drawer for a cash payment with the default mode","sec":"1.1.2.2 (Default)","cat":"Positive","pre":["OpenCashDrawerMode = Open on all payment methods (default)","A cash drawer is connected"],"steps":["Create a sale and pay by cash","Confirm"],"exp":"The drawer opens on confirmation."},
+{"id":"TC-DRW-002","t":"Open the drawer for a card payment with the default mode","sec":"1.1.2.2","cat":"Positive","pre":["OpenCashDrawerMode = Open on all payment methods"],"steps":["Create a sale and pay by card","Confirm"],"exp":"The drawer opens."},
+{"id":"TC-DRW-003","t":"Open the drawer only for cash with mode 'Open when payment method is cash'","sec":"1.1.2.1","cat":"Alternative","pre":["OpenCashDrawerMode = Open when payment method is cash"],"steps":["Confirm a sale paid by cash","Confirm a sale paid by card"],"exp":"The drawer opens for the cash sale and does not open for the card sale."},
+{"id":"TC-DRW-004","t":"Never open the drawer with mode 'Not opened'","sec":"1.1.2.3","cat":"Negative","pre":["OpenCashDrawerMode = Not opened"],"steps":["Confirm a sale paid by cash"],"exp":"The drawer does not open."},
+{"id":"TC-DRW-005","t":"Open the drawer from the payment details screen at end of day","sec":"1.2 EOD","cat":"Positive","pre":["The day is being closed"],"steps":["Open the payment details screen","Click Open Drawer"],"exp":"The Open Drawer button is shown and opens the drawer."}
+]}

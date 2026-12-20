@@ -1,0 +1,114 @@
+[
+  {
+    "id": "TC-ABT-001", "group": "Access", "sec": "4. Acceptance Criteria (open from menu inside company)", "cat": "Positive",
+    "title": "Open the About screen from the menu inside a company",
+    "pre": ["MAC1 is installed and the user is logged in", "A company is selected and the POS dashboard is open"],
+    "steps": ["Open the application menu", "Go to System & Devices > About"],
+    "exp": "The About screen opens without errors and shows its sections: Application Information, Support and Help, Legal Information and Technical Information."
+  },
+  {
+    "id": "TC-ABT-002", "group": "Access", "sec": "3. Business Rules (no company selected) / 4. AC (outside company)", "cat": "Alternative",
+    "title": "Open the About screen from the General Dashboard with no company selected",
+    "pre": ["The user is on the General Dashboard, no company is selected"],
+    "steps": ["Open the application menu from the General Dashboard", "Open About", "Check the displayed sections and fields"],
+    "exp": "The About screen opens without errors. The application information is displayed and company-specific information is hidden."
+  },
+  {
+    "id": "TC-ABT-003", "group": "Application Information", "sec": "2.A Application Information", "cat": "Positive",
+    "title": "Show the application logo, name and description",
+    "pre": ["The About screen is open inside a company"],
+    "steps": ["Check the Application Information section"],
+    "exp": "The application logo, the application name (MAC 1) and the application description are displayed."
+  },
+  {
+    "id": "TC-ABT-004", "group": "Application Information", "sec": "2.A Application Information (Terminal ID, Device Name)", "cat": "Positive",
+    "title": "Show the Terminal ID and Device Name of the current terminal",
+    "pre": ["The About screen is open inside a company", "The terminal of this POS is known from the Portal Terminal form", "The Windows device name of this PC is known"],
+    "steps": ["Check the Terminal ID and Device Name in the Application Information section", "Compare them with the terminal defined in the Portal and with the device name of this PC"],
+    "exp": "Terminal ID matches the terminal of this POS and Device Name matches this device."
+  },
+  {
+    "id": "TC-ABT-005", "group": "Application Information", "sec": "2.A Application Information (Version, Build Number, Release Date)", "cat": "Positive",
+    "title": "Show the application version, build number and release date of the installed build",
+    "pre": ["The installed MAC1 version and build number are known from the installer or release note", "The About screen is open"],
+    "steps": ["Check Application Version, Build Number and Release Date", "Compare them with the installed version"],
+    "exp": "Application Version, Build Number and Release Date match the installed build. Build Number shows the real build, not 0 (retest of Bug 2389)."
+  },
+  {
+    "id": "TC-ABT-006", "group": "Application Information", "sec": "2.A Copyright Information", "cat": "Positive",
+    "title": "Show the default copyright text",
+    "pre": ["The About screen is open"],
+    "steps": ["Check the Copyright Information text", "Compare it word by word with the default text in the story"],
+    "exp": "The text is: \"© 2026 Minerets. All rights reserved. MAC 1 is a product of Minerets. All content, software, designs, trademarks, and related materials are protected by applicable intellectual property laws. Unauthorized copying, modification, distribution, or use of any part of this application is prohibited.\""
+  },
+  {
+    "id": "TC-ABT-007", "group": "Support and Legal", "sec": "2.B Support and Help", "cat": "Positive",
+    "title": "Show the Support and Help topics",
+    "pre": ["The About screen is open"],
+    "steps": ["Check the Support and Help section"],
+    "exp": "The section lists Help Center / User Manual, Frequently Asked Questions, Video Tutorials, Contact Support and Report an Issue. (The behaviour of each topic has its own user story and is not part of this case.)"
+  },
+  {
+    "id": "TC-ABT-008", "group": "Support and Legal", "sec": "3. Business Rules (links open configured destination)", "cat": "Positive",
+    "title": "Open the Help Center / User Manual link",
+    "pre": ["The About screen is open and the PC is online", "The configured Help Center / User Manual destination is known"],
+    "steps": ["Click Help Center / User Manual"],
+    "exp": "The configured Help Center / User Manual destination opens."
+  },
+  {
+    "id": "TC-ABT-009", "group": "Support and Legal", "sec": "2.C Legal Information / 3. Business Rules", "cat": "Positive",
+    "title": "Open the Terms and Conditions link",
+    "pre": ["The About screen is open and the PC is online", "The configured Terms and Conditions destination is known"],
+    "steps": ["Click Terms and Conditions"],
+    "exp": "The configured Terms and Conditions destination opens."
+  },
+  {
+    "id": "TC-ABT-010", "group": "Support and Legal", "sec": "2.C Legal Information / 3. Business Rules", "cat": "Positive",
+    "title": "Open the Privacy Policy link",
+    "pre": ["The About screen is open and the PC is online", "The configured Privacy Policy destination is known"],
+    "steps": ["Click Privacy Policy"],
+    "exp": "The configured Privacy Policy destination opens."
+  },
+  {
+    "id": "TC-ABT-011", "group": "Technical Information", "sec": "2.F Technical Information", "cat": "Positive",
+    "title": "Show the Database, API / Service and Portal versions",
+    "pre": ["The About screen is open inside a company and the PC is online"],
+    "steps": ["Check the Technical Information section"],
+    "exp": "Database Version (if applicable), API / Service Version (if available) and Portal version are displayed."
+  },
+  {
+    "id": "TC-ABT-012", "group": "Technical Information", "sec": "2.F Last Successful Synchronization", "cat": "Integration",
+    "title": "Show the date and time of the last successful synchronization",
+    "pre": ["The terminal supports synchronization (local database mode)", "A synchronization has just finished successfully and its time is noted"],
+    "steps": ["Open System & Devices > About", "Check Last Successful Synchronization Date and Time"],
+    "exp": "The date and time match the last successful synchronization. On a terminal without synchronization (online mode) the field is not shown or is marked as not applicable."
+  },
+  {
+    "id": "TC-ABT-013", "group": "Offline and failures", "sec": "3. Business Rules (offline) / 4. AC (no crash offline)", "cat": "Failure and recovery",
+    "title": "Open the About screen while the application is offline",
+    "pre": ["The About screen was opened once while online, and its values are noted"],
+    "steps": ["Close the About screen", "Disconnect the network of the PC", "Open System & Devices > About", "Reconnect the network"],
+    "exp": "The screen opens without crashing and shows the last successfully retrieved information with its last-updated timestamp where available."
+  },
+  {
+    "id": "TC-ABT-014", "group": "Offline and failures", "sec": "4. AC (Master Portal unavailable)", "cat": "Failure and recovery",
+    "title": "Open the About screen while the Master Portal is unavailable",
+    "pre": ["The PC has internet, but the Master Portal cannot be reached (for example the Portal address is blocked on this PC)"],
+    "steps": ["Open System & Devices > About", "Check every section", "Restore access to the Portal and open About again"],
+    "exp": "The screen does not crash. Information that comes from the Master Portal is handled gracefully (last retrieved value or a clear not-available state, never an error text or a raw null). After access returns, the current values are displayed."
+  },
+  {
+    "id": "TC-ABT-015", "group": "Offline and failures", "sec": "4. AC (missing information handled gracefully)", "cat": "Negative",
+    "title": "Handle missing or unavailable fields gracefully",
+    "pre": ["A field that is \"if applicable\" or \"if available\" has no value on this terminal (for example Database Version or Last Synchronization in online mode)"],
+    "steps": ["Open System & Devices > About", "Check how the empty fields are shown"],
+    "exp": "Missing fields are handled gracefully: no error message, no crash, no raw text such as null, 0 or undefined, and the layout stays intact."
+  },
+  {
+    "id": "TC-ABT-016", "group": "Language and layout", "sec": "4. AC (languages and layouts)", "cat": "Alternative",
+    "title": "Show the About screen in Arabic with a right-to-left layout",
+    "pre": ["The About screen values in English are noted"],
+    "steps": ["Change the application language to Arabic", "Open System & Devices > About inside the company", "Open About again from the General Dashboard", "Switch back to English"],
+    "exp": "In Arabic all labels are translated, the layout is right-to-left with no cut or overlapping text, and the values (version, build, terminal, dates) are the same as in English. Inside and outside the company."
+  }
+]

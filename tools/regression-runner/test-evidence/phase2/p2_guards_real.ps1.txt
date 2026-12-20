@@ -1,0 +1,19 @@
+$ErrorActionPreference = 'Stop'
+$Tool = 'C:\Users\m.alshellah\MAC1-POS-Automation\tools\regression-runner'
+$script:AppDir = Join-Path $Tool 'app'; $script:DataDir = Join-Path $script:AppDir 'data'; $script:ConfigDir = Join-Path $Tool 'config'
+foreach ($f in 'lib\Common.ps1','lib\Db.ps1','lib\Capture.ps1','lib\Mac1.ps1','auto\Mac1Screens.ps1','auto\Cases.ps1','auto\smart\Intel.ps1','auto\smart\Dialogs.ps1','auto\smart\Session.ps1','auto\smart\Recovery.ps1') { . (Join-Path $script:AppDir $f) }
+$script:Settings = Get-RRSettings
+Initialize-RRLimits
+$before = @{}; foreach ($n in 'Confirm-RRPayment','Confirm-RRPartPayment','Invoke-RRFullReturn','Invoke-RRVoidWo','Open-RRDay','Invoke-RRMac1Sync','Clear-RRCart','Remove-RRCartLine','Complete-RRAutoRun') { $before[$n] = (Get-Command $n).ScriptBlock.ToString().Length }
+Enable-RRBusinessGuards
+$ok = 0
+foreach ($n in $before.Keys) {
+  $now = (Get-Command $n).ScriptBlock.ToString()
+  $orig = $script:RROrig[$n]
+  $good = ($orig -and $orig.ToString().Length -eq $before[$n] -and $now -match 'Invoke-RRGuarded|RRDataRisks')
+  if ($good) { $ok++ } else { "NOT GUARDED: $n" }
+}
+"guards installed: $ok of $($before.Count); originals kept unchanged: $(@($script:RROrig.Keys).Count)"
+$p = (Get-Command Invoke-RRFullReturn).Parameters.Keys -join ','
+"Invoke-RRFullReturn parameters after the guard: $p"
+"limits: $(($script:RRLimits.GetEnumerator() | Sort-Object Name | ForEach-Object { "$($_.Name)=$($_.Value)" }) -join ', ')"

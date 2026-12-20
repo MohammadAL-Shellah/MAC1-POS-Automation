@@ -1,0 +1,226 @@
+  Open the menu
+--- page 0
+Image		DashboardMenuButton	60,123
+Image			136,123
+Text	QA - Company		278,123
+Text	?	DashboardSubTabIcon	74,206
+Text	Overview		72,248
+Text	?	DashboardSubTabIcon	186,206
+Text	Sales		184,248
+Text	?	DashboardSubTabIcon	298,206
+Text	WO info		296,248
+Text	Daily Sales Amount (Incl. VAT)		184,320
+Text	?		54,358
+Text	0		76,359
+Text	.00		98,351
+Text			54,465
+Text	-100% vs yesterday		126,465
+Text	Refunds		68,499
+Text	:		103,499
+Text	?		118,499
+Text	0		130,499
+Text	.00		146,494
+Text	Top Selling Today (Incl. VAT)		390,577
+Custom		DesktopMenuPanel	188,556
+Custom			188,556
+Custom		TitleBar	188,125
+Text	Menu		155,126
+Button		MenuCloseButton	330,125
+Image			330,126
+Image			30,197
+Edit	Search	MenuSearchEntry	198,197
+Pane			188,636
+Text	Quick Access		188,261
+Image			68,317
+Text	Open Day	MenuEntryTitle	68,356
+Image			182,317
+Text	Close Day	MenuEntryTitle	184,356
+Image			300,317
+Text	Workorder	MenuEntryTitle	300,356
+Image			40,443
+Text	Operations		200,442
+Image			345,442
+Image			40,522
+Text	Cash & Stock		200,522
+Image			345,520
+Image			40,600
+Text	Customers & Vehicles		200,600
+Image			345,600
+Image			40,679
+Text	Reports		200,679
+Image			345,679
+Image			40,758
+Text	Administration		200,758
+Image			345,758
+Image			40,837
+Text	System & Devices		200,837
+Image			345,837
+--- page 1
+Image		DashboardMenuButton	60,123
+Image			136,123
+Text	QA - Company		278,123
+Text	?	DashboardSubTabIcon	74,206
+Text	Overview		72,248
+Text	?	DashboardSubTabIcon	186,206
+Text	Sales		184,248
+Text	?	DashboardSubTabIcon	298,206
+Text	WO info		296,248
+Text	Daily Sales Amount (Incl. VAT)		184,320
+Text	?		54,358
+Text	0		76,359
+Text	.00		98,351
+Text			54,465
+Text	-100% vs yesterday		126,465
+Text	Refunds		68,499
+Text	:		103,499
+Text	?		118,499
+Text	0		130,499
+Text	.00		146,494
+Text	Top Selling Today (Incl. VAT)		390,577
+Custom		DesktopMenuPanel	188,556
+Custom			188,556
+Custom		TitleBar	188,125
+Text	Menu		155,126
+Button		MenuCloseButton	330,125
+Image			330,126
+Image			30,197
+Edit	Search	MenuSearchEntry	198,197
+Pane			188,636
+Text	Quick Access		188,261
+Image			68,317
+Text	Open Day	MenuEntryTitle	68,356
+Image			182,317
+Text	Close Day	MenuEntryTitle	184,356
+Image			300,317
+Text	Workorder	MenuEntryTitle	300,356
+Image			40,443
+Text	Operations		200,442
+Image			345,442
+Image			40,522
+Text	Cash & Stock		200,522
+Image			345,520
+Image			40,600
+Text	Customers & Vehicles		200,600
+Image			345,600
+Image			40,679
+Text	Reports		200,679
+Image			345,679
+Image			40,758
+Text	Administration		200,758
+Image			345,758
+Image			40,837
+Text	System & Devices		200,837
+Image			345,837
+--- page 2
+Image		DashboardMenuButton	60,123
+Image			136,123
+Text	QA - Company		278,123
+Text	?	DashboardSubTabIcon	74,206
+Text	Overview		72,248
+Text	?	DashboardSubTabIcon	186,206
+Text	Sales		184,248
+Text	?	DashboardSubTabIcon	298,206
+Text	WO info		296,248
+Text	Daily Sales Amount (Incl. VAT)		184,320
+Text	?		54,358
+Text	0		76,359
+Text	.00		98,351
+Text			54,465
+Text	-100% vs yesterday		126,465
+Text	Refunds		68,499
+Text	:		103,499
+Text	?		118,499
+Text	0		130,499
+Text	.00		146,494
+Text	Top Selling Today (Incl. VAT)		390,577
+Custom		DesktopMenuPanel	188,556
+Custom			188,556
+Custom		TitleBar	188,125
+Text	Menu		155,126
+Button		MenuCloseButton	330,125
+Image			330,126
+Image			30,197
+Edit	Search	MenuSearchEntry	198,197
+Pane			188,636
+Text	Quick Access		188,261
+Image			68,317
+Text	Open Day	MenuEntryTitle	68,356
+Image			182,317
+Text	Close Day	MenuEntryTitle	184,356
+Image			300,317
+Text	Workorder	MenuEntryTitle	300,356
+Image			40,443
+Text	Operations		200,442
+Image			345,442
+Image			40,522
+Text	Cash & Stock		200,522
+Image			345,520
+Image			40,600
+Text	Customers & Vehicles		200,600
+Image			345,600
+Image			40,679
+Text	Reports		200,679
+Image			345,679
+Image			40,758
+Text	Administration		200,758
+Image			345,758
+Image			40,837
+Text	System & Devices		200,837
+Image			345,837
+--- page 3
+Image		DashboardMenuButton	60,123
+Image			136,123
+Text	QA - Company		278,123
+Text	?	DashboardSubTabIcon	74,206
+Text	Overview		72,248
+Text	?	DashboardSubTabIcon	186,206
+Text	Sales		184,248
+Text	?	DashboardSubTabIcon	298,206
+Text	WO info		296,248
+Text	Daily Sales Amount (Incl. VAT)		184,320
+Text	?		54,358
+Text	0		76,359
+Text	.00		98,351
+Text			54,465
+Text	-100% vs yesterday		126,465
+Text	Refunds		68,499
+Text	:		103,499
+Text	?		118,499
+Text	0		130,499
+Text	.00		146,494
+Text	Top Selling Today (Incl. VAT)		390,577
+Custom		DesktopMenuPanel	188,556
+Custom			188,556
+Custom		TitleBar	188,125
+Text	Menu		155,126
+Button		MenuCloseButton	330,125
+Image			330,126
+Image			30,197
+Edit	Search	MenuSearchEntry	198,197
+Pane			188,636
+Text	Quick Access		188,261
+Image			68,317
+Text	Open Day	MenuEntryTitle	68,356
+Image			182,317
+Text	Close Day	MenuEntryTitle	184,356
+Image			300,317
+Text	Workorder	MenuEntryTitle	300,356
+Image			40,443
+Text	Operations		200,442
+Image			345,442
+Image			40,522
+Text	Cash & Stock		200,522
+Image			345,520
+Image			40,600
+Text	Customers & Vehicles		200,600
+Image			345,600
+Image			40,679
+Text	Reports		200,679
+Image			345,679
+Image			40,758
+Text	Administration		200,758
+Image			345,758
+Image			40,837
+Text	System & Devices		200,837
+Image			345,837
+after: dashboard=True menuOpen=False

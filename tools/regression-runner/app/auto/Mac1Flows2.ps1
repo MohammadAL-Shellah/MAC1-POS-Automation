@@ -10,12 +10,13 @@ function Get-RRPlates {
   return $list
 }
 
-# Work orders made by the tool, kept across runs in config\auto-wos.json: an open one found later on a QA
+# Work orders made by the tool, kept across runs in auto-wos.json of the Machine settings folder
+# (%LOCALAPPDATA%\MAC1RegressionRunner, see Get-RRMachineFile): an open one found later on a QA
 # vehicle (left by a stopped run) is voided so the vehicle can be used again. Others are never touched.
 # The entries of the file. Windows PowerShell 5 can nest arrays in the file ({"value": [...], "Count": n});
 # every object with a woNo is found at any depth, so an older file still reads.
 function Read-RRToolWoList {
-  $f = Join-Path $script:ConfigDir 'auto-wos.json'
+  $f = Get-RRMachineFile 'auto-wos.json'
   $out = New-Object System.Collections.ArrayList
   if (-not (Test-Path -LiteralPath $f)) { return ,$out }
   $raw = $null
@@ -36,7 +37,9 @@ function Read-RRToolWoList {
 function Get-RRToolWos { return @((Read-RRToolWoList) | ForEach-Object { [string]$_.woNo }) }
 function Add-RRToolWo([string]$WoNo, [string]$Plate) {
   if (-not $WoNo) { return }
-  $f = Join-Path $script:ConfigDir 'auto-wos.json'
+  $f = Get-RRMachineFile 'auto-wos.json'
+  $fd = Split-Path -Parent $f
+  if (-not (Test-Path -LiteralPath $fd)) { New-Item -ItemType Directory -Force -Path $fd | Out-Null }
   $WoNo = ($WoNo.Trim() -replace '\s*-\s*', ' - ')
   $list = Read-RRToolWoList
   foreach ($e in @($list)) { if ($e.woNo -eq $WoNo) { $list.Remove($e) } }

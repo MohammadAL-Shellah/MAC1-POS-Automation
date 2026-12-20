@@ -1,0 +1,27 @@
+
+Id     Result What                                                                                            Detail                                                                                                                        
+--     ------ ----                                                                                            ------                                                                                                                        
+T22-01 Passed Open work order box (exact text): Continue pressed by rule open-wo-info                         clicks: Continue                                                                                                              
+T22-02 Passed Rule record: evidence before and after, result verified (dialog gone, WorkOrder shown)          result 'dialog gone, WorkOrder shown', evidence auto/intel/001_before-open-wo-info.png + auto/intel/002_after-open-wo-info.png
+T22-03 Passed Open work order box, wrong screen afterwards: recorded as not verified                          dialog gone, but MAC1 shows Dashboard, not WorkOrder                                                                          
+T22-04 Passed Not the exact text: 'The vehicle has an open work order'                                        clicks: none                                                                                                                  
+T22-04 Passed Not the exact text: 'The vehicle you have chosen already has an open work order'                clicks: none                                                                                                                  
+T22-04 Passed Not the exact text: 'The customer you have chosen already has an open work order.'              clicks: none                                                                                                                  
+T22-05 Passed Unrelated question with Continue and Cancel: Continue not pressed (Cancel by the old safe rule) clicks: Cancel                                                                                                                
+T22-06 Passed Unrelated warning with only Continue: nothing pressed                                           clicks: none                                                                                                                  
+T22-07 Passed Exact text but no Continue button: rule not applied and recorded                                clicks: Ok ; the button 'Continue' of the rule is not in this dialog                                                          
+T22-08 Passed Sync Completed: Ok pressed by rule sync-completed                                               clicks: Ok                                                                                                                    
+T22-09 Passed Server Error box (real screen): the X pressed by rule sync-server-error, not View Details       clicks: (X)                                                                                                                   
+T22-10 Passed Print prompt (rule from the 14/11 knowledge): Cancel pressed, Ok not                            clicks: Cancel                                                                                                                
+T22-11 Passed Dialog that stays: the rule presses at most 2 times in 60 s, then records and hands over        clicks after 2 calls: 2, after the 3rd: 3 (old handler), skip records: 1                                                      
+T22-12 Passed Confirmation with Delete and Yes only: nothing pressed                                          clicks: none                                                                                                                  
+P22-01 Passed Discounts panel: Payment (WO cart, x 1757) is not a panel button                                panel buttons: Select, Cancel, Apply; panel 'Discounts', bounds 0-962 x 40-1040 (title width + 24 px)                         
+P22-02 Passed Discounts panel: Cancel and Apply are panel buttons                                             Select, Cancel, Apply                                                                                                         
+P22-03 Passed Nearby elements: inside the edge in; outside, overlapping the edge, and above the title out     Select, Cancel, Apply, EdgeIn                                                                                                 
+P22-04 Passed A narrow title: bounds assumed, confidence Low, Payment still outside                           panel 'Discounts', bounds 0-860 x 41-1040 (assumed width); buttons Apply                                                      
+S22-01 Passed Continue is a business button everywhere except the open-wo-info rule                                                                                                                                                         
+S22-02 Passed Dialogs.ps1 presses only the button its rule names; Intel.ps1 presses nothing                                                                                                                                                 
+
+
+
+Passed 20 of 20

@@ -1,6 +1,10 @@
 # Read only SQL Server checks. Only the fixed queries of data/checks.json run; values go in as SQL parameters.
 
+# Mode B (Execute Without DB Checks) sets this switch: every database connection of the tool is opened here,
+# so in mode B none can be opened, even through a code path that forgets to check the mode.
+$script:RRNoDb = $false
 function New-RRConnection($Settings, [int]$Timeout = 20) {
+  if ($script:RRNoDb) { throw 'RR-NODB: Mode B (Execute Without DB Checks): the Regression Runner makes no database connection in this run.' }
   $b = New-Object System.Data.SqlClient.SqlConnectionStringBuilder
   $b['Data Source'] = [string]$Settings['sqlServer']
   $b['Initial Catalog'] = [string]$Settings['sqlDatabase']
@@ -11,7 +15,10 @@ function New-RRConnection($Settings, [int]$Timeout = 20) {
   $b['ApplicationIntent'] = 'ReadOnly'
   $b['Encrypt'] = $true
   $b['TrustServerCertificate'] = $true
-  if (-not $b['Password']) { throw 'No SQL password saved. Open Settings and enter the database password.' }
+  if (-not $b['Password']) {
+    if ((Get-RRSecretState $Settings 'sqlPasswordEnc') -eq 'unreadable') { throw 'The saved SQL password cannot be read by this Windows user (it was saved by another user or on another PC). Open Settings and enter it again.' }
+    throw 'No SQL password saved. Open Settings and enter the database password.'
+  }
   $c = New-Object System.Data.SqlClient.SqlConnection $b.ConnectionString
   $c.Open()
   return $c
@@ -172,4 +179,32 @@ function Test-RRWoInDb($Settings, [string]$WoNo) {
     $r = Invoke-RRSelect $c 'SELECT COUNT(*) AS N FROM SalWorkOrder WHERE WorkOrderNumber = @WoNo' @{ WoNo = $WoNo } 1
     return ([int]@($r.rows)[0][0] -gt 0)
   } finally { $c.Close() }
+}
+
+# Fixed read-only lookup (General-Queries G-RR15): the branch of Settings and the stores linked to it in
+# InvStoreBranch (FK_InvStoreBranch_GenBranch, FK_InvStoreBranch_InvStore). Used to check, in mode A, that
+# the store IDs of the tester belong to the tester's branch.
+function Get-RRBranchStores($Settings) {
+  $c = New-RRConnection $Settings 10
+  try {
+    $sql = 'SELECT b.BranchName, s.ID AS StoreID, s.StoreName, sb.IsDefault FROM GenBranch b LEFT JOIN InvStoreBranch sb ON sb.BranchID = b.ID LEFT JOIN InvStore s ON s.ID = sb.StoreID WHERE b.ID = @BranchID ORDER BY s.StoreName'
+    $r = Invoke-RRSelect $c $sql @{ BranchID = [string]$Settings['branchId'] } 200
+    $rows = @($r.rows)
+    $stores = @($rows | Where-Object { $_[1] } | ForEach-Object { [ordered]@{ id = ([string]$_[1]).ToLower(); name = [string]$_[2]; isDefault = ([string]$_[3] -eq '1') } })
+    return [ordered]@{ found = [bool]$rows.Count; branchName = $(if ($rows.Count) { [string]$rows[0][0] } else { '' }); stores = $stores }
+  } finally { $c.Close() }
+}
+
+# Mode A check of the tester's branch and stores against the database. Returns @{ errors; warnings; info }.
+function Test-RRBranchStores($Settings) {
+  $err = @(); $warn = @()
+  $r = Get-RRBranchStores $Settings
+  if (-not $r.found) { return @{ errors = @("Your Branch ID $($Settings['branchId']) is not a branch of the database $($Settings['sqlDatabase'])."); warnings = @(); info = $r } }
+  if ($r.branchName -and $Settings['branchLabel'] -and $r.branchName.Trim() -ine ([string]$Settings['branchLabel']).Trim()) { $warn += "Your branch name '$($Settings['branchLabel'])' differs from the database name '$($r.branchName)' of that Branch ID." }
+  $linked = @($r.stores | ForEach-Object { $_.id })
+  $mine = @(([string]$Settings['storeIds']) -split '[,;\s]+' | Where-Object { $_ } | ForEach-Object { $_.ToLower() })
+  foreach ($sid in $mine) { if ($linked -notcontains $sid) { $err += "Store $sid is not linked to your branch $($r.branchName) (InvStoreBranch)." } }
+  $missing = @($r.stores | Where-Object { $mine -notcontains $_.id })
+  if ($missing.Count) { $warn += "Stores linked to your branch but not in your settings: $((@($missing | ForEach-Object { $_.name })) -join ', ')." }
+  return @{ errors = $err; warnings = $warn; info = $r }
 }

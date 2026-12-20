@@ -1,0 +1,44 @@
+[
+ {
+  "id": "U36-01",
+  "result": "Passed",
+  "what": "Quality route returns the object with its parts (cases, exploration, coverage, recovery, evidence, knowledge, health, recommendations)",
+  "detail": "0 of 1 recovery attempt(s) recovered and verified; 2 of 19 catalog scenarios explored on build SIMB-2 on this PC (measured; the catalog covers the dashboard only)"
+ },
+ {
+  "id": "U36-02",
+  "result": "Passed",
+  "what": "Finish tab: Quality intelligence card; the exploration is marked SIMULATION; recovery and coverage texts shown",
+  "detail": "Quality intelligenceThe exploration of this run is a SIMULATION, not the real MAC1.Results and their basis2Counted from the run files; nothing estimated. Test case results and exploration findings are kept apart.PartBasi"
+ },
+ {
+  "id": "U36-03",
+  "result": "Passed",
+  "what": "Finish tab: test case results and exploration findings in separate rows with their basis",
+  "detail": ""
+ },
+ {
+  "id": "U36-04",
+  "result": "Passed",
+  "what": "HTML report: section 8d with the same counted texts as the quality object",
+  "detail": ""
+ },
+ {
+  "id": "U36-05",
+  "result": "Passed",
+  "what": "HTML report: recommendations, decision log, confidence levels, health, knowledge and areas not explored",
+  "detail": ""
+ },
+ {
+  "id": "U36-06",
+  "result": "Passed",
+  "what": "PDF report builds with section 4d",
+  "detail": "MAC1_Regression_Report_1.2.602_Smoke_ModeB_20261219-2226.pdf"
+ },
+ {
+  "id": "U36-07",
+  "result": "Passed",
+  "what": "No page script error",
+  "detail": ""
+ }
+]

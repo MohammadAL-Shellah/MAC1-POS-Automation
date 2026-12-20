@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-20",
+  "entries": [
+    {
+      "source": "claude",
+      "type": "test_run",
+      "storyId": 214,
+      "title": "Regression Runner batch 1 (POS Dashboard automatic cases, mode A)",
+      "notes": "Run 20261220-1110_1.2.604_Full_A. 7 cases: TC-POS-013, 071, 027, 034, 035, 009 Passed; TC-POS-019 Needs investigation (Inventory counts: UI total 402, out of stock 35, negative 1; DB 403, 0, 26). First live run of these automatic cases.",
+      "run": {
+        "build": "1.2.604",
+        "pass": 6,
+        "fail": 0,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-20T10:54:03+03:00",
+      "url": null,
+      "status": "",
+      "id": "e-20261220-001"
+    },
+    {
+      "source": "claude",
+      "type": "test_run",
+      "storyId": 214,
+      "title": "Regression Runner batch 2 (WO automatic cases, mode A)",
+      "notes": "Run 20261220-1110_1.2.604_Full_A. Passed: TC-WO-003, 011, 012, 014, 022, 041, 043, 047, TC-POS-023. Needs investigation (3): TC-WO-013 remove-line button not found by the tool; TC-WO-033 Sub-total shown before the discount (86.96, case expects 78.26; tax 11.74 and total 90.00 right); TC-WO-060 void done (DB Cancelled, Voided +1) but MAC1 did not return to the dashboard in time. Blocked (3): TC-WO-072, 061, 021 by the uncertain void. MAC1 hung on Loading about 6 min after paying TO_11000464 (11:06-11:12).",
+      "run": {
+        "build": "1.2.604",
+        "pass": 9,
+        "fail": 0,
+        "blocked": 3,
+        "notRun": 0
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-20T11:17:12+03:00",
+      "url": null,
+      "status": "",
+      "id": "e-20261220-002"
+    },
+    {
+      "source": "claude",
+      "type": "test_run",
+      "storyId": 214,
+      "title": "Regression Runner batch 3 (WO retries + VIS automatic cases, mode A)",
+      "notes": "Run 20261220-1110_1.2.604_Full_A. WO retries Passed: TC-WO-072, 061, 021. VIS: TC-VIS-014 Passed; TC-VIS-030, 037, 038, 046 Needs investigation (after the first case MAC1 1.2.604 shows a new box 'The vehicle you have chosen already has an open work order, would like to continue with it?' that the tool does not know; the compatible filter was not applied). TO_11000372 on 1111BBB used and voided with the user's permission (2026-12-20). Every void on 1.2.604 took about 30 s to return to the dashboard; the tool waits 12 s and records a data risk.",
+      "run": {
+        "build": "1.2.604",
+        "pass": 4,
+        "fail": 0,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-20T11:41:41+03:00",
+      "url": null,
+      "status": "",
+      "id": "e-20261220-003"
+    },
+    {
+      "source": "claude",
+      "type": "test_run",
+      "storyId": 2469,
+      "title": "Regression Runner batch 4 (payment methods automatic cases, mode A)",
+      "notes": "Run 20261220-1110_1.2.604_Full_A. Passed: TC-PM-001, 002, 012, 013, 014, 015, 016, 017, 019, 020, 022, 023, 024, 026, 028. Needs investigation: TC-PM-029 (Return of the Tabby invoice INV - TO_11000345, RTN - TO_11000032: refunded in Cash 25.00 on screen and in the DB, but the tool read the refund method options as Cash, Credit Card, Not supported, Tabby; needs a manual look at the Select Return Method list). MAC1 hung on Loading 12:03-12:06 and was closed and reopened twice (12:06, 12:19), no crash in the Windows log.",
+      "run": {
+        "build": "1.2.604",
+        "pass": 15,
+        "fail": 0,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-20T12:23:16+03:00",
+      "url": null,
+      "status": "",
+      "id": "e-20261220-004"
+    },
+    {
+      "source": "claude",
+      "type": "test_run",
+      "storyId": 214,
+      "title": "Regression Runner reruns after the live fixes (WO, VIS, full sale chain, mode A)",
+      "notes": "Run 20261220-1110_1.2.604_Full_A, 12:50-13:20, no manual step. Passed: TC-WO-011, 012, 013 (remove-line fixed), TC-VIS-014, 030, 037, 038, 046, sale chain TC-WO-001, 010, 020, 031, 040, 050, 070, 071, 065, TC-POS-022, 005, 031. Needs investigation: TC-SOC-039 (MAC1 sent a RAW POS Print job to POS-80C at 13:17:05 right after Confirm Payment of INV - TO_11000346; 2 jobs after every payment since 2026-12-17, 182 queued). Tool fixes today: header row, open menu before header, new open-WO message, void wait and next-WO tab, Loading/hang wait, re-link after MAC1 restart, Unicode typing (Arabic keyboard layout typed the plate wrong), catalog codes like 1520865F0E, filter panel close.",
+      "run": {
+        "build": "1.2.604",
+        "pass": 22,
+        "fail": 0,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-20T13:20:27+03:00",
+      "url": null,
+      "status": "",
+      "id": "e-20261220-005"
+    },
+    {
+      "source": "claude",
+      "type": "test_run",
+      "storyId": 214,
+      "title": "Regression Runner Smoke B (package, user started, 14 automatic cases, no database)",
+      "notes": "Run 20261220-1545_1.2.604_Smoke_B. 2 Passed, 6 Passed on UI (DB not verified), 5 Not run in mode B (TC-WO-020/050/065/070, TC-POS-031: need the database), REG-APP-002 manual part left. No false Fails.",
+      "run": {
+        "build": "1.2.604",
+        "pass": 8,
+        "fail": 0,
+        "blocked": 0,
+        "notRun": 5
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-20T15:53:26+03:00",
+      "url": null,
+      "status": "",
+      "id": "e-20261220-006"
+    }
+  ],
+  "team": null,
+  "teamSyncedAt": null,
+  "mySyncedAt": null,
+  "storyRefs": {}
+}

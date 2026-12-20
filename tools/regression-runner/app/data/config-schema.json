@@ -1,0 +1,206 @@
+{
+  "note": "Every setting of the tool and the one layer that owns it. app = app-config.json (shipped), team = team.json (shipped, shared by the QA team), user = %APPDATA%\\MAC1RegressionRunner\\user.json (each Windows user), secret = user.secrets.json next to it (DPAPI, each Windows user), machine = %LOCALAPPDATA%\\MAC1RegressionRunner\\machine.json (this PC). A key found in another layer's file is ignored and reported.",
+  "schemaVersion": 1,
+  "keys": {
+    "mac1Process": {
+      "layer": "app",
+      "default": "Minerets.Shop.MacOne",
+      "label": "MAC1 process name"
+    },
+    "devopsUrl": {
+      "layer": "team",
+      "default": "",
+      "label": "Azure DevOps project URL"
+    },
+    "planId": {
+      "layer": "team",
+      "default": "",
+      "label": "Test Plan"
+    },
+    "suiteSmoke": {
+      "layer": "team",
+      "default": "",
+      "label": "Smoke suite"
+    },
+    "suiteCore": {
+      "layer": "team",
+      "default": "",
+      "label": "Core suite"
+    },
+    "suiteFull": {
+      "layer": "team",
+      "default": "",
+      "label": "Full suite"
+    },
+    "environmentLabel": {
+      "layer": "team",
+      "default": "QA",
+      "label": "Environment"
+    },
+    "sqlServer": {
+      "layer": "team",
+      "default": "",
+      "label": "SQL Server"
+    },
+    "sqlDatabase": {
+      "layer": "team",
+      "default": "",
+      "label": "Database (company)"
+    },
+    "companyLabel": {
+      "layer": "team",
+      "default": "",
+      "label": "Company"
+    },
+    "autoPlate": {
+      "layer": "team",
+      "default": "",
+      "label": "QA vehicle (plate)"
+    },
+    "autoPlate2": {
+      "layer": "team",
+      "default": "",
+      "label": "Second QA vehicle"
+    },
+    "autoService": {
+      "layer": "team",
+      "default": "",
+      "label": "Service item"
+    },
+    "autoProduct": {
+      "layer": "team",
+      "default": "",
+      "label": "Product item (stock)"
+    },
+    "autoReturnItem": {
+      "layer": "team",
+      "default": "",
+      "label": "Item for the return case"
+    },
+    "autoOpeningCash": {
+      "layer": "team",
+      "default": "",
+      "label": "Start cash for Open Day",
+      "type": "number"
+    },
+    "autoVisPlate": {
+      "layer": "team",
+      "default": "",
+      "label": "VIS vehicle (plate)"
+    },
+    "autoPricePlate": {
+      "layer": "team",
+      "default": "",
+      "label": "Vehicle with a customer price list"
+    },
+    "autoPriceItem": {
+      "layer": "team",
+      "default": "",
+      "label": "Item on that price list"
+    },
+    "autoDiscount": {
+      "layer": "team",
+      "default": "",
+      "label": "Discount for the discount case (empty: the first discount MAC1 lists)"
+    },
+    "testerName": {
+      "layer": "user",
+      "default": "",
+      "label": "Tester name"
+    },
+    "sqlUser": {
+      "layer": "user",
+      "default": "",
+      "label": "SQL login"
+    },
+    "branchId": {
+      "layer": "user",
+      "default": "",
+      "label": "Branch ID",
+      "type": "guid"
+    },
+    "branchLabel": {
+      "layer": "user",
+      "default": "",
+      "label": "Branch name (as MAC1 shows it)"
+    },
+    "storeIds": {
+      "layer": "user",
+      "default": "",
+      "label": "Store IDs of the branch",
+      "type": "guidList"
+    },
+    "storeBranchId": {
+      "layer": "user",
+      "default": "",
+      "label": "Branch the store IDs were chosen for",
+      "type": "guid",
+      "internal": true
+    },
+    "autoBay": {
+      "layer": "user",
+      "default": "Bay - 01",
+      "label": "Bay"
+    },
+    "mac1User": {
+      "layer": "user",
+      "default": "",
+      "label": "MAC1 user (for sign-in)"
+    },
+    "sqlPasswordEnc": {
+      "layer": "secret",
+      "default": "",
+      "label": "SQL password (encrypted)"
+    },
+    "mac1PasswordEnc": {
+      "layer": "secret",
+      "default": "",
+      "label": "MAC1 password (encrypted)"
+    },
+    "mac1Exe": {
+      "layer": "machine",
+      "default": "",
+      "label": "MAC1 program file"
+    },
+    "busyCapSec": {
+      "layer": "app",
+      "default": "90",
+      "label": "Wait while MAC1 is busy, at most (s)"
+    },
+    "recoveryBudgetSec": {
+      "layer": "app",
+      "default": "180",
+      "label": "Recovery budget per case (s)"
+    },
+    "dataRiskStop": {
+      "layer": "app",
+      "default": "2",
+      "label": "Stop the run after this many uncertain business actions"
+    },
+    "mac1RestartPerRun": {
+      "layer": "app",
+      "default": "3",
+      "label": "Stop the run after MAC1 closed this many times"
+    },
+    "secondChancePerCase": {
+      "layer": "app",
+      "default": "6",
+      "label": "Analysed second chances per case, at most"
+    },
+    "retryRead": {
+      "layer": "app",
+      "default": "3",
+      "label": "Reading attempts, at most (documented limit)"
+    },
+    "retryNavigation": {
+      "layer": "app",
+      "default": "3",
+      "label": "Navigation attempts, at most (documented limit)"
+    },
+    "retryTyping": {
+      "layer": "app",
+      "default": "1",
+      "label": "Typing retries, at most, unless the field proves the input was not applied (documented limit)"
+    }
+  }
+}
