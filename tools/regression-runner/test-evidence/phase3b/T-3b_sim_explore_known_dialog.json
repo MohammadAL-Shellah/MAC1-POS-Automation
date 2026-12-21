@@ -1,5 +1,5 @@
 {
-    "startedAt":  "2026-12-20 16:22:52",
+    "startedAt":  "2026-12-21 11:13:45",
     "build":  "SIMB-1",
     "mode":  "B",
     "maxActions":  50,
@@ -138,7 +138,7 @@
                           "revert":  "reverted with inv-chip-all",
                           "evidenceBefore":  "auto/intel/053_explore-before-inv-chip-instock.png",
                           "evidenceAfter":  "auto/intel/054_explore-after-inv-chip-instock.png",
-                          "ms":  1549,
+                          "ms":  1346,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -213,7 +213,7 @@
                           "revert":  "revert skipped: a error message is in front: \u0027Server Error The server encountered an unexpected error. Reason: The server failed while processing the request. Please try again later or contact your system administrator.\u0027",
                           "evidenceBefore":  "auto/intel/056_explore-before-inv-chip-low.png",
                           "evidenceAfter":  "auto/intel/057_explore-after-inv-chip-low.png",
-                          "ms":  1698,
+                          "ms":  1460,
                           "postDecision":  "recover",
                           "postReason":  "close the error message with its rule or the safe handler",
                           "recovery":  "Recovered"
@@ -318,7 +318,7 @@
                           "revert":  "reverted with inv-chip-all",
                           "evidenceBefore":  "auto/intel/062_explore-before-inv-chip-out.png",
                           "evidenceAfter":  "auto/intel/063_explore-after-inv-chip-out.png",
-                          "ms":  1102,
+                          "ms":  1048,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -422,7 +422,7 @@
                           "revert":  "reverted with inv-chip-all",
                           "evidenceBefore":  "auto/intel/065_explore-before-inv-chip-negative.png",
                           "evidenceAfter":  "auto/intel/066_explore-after-inv-chip-negative.png",
-                          "ms":  1199,
+                          "ms":  1011,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -516,7 +516,7 @@
                           "revert":  "none",
                           "evidenceBefore":  "auto/intel/068_explore-before-inv-chip-all.png",
                           "evidenceAfter":  "auto/intel/069_explore-after-inv-chip-all.png",
-                          "ms":  1008,
+                          "ms":  952,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -620,7 +620,7 @@
                           "revert":  "search emptied",
                           "evidenceBefore":  "auto/intel/071_explore-before-inv-search.png",
                           "evidenceAfter":  "auto/intel/072_explore-after-inv-search.png",
-                          "ms":  1028,
+                          "ms":  975,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -724,7 +724,7 @@
                           "revert":  "search emptied",
                           "evidenceBefore":  "auto/intel/074_explore-before-inv-search.png",
                           "evidenceAfter":  "auto/intel/075_explore-after-inv-search.png",
-                          "ms":  987,
+                          "ms":  952,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -828,7 +828,7 @@
                           "revert":  "search emptied",
                           "evidenceBefore":  "auto/intel/077_explore-before-inv-search.png",
                           "evidenceAfter":  "auto/intel/078_explore-after-inv-search.png",
-                          "ms":  998,
+                          "ms":  805,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -922,7 +922,7 @@
                           "revert":  "search emptied",
                           "evidenceBefore":  "auto/intel/080_explore-before-inv-search.png",
                           "evidenceAfter":  "auto/intel/081_explore-after-inv-search.png",
-                          "ms":  1058,
+                          "ms":  845,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -1016,7 +1016,7 @@
                           "revert":  "search emptied",
                           "evidenceBefore":  "auto/intel/083_explore-before-inv-search.png",
                           "evidenceAfter":  "auto/intel/084_explore-after-inv-search.png",
-                          "ms":  844,
+                          "ms":  821,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -1110,7 +1110,7 @@
                           "revert":  "search emptied",
                           "evidenceBefore":  "auto/intel/086_explore-before-inv-search.png",
                           "evidenceAfter":  "auto/intel/087_explore-after-inv-search.png",
-                          "ms":  833,
+                          "ms":  911,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -1214,7 +1214,7 @@
                           "revert":  "search emptied",
                           "evidenceBefore":  "auto/intel/089_explore-before-inv-search.png",
                           "evidenceAfter":  "auto/intel/090_explore-after-inv-search.png",
-                          "ms":  971,
+                          "ms":  857,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       }
@@ -1259,7 +1259,7 @@
     "tours":  [
                   {
                       "name":  "first",
-                      "at":  "2026-12-20 16:22:52",
+                      "at":  "2026-12-21 11:13:45",
                       "tabs":  {
                                    "Overview":  {
                                                     "reached":  true,
@@ -1594,7 +1594,7 @@
                   },
                   {
                       "name":  "last",
-                      "at":  "2026-12-20 16:23:12",
+                      "at":  "2026-12-21 11:14:03",
                       "tabs":  {
                                    "Overview":  {
                                                     "reached":  true,
@@ -2161,7 +2161,7 @@
               ],
     "recoveries":  [
                        {
-                           "at":  "2026-12-20 16:23:00",
+                           "at":  "2026-12-21 11:13:52",
                            "context":  "Dashboard.Inventory/inv-chip-low",
                            "why":  "decision after the action: close the error message with its rule or the safe handler",
                            "expected":  "Dashboard.Inventory",
@@ -2235,7 +2235,7 @@
                            "confidence":  "High",
                            "evidenceBefore":  "auto/intel/059_recovery-before.png",
                            "evidenceAfter":  "auto/intel/060_recovery-after.png",
-                           "ms":  2070,
+                           "ms":  1715,
                            "repeatRefused":  false
                        }
                    ],
@@ -2244,7 +2244,7 @@
                  ],
     "actions":  22,
     "stoppedReason":  "",
-    "finishedAt":  "2026-12-20 16:23:16",
+    "finishedAt":  "2026-12-21 11:14:06",
     "simulated":  true,
     "evidenceBasis":  "simulation",
     "summary":  {

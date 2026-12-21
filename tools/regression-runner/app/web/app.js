@@ -307,6 +307,26 @@ function renderTop() {
 }
 
 /* ------------------------------------------------------------------ home */
+// Phase 4.3: one command. The tool finds the build, the company, the tester and the mode by itself, makes the
+// run (all levels), starts every automatic case of it and shows the run while it works.
+async function startRegression() {
+  if (S.startingRegression) return;
+  S.startingRegression = true;
+  try {
+    toast('Looking at this PC and MAC1...');
+    const p = await api('/api/regression/plan', {});
+    if (!p.mac1.found) { toast('MAC1 is not installed on this PC.', true); return; }
+    if (p.environment && p.envWanted && p.environment !== p.envWanted) { toast(`MAC1 points to the ${p.environment} environment, not ${p.envWanted}: the automatic run works only on ${p.envWanted}.`, true); return; }
+    const ok = confirm(`Start regression on ${p.computer}:\n\nMAC1 ${p.build || '(build read from About)'}, environment ${p.environment || '?'}, company ${p.company || p.companyGuess || '?'} (the run takes the company and branch MAC1 shows).\nMode ${p.mode}: ${p.modeWhy}\nTester ${p.tester}.\n\n` +
+      'The tool runs every automatic case by itself on its own customer and vehicle. Do not use the mouse or keyboard until it finishes. Continue?');
+    if (!ok) return;
+    const r = await api('/api/regression/start', { level: 'Full' });
+    toast(`Regression started: ${r.codes.length} automatic case(s) of ${r.cases}. Keep your hands off the mouse and keyboard.`);
+    await openRun(r.id);
+  } catch (e) { toast('Start regression failed: ' + e.message, true); }
+  finally { S.startingRegression = false; }
+}
+
 function renderHome() {
   S.view = 'home';
   clearTimeout(S.auto.timer);
@@ -456,8 +476,12 @@ function renderHome() {
       h('div', { class: 'field' }, h('label', null, 'Portal version'), f.portal),
       h('div', { class: 'field' }, h('label', null, 'Test vehicles'), f.vehicles)),
     h('div', { class: 'field' }, h('label', null, 'Notes'), f.notes));
+  const oneClick = h('div', { class: 'card', style: 'border:2px solid var(--accent, #2459C7)' },
+    h('h2', null, 'Start regression'),
+    h('p', { class: 'small muted', style: 'margin-top:0' }, 'One click: the tool finds the MAC1 build, the company and branch, its own customer and vehicle, the test data and the mode (A with the database when it is reachable, otherwise B), runs every automatic case and keeps going by itself.'),
+    h('button', { class: 'btn primary big', onclick: startRegression }, 'Start regression'));
   const newRun = h('div', { class: 'card' },
-    h('h2', null, 'Start a new run'),
+    h('h2', null, 'Start a new run (by hand)'),
     h('div', { class: 'field' }, h('label', null, '1. MAC1 build'), f.build, h('div', { class: 'hint' }, 'In MAC1: Menu > System & Devices > About, Application version. The automatic run reads it too and warns when it differs.')),
     h('div', { class: 'field' }, h('label', null, '2. Tester'), f.tester),
     h('div', { class: 'field', style: 'margin-bottom:4px' }, h('label', null, '3. Level')), levelBox,
@@ -473,7 +497,7 @@ function renderHome() {
       h('div', { class: 'env-chips' },
         h('span', { class: 'env-chip strong', title: 'Environment' }, set.environmentLabel || 'QA'), h('span', { class: 'env-chip', title: 'Company' }, set.companyLabel), h('span', { class: 'env-chip', title: `Database ${set.sqlDatabase}` }, `Branch ${set.branchLabel || 'not set'}`))),
     cont,
-    h('div', { class: 'grid2' }, h('div', null, newRun), h('div', null, readyCard, runsCard))));
+    h('div', { class: 'grid2' }, h('div', null, oneClick, newRun), h('div', null, readyCard, runsCard))));
 }
 
 async function refreshCases(ev) {
@@ -567,6 +591,27 @@ function openSettings() {
         ids.length ? h('button', { class: 'btn small', onclick: () => { fields.storeIds.value = ids.join(', '); toast('Store IDs filled. Press Save.'); } }, 'Use these stores') : null));
     } catch (e) { out.replaceChildren(h('div', { class: 'box alert' }, e.message)); }
   };
+  const fromMac1 = async () => {
+    out.replaceChildren(h('p', { class: 'muted' }, 'Reading what MAC1 knows on this PC...'));
+    try {
+      const body = {}; ['branchLabel', 'branchId', 'storeIds', 'autoBay', 'mac1User', 'testerName'].forEach(k => { if (fields[k]) body[k] = fields[k].value; });
+      const r = await api('/api/config/from-mac1', body);
+      if (!r.ok) {
+        out.replaceChildren(h('div', { class: 'box warn small' }, r.message,
+          (r.choices || []).length ? h('div', { class: 'row', style: 'gap:6px;margin-top:6px' }, ...(r.choices || []).map(c => h('button', { class: 'btn small', onclick: () => { fields.branchLabel.value = c; fromMac1(); } }, c))) : null));
+        return;
+      }
+      const ch = r.changes || {}; const keys = Object.keys(ch);
+      keys.forEach(k => { if (fields[k]) fields[k].value = ch[k]; });
+      const i = r.info || {};
+      out.replaceChildren(h('div', { class: 'box small', style: 'background:var(--pass-soft);border-color:#bfe3cc' },
+        h('div', null, h('b', null, `MAC1 on this PC: ${i.company}, branch ${i.branchName}`), ` (${i.branchId})`),
+        h('div', null, `Stores: ${(i.stores || []).map(x => x.name + (x.isDefault ? ' (default)' : '')).join(', ') || 'none'}. Bays: ${(i.bays || []).join(', ') || 'none'}.${i.user ? ' MAC1 user: ' + i.user + '.' : ''}`),
+        h('div', { style: 'margin-top:4px' }, keys.length ? h('b', null, `Filled: ${keys.join(', ')}. Press Save.`) : 'Your settings already match MAC1.'),
+        (r.notes || []).length ? h('div', { class: 'muted' }, r.notes.join(' ')) : null,
+        (i.stores || []).length && !keys.includes('storeIds') ? h('button', { class: 'btn small', style: 'margin-top:6px', onclick: () => { fields.storeIds.value = i.stores.map(x => x.id).join(', '); toast('All stores of the branch filled. Press Save.'); } }, 'Use all stores of the branch') : null));
+    } catch (e) { out.replaceChildren(h('div', { class: 'box alert' }, e.message)); }
+  };
   const ro = keys => h('ul', { class: 'team-list' }, keys.map(k => h('li', null, h('span', { class: 'muted' }, `${k}: `), h('b', null, s[k] || '(empty)'))));
   const teamKeys = Object.keys(layers).filter(k => layers[k] === 'team');
   const appKeys = Object.keys(layers).filter(k => layers[k] === 'app');
@@ -593,10 +638,11 @@ function openSettings() {
       h('div', { class: 'field' }, h('label', null, 'SQL password (mode A)'), pw, h('div', { class: 'hint' }, 'Encrypted for your Windows user on this PC only. ',
         s.sqlPasswordState !== 'none' ? h('button', { class: 'btn link danger', onclick: e => { clear.sql = true; pw.placeholder = 'Will be removed when you press Save'; e.currentTarget.disabled = true; } }, 'Remove the saved SQL password') : null))),
     h('div', { class: 'row', style: 'margin-bottom:12px;gap:6px' },
+      h('button', { class: 'btn primary', onclick: fromMac1, title: 'Fills branch, Branch ID, stores, bay and MAC1 user from the data MAC1 keeps on this PC' }, 'Read from MAC1'),
       h('button', { class: 'btn', onclick: test }, 'Test connection'),
       h('button', { class: 'btn small', onclick: () => lookup('branches') }, 'List branches'),
       h('button', { class: 'btn small', onclick: myStores }, 'Stores of my branch'),
-      h('span', { class: 'small muted' }, 'These three use the database (mode A users only).')),
+      h('span', { class: 'small muted' }, 'Read from MAC1 uses the data MAC1 keeps on this PC (no database). The other three use the database (mode A).')),
     out,
     h('h4', { style: 'margin:10px 0 8px' }, '2. This PC', h('span', { class: 'layer-tag' }, 'this PC')),
     h('div', { class: 'fields2' },

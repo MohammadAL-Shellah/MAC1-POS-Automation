@@ -1,5 +1,5 @@
 {
-    "generatedAt":  "2026-12-17 10:37",
+    "generatedAt":  "2026-12-21 16:51",
     "source":  "Azure DevOps https://devops2.minerets.com/DefaultCollection/Shop, Test Plan 2115",
     "planId":  2115,
     "suites":  {
@@ -9,8 +9,8 @@
                },
     "counts":  {
                    "Smoke":  25,
-                   "Core":  71,
-                   "Full":  23
+                   "Core":  103,
+                   "Full":  37
                },
     "cases":  [
                   {
@@ -246,8 +246,8 @@
                       "suiteId":  2181,
                       "priority":  1,
                       "state":  "Design",
-                      "rev":  1,
-                      "changed":  "2026-11-20T15:10:15.48Z",
+                      "rev":  2,
+                      "changed":  "2026-12-21T13:16:38.69Z",
                       "tags":  "Calculation; Positive; Price and Discount; Provisional; Workorder",
                       "description":  "Preconditions: Vehicle 1111AAA (customer has no price list)\nTest data: docs/workorder/WO_Test_Cases.md, section 1.",
                       "steps":  [
@@ -324,26 +324,6 @@
                                 ]
                   },
                   {
-                      "id":  2234,
-                      "code":  "TC-WO-050",
-                      "title":  "Invoice is created with a new number",
-                      "level":  "Smoke",
-                      "suiteId":  2181,
-                      "priority":  1,
-                      "state":  "Design",
-                      "rev":  2,
-                      "changed":  "2026-12-02T18:49:31.94Z",
-                      "tags":  "Invoice and Print; Positive; Provisional; Workorder",
-                      "description":  "Preconditions: After TC-WO-040\nTest data: docs/workorder/WO_Test_Cases.md, section 1.",
-                      "steps":  [
-                                    {
-                                        "action":  "Read the print question",
-                                        "expected":  "\"Do you want to print invoice INV - TO_xxxxxxxx?\" with the next invoice number",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
                       "id":  2237,
                       "code":  "TC-WO-053",
                       "title":  "Printed invoice lines and totals",
@@ -351,34 +331,14 @@
                       "suiteId":  2181,
                       "priority":  1,
                       "state":  "Design",
-                      "rev":  1,
-                      "changed":  "2026-11-20T15:10:20.043Z",
+                      "rev":  2,
+                      "changed":  "2026-12-21T13:16:41.543Z",
                       "tags":  "Invoice and Print; Positive; Provisional; Workorder",
                       "description":  "Preconditions: Printed invoice\nTest data: docs/workorder/WO_Test_Cases.md, section 1.",
                       "steps":  [
                                     {
                                         "action":  "Check the paper",
                                         "expected":  "Every line, qty, price, discount, sub-total, VAT 15 percent, total, method, paid and change equal the app",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
-                      "id":  2238,
-                      "code":  "TC-WO-054",
-                      "title":  "QR code on the invoice",
-                      "level":  "Smoke",
-                      "suiteId":  2181,
-                      "priority":  1,
-                      "state":  "Design",
-                      "rev":  1,
-                      "changed":  "2026-11-20T15:10:20.26Z",
-                      "tags":  "Invoice and Print; Positive; Provisional; Workorder",
-                      "description":  "Preconditions: Printed invoice\nTest data: docs/workorder/WO_Test_Cases.md, section 1.",
-                      "steps":  [
-                                    {
-                                        "action":  "Scan the QR",
-                                        "expected":  "Seller name, VAT number, date and time, total with VAT and VAT amount match the invoice",
                                         "shared":  ""
                                     }
                                 ]
@@ -571,8 +531,8 @@
                       "suiteId":  2181,
                       "priority":  1,
                       "state":  "Design",
-                      "rev":  1,
-                      "changed":  "2026-11-20T20:59:09.593Z",
+                      "rev":  2,
+                      "changed":  "2026-12-21T13:16:51.9Z",
                       "tags":  "Regression; Smoke",
                       "description":  "Source: Bugs 1976 and 1857, Story 1632",
                       "steps":  [
@@ -754,6 +714,56 @@
                                     {
                                         "action":  "Close Share Options.",
                                         "expected":  "The payment line shows Tabby with the holder name and mobile and 100.00, Remaining is 0, the invoice is created and Share Options opens. In the database (Q5, Q7) the invoice has Paid = Total and Remaining 0, the receipt has one SalInvoiceReceiptPayment line with PaymentMethodID 6 and amount 100, and PaymentInfoJson holds HolderName, HolderMobileNumber, HolderEmail, TabbyPaymentNo, ReferenceNo, ApprovalCode and CashierNotes with the typed values.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2863,
+                      "code":  "TC-DRW-001",
+                      "title":  "Open the drawer for a cash payment with the default mode",
+                      "level":  "Smoke",
+                      "suiteId":  2181,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:30.053Z",
+                      "tags":  "Open Drawer; US-1029",
+                      "description":  "Story: 1029 myShop POS - Open Drawer. Story section: 1.1.2.2 (Default). Category: Positive.\nPreconditions:\n* OpenCashDrawerMode = Open on all payment methods (default)\n* A cash drawer is connected\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Which level wins when OpenCashDrawerMode is set on several levels (Company/Branch/Terminal/User) is not described in the story.",
+                      "steps":  [
+                                    {
+                                        "action":  "Create a sale and pay by cash",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Confirm",
+                                        "expected":  "The drawer opens on confirmation.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2903,
+                      "code":  "TC-MIL-002",
+                      "title":  "Accept a mileage greater than the last and show the difference",
+                      "level":  "Smoke",
+                      "suiteId":  2181,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:50.777Z",
+                      "tags":  "Mileage; US-1567",
+                      "description":  "Story: 1567 myShop POS - Add Vehicle Milage to WO. Story section: 4 / 10. Category: Positive.\nPreconditions:\n* Last mileage 50,000 KM\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Audit and log (Development field).",
+                      "steps":  [
+                                    {
+                                        "action":  "Enter 51,250",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Click OK",
+                                        "expected":  "Difference shows 1,250 KM and the WO continues.",
                                         "shared":  ""
                                     }
                                 ]
@@ -979,41 +989,6 @@
                                     {
                                         "action":  "Inspect each item\u0027s status and category totals.",
                                         "expected":  "Positive stock ≤ minimum (3 and 5) is Low Stock; 0 is Out of Stock; below 0 is Negative Stock; stock above minimum (15) is Normal. The Low Stock rule is 0 \u003c stock ≤ minimum.",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
-                      "id":  2045,
-                      "code":  "TC-SOC-010",
-                      "title":  "Register a printer with a MAC One Printer Name",
-                      "level":  "Core",
-                      "suiteId":  2182,
-                      "priority":  2,
-                      "state":  "Design",
-                      "rev":  3,
-                      "changed":  "2026-12-02T18:49:49.99Z",
-                      "tags":  "",
-                      "description":  "Test case: TC-SOC-010\nGroup: 1. Printer Registration and Printer Name\nStory section: 2.2 Printer Name\nCategory: Positive\nPreconditions/data:\n* \"Microsoft Print to PDF\" is not registered yet.",
-                      "steps":  [
-                                    {
-                                        "action":  "Open Add Printer and select \"Microsoft Print to PDF\".",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Enter MAC One Printer Name \"QA PDF Printer\" and save.",
-                                        "expected":  "The printer is saved with no error.",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Review the printer list.",
-                                        "expected":  "The row shows Printer Name \"QA PDF Printer\" and System Printer Name \"Microsoft Print to PDF\".",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Open a document assignment and open the printer list for Hard Copy.",
-                                        "expected":  "\"QA PDF Printer\" is available for selection by its MAC One name.",
                                         "shared":  ""
                                     }
                                 ]
@@ -1349,26 +1324,6 @@
                                 ]
                   },
                   {
-                      "id":  2207,
-                      "code":  "TC-WO-011",
-                      "title":  "Add a product to the cart",
-                      "level":  "Core",
-                      "suiteId":  2182,
-                      "priority":  2,
-                      "state":  "Design",
-                      "rev":  3,
-                      "changed":  "2026-12-02T18:50:05.763Z",
-                      "tags":  "Cart; Positive; Provisional; Workorder",
-                      "description":  "Preconditions: SS-WO-01\nTest data: docs/workorder/WO_Test_Cases.md, section 1.",
-                      "steps":  [
-                                    {
-                                        "action":  "Click Tire - Item",
-                                        "expected":  "Line Tire - Item, qty 1, 500.00, Total 500.00",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
                       "id":  2208,
                       "code":  "TC-WO-012",
                       "title":  "Change the quantity of a line",
@@ -1459,36 +1414,6 @@
                                     {
                                         "action":  "Credit Card, Type Mada, Credit Number and Transaction Number, 60, Confirm Payment",
                                         "expected":  "First confirm adds a Cash 40.00 line and Remaining 60.00. Second creates the invoice. Method shows \"Cash + Credit Card\". Cash +40, Credit Card +60",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
-                      "id":  2243,
-                      "code":  "TC-WO-061",
-                      "title":  "Leave a WO pending and continue it",
-                      "level":  "Core",
-                      "suiteId":  2182,
-                      "priority":  2,
-                      "state":  "Design",
-                      "rev":  3,
-                      "changed":  "2026-12-02T18:50:13.563Z",
-                      "tags":  "Positive; Provisional; WO Lifecycle; Workorder",
-                      "description":  "Preconditions: WO with Car Wash, not paid\nTest data: docs/workorder/WO_Test_Cases.md, section 1.",
-                      "steps":  [
-                                    {
-                                        "action":  "Back to the dashboard",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "WO menu, Pending WOs",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Open the WO",
-                                        "expected":  "WO listed under Pending with its cart, it opens with the same lines",
                                         "shared":  ""
                                     }
                                 ]
@@ -1699,31 +1624,6 @@
                                     {
                                         "action":  "Create a Sales Invoice on the POS and confirm the payment.",
                                         "expected":  "The invoice is not printed automatically. It prints only when the user chooses a share option.",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
-                      "id":  2015,
-                      "code":  "TC-SST-037",
-                      "title":  "Fit a long service name on the sticker",
-                      "level":  "Core",
-                      "suiteId":  2182,
-                      "priority":  2,
-                      "state":  "Design",
-                      "rev":  4,
-                      "changed":  "2026-11-20T20:53:34.567Z",
-                      "tags":  "",
-                      "description":  "Test case: TC-SST-037\nGroup: 5. Sticker Content and Calculation\nStory section: 9 Sticker Content and Calculation\nCategory: Positive / UI (regression Bug 1824)\nPreconditions/data:\n* A service item with a long name (60 characters or more) is configured with 5,000 KM and 6 Months.",
-                      "steps":  [
-                                    {
-                                        "action":  "Create a Work Order with the long-name service and open Service Reminder Sticker.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Print the sticker and check it.",
-                                        "expected":  "The full service name is readable. Current Mileage, Next Mileage, and Next Date all appear on the same sticker.",
                                         "shared":  ""
                                     }
                                 ]
@@ -2079,81 +1979,6 @@
                                 ]
                   },
                   {
-                      "id":  2353,
-                      "code":  "TC-VIS-032",
-                      "title":  "Combine Compatible with the vehicle with the other filters",
-                      "level":  "Core",
-                      "suiteId":  2182,
-                      "priority":  2,
-                      "state":  "Design",
-                      "rev":  3,
-                      "changed":  "2026-11-30T13:17:27.303Z",
-                      "tags":  "US-1718; VIS",
-                      "description":  "Story: 1718 Vehicle Advisory (VIS) in Work Order. Group: 4. Compatibility filter. Story section: BR-05, AC-14. Category: Alternative.\nPreconditions:\n* Vehicle 1111BBB NISSAN NAVARA 2019 (VIN VSKVD3C4XKA111192) exists in MAC1 and returns VIS data.\n* A working day is open on the POS.\nDB check: No DB impact (UI only). SQL file: QA-Database-Reference/Database-Queries/US-1718-Vehicle-Advisory-VIS.sql\nScreenshots to capture during execution (annotated, English caption):\n* TC-VIS-032_ui_filter_combo.png: TC-VIS-032: List with the compatibility filter plus other filters, all boxed\n* TC-VIS-032_ui_filter_combo_excluded.png: TC-VIS-032: Empty list after excluding the price",
-                      "steps":  [
-                                    {
-                                        "action":  "Open MAC1 and confirm the company QA - Company and the branch on the header.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Click the Menu icon (top left), then click Workorder under Quick Access.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "On Vehicles List, Plate Number tab, type 1111BBB with the keypad (use ABC.. for the letters) and click Search.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "In Search Results click 1111BBB NISSAN NAVARA - 2019.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "On the Enter mileage panel click Skip, then click Continue.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "On the Bay screen select Bay - 01 and click Assign Bay.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Click Filter Items (right of the item groups).",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Switch on Compatible with the vehicle.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Select Item Type Product, Availability In Stock and a Price Range that includes 97.75.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Click Apply and review the list.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Type part of the item name in Search by item name, number or barcode.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Change the Price Range to exclude 97.75 and click Apply.",
-                                        "expected":  "All active filters are applied together: the compatible item is listed while it meets every filter and disappears when the price range excludes it.",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
                       "id":  2358,
                       "code":  "TC-VIS-037",
                       "title":  "Show the same compatibility in VIS results and the item list",
@@ -2369,86 +2194,6 @@
                                 ]
                   },
                   {
-                      "id":  2217,
-                      "code":  "TC-WO-022",
-                      "title":  "Apply an invoice discount",
-                      "level":  "Core",
-                      "suiteId":  2182,
-                      "priority":  1,
-                      "state":  "Design",
-                      "rev":  1,
-                      "changed":  "2026-11-20T15:10:15.89Z",
-                      "tags":  "Calculation; Positive; Price and Discount; Provisional; Workorder",
-                      "description":  "Preconditions: Car Wash in the cart\nTest data: docs/workorder/WO_Test_Cases.md, section 1.",
-                      "steps":  [
-                                    {
-                                        "action":  "Discount",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Choose QA_INT Disc 10",
-                                        "expected":  "Discount shows its reason, Discount 10.00 on the correct base, Total 90.00",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
-                      "id":  2226,
-                      "code":  "TC-WO-041",
-                      "title":  "Pay with Credit Card, type Mada",
-                      "level":  "Core",
-                      "suiteId":  2182,
-                      "priority":  1,
-                      "state":  "Design",
-                      "rev":  3,
-                      "changed":  "2026-12-10T08:41:35.667Z",
-                      "tags":  "Calculation; Payment; Positive; Provisional; Workorder",
-                      "description":  "Preconditions: Car Wash (100.00)\nTest data: docs/workorder/WO_Test_Cases.md, section 1.\nUpdated 2026-12-10: Mada, Visa and MasterCard are card types of one Credit Card method (story 2469 rev 14; types from the Portal form Credit Card Type List; checked on MAC1 1.2.584).",
-                      "steps":  [
-                                    {
-                                        "action":  "Payment, Credit Card, Type Mada, fill Credit Number and Transaction Number",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Amount",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "3. Confirm",
-                                        "expected":  "Invoice created. Credit Card +100.00, Expected Cash unchanged",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
-                      "id":  2242,
-                      "code":  "TC-WO-060",
-                      "title":  "Void a WO",
-                      "level":  "Core",
-                      "suiteId":  2182,
-                      "priority":  1,
-                      "state":  "Design",
-                      "rev":  2,
-                      "changed":  "2026-12-02T18:50:27.63Z",
-                      "tags":  "Positive; Provisional; WO Lifecycle; Workorder",
-                      "description":  "Preconditions: WO with Car Wash, not paid\nTest data: docs/workorder/WO_Test_Cases.md, section 1.",
-                      "steps":  [
-                                    {
-                                        "action":  "WO menu, Cart Actions, Void work order",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Confirm",
-                                        "expected":  "WO voided, bay released, Overview Voided +1, Daily Sales unchanged",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
                       "id":  2269,
                       "code":  "REG-PRT-003",
                       "title":  "Return invoice report layout",
@@ -2464,291 +2209,6 @@
                                     {
                                         "action":  "Open the return made in REG-APP-010 in the Portal and print its report",
                                         "expected":  "The layout is correct and does not spread over several pages (bug 1865)",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
-                      "id":  2485,
-                      "code":  "TC-PM-001",
-                      "title":  "Payment screen lists the six new payment methods",
-                      "level":  "Core",
-                      "suiteId":  2182,
-                      "priority":  2,
-                      "state":  "Design",
-                      "rev":  3,
-                      "changed":  "2026-12-10T08:41:37.04Z",
-                      "tags":  "Payment Method; US-2469",
-                      "description":  "Story: 2469 myShop POS - Add a new payment method (Manual). Group: A. Payment methods list. Story section: Methods list. Category: Positive.\nPreconditions:\n* Working day open on terminal TO_11.\n* Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available.\nDB check: No DB impact. SQL file: QA-Database-Reference/Database-Queries/US-2469-Manual-Payment-Methods.sql (run in SSMS).\nScreen: matched to MAC1 build 1.2.577 (917) on 2026-12-08 (quick check, QA Task 2479); updated 2026-12-10 for the scope change of story rev 14 and 15 (Credit Card with card types, Redeemed Points removed, no second digital method), checked on MAC1 1.2.584.",
-                      "steps":  [
-                                    {
-                                        "action":  "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Menu \u003e Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Add Car Wash (100.00) and press Payment.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Look at the payment method cards and scroll the grid to its last row.",
-                                        "expected":  "Tabby, Tamara, MISPay, stc Qitaf, Al Rajhi Mokafaa and Tasheel are shown as payment method cards together with Hala, Credit Card and Cash (nine cards). Mada, Visa and Master are no longer separate cards: they are card types inside Credit Card (story rev 14, 2026-12-09).",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
-                      "id":  2496,
-                      "code":  "TC-PM-012",
-                      "title":  "Pay a Work Order in full with Tamara, all fields filled",
-                      "level":  "Core",
-                      "suiteId":  2182,
-                      "priority":  2,
-                      "state":  "Design",
-                      "rev":  2,
-                      "changed":  "2026-12-08T14:37:44.027Z",
-                      "tags":  "Payment Method; US-2469",
-                      "description":  "Story: 2469 myShop POS - Add a new payment method (Manual). Group: C. Pay with each method. Story section: B. Tamara. Category: Positive / Data.\nPreconditions:\n* Working day open on terminal TO_11.\n* Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available.\nDB check: Q5, Q7 (Q3 full chain). SQL file: QA-Database-Reference/Database-Queries/US-2469-Manual-Payment-Methods.sql (run in SSMS).\nScreen: matched to MAC1 build 1.2.577 (917) on 2026-12-08 (quick check, QA Task 2479).",
-                      "steps":  [
-                                    {
-                                        "action":  "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Menu \u003e Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Add Car Wash (100.00) and press Payment.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Select Tamara.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Fill Holder Name, Holder Mobile Number (05xxxxxxxx), Holder Email, Tamara Order No., Reference No., Approval Code and Cashier Notes.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Keep the amount 100.00 and press Confirm Payment.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Close Share Options.",
-                                        "expected":  "The payment line shows Tamara with the holder name and mobile and 100.00, Remaining is 0, the invoice is created and Share Options opens. In the database (Q5, Q7) the invoice has Paid = Total and Remaining 0, the receipt has one SalInvoiceReceiptPayment line with PaymentMethodID 7 and amount 100, and PaymentInfoJson holds HolderName, HolderMobileNumber, HolderEmail, ReferenceNo, ApprovalCode, CashierNotes and a key for Tamara Order No. with the typed values.",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
-                      "id":  2497,
-                      "code":  "TC-PM-013",
-                      "title":  "Pay a Work Order in full with MISPay, all fields filled",
-                      "level":  "Core",
-                      "suiteId":  2182,
-                      "priority":  2,
-                      "state":  "Design",
-                      "rev":  2,
-                      "changed":  "2026-12-08T14:37:45.92Z",
-                      "tags":  "Payment Method; US-2469",
-                      "description":  "Story: 2469 myShop POS - Add a new payment method (Manual). Group: C. Pay with each method. Story section: C. MISPay. Category: Positive / Data.\nPreconditions:\n* Working day open on terminal TO_11.\n* Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available.\nDB check: Q5, Q7 (Q3 full chain). SQL file: QA-Database-Reference/Database-Queries/US-2469-Manual-Payment-Methods.sql (run in SSMS).\nScreen: matched to MAC1 build 1.2.577 (917) on 2026-12-08 (quick check, QA Task 2479).",
-                      "steps":  [
-                                    {
-                                        "action":  "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Menu \u003e Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Add Car Wash (100.00) and press Payment.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Select MISPay.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Fill Holder Name, Holder Mobile Number (05xxxxxxxx), MISPay Transaction No., Approval Code, Reference No. and Cashier Notes.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Keep the amount 100.00 and press Confirm Payment.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Close Share Options.",
-                                        "expected":  "The payment line shows MISPay with the holder name and mobile and 100.00, Remaining is 0, the invoice is created and Share Options opens. In the database (Q5, Q7) the invoice has Paid = Total and Remaining 0, the receipt has one SalInvoiceReceiptPayment line with PaymentMethodID 8 and amount 100, and PaymentInfoJson holds HolderName, HolderMobileNumber, MISPayTransactionNo, ApprovalCode, ReferenceNo and CashierNotes with the typed values.",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
-                      "id":  2498,
-                      "code":  "TC-PM-014",
-                      "title":  "Pay a Work Order in full with stc Qitaf, all fields filled",
-                      "level":  "Core",
-                      "suiteId":  2182,
-                      "priority":  2,
-                      "state":  "Design",
-                      "rev":  4,
-                      "changed":  "2026-12-14T13:38:05.857Z",
-                      "tags":  "Payment Method; US-2469",
-                      "description":  "Story: 2469 myShop POS - Add a new payment method (Manual). Group: C. Pay with each method. Story section: D. stc Qitaf. Category: Positive / Data.\nPreconditions:\n* Working day open on terminal TO_11.\n* Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available.\nDB check: Q5, Q7 (Q3 full chain). SQL file: QA-Database-Reference/Database-Queries/US-2469-Manual-Payment-Methods.sql (run in SSMS).\nScreen: matched to MAC1 build 1.2.577 (917) on 2026-12-08 (quick check, QA Task 2479); updated 2026-12-10 for the scope change of story rev 14 and 15 (Credit Card with card types, Redeemed Points removed, no second digital method), checked on MAC1 1.2.584.",
-                      "steps":  [
-                                    {
-                                        "action":  "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Menu \u003e Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Add Car Wash (100.00) and press Payment.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Select stc Qitaf.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Fill Holder Mobile Number (05xxxxxxxx), Qitaf Member Number, Holder Name, Transaction Reference No., Approval Code and Cashier Notes.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Keep the amount 100.00 and press Confirm Payment.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Close Share Options.",
-                                        "expected":  "The payment line shows stc Qitaf with the holder name and mobile and 100.00, Remaining is 0, the invoice is created and Share Options opens. In the database (Q5, Q7) the invoice has Paid = Total and Remaining 0, the receipt has one SalInvoiceReceiptPayment line with PaymentMethodID 9 and amount 100, and PaymentInfoJson holds HolderMobileNumber, QitafMemberNumber, HolderName, TransactionReferenceNo, ApprovalCode and CashierNotes with the typed values.",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
-                      "id":  2499,
-                      "code":  "TC-PM-015",
-                      "title":  "Pay a Work Order in full with Al Rajhi Mokafaa, all fields filled",
-                      "level":  "Core",
-                      "suiteId":  2182,
-                      "priority":  2,
-                      "state":  "Design",
-                      "rev":  3,
-                      "changed":  "2026-12-10T08:41:37.96Z",
-                      "tags":  "Payment Method; US-2469",
-                      "description":  "Story: 2469 myShop POS - Add a new payment method (Manual). Group: C. Pay with each method. Story section: E. Al Rajhi Mokafaa. Category: Positive / Data.\nPreconditions:\n* Working day open on terminal TO_11.\n* Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available.\nDB check: Q5, Q7 (Q3 full chain). SQL file: QA-Database-Reference/Database-Queries/US-2469-Manual-Payment-Methods.sql (run in SSMS).\nScreen: matched to MAC1 build 1.2.577 (917) on 2026-12-08 (quick check, QA Task 2479); updated 2026-12-10 for the scope change of story rev 14 and 15 (Credit Card with card types, Redeemed Points removed, no second digital method), checked on MAC1 1.2.584.",
-                      "steps":  [
-                                    {
-                                        "action":  "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Menu \u003e Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Add Car Wash (100.00) and press Payment.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Select Al Rajhi Mokafaa.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Fill Holder Name, Holder Mobile Number (05xxxxxxxx), Mokafaa Member Number, Transaction Reference No., Approval Code and Cashier Notes.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Keep the amount 100.00 and press Confirm Payment.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Close Share Options.",
-                                        "expected":  "The payment line shows Al Rajhi Mokafaa with the holder name and mobile and 100.00, Remaining is 0, the invoice is created and Share Options opens. In the database (Q5, Q7) the invoice has Paid = Total and Remaining 0, the receipt has one SalInvoiceReceiptPayment line with PaymentMethodID 3 and amount 100, and PaymentInfoJson holds HolderName, HolderMobileNumber, MokafaaMemberNumber, TransactionReferenceNo, ApprovalCode and CashierNotes with the typed values.",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
-                      "id":  2500,
-                      "code":  "TC-PM-016",
-                      "title":  "Pay a Work Order in full with Tasheel, all fields filled",
-                      "level":  "Core",
-                      "suiteId":  2182,
-                      "priority":  2,
-                      "state":  "Design",
-                      "rev":  3,
-                      "changed":  "2026-12-10T08:41:38.18Z",
-                      "tags":  "Payment Method; US-2469",
-                      "description":  "Story: 2469 myShop POS - Add a new payment method (Manual). Group: C. Pay with each method. Story section: F. Tasheel. Category: Positive / Data.\nPreconditions:\n* Working day open on terminal TO_11.\n* Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available.\nDB check: Q5, Q7 (Q3 full chain). SQL file: QA-Database-Reference/Database-Queries/US-2469-Manual-Payment-Methods.sql (run in SSMS).\nScreen: matched to MAC1 build 1.2.577 (917) on 2026-12-08 (quick check, QA Task 2479); updated 2026-12-10 for the scope change of story rev 14 and 15 (Credit Card with card types, Redeemed Points removed, no second digital method), checked on MAC1 1.2.584.",
-                      "steps":  [
-                                    {
-                                        "action":  "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Menu \u003e Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Add Car Wash (100.00) and press Payment.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Select Tasheel.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Fill Holder Name, Holder Mobile Number (05xxxxxxxx), National ID / Iqama, Contract Number, Approval Code and Cashier Notes.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Keep the amount 100.00 and press Confirm Payment.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Close Share Options.",
-                                        "expected":  "The payment line shows Tasheel with the holder name and mobile and 100.00, Remaining is 0, the invoice is created and Share Options opens. In the database (Q5, Q7) the invoice has Paid = Total and Remaining 0, the receipt has one SalInvoiceReceiptPayment line with PaymentMethodID 4 and amount 100, and PaymentInfoJson holds HolderName, HolderMobileNumber, NationalIdIqama, ContractNumber, ApprovalCode and CashierNotes with the typed values.",
                                         "shared":  ""
                                     }
                                 ]
@@ -3144,6 +2604,1261 @@
                                 ]
                   },
                   {
+                      "id":  2581,
+                      "code":  "TC-ABT-012",
+                      "title":  "Show the date and time of the last successful synchronization",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:14:13.82Z",
+                      "tags":  "About; US-1586",
+                      "description":  "Story: 1586 myShop POS - About Screen. Group: Technical Information. Story section: 2.F Last Successful Synchronization. Category: Integration.\nPreconditions:\n* The terminal supports synchronization (local database mode)\n* A synchronization has just finished successfully and its time is noted\nSource: written from the story text on 2026-12-19 (story already Closed, verified on POS 1.2.566). Menu path from Bug 2389. Not yet run against the screen.",
+                      "steps":  [
+                                    {
+                                        "action":  "Open System \u0026 Devices \u003e About",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check Last Successful Synchronization Date and Time",
+                                        "expected":  "The date and time match the last successful synchronization. On a terminal without synchronization (online mode) the field is not shown or is marked as not applicable.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2588,
+                      "code":  "TC-SGN-001",
+                      "title":  "Log in with a registered mobile number and OTP",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:26:30.86Z",
+                      "tags":  "Sign In; US-137",
+                      "description":  "Story: 137 myShop POS - Sign in Screen. Story section: 2.1 Primary Login. Category: Positive.\nPreconditions:\n* The mobile number is registered on Minerets\n* The POS is on the Sign in screen\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Mobile-only parts (Onboarding screen 1.x, Biometric 2.2 and 2.5 popup) and Signup (User Story 138). Mobile number format rules are tested in User Story 197.",
+                      "steps":  [
+                                    {
+                                        "action":  "Select the country/region (flag and code)",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Enter the registered mobile number and continue",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Enter the 6-digit OTP received on the mobile and click Verify",
+                                        "expected":  "An OTP is sent, the Verification screen shows \u0027Please enter the OTP that has been sent to your mobile\u0027 with the number masked (e.g. 079****777), and after a valid OTP the user is logged in.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2606,
+                      "code":  "TC-SGN-019",
+                      "title":  "Change the password and log in with the new one",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:26:34.99Z",
+                      "tags":  "Sign In; US-137",
+                      "description":  "Story: 137 myShop POS - Sign in Screen. Story section: 2.4.2.6.5. Category: Positive.\nPreconditions:\n* The Reset Password screen is open\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Mobile-only parts (Onboarding screen 1.x, Biometric 2.2 and 2.5 popup) and Signup (User Story 138). Mobile number format rules are tested in User Story 197.",
+                      "steps":  [
+                                    {
+                                        "action":  "Enter a valid new password in both fields",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Click Change password",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Log in with the email and the new password",
+                                        "expected":  "The message \u0027Your password has been changed successfully, keep it safety.\u0027 is shown and login works with the new password.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2607,
+                      "code":  "TC-SGN-020",
+                      "title":  "Keep the user logged in after closing and reopening the app",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:26:35.223Z",
+                      "tags":  "Sign In; US-137",
+                      "description":  "Story: 137 myShop POS - Sign in Screen. Story section: 2.5.6. Category: State.\nPreconditions:\n* The user is logged in\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Mobile-only parts (Onboarding screen 1.x, Biometric 2.2 and 2.5 popup) and Signup (User Story 138). Mobile number format rules are tested in User Story 197.",
+                      "steps":  [
+                                    {
+                                        "action":  "Close MAC1",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Open MAC1 again",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Log out, close and reopen MAC1",
+                                        "expected":  "After reopening the user is still logged in; after Log out the Sign in screen is shown.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2623,
+                      "code":  "TC-GDB-012",
+                      "title":  "Open the Company Dashboard from the company card and keep the last company",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:26:43.32Z",
+                      "tags":  "General Dashboard; US-139",
+                      "description":  "Story: 139 myShop POS - General Dashboard. Story section: 2.2 / 2.2.1. Category: Positive.\nPreconditions:\n* The user belongs to two companies\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: The flows behind the buttons have their own stories: Create Company (142), Join a Company (141), User Profile (140), Company Profile (143), Update version (144).",
+                      "steps":  [
+                                    {
+                                        "action":  "Click company A\u0027s card",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Exit the company and reopen MAC1",
+                                        "expected":  "Clicking the card opens the Company Dashboard; with several companies the last logged-in company is kept.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2640,
+                      "code":  "TC-MOB-006",
+                      "title":  "KSA: store a number typed with 05 in the standard format",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:26:51.377Z",
+                      "tags":  "Mobile Number; US-197",
+                      "description":  "Story: 197 myShop POS - Mobile Number Validations. Story section: 2.3.1 / 2.3.2. Category: Positive.\nPreconditions:\n* Country is Saudi Arabia\n* A screen that saves the number (e.g. Signup or Add customer)\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.",
+                      "steps":  [
+                                    {
+                                        "action":  "Enter 0510000000",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Save",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check the stored number in the database",
+                                        "expected":  "The number is stored as 966510000000 (leading 0 removed).",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2659,
+                      "code":  "TC-USR-008",
+                      "title":  "Block a user and stop their access",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:26:59.147Z",
+                      "tags":  "US-213; User List",
+                      "description":  "Story: 213 myShop POS - User List. Story section: 4. Block / 6. Notifications. Category: Integration.\nPreconditions:\n* An active test user logged in on another POS\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Call button and Call action are mobile only.",
+                      "steps":  [
+                                    {
+                                        "action":  "Choose Block and confirm with Yes, Block",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check the list and the toast",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "On the other POS try to open the company",
+                                        "expected":  "The toast \u0027User blocked successfully\u0027 appears, the user moves to Blocked, receives a push notification, and can no longer access the company.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2663,
+                      "code":  "TC-USR-012",
+                      "title":  "Accept, reject or ignore a join request from the notification",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:00.09Z",
+                      "tags":  "US-213; User List",
+                      "description":  "Story: 213 myShop POS - User List. Story section: 6. Notifications. Category: Integration.\nPreconditions:\n* Auto Confirm is off\n* A user sends a join request\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Call button and Call action are mobile only.",
+                      "steps":  [
+                                    {
+                                        "action":  "Check the admin notification text",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Click Ignore on one request",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Click Reject on another",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Click Accept on another",
+                                        "expected":  "The notification reads \u0027User {Name} (Mobile: {Mobile Number}) Role: {Role} has requested to join your company\u0027. Ignore hides the message (action still possible from the list), Reject updates the user to rejected, Accept adds the user to the company.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2678,
+                      "code":  "TC-VEH-008",
+                      "title":  "Warn about an already registered plate and select the existing vehicle",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:06.927Z",
+                      "tags":  "Add Vehicle; US-219",
+                      "description":  "Story: 219 myShop POS - Add a new Vehicle. Story section: 1.5.3.3.3. Category: Negative.\nPreconditions:\n* A plate already registered in the local DB\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Tag feature (Development: close without Tag), scan by camera (mobile only), and contract functionality beyond selecting or creating a contract (confirmed by BA).",
+                      "steps":  [
+                                    {
+                                        "action":  "Enter the registered plate",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check the message",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Choose Select this vehicle",
+                                        "expected":  "The message \u0027The Vehicle for the entered plate number already registered.\u0027 is shown with Select this vehicle and Cancel; selecting continues with the existing vehicle.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2741,
+                      "code":  "TC-CUS-004",
+                      "title":  "Require VAT number and address for a Saudi company customer (ZATCA)",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:34.83Z",
+                      "tags":  "Customer; US-450",
+                      "description":  "Story: 450 myShop POS - Add a customer. Story section: ZATCA validations. Category: Negative.\nPreconditions:\n* A ZATCA branch\n* Add Customer open, customer type Company, country Saudi Arabia\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.",
+                      "steps":  [
+                                    {
+                                        "action":  "Leave VAT number and address empty and save",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Fill the VAT number and the full address and save",
+                                        "expected":  "Saving is blocked without the VAT number and address; with them the customer is saved.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2872,
+                      "code":  "TC-CPR-003",
+                      "title":  "Show the company information",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:34.483Z",
+                      "tags":  "Company Profile; US-1046",
+                      "description":  "Story: 1046 myShop POS - Company Profile. Story section: Information. Category: Positive.\nPreconditions:\n* The company data in the Portal is known\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Manage Subscription (separate story). Product Versioning Management behaviour belongs to User Story 1306.",
+                      "steps":  [
+                                    {
+                                        "action":  "Open the Information tab",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Compare each value with the Portal",
+                                        "expected":  "Company name and logo, business type, address (country, city, district, postal code, street, building, additional address), contacts (mobile, email, website) and VAT number match the Portal.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2897,
+                      "code":  "TC-WF-002",
+                      "title":  "Use the built-in workflow New \u003e Draft \u003e Submit when EnableWorkflow = No",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:47.223Z",
+                      "tags":  "US-1561; Workflow",
+                      "description":  "Story: 1561 myShop POS - Default Workflow Initialization and Built-in Fallback. Story section: Built in WF. Category: Positive.\nPreconditions:\n* EnableWorkflow = No\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Company (configurable) workflow with EnableWorkflow = Yes: tested with User Story 217 myShop Portal - Workflow (Development field and comment).",
+                      "steps":  [
+                                    {
+                                        "action":  "Create a document (e.g. Opening Balance), save it as draft",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Submit it",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check its status history",
+                                        "expected":  "The document goes New \u003e Draft \u003e Submit with the built-in workflow.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2899,
+                      "code":  "TC-WF-004",
+                      "title":  "Keep mandatory validations and stock integrity with the built-in workflow",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:47.67Z",
+                      "tags":  "US-1561; Workflow",
+                      "description":  "Story: 1561 myShop POS - Default Workflow Initialization and Built-in Fallback. Story section: Main rule. Category: Negative.\nPreconditions:\n* EnableWorkflow = No\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Company (configurable) workflow with EnableWorkflow = Yes: tested with User Story 217 myShop Portal - Workflow (Development field and comment).",
+                      "steps":  [
+                                    {
+                                        "action":  "Try to submit a document that fails a mandatory validation (e.g. no items)",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Submit a valid stock document and check the stock tables",
+                                        "expected":  "The invalid submit is blocked; the valid one creates its stock transactions correctly.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2734,
+                      "code":  "TC-IFP-016",
+                      "title":  "Create the Item, ItemKindProperties and ItemPriceList records on save",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:30.083Z",
+                      "tags":  "Item Form; US-445",
+                      "description":  "Story: 445 myShop POS - WO - Item Form (Add new Product with different Kinds). Story section: 6. Category: Integration.\nPreconditions:\n* Quick Add Item from a WO with a known price list\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.",
+                      "steps":  [
+                                    {
+                                        "action":  "Save a new product",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check the three tables in the database",
+                                        "expected":  "Records exist in Item, ItemKindProperties and ItemPriceList, and the item is assigned to the WO\u0027s price list with the entered price.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2735,
+                      "code":  "TC-IFP-017",
+                      "title":  "Show the new active item in the WO list, filters and search",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:30.273Z",
+                      "tags":  "Item Form; US-445",
+                      "description":  "Story: 445 myShop POS - WO - Item Form (Add new Product with different Kinds). Story section: 6. Category: Integration.\nPreconditions:\n* A new active item was just saved\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.",
+                      "steps":  [
+                                    {
+                                        "action":  "Search the item in the WO item list",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Filter by its group",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Add it to the WO",
+                                        "expected":  "The item appears in the list, filter and search and is added with its price.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2746,
+                      "code":  "TC-CUS-009",
+                      "title":  "Change the mobile number after a valid OTP",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:35.757Z",
+                      "tags":  "Customer; US-450",
+                      "description":  "Story: 450 myShop POS - Add a customer. Story section: OTP on mobile change. Category: Positive.\nPreconditions:\n* An existing test customer\n* A new mobile number that can receive SMS\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.",
+                      "steps":  [
+                                    {
+                                        "action":  "Change the mobile number and save",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Enter the OTP received on the new number",
+                                        "expected":  "The OTP screen is shown (no SMS service error) and after a valid OTP the new mobile number is saved.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2751,
+                      "code":  "TC-CUS-014",
+                      "title":  "Use a customer created on the Work Order and sync it",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:36.79Z",
+                      "tags":  "Customer; US-450",
+                      "description":  "Story: 450 myShop POS - Add a customer. Story section: On WO / Integration. Category: Integration.\nPreconditions:\n* Vehicle tracking off\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.",
+                      "steps":  [
+                                    {
+                                        "action":  "Create a customer from the Work Order",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Complete the WO",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Run Sync and check the customer on the server",
+                                        "expected":  "The new customer is on the WO, appears in the customer list and is synced to the server.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2758,
+                      "code":  "TC-BAY-005",
+                      "title":  "Mark a capacity-1 bay as occupied and block a second vehicle",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:40.853Z",
+                      "tags":  "Bay; US-496",
+                      "description":  "Story: 496 myShop POS - Define Bay. Story section: Bay assignment in WO. Category: Negative.\nPreconditions:\n* A bay with capacity 1 and no WO\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Privileges and logs (not developed yet, per story comment).",
+                      "steps":  [
+                                    {
+                                        "action":  "Create a WO and assign the bay",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check Is Occupied in the database",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Create a second WO and try to assign the same bay",
+                                        "expected":  "After the first WO the bay has Is Occupied = 1; the second vehicle cannot be assigned to it.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2759,
+                      "code":  "TC-BAY-006",
+                      "title":  "Return the bay to Available when the service is completed",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:41.063Z",
+                      "tags":  "Bay; US-496",
+                      "description":  "Story: 496 myShop POS - Define Bay. Story section: When service is completed. Category: State.\nPreconditions:\n* An occupied bay with one pending WO\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Privileges and logs (not developed yet, per story comment).",
+                      "steps":  [
+                                    {
+                                        "action":  "Complete the WO",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check the bay status in the next WO and in the database",
+                                        "expected":  "The bay is Available again (Is Occupied = 0).",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2774,
+                      "code":  "TC-ITD-008",
+                      "title":  "Show the real stock quantity and Out of Stock",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:47.297Z",
+                      "tags":  "Item Details; US-497",
+                      "description":  "Story: 497 myShop POS - WO - Item Details (Normal). Story section: 4. Stock Quantity. Category: Integration.\nPreconditions:\n* Item A with stock, item B with zero stock\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Privileges and audit log (story comment).",
+                      "steps":  [
+                                    {
+                                        "action":  "Open Item Details of A",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Compare with InvStoreTransaction",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Open Item Details of B",
+                                        "expected":  "A shows the quantity calculated from stock transactions; B shows \u0027Out of Stock\u0027.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2776,
+                      "code":  "TC-ITD-010",
+                      "title":  "Change the price for this voucher only",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:47.723Z",
+                      "tags":  "Item Details; US-497",
+                      "description":  "Story: 497 myShop POS - WO - Item Details (Normal). Story section: 4. Unit Price toggle. Category: State.\nPreconditions:\n* An item in the cart, known price list price\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Privileges and audit log (story comment).",
+                      "steps":  [
+                                    {
+                                        "action":  "Change the price with the toggle set to this voucher only",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Save",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check the price list and a new WO",
+                                        "expected":  "The current WO line uses the new price; the price list and the next WO keep the old price.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2777,
+                      "code":  "TC-ITD-011",
+                      "title":  "Change the price for all next vouchers",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:47.94Z",
+                      "tags":  "Item Details; US-497",
+                      "description":  "Story: 497 myShop POS - WO - Item Details (Normal). Story section: 4. Unit Price toggle. Category: Integration.\nPreconditions:\n* An item in the cart\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Privileges and audit log (story comment).",
+                      "steps":  [
+                                    {
+                                        "action":  "Change the price with the toggle set to all next vouchers",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Save",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check the price list and a new WO",
+                                        "expected":  "The current/base price list is updated and the next WO uses the new price.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2787,
+                      "code":  "TC-ITD-021",
+                      "title":  "Reset the price and keep the screen responsive after changing the unit in the cart",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:50.26Z",
+                      "tags":  "Item Details; US-497",
+                      "description":  "Story: 497 myShop POS - WO - Item Details (Normal). Story section: 4 / 8. Category: Integration.\nPreconditions:\n* An item in the cart with two units at different prices\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Privileges and audit log (story comment).",
+                      "steps":  [
+                                    {
+                                        "action":  "Change the unit of the line",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check the price",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Click other items in the cart",
+                                        "expected":  "The price changes to the new unit\u0027s price and the items stay clickable.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2815,
+                      "code":  "TC-IFS-009",
+                      "title":  "Put the price on the WO price list and continue the transaction",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:06.8Z",
+                      "tags":  "Item Form; US-963",
+                      "description":  "Story: 963 myShop POS - WO - Item Form (Add new Service). Story section: Pricing / Story. Category: Integration.\nPreconditions:\n* A WO with a known price list\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Privileges and logs (Development field).",
+                      "steps":  [
+                                    {
+                                        "action":  "Save a new service with price 50",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Add it to the same WO",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check ItemPriceList in the database",
+                                        "expected":  "The service is added to the current WO at 50 and the price is stored on the WO\u0027s current price list.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2828,
+                      "code":  "TC-IFSP-012",
+                      "title":  "Labor Only: price is the sum of the service prices and no items are needed",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:12.1Z",
+                      "tags":  "Item Form; US-964",
+                      "description":  "Story: 964 myShop POS - WO - Item Form (Add new Service Package). Story section: 2 / 9 Labor Only. Category: Positive.\nPreconditions:\n* Services with known prices (e.g. 30 and 20)\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Contracts (section 12), privileges, permission override and audit log (story comment). Behaviour of the \u0027Labor \u0026 Item (fixed)\u0027 pricing type is not described in the story.",
+                      "steps":  [
+                                    {
+                                        "action":  "Create a Labor Only package with both services and no items",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Save and add it to a WO",
+                                        "expected":  "The package saves without items and its price is 50 (sum of the services).",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2829,
+                      "code":  "TC-IFSP-013",
+                      "title":  "Labor \u0026 Item: require items for the service and include their value",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:12.317Z",
+                      "tags":  "Item Form; US-964",
+                      "description":  "Story: 964 myShop POS - WO - Item Form (Add new Service Package). Story section: 9 Labor \u0026 Item. Category: Negative.\nPreconditions:\n* Service Package form, pricing type Labor \u0026 Item\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Contracts (section 12), privileges, permission override and audit log (story comment). Behaviour of the \u0027Labor \u0026 Item (fixed)\u0027 pricing type is not described in the story.",
+                      "steps":  [
+                                    {
+                                        "action":  "Add a service without any item and save",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Add the item requirement and save",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Add the package to a WO",
+                                        "expected":  "Without an item the package is not created; with items it saves and the WO price includes the item values.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2830,
+                      "code":  "TC-IFSP-014",
+                      "title":  "Apply Editable Qty Yes and No in the Work Order",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:12.537Z",
+                      "tags":  "Item Form; US-964",
+                      "description":  "Story: 964 myShop POS - WO - Item Form (Add new Service Package). Story section: 8. Category: Integration.\nPreconditions:\n* A package with one item Editable Qty = Yes and one = No\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Contracts (section 12), privileges, permission override and audit log (story comment). Behaviour of the \u0027Labor \u0026 Item (fixed)\u0027 pricing type is not described in the story.",
+                      "steps":  [
+                                    {
+                                        "action":  "Add the package to a WO",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Try to change both quantities",
+                                        "expected":  "The Yes item quantity can be changed; the No item quantity cannot be changed in the normal package flow.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2904,
+                      "code":  "TC-MIL-003",
+                      "title":  "Reject a mileage lower than the last",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:51.01Z",
+                      "tags":  "Mileage; US-1567",
+                      "description":  "Story: 1567 myShop POS - Add Vehicle Milage to WO. Story section: 5. Category: Negative.\nPreconditions:\n* Last mileage 50,000 KM, user without override permission\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Audit and log (Development field).",
+                      "steps":  [
+                                    {
+                                        "action":  "Enter 49,500",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Click OK",
+                                        "expected":  "The message shows the entered mileage must be greater than the last recorded mileage of 50,000 KM and OK stays blocked.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2909,
+                      "code":  "TC-MIL-008",
+                      "title":  "Override a lower mileage with the permission",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:52.213Z",
+                      "tags":  "Mileage; US-1567",
+                      "description":  "Story: 1567 myShop POS - Add Vehicle Milage to WO. Story section: 7 / 8 / 10. Category: State.\nPreconditions:\n* A user with permission Override Mileage Validation\n* Last mileage 50,000 KM\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Audit and log (Development field).",
+                      "steps":  [
+                                    {
+                                        "action":  "Enter 49,500",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Choose Override \u0026 Continue and enter the current and a valid previous value",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check the confirmation message and confirm",
+                                        "expected":  "The message \u0027The entered mileage (49,500 KM) is less than the last recorded mileage (50,000 KM). Do you want to continue?\u0027 with Cancel and Override \u0026 Continue is shown; after confirm the mileage is saved, the difference is -500 KM and marked as overridden.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2912,
+                      "code":  "TC-MIL-011",
+                      "title":  "Keep a mileage history and save the mileage type on the WO",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:52.857Z",
+                      "tags":  "Mileage; US-1567",
+                      "description":  "Story: 1567 myShop POS - Add Vehicle Milage to WO. Story section: 12 / Development. Category: Integration.\nPreconditions:\n* A vehicle with a previous mileage\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Audit and log (Development field).",
+                      "steps":  [
+                                    {
+                                        "action":  "Complete a WO with a new valid mileage",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check the vehicle current mileage, the mileage history and the WO in the database",
+                                        "expected":  "The vehicle current mileage is the new value, the old reading stays in the history with source, WO, user and override flag, and the WO stores the mileage and its type.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2713,
+                      "code":  "TC-SPS-014",
+                      "title":  "Add the completed package to the WO with its tax",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:21.547Z",
+                      "tags":  "Service Package; US-435",
+                      "description":  "Story: 435 myShop POS - WO - Service Package Selection. Story section: Comment: Phase 1 tax behaviour. Category: Integration.\nPreconditions:\n* A taxable service package\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: VIS button (moved to User Story 1718) and setting DisplayServicePackageDetails (moved to Phase 2; Phase 1 uses the \u0027No\u0027 behaviour).",
+                      "steps":  [
+                                    {
+                                        "action":  "Complete all services and confirm",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check the WO lines, VAT and totals",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Save the WO and check the database",
+                                        "expected":  "The package is added with its services and items, and the tax procedure defined for the service package is applied.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2798,
+                      "code":  "TC-VCL-009",
+                      "title":  "Print a voucher with the template of its type",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:57.94Z",
+                      "tags":  "US-658; Voucher List",
+                      "description":  "Story: 658 myShop POS - Voucher List. Story section: Print Voucher. Category: Integration.\nPreconditions:\n* A completed WO and a sales invoice\n* A printer is configured\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Credit notes are mentioned in the overview but have no requirements in this story.",
+                      "steps":  [
+                                    {
+                                        "action":  "Print the WO from the list",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Print the invoice from the list",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Export one of them to PDF",
+                                        "expected":  "The WO prints with the WO template and the invoice with the invoice template; PDF export works.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2805,
+                      "code":  "TC-SPD-004",
+                      "title":  "Keep the package details after saving and reopening the WO",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:02.41Z",
+                      "tags":  "Service Package; US-868",
+                      "description":  "Story: 868 myShop POS - WO - Service Package details (chosen service(s)/items(s)). Story section: Story. Category: Integration.\nPreconditions:\n* A WO with a package and changed quantities\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.",
+                      "steps":  [
+                                    {
+                                        "action":  "Save the WO",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Reopen it and open the package details",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check the WO lines in the database",
+                                        "expected":  "The same services, items and quantities are shown and stored.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2852,
+                      "code":  "TC-OB-017",
+                      "title":  "Submit and create the stock transaction",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:21.78Z",
+                      "tags":  "Opening Balance; US-1021",
+                      "description":  "Story: 1021 myShop POS - Start/Opening Balance. Story section: 10 / 11 Submitted. Category: Integration.\nPreconditions:\n* A New opening balance for an item with no transactions (qty 100)\n* POS Dashboard Inventory and Executive Summary values noted\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Audit log (section 14, until the log feature exists) and batch/serial tracking unless tracked items are configured.",
+                      "steps":  [
+                                    {
+                                        "action":  "Submit",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check InvStoreTransaction and InvStockIn",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check CURRENT Qty on the POS Dashboard Inventory tab and the Executive Summary Inventory Value",
+                                        "expected":  "New rows exist in InvStoreTransaction and InvStockIn, store quantity = previous + 100, and the dashboard quantity, status and inventory value change accordingly.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2853,
+                      "code":  "TC-OB-018",
+                      "title":  "Block editing a submitted opening balance",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:22.003Z",
+                      "tags":  "Opening Balance; US-1021",
+                      "description":  "Story: 1021 myShop POS - Start/Opening Balance. Story section: 12. Category: Negative.\nPreconditions:\n* A Submitted opening balance\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Audit log (section 14, until the log feature exists) and batch/serial tracking unless tracked items are configured.",
+                      "steps":  [
+                                    {
+                                        "action":  "Open it and try to edit",
+                                        "expected":  "Direct editing is not allowed (corrections are done with a Stock Adjustment).",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2857,
+                      "code":  "TC-OB-022",
+                      "title":  "Import a valid Excel file",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:22.843Z",
+                      "tags":  "Opening Balance; US-1021",
+                      "description":  "Story: 1021 myShop POS - Start/Opening Balance. Story section: 16. Category: Positive.\nPreconditions:\n* A filled template with valid items\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Audit log (section 14, until the log feature exists) and batch/serial tracking unless tracked items are configured.",
+                      "steps":  [
+                                    {
+                                        "action":  "Upload the file",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check the grid",
+                                        "expected":  "All items are imported with unit, status, qty and cost; the summary shows them as successful.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2865,
+                      "code":  "TC-DRW-003",
+                      "title":  "Open the drawer only for cash with mode \u0027Open when payment method is cash\u0027",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:30.523Z",
+                      "tags":  "Open Drawer; US-1029",
+                      "description":  "Story: 1029 myShop POS - Open Drawer. Story section: 1.1.2.1. Category: Alternative.\nPreconditions:\n* OpenCashDrawerMode = Open when payment method is cash\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Which level wins when OpenCashDrawerMode is set on several levels (Company/Branch/Terminal/User) is not described in the story.",
+                      "steps":  [
+                                    {
+                                        "action":  "Confirm a sale paid by cash",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Confirm a sale paid by card",
+                                        "expected":  "The drawer opens for the cash sale and does not open for the card sale.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2866,
+                      "code":  "TC-DRW-004",
+                      "title":  "Never open the drawer with mode \u0027Not opened\u0027",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:30.677Z",
+                      "tags":  "Open Drawer; US-1029",
+                      "description":  "Story: 1029 myShop POS - Open Drawer. Story section: 1.1.2.3. Category: Negative.\nPreconditions:\n* OpenCashDrawerMode = Not opened\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Which level wins when OpenCashDrawerMode is set on several levels (Company/Branch/Terminal/User) is not described in the story.",
+                      "steps":  [
+                                    {
+                                        "action":  "Confirm a sale paid by cash",
+                                        "expected":  "The drawer does not open.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2918,
+                      "code":  "TC-RPE-002",
+                      "title":  "Invoice report: filters, columns and split payments",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:57.167Z",
+                      "tags":  "Reports; US-1618",
+                      "description":  "Story: 1618 myShop POS - Enhancements on Reports. Story section: 1. Invoice. Category: Integration.\nPreconditions:\n* Invoices including one paid by two methods\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Not required (story comment): Purchase Invoice Paid and Outstanding Amount; Purchase Return Settlement Method, Supplier Credit/Refund Amount and Payment Method filter. End of Day per session (not supported).",
+                      "steps":  [
+                                    {
+                                        "action":  "Filter by date, invoice number, payment method and plate number in turn",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check the columns and the split-paid invoice",
+                                        "expected":  "Each filter works; columns are Invoice Number, Date, Customer, Plate, Subtotal, Discount, Tax, Total, Paid, Outstanding, Payment Method, Status and Created By; the split invoice shows a payment breakdown; data and pages are numbered.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2919,
+                      "code":  "TC-RPE-003",
+                      "title":  "Daily Sales report: summary and details",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:57.38Z",
+                      "tags":  "Reports; US-1618",
+                      "description":  "Story: 1618 myShop POS - Enhancements on Reports. Story section: 2. Daily Sales. Category: Integration.\nPreconditions:\n* Sales, a return and a credit invoice in the range\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Not required (story comment): Purchase Invoice Paid and Outstanding Amount; Purchase Return Settlement Method, Supplier Credit/Refund Amount and Payment Method filter. End of Day per session (not supported).",
+                      "steps":  [
+                                    {
+                                        "action":  "Filter by date, plate, voucher number and payment method",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Compare the summary with the database",
+                                        "expected":  "Summary shows Gross Sales, Discounts, Returns, Net Sales, Tax and Net Receipts (Net Sales and Net Receipts separate); details show Date, Invoice Number, Voucher Number, Customer, Plate, Payment Method, Amount, Tax and Status.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2922,
+                      "code":  "TC-RPE-006",
+                      "title":  "Inventory Balance report: opening and closing for the period",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:58.03Z",
+                      "tags":  "Reports; US-1618",
+                      "description":  "Story: 1618 myShop POS - Enhancements on Reports. Story section: 5. Inventory Balance (critical rule). Category: Integration.\nPreconditions:\n* An item with stock in and out inside and before the range\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Not required (story comment): Purchase Invoice Paid and Outstanding Amount; Purchase Return Settlement Method, Supplier Credit/Refund Amount and Payment Method filter. End of Day per session (not supported).",
+                      "steps":  [
+                                    {
+                                        "action":  "Run the report for a past date range",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Compare Opening, Stock In, Stock Out and Closing with InvStoreTransaction",
+                                        "expected":  "Opening is the balance at the start of the period and Closing at its end (not today\u0027s stock); Item Cost and Inventory Value are correct; headers repeat on all pages.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2927,
+                      "code":  "TC-RPE-011",
+                      "title":  "End of Day report: closed by and payment totals",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:59.183Z",
+                      "tags":  "Reports; US-1618",
+                      "description":  "Story: 1618 myShop POS - Enhancements on Reports. Story section: 10. End of Day. Category: Integration.\nPreconditions:\n* Days closed by two different users\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Not required (story comment): Purchase Invoice Paid and Outstanding Amount; Purchase Return Settlement Method, Supplier Credit/Refund Amount and Payment Method filter. End of Day per session (not supported).",
+                      "steps":  [
+                                    {
+                                        "action":  "Filter by date, closed by user and payment method",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Compare with the closing day data",
+                                        "expected":  "Columns include Date, Terminal, Branch, Opening Balance, Cash Sales, Cash In/Out, Refunds, Expected and Actual Cash, Difference, other payment totals, Closed By and Closing Date/Time; the closed-by filter returns that user\u0027s days.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2937,
+                      "code":  "TC-WOR-003",
+                      "title":  "Match the WO Detail report count and totals with the database",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:29:04.523Z",
+                      "tags":  "Reports; US-1621",
+                      "description":  "Story: 1621 myShop - Reports: \"WO\" - New Report to show work Orders Details. Story section: 1.2. Category: Integration.\nPreconditions:\n* A branch with a known number of WOs in the range\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.",
+                      "steps":  [
+                                    {
+                                        "action":  "Run the report for the range",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Compare the count and the totals with SalWorkOrder data",
+                                        "expected":  "The number of WOs and each WO\u0027s totals and tax match the database.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2939,
+                      "code":  "TC-WOR-005",
+                      "title":  "Match the WO report lines and totals with the WO",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:29:04.953Z",
+                      "tags":  "Reports; US-1621",
+                      "description":  "Story: 1621 myShop - Reports: \"WO\" - New Report to show work Orders Details. Story section: 2.2. Category: Integration.\nPreconditions:\n* A WO with discount and two items\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.",
+                      "steps":  [
+                                    {
+                                        "action":  "Run the WO report for that WO\u0027s date",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Compare item lines and totals with the WO and the database",
+                                        "expected":  "Line totals, discount, tax and grand total match.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2950,
+                      "code":  "TC-DSH-010",
+                      "title":  "Save \u0026 Send the entered mobile to the customer",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:29:09.087Z",
+                      "tags":  "Document Sharing; US-1726",
+                      "description":  "Story: 1726 myShop POS - Document Sharing Options in POS. Story section: AC-05. Category: Integration.\nPreconditions:\n* The recipient popup is open, user has permission to edit customers\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: WhatsApp (Phase II, hidden per story comment) and the sharing audit record where not supported.",
+                      "steps":  [
+                                    {
+                                        "action":  "Enter a valid mobile and click Save \u0026 Send",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check the customer record",
+                                        "expected":  "The SMS is sent and the customer\u0027s mobile is updated with the number.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2957,
+                      "code":  "TC-DSH-017",
+                      "title":  "Keep the document status unchanged after sharing",
+                      "level":  "Core",
+                      "suiteId":  2182,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:29:10.743Z",
+                      "tags":  "Document Sharing; US-1726",
+                      "description":  "Story: 1726 myShop POS - Document Sharing Options in POS. Story section: BR-03 / AC-12. Category: Integration.\nPreconditions:\n* A completed invoice\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: WhatsApp (Phase II, hidden per story comment) and the sharing audit record where not supported.",
+                      "steps":  [
+                                    {
+                                        "action":  "Print and send the invoice",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check its status and totals in the database",
+                                        "expected":  "The financial and operational status of the invoice is unchanged.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
                       "id":  1948,
                       "code":  "TC-POS-078",
                       "title":  "Include documents on the boundary dates of a custom range",
@@ -3219,31 +3934,6 @@
                                 ]
                   },
                   {
-                      "id":  1986,
-                      "code":  "TC-SST-008",
-                      "title":  "Reject a zero or negative reminder mileage",
-                      "level":  "Full",
-                      "suiteId":  2183,
-                      "priority":  4,
-                      "state":  "Design",
-                      "rev":  4,
-                      "changed":  "2026-12-02T18:50:29.75Z",
-                      "tags":  "",
-                      "description":  "Test case: TC-SST-008\nGroup: 1. Item Form Configuration\nStory section: 3 Item Form Configuration\nCategory: Negative / validation\nPreconditions/data:\n* Service item \"Oil Change Service\" is open in Edit Item on the POS.",
-                      "steps":  [
-                                    {
-                                        "action":  "Enter Next Reminder Mileage = 0 and save.",
-                                        "expected":  "A validation message states the mileage must be positive. The item is not saved.",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Enter Next Reminder Mileage = -5,000 and save.",
-                                        "expected":  "A validation message states the mileage must be positive. The item is not saved.",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
                       "id":  2005,
                       "code":  "TC-SST-027",
                       "title":  "Block printing of an unconfigured item when manual entry is not allowed",
@@ -3299,36 +3989,6 @@
                                 ]
                   },
                   {
-                      "id":  2053,
-                      "code":  "TC-SOC-018",
-                      "title":  "Test Print fails when the printer is unavailable",
-                      "level":  "Full",
-                      "suiteId":  2183,
-                      "priority":  3,
-                      "state":  "Design",
-                      "rev":  4,
-                      "changed":  "2026-12-02T18:50:33.987Z",
-                      "tags":  "",
-                      "description":  "Test case: TC-SOC-018\nGroup: 2. Test Print\nStory section: 2.5 Test Printer\nCategory: Negative\nPreconditions/data:\n* A physical USB printer is registered on POS 01.",
-                      "steps":  [
-                                    {
-                                        "action":  "Unplug the printer or switch it off.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Open the printer in Edit Printer and click Test Print.",
-                                        "expected":  "The message \"Unable to print. Please check that the printer is connected, turned on, and available on this POS terminal.\" is shown.",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Review the printer status on the screen.",
-                                        "expected":  "The detected status shows Disconnected or Error.",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
                       "id":  2065,
                       "code":  "TC-SOC-030",
                       "title":  "Print Count rejects invalid values",
@@ -3354,31 +4014,6 @@
                                     {
                                         "action":  "Enter Print Count 1.5 and then letters.",
                                         "expected":  "Decimals and letters are not accepted.",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
-                      "id":  2019,
-                      "code":  "TC-SST-041",
-                      "title":  "Print all eligible stickers automatically from one invoice",
-                      "level":  "Full",
-                      "suiteId":  2183,
-                      "priority":  3,
-                      "state":  "Design",
-                      "rev":  6,
-                      "changed":  "2026-11-20T20:53:39.237Z",
-                      "tags":  "",
-                      "description":  "Test case: TC-SST-041\nGroup: 6. Automatic Sticker Printing\nStory section: 7 Automatic Sticker Printing\nCategory: Positive\nPreconditions/data:\n* \"Oil Change Service\", \"Engine Oil\", and \"Tire Rotation\" have reminder configuration.\n* A default sticker template and a connected printer exist for the branch.\nNote: Story 1624 was edited on 16/11/2026: \"Auto Print Service Sticker\" is struck out. Every configured item now prints automatically.\nUpdated 16/11/2026 after execution on MAC1 1.2.490.",
-                      "steps":  [
-                                    {
-                                        "action":  "Create a Work Order with the three items and complete the invoice.",
-                                        "expected":  "The invoice is confirmed.",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Check the output that prints after the invoice.",
-                                        "expected":  "Three stickers print automatically, one for each configured item.",
                                         "shared":  ""
                                     }
                                 ]
@@ -3449,31 +4084,6 @@
                                     {
                                         "action":  "Type \"Brake\" in the item search",
                                         "expected":  "QA_SST Brake Check is shown, other items hidden",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
-                      "id":  2232,
-                      "code":  "TC-WO-047",
-                      "title":  "Switching method fills the remaining amount",
-                      "level":  "Full",
-                      "suiteId":  2183,
-                      "priority":  4,
-                      "state":  "Design",
-                      "rev":  4,
-                      "changed":  "2026-12-10T08:41:36.29Z",
-                      "tags":  "Calculation; Payment; Positive; Provisional; Workorder",
-                      "description":  "Preconditions: Car Wash\nTest data: docs/workorder/WO_Test_Cases.md, section 1.\nUpdated 2026-12-10: Mada, Visa and MasterCard are card types of one Credit Card method (story 2469 rev 14; types from the Portal form Credit Card Type List; checked on MAC1 1.2.584).",
-                      "steps":  [
-                                    {
-                                        "action":  "Payment, Cash",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Choose Credit Card",
-                                        "expected":  "The amount field shows the remaining amount for the new method",
                                         "shared":  ""
                                     }
                                 ]
@@ -3554,36 +4164,6 @@
                                     {
                                         "action":  "Open the Work Order menu and select Service Reminder Sticker.",
                                         "expected":  "A clear message states that the Work Order has no items configured for a service sticker. Nothing prints.",
-                                        "shared":  ""
-                                    }
-                                ]
-                  },
-                  {
-                      "id":  2000,
-                      "code":  "TC-SST-022",
-                      "title":  "Show a clear message when the printer is unavailable",
-                      "level":  "Full",
-                      "suiteId":  2183,
-                      "priority":  3,
-                      "state":  "Design",
-                      "rev":  5,
-                      "changed":  "2026-11-20T20:53:37.337Z",
-                      "tags":  "",
-                      "description":  "Test case: TC-SST-022\nGroup: 3. Sticker Template Selection\nStory section: 5 Sticker Template Selection; 12 Acceptance Criteria\nCategory: Negative / printer\nPreconditions/data:\n* An active sticker template exists.\n* The sticker printer is disconnected or switched off.",
-                      "steps":  [
-                                    {
-                                        "action":  "Create a Work Order with \"Oil Change Service\" and open Service Reminder Sticker.",
-                                        "expected":  "",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Select the template and the item, then confirm printing.",
-                                        "expected":  "A clear printer error message is shown. The sticker is not reported as printed.",
-                                        "shared":  ""
-                                    },
-                                    {
-                                        "action":  "Reconnect the printer and print again.",
-                                        "expected":  "The sticker prints successfully.",
                                         "shared":  ""
                                     }
                                 ]
@@ -3749,41 +4329,511 @@
                                 ]
                   },
                   {
-                      "id":  2503,
-                      "code":  "TC-PM-019",
-                      "title":  "Holder Mobile Number is required for all six methods",
+                      "id":  2582,
+                      "code":  "TC-ABT-013",
+                      "title":  "Open the About screen while the application is offline",
                       "level":  "Full",
                       "suiteId":  2183,
                       "priority":  2,
                       "state":  "Design",
-                      "rev":  2,
-                      "changed":  "2026-12-08T14:37:55.887Z",
-                      "tags":  "Payment Method; US-2469",
-                      "description":  "Story: 2469 myShop POS - Add a new payment method (Manual). Group: D. Validation. Story section: A to F. Category: Negative.\nPreconditions:\n* Working day open on terminal TO_11.\n* Vehicle 1111AAA (BMW M5) and service Car Wash 100.00 available.\nDB check: Q5 (no new receipt line). SQL file: QA-Database-Reference/Database-Queries/US-2469-Manual-Payment-Methods.sql (run in SSMS).\nScreen: matched to MAC1 build 1.2.577 (917) on 2026-12-08 (quick check, QA Task 2479).",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:14:14.033Z",
+                      "tags":  "About; US-1586",
+                      "description":  "Story: 1586 myShop POS - About Screen. Group: Offline and failures. Story section: 3. Business Rules (offline) / 4. AC (no crash offline). Category: Failure and recovery.\nPreconditions:\n* The About screen was opened once while online, and its values are noted\nSource: written from the story text on 2026-12-19 (story already Closed, verified on POS 1.2.566). Menu path from Bug 2389. Not yet run against the screen.",
                       "steps":  [
                                     {
-                                        "action":  "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+                                        "action":  "Close the About screen",
                                         "expected":  "",
                                         "shared":  ""
                                     },
                                     {
-                                        "action":  "Menu \u003e Workorder, search plate 1111AAA, select it, Skip the mileage, Continue, choose a bay and press Assign Bay.",
+                                        "action":  "Disconnect the network of the PC",
                                         "expected":  "",
                                         "shared":  ""
                                     },
                                     {
-                                        "action":  "Add Car Wash (100.00) and press Payment.",
+                                        "action":  "Open System \u0026 Devices \u003e About",
                                         "expected":  "",
                                         "shared":  ""
                                     },
                                     {
-                                        "action":  "Select Tabby, fill Holder Name only and press Confirm Payment.",
+                                        "action":  "Reconnect the network",
+                                        "expected":  "The screen opens without crashing and shows the last successfully retrieved information with its last-updated timestamp where available.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2596,
+                      "code":  "TC-SGN-009",
+                      "title":  "Show the forgot-password warning after 3 failed password attempts",
+                      "level":  "Full",
+                      "suiteId":  2183,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:26:32.623Z",
+                      "tags":  "Sign In; US-137",
+                      "description":  "Story: 137 myShop POS - Sign in Screen. Story section: 2.3.2.3. Category: Boundary.\nPreconditions:\n* A registered email\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Mobile-only parts (Onboarding screen 1.x, Biometric 2.2 and 2.5 popup) and Signup (User Story 138). Mobile number format rules are tested in User Story 197.",
+                      "steps":  [
+                                    {
+                                        "action":  "Enter a wrong password twice and check the screen",
                                         "expected":  "",
                                         "shared":  ""
                                     },
                                     {
-                                        "action":  "Close the message and repeat with Tamara, MISPay, stc Qitaf, Al Rajhi Mokafaa and Tasheel (fill Holder Name where shown).",
-                                        "expected":  "Each time the message \u0027Holder mobile number is required\u0027 appears, no payment line is added and nothing is saved in the database.",
+                                        "action":  "Enter a wrong password a third time",
+                                        "expected":  "After 2 failed attempts no warning appears. After the 3rd the message \u0027It seems you forgot your password. You can reset it or request an OTP to enter in the password field.\u0027 appears with Forgot your password and Login by OTP buttons.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2603,
+                      "code":  "TC-SGN-016",
+                      "title":  "Reject an OTP after its expiry time",
+                      "level":  "Full",
+                      "suiteId":  2183,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:26:34.297Z",
+                      "tags":  "Sign In; US-137",
+                      "description":  "Story: 137 myShop POS - Sign in Screen. Story section: 2.4.2.2. Category: Boundary.\nPreconditions:\n* Master setting \u0027Send OTP Expired after\u0027 is known\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Mobile-only parts (Onboarding screen 1.x, Biometric 2.2 and 2.5 popup) and Signup (User Story 138). Mobile number format rules are tested in User Story 197.",
+                      "steps":  [
+                                    {
+                                        "action":  "Request an OTP",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Wait longer than the expiry time",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Enter the received OTP and verify",
+                                        "expected":  "The expired OTP is not accepted.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2628,
+                      "code":  "TC-GDB-017",
+                      "title":  "Require the admin PIN before Remove Company",
+                      "level":  "Full",
+                      "suiteId":  2183,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:26:44.48Z",
+                      "tags":  "General Dashboard; US-139",
+                      "description":  "Story: 139 myShop POS - General Dashboard. Story section: 3.2. Category: Negative.\nPreconditions:\n* The owner\u0027s company card of a test company\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: The flows behind the buttons have their own stories: Create Company (142), Join a Company (141), User Profile (140), Company Profile (143), Update version (144).",
+                      "steps":  [
+                                    {
+                                        "action":  "Choose Remove Company",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Enter a wrong PIN",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Cancel",
+                                        "expected":  "A PIN is requested; with a wrong PIN or cancel the company is not removed.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2643,
+                      "code":  "TC-MOB-009",
+                      "title":  "KSA: reject a number with an invalid network prefix",
+                      "level":  "Full",
+                      "suiteId":  2183,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:26:52.06Z",
+                      "tags":  "Mobile Number; US-197",
+                      "description":  "Story: 197 myShop POS - Mobile Number Validations. Story section: 2.3.5. Category: Negative.\nPreconditions:\n* Country is Saudi Arabia\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.",
+                      "steps":  [
+                                    {
+                                        "action":  "Enter a 9-digit number that does not start with a listed network prefix (e.g. 520000000)",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Continue or save",
+                                        "expected":  "The message \u0027Invalid phone number format\u0027 is shown and the number is not accepted.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2674,
+                      "code":  "TC-VEH-004",
+                      "title":  "Reject a VIN that is not 17 characters",
+                      "level":  "Full",
+                      "suiteId":  2183,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:06.07Z",
+                      "tags":  "Add Vehicle; US-219",
+                      "description":  "Story: 219 myShop POS - Add a new Vehicle. Story section: 1.5.3.1.2. Category: Boundary.\nPreconditions:\n* Add New Vehicle, VIN field\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Tag feature (Development: close without Tag), scan by camera (mobile only), and contract functionality beyond selecting or creating a contract (confirmed by BA).",
+                      "steps":  [
+                                    {
+                                        "action":  "Enter a 16-character VIN",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Enter an 18-character VIN",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Enter a 17-character VIN",
+                                        "expected":  "16 and 18 characters show \u0027Incorrect VIN number, please reenter again\u0027; 17 characters are accepted.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2685,
+                      "code":  "TC-VEH-015",
+                      "title":  "Accept only past, current and next year",
+                      "level":  "Full",
+                      "suiteId":  2183,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:08.427Z",
+                      "tags":  "Add Vehicle; US-219",
+                      "description":  "Story: 219 myShop POS - Add a new Vehicle. Story section: 1.5.3.7. Category: Boundary.\nPreconditions:\n* Add New Vehicle is open, current year is known\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Tag feature (Development: close without Tag), scan by camera (mobile only), and contract functionality beyond selecting or creating a contract (confirmed by BA).",
+                      "steps":  [
+                                    {
+                                        "action":  "Enter the current year + 1",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Enter the current year + 2",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check the hint of the field",
+                                        "expected":  "Current + 1 is accepted, current + 2 is rejected, and the hint explains the limit.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2725,
+                      "code":  "TC-IFP-007",
+                      "title":  "Accept an empty barcode and reject a duplicate barcode",
+                      "level":  "Full",
+                      "suiteId":  2183,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:27.957Z",
+                      "tags":  "Item Form; US-445",
+                      "description":  "Story: 445 myShop POS - WO - Item Form (Add new Product with different Kinds). Story section: 3.1 Item Barcode. Category: Negative.\nPreconditions:\n* An existing item with barcode 1234567890\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.",
+                      "steps":  [
+                                    {
+                                        "action":  "Save an item without a barcode",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Save another item with barcode 1234567890",
+                                        "expected":  "The item without barcode is saved; the duplicate barcode is rejected.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2732,
+                      "code":  "TC-IFP-014",
+                      "title":  "Reject a selling price of zero or less",
+                      "level":  "Full",
+                      "suiteId":  2183,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:29.63Z",
+                      "tags":  "Item Form; US-445",
+                      "description":  "Story: 445 myShop POS - WO - Item Form (Add new Product with different Kinds). Story section: 7.1. Category: Boundary.\nPreconditions:\n* Quick Add Item\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.",
+                      "steps":  [
+                                    {
+                                        "action":  "Enter selling price 0 and save",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Enter -1 and save",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Enter 0.01 and save",
+                                        "expected":  "0 and -1 are rejected; 0.01 is accepted.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2760,
+                      "code":  "TC-BAY-007",
+                      "title":  "Allow unlimited vehicles with capacity 0",
+                      "level":  "Full",
+                      "suiteId":  2183,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:41.267Z",
+                      "tags":  "Bay; US-496",
+                      "description":  "Story: 496 myShop POS - Define Bay. Story section: Max capacity = 0. Category: Boundary.\nPreconditions:\n* Define Bay open\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Privileges and logs (not developed yet, per story comment).",
+                      "steps":  [
+                                    {
+                                        "action":  "Save a bay with Max Vehicles Capacity = 0",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Assign it to three pending WOs",
+                                        "expected":  "Capacity 0 is accepted and the bay can take any number of vehicles.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2823,
+                      "code":  "TC-IFSP-007",
+                      "title":  "Block adding the same service twice",
+                      "level":  "Full",
+                      "suiteId":  2183,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:11.007Z",
+                      "tags":  "Item Form; US-964",
+                      "description":  "Story: 964 myShop POS - WO - Item Form (Add new Service Package). Story section: 10 Services. Category: Negative.\nPreconditions:\n* A package with service Oil Change\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Contracts (section 12), privileges, permission override and audit log (story comment). Behaviour of the \u0027Labor \u0026 Item (fixed)\u0027 pricing type is not described in the story.",
+                      "steps":  [
+                                    {
+                                        "action":  "Add Oil Change again",
+                                        "expected":  "The same service is not added a second time.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2911,
+                      "code":  "TC-MIL-010",
+                      "title":  "Not offer override to a user without the permission",
+                      "level":  "Full",
+                      "suiteId":  2183,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:52.647Z",
+                      "tags":  "Mileage; US-1567",
+                      "description":  "Story: 1567 myShop POS - Add Vehicle Milage to WO. Story section: 7. Category: Negative.\nPreconditions:\n* A user without Override Mileage Validation\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Audit and log (Development field).",
+                      "steps":  [
+                                    {
+                                        "action":  "Enter a lower mileage",
+                                        "expected":  "No override option is shown and the WO is blocked.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2714,
+                      "code":  "TC-SPS-015",
+                      "title":  "Not allow an item without a defined price",
+                      "level":  "Full",
+                      "suiteId":  2183,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:21.757Z",
+                      "tags":  "Service Package; US-435",
+                      "description":  "Story: 435 myShop POS - WO - Service Package Selection. Story section: Bug 1244. Category: Negative.\nPreconditions:\n* An item in the group with no price on the price list\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: VIS button (moved to User Story 1718) and setting DisplayServicePackageDetails (moved to Phase 2; Phase 1 uses the \u0027No\u0027 behaviour).",
+                      "steps":  [
+                                    {
+                                        "action":  "Try to select and sell the item in the package",
+                                        "expected":  "The item without price cannot be sold.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2785,
+                      "code":  "TC-ITD-019",
+                      "title":  "Prevent removing the default unit",
+                      "level":  "Full",
+                      "suiteId":  2183,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:27:49.74Z",
+                      "tags":  "Item Details; US-497",
+                      "description":  "Story: 497 myShop POS - WO - Item Details (Normal). Story section: 8. Remove unit. Category: Negative.\nPreconditions:\n* Item Details \u003e units\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Privileges and audit log (story comment).",
+                      "steps":  [
+                                    {
+                                        "action":  "Try to remove the default unit",
+                                        "expected":  "Removal is prevented.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2839,
+                      "code":  "TC-OB-004",
+                      "title":  "Block a date before the system start date",
+                      "level":  "Full",
+                      "suiteId":  2183,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:19.013Z",
+                      "tags":  "Opening Balance; US-1021",
+                      "description":  "Story: 1021 myShop POS - Start/Opening Balance. Story section: 3. Category: Boundary.\nPreconditions:\n* The environment creation date is known\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Audit log (section 14, until the log feature exists) and batch/serial tracking unless tracked items are configured.",
+                      "steps":  [
+                                    {
+                                        "action":  "Set the date one day before the system start date and save",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Set it to the start date and save",
+                                        "expected":  "The earlier date is rejected; the start date is accepted.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2854,
+                      "code":  "TC-OB-019",
+                      "title":  "Block an opening balance for an item already opened or with transactions",
+                      "level":  "Full",
+                      "suiteId":  2183,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:22.197Z",
+                      "tags":  "Opening Balance; US-1021",
+                      "description":  "Story: 1021 myShop POS - Start/Opening Balance. Story section: 17. Category: Negative.\nPreconditions:\n* Item A already has an opening balance, item B has sales\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Audit log (section 14, until the log feature exists) and batch/serial tracking unless tracked items are configured.",
+                      "steps":  [
+                                    {
+                                        "action":  "Add A to a new opening balance",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Add B to a new opening balance",
+                                        "expected":  "Both are prevented.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2858,
+                      "code":  "TC-OB-023",
+                      "title":  "Import a file with some invalid rows",
+                      "level":  "Full",
+                      "suiteId":  2183,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:23.07Z",
+                      "tags":  "Opening Balance; US-1021",
+                      "description":  "Story: 1021 myShop POS - Start/Opening Balance. Story section: 17 Import validations. Category: Negative.\nPreconditions:\n* A file with valid rows, a unit not assigned to its item, and an item that has transactions\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Audit log (section 14, until the log feature exists) and batch/serial tracking unless tracked items are configured.",
+                      "steps":  [
+                                    {
+                                        "action":  "Upload the file",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Check the summary",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Download the error file",
+                                        "expected":  "Valid rows are imported, invalid rows are not; the summary shows success and failed counts and the error file lists the failed items with their errors.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2929,
+                      "code":  "TC-RPE-013",
+                      "title":  "Reject Date From after Date To",
+                      "level":  "Full",
+                      "suiteId":  2183,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:28:59.663Z",
+                      "tags":  "Reports; US-1618",
+                      "description":  "Story: 1618 myShop POS - Enhancements on Reports. Story section: Common 1. Category: Boundary.\nPreconditions:\n* Any report\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Not required (story comment): Purchase Invoice Paid and Outstanding Amount; Purchase Return Settlement Method, Supplier Credit/Refund Amount and Payment Method filter. End of Day per session (not supported).",
+                      "steps":  [
+                                    {
+                                        "action":  "Set Date From after Date To and search",
+                                        "expected":  "A validation message is shown and the report does not run.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2931,
+                      "code":  "TC-RPE-015",
+                      "title":  "Totals cover the whole filtered result and show a no-results message",
+                      "level":  "Full",
+                      "suiteId":  2183,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:29:00.12Z",
+                      "tags":  "Reports; US-1618",
+                      "description":  "Story: 1618 myShop POS - Enhancements on Reports. Story section: Common 3. Category: Boundary.\nPreconditions:\n* A report with more than one page\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: Not required (story comment): Purchase Invoice Paid and Outstanding Amount; Purchase Return Settlement Method, Supplier Credit/Refund Amount and Payment Method filter. End of Day per session (not supported).",
+                      "steps":  [
+                                    {
+                                        "action":  "Check the totals on page 1 and the last page",
+                                        "expected":  "",
+                                        "shared":  ""
+                                    },
+                                    {
+                                        "action":  "Search with filters that match nothing",
+                                        "expected":  "Totals reflect the complete filtered result, not only the page; no matches shows a no-results message.",
+                                        "shared":  ""
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  2945,
+                      "code":  "TC-DSH-005",
+                      "title":  "Block printing when no printer is assigned",
+                      "level":  "Full",
+                      "suiteId":  2183,
+                      "priority":  2,
+                      "state":  "Design",
+                      "rev":  1,
+                      "changed":  "2026-12-19T18:29:07.977Z",
+                      "tags":  "Document Sharing; US-1726",
+                      "description":  "Story: 1726 myShop POS - Document Sharing Options in POS. Story section: BR-02 A / AC-02. Category: Negative.\nPreconditions:\n* Hard Copy active without a printer\nSource: written from the story text and its closed bugs on 2026-12-19, after the story was Closed. Not yet run against the screen.\nOut of scope for this story: WhatsApp (Phase II, hidden per story comment) and the sharing audit record where not supported.",
+                      "steps":  [
+                                    {
+                                        "action":  "Choose Hard Copy",
+                                        "expected":  "Printing is blocked and a message says a printer must be configured, guiding to the sharing configuration.",
                                         "shared":  ""
                                     }
                                 ]

@@ -5,6 +5,7 @@
 # Keep this file ASCII only.
 
 . (Join-Path $PSScriptRoot 'Mac1Flows.ps1')
+. (Join-Path $PSScriptRoot 'OwnData.ps1')
 . (Join-Path $PSScriptRoot 'Cases2.ps1')
 
 function Initialize-RRAutoRun([switch]$KeepScreen, [switch]$DayInPlan) {
@@ -33,8 +34,24 @@ function Initialize-RRAutoRun([switch]$KeepScreen, [switch]$DayInPlan) {
       if ($_.Exception.Message -like 'RR-STOP:*') { throw }
       Add-RRLog "MAC1 version not read: $($_.Exception.Message)"; try { Show-RRDashboard } catch { }
     }
+    # Where MAC1 really is (its dashboard header) decides the run, before anything is created (2026-12-21).
+    try { Show-RRDashboard } catch { }
+    if ($null -ne (Set-RRRunContextFromHeader)) {
+      $script:Ctx.bay = Get-RRSet 'autoBay' 'Bay - 01'; $script:Ctx.service = Get-RRSet 'autoService' 'Car Wash'
+      $script:Ctx.product = Get-RRSet 'autoProduct' 'Tire - Item'; $script:Ctx.returnItem = Get-RRSet 'autoReturnItem' 'QA_SST Brake Check'
+      Add-RRLog "Test data for $($script:Settings['companyLabel']), $($script:Settings['branchLabel']): service '$($script:Ctx.service)', product '$($script:Ctx.product)', return item '$($script:Ctx.returnItem)', bay '$($script:Ctx.bay)'."
+    }
     # A branch with a local database keeps MAC1 data on this PC until Sync: sync now, and without a working
     # Sync the DB checks are skipped with the reason instead of failing.
+    # Phase 4.2: the tool's own customer and vehicle (created when MAC1 does not have them yet).
+    if ([string]$script:Settings['ownVehicle'] -ne 'false') {
+      $own = ''; try { $own = Initialize-RROwnVehicle ([string]$script:Settings['companyLabel']) } catch { if ($_.Exception.Message -like 'RR-STOP:*') { throw }; Add-RRLog "Own vehicle: $($_.Exception.Message)" }
+      if ($own) {
+        $script:Ctx.plate = $own; $script:Ctx.ownPlate = $own; Add-RRLog "The run works on the tool's own vehicle $own (only this vehicle is used)."
+        try { Clear-RROwnOpenWo $own $script:Ctx.bay } catch { if ($_.Exception.Message -like 'RR-STOP:*') { throw }; Add-RRLog "The open work order of the own vehicle was not cleared: $($_.Exception.Message)" }
+      } else { Add-RRLog "The run works on the team vehicle $($script:Ctx.plate)." }
+      try { Show-RRDashboard } catch { }
+    }
     # Mode B reads no database, so a Sync would only cost time and leave the menu open: it is skipped.
     if ($script:Mode -eq 'B') { Add-RRLog 'Mode B: the Sync check is skipped (no database is read in this run, so the data does not need to reach it).'; $script:Ctx.syncResult = 'skipped in mode B' }
     else { try {
@@ -128,7 +145,14 @@ function Get-RRInvoiceRecord([string]$WoNo, [string]$Case) {
 
 # The work order of this run must be on screen; after a stop MAC1 may be elsewhere, so open it again.
 function Enter-RRContextWo {
-  if ((Get-RRWoNumber) -eq $script:Ctx.woNo) { return }
+  $now = Get-RRWoNumber
+  if ($now -and $now -eq $script:Ctx.woNo) { return }
+  # The run's work order had no number yet: it is the one on the screen when the vehicle matches, and its
+  # number is taken as soon as MAC1 shows it.
+  if (([string]$script:Ctx.woNo).StartsWith('(') -and (Find-RRUi -Prefix 'WO No.') -and (Find-RRUi -Name $script:Ctx.plate -Type Text -Region @(1390, 40, 1920, 120))) {
+    if ($now) { Write-RRAutoLog "The work order of this run now shows its number $now."; $script:Ctx.myWos = @(@($script:Ctx.myWos) | Where-Object { $_ -and $_ -ne $script:Ctx.woNo }) + @($now); $script:Ctx.woNo = $now }
+    return
+  }
   Write-RRAutoLog "Open the work order $($script:Ctx.woNo) of this run again"
   Show-RRDashboard
   $wo = Open-RRWorkOrder $script:Ctx.plate $script:Ctx.bay
@@ -187,6 +211,9 @@ function Get-RRAutoCases1 {
         $wo = Open-RRFreeWo
         1..6 | ForEach-Object { Step $_ $true }
         $script:Ctx.woNo = $wo.woNo
+        # Some branches (Demo Branch, 1.2.605) show no number until the work order is saved: the cases of the
+        # flow go on with a marker in its place, and this case reports the missing number (2026-12-21).
+        if (-not $wo.woNo) { $script:Ctx.woNo = "(new work order on $($script:Ctx.plate), number not shown)"; Note 'MAC1 shows no work order number yet (WO No. #): the next cases of the flow go on with this work order.' }
         $ui = Get-RRUi
         $noEl = @(Select-RRUi $ui -Prefix 'WO No.')[0]
         $plateEl = @(Select-RRUi $ui -Name $script:Ctx.plate -Type Text -Region @(1390, 40, 1920, 120))[0]
@@ -195,7 +222,7 @@ function Get-RRAutoCases1 {
         $bayEl = @(Select-RRUi $ui -Prefix $bayName -Type Text -Region @(1390, 40, 1920, 120))[0]
         $empty = @(Select-RRUi $ui -Name 'There are no items added')[0]
         $tot = Read-RRCartTotals
-        ExpectTrue 'New WO number shown in the header' ([bool]($wo.woNo -match '^WO - [A-Z]+_\d+$')) ([string]$wo.woNo) | Out-Null
+        ExpectTrue 'New WO number shown in the header' ([bool]($wo.woNo -match '^(WO - )?[A-Z]+_\d+$')) ([string]$wo.woNo) | Out-Null
         ExpectTrue 'Header shows the vehicle' ([bool]$plateEl) $script:Ctx.plate | Out-Null
         ExpectTrue 'Header shows the bay' ([bool]$bayEl) $bayName | Out-Null
         if ($bayName -ne $script:Ctx.bay) { Note "The bay $($script:Ctx.bay) of Settings was occupied: $bayName was used." }

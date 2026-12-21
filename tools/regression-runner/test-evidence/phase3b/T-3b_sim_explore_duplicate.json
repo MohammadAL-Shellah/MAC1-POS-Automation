@@ -1,5 +1,5 @@
 {
-    "startedAt":  "2026-12-20 16:24:09",
+    "startedAt":  "2026-12-21 11:14:49",
     "build":  "SIMK-1",
     "mode":  "B",
     "maxActions":  50,
@@ -138,7 +138,7 @@
                           "revert":  "reverted with inv-chip-all",
                           "evidenceBefore":  "auto/intel/228_explore-before-inv-chip-instock.png",
                           "evidenceAfter":  "auto/intel/229_explore-after-inv-chip-instock.png",
-                          "ms":  1486,
+                          "ms":  1232,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -248,7 +248,7 @@
                                                "confidence":  "Medium",
                                                "reproduced":  true,
                                                "known":  "",
-                                               "earlier":  "seen before on this PC 2026-12-20 16:23 (1 time(s))",
+                                               "earlier":  "seen before on this PC 2026-12-21 11:14 (1 time(s))",
                                                "fingerprint":  "INV-CHIP-ROWS|Dashboard.Inventory|the status label of \u0027Low Stock\u0027 rows is not verified on this build",
                                                "report":  false,
                                                "scenario":  "Dashboard.Inventory/inv-chip-low"
@@ -257,7 +257,7 @@
                           "revert":  "reverted with inv-chip-all",
                           "evidenceBefore":  "auto/intel/231_explore-before-inv-chip-low.png",
                           "evidenceAfter":  "auto/intel/232_explore-after-inv-chip-low.png",
-                          "ms":  2309,
+                          "ms":  1628,
                           "postDecision":  "continue",
                           "postReason":  "1 finding(s) recorded; the next independent action can run"
                       },
@@ -361,7 +361,7 @@
                           "revert":  "reverted with inv-chip-all",
                           "evidenceBefore":  "auto/intel/234_explore-before-inv-chip-out.png",
                           "evidenceAfter":  "auto/intel/235_explore-after-inv-chip-out.png",
-                          "ms":  1139,
+                          "ms":  1039,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -465,7 +465,7 @@
                           "revert":  "reverted with inv-chip-all",
                           "evidenceBefore":  "auto/intel/237_explore-before-inv-chip-negative.png",
                           "evidenceAfter":  "auto/intel/238_explore-after-inv-chip-negative.png",
-                          "ms":  1129,
+                          "ms":  1073,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -559,7 +559,7 @@
                           "revert":  "none",
                           "evidenceBefore":  "auto/intel/240_explore-before-inv-chip-all.png",
                           "evidenceAfter":  "auto/intel/241_explore-after-inv-chip-all.png",
-                          "ms":  1116,
+                          "ms":  950,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -663,7 +663,7 @@
                           "revert":  "search emptied",
                           "evidenceBefore":  "auto/intel/243_explore-before-inv-search.png",
                           "evidenceAfter":  "auto/intel/244_explore-after-inv-search.png",
-                          "ms":  960,
+                          "ms":  864,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -767,7 +767,7 @@
                           "revert":  "search emptied",
                           "evidenceBefore":  "auto/intel/246_explore-before-inv-search.png",
                           "evidenceAfter":  "auto/intel/247_explore-after-inv-search.png",
-                          "ms":  1251,
+                          "ms":  993,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -871,7 +871,7 @@
                           "revert":  "search emptied",
                           "evidenceBefore":  "auto/intel/249_explore-before-inv-search.png",
                           "evidenceAfter":  "auto/intel/250_explore-after-inv-search.png",
-                          "ms":  1264,
+                          "ms":  820,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -965,7 +965,7 @@
                           "revert":  "search emptied",
                           "evidenceBefore":  "auto/intel/252_explore-before-inv-search.png",
                           "evidenceAfter":  "auto/intel/253_explore-after-inv-search.png",
-                          "ms":  1131,
+                          "ms":  836,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -1059,7 +1059,7 @@
                           "revert":  "search emptied",
                           "evidenceBefore":  "auto/intel/255_explore-before-inv-search.png",
                           "evidenceAfter":  "auto/intel/256_explore-after-inv-search.png",
-                          "ms":  1190,
+                          "ms":  838,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -1153,7 +1153,7 @@
                           "revert":  "search emptied",
                           "evidenceBefore":  "auto/intel/258_explore-before-inv-search.png",
                           "evidenceAfter":  "auto/intel/259_explore-after-inv-search.png",
-                          "ms":  1029,
+                          "ms":  828,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -1257,7 +1257,7 @@
                           "revert":  "search emptied",
                           "evidenceBefore":  "auto/intel/261_explore-before-inv-search.png",
                           "evidenceAfter":  "auto/intel/262_explore-after-inv-search.png",
-                          "ms":  1030,
+                          "ms":  888,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       }
@@ -1274,7 +1274,7 @@
                          "confidence":  "Medium",
                          "reproduced":  true,
                          "known":  "",
-                         "earlier":  "seen before on this PC 2026-12-20 16:23 (1 time(s))",
+                         "earlier":  "seen before on this PC 2026-12-21 11:14 (1 time(s))",
                          "fingerprint":  "INV-CHIP-ROWS|Dashboard.Inventory|the status label of \u0027Low Stock\u0027 rows is not verified on this build",
                          "report":  false,
                          "scenario":  "Dashboard.Inventory/inv-chip-low"
@@ -1286,7 +1286,7 @@
     "tours":  [
                   {
                       "name":  "first",
-                      "at":  "2026-12-20 16:24:09",
+                      "at":  "2026-12-21 11:14:49",
                       "tabs":  {
                                    "Overview":  {
                                                     "reached":  true,
@@ -1621,7 +1621,7 @@
                   },
                   {
                       "name":  "last",
-                      "at":  "2026-12-20 16:24:28",
+                      "at":  "2026-12-21 11:15:05",
                       "tabs":  {
                                    "Overview":  {
                                                     "reached":  true,
@@ -2194,7 +2194,7 @@
                  ],
     "actions":  22,
     "stoppedReason":  "",
-    "finishedAt":  "2026-12-20 16:24:31",
+    "finishedAt":  "2026-12-21 11:15:07",
     "simulated":  true,
     "evidenceBasis":  "simulation",
     "summary":  {
@@ -2237,7 +2237,7 @@
                                              "otherRuns":  [
                                                                "SIM-RUN-4"
                                                            ],
-                                             "firstSeen":  "2026-12-20 16:24"
+                                             "firstSeen":  "2026-12-21 11:14"
                                          }
                                      ],
                       "notReproduced":  [

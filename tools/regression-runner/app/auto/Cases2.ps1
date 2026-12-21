@@ -642,7 +642,7 @@ function Get-RRAutoCases2 {
         $msg = Get-RRMessageText
         if ($msg) { ExpectTrue 'Discount applied' $false $msg | Out-Null; Close-RRMessage | Out-Null; return }
         $tot = Read-RRCartTotals
-        Expect "Total after $discName (case expected result)" 90 $tot.Total | Out-Null
+        if ($script:Ctx.service -eq 'Car Wash') { Expect "Total after $discName (case expected result)" 90 $tot.Total | Out-Null } else { Note "The case values (90 after the discount) belong to Car Wash 100.00; this run uses '$($script:Ctx.service)', so only the rules are checked." }
         ExpectTrue 'Discount row shows a discount' ([bool]($tot.Discount -gt 0)) ([string]$tot.Discount) | Out-Null
         $wo = DbWait 'wo' @{ WoNo = $script:Ctx.cartWo } 1 20
         $h = @(DbRows $wo 1)[0]
@@ -656,9 +656,11 @@ function Get-RRAutoCases2 {
         Need 'cartWo' 'Needs the discounted cart of TC-WO-022 in the same automatic run.'
         Enter-RRCartWo
         $tot = Read-RRCartTotals
-        Expect 'Sub-total (case expected result)' 78.26 $tot.'Sub-total' | Out-Null
-        Expect 'Tax (case expected result)' 11.74 $tot.Tax | Out-Null
-        Expect 'Total (case expected result)' 90 $tot.Total | Out-Null
+        if ($script:Ctx.service -eq 'Car Wash') {
+          Expect 'Sub-total (case expected result)' 78.26 $tot.'Sub-total' | Out-Null
+          Expect 'Tax (case expected result)' 11.74 $tot.Tax | Out-Null
+          Expect 'Total (case expected result)' 90 $tot.Total | Out-Null
+        } else { Note "The case values (78.26, 11.74, 90) belong to Car Wash 100.00; this run uses '$($script:Ctx.service)', so only the rules are checked." }
         Expect 'Tax is 15% of Sub-total after the discount' ([Math]::Round($tot.'Sub-total' * 0.15, 2)) $tot.Tax 0.02 | Out-Null
         Shot 'Totals after the discount' @($tot.els | ForEach-Object { Get-RRRowBox $_ })
         Step 1 $true

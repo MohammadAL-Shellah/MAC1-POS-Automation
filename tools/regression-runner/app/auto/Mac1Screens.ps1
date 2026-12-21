@@ -81,6 +81,9 @@ function Resolve-RRLeaveWo($Ui) {
   $mine = @(); if ($script:Ctx -and $script:Ctx.myWos) { $mine = @($script:Ctx.myWos) }
   $tool = @(); try { $tool = @(Get-RRToolWos) } catch { }
   $del = ($wo -and $tool -contains $wo -and $mine -notcontains $wo)
+  # The tool's own vehicle (plate ####RRT) with an empty cart: nothing to keep, it is deleted.
+  $ownPlate = @(Select-RRUi $Ui -Match '^\s*\d{4}RRT\s*$' -Type Text)[0]
+  if ($ownPlate -and @(Select-RRUi $Ui -Name 'There are no items added' -Type Text).Count) { $del = $true }
   $name = if ($del) { 'Delete it' } else { 'Save as Draft' }
   $b = @(Select-RRUi $Ui -Name $name -Type Button)[0]
   if (-not $b) { $b = @(Select-RRUi $Ui -Name 'Save as Draft' -Type Button)[0]; $name = 'Save as Draft' }
@@ -418,6 +421,28 @@ function Resolve-RRStartScreens {
   return $false
 }
 
+# After MAC1 was started again: wait until its window has a real size and UI Automation can read it (a new
+# MAC1 first shows a splash window; reading it too early gave 0 x 0 and E_UNEXPECTED on 2026-12-20).
+function Wait-RRMac1Window([int]$TimeoutSec = 120) {
+  $t0 = Get-Date; $last = ''
+  while (((Get-Date) - $t0).TotalSeconds -lt $TimeoutSec) {
+    Assert-RRNotStopped
+    try {
+      $p = Get-Process -Name ([string]$script:Settings['mac1Process']) -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero } | Select-Object -First 1
+      if ($p) {
+        $script:RRMac.proc = $p; $script:RRMac.pid = $p.Id; $script:RRMac.hwnd = $p.MainWindowHandle
+        Show-RRMac1
+        $scr = Test-RRScreenSize
+        $n = @(Get-RRUi).Count
+        if ([int]$scr.width -gt 0 -and $n -gt 5) { Write-RRAutoLog "MAC1 window is up ($($scr.width) x $($scr.height), $n elements) after $([int]((Get-Date) - $t0).TotalSeconds) s."; return }
+        $last = "window $($scr.width) x $($scr.height), $n elements"
+      } else { $last = 'no MAC1 window yet' }
+    } catch { $last = $_.Exception.Message; if ($last -like 'RR-STOP:*') { throw } }
+    Start-Sleep -Seconds 3
+  }
+  throw "MAC1 did not show a usable window within $TimeoutSec s ($last)."
+}
+
 # Puts MAC1 in a clean state after a case that did not finish: MAC1 running, no message or panel open,
 # the dashboard shown, the business day open. Returns what it did, for the log.
 function Resolve-RRScreen {
@@ -426,7 +451,7 @@ function Resolve-RRScreen {
     $did += 'MAC1 was closed: started it again'
     $f = Find-RRMac1Exe ([string]$script:Settings['mac1Process']) ([string]$script:Settings['mac1Exe'])
     Connect-RRMac1 ([string]$script:Settings['mac1Process']) $f.path 180 ([string]$f.aumid) | Out-Null
-    Show-RRMac1
+    Wait-RRMac1Window
     $did += "MAC1 ready: $(Wait-RRMac1Ready 90)"
   }
   Show-RRMac1

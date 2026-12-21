@@ -1,5 +1,5 @@
 {
-    "startedAt":  "2026-12-20 16:23:17",
+    "startedAt":  "2026-12-21 11:14:06",
     "build":  "SIMB-2",
     "mode":  "B",
     "maxActions":  50,
@@ -138,7 +138,7 @@
                           "revert":  "reverted with inv-chip-all",
                           "evidenceBefore":  "auto/intel/112_explore-before-inv-chip-instock.png",
                           "evidenceAfter":  "auto/intel/113_explore-after-inv-chip-instock.png",
-                          "ms":  1486,
+                          "ms":  1246,
                           "postDecision":  "continue",
                           "postReason":  "all checks of this action passed"
                       },
@@ -178,7 +178,7 @@
                                                "confidence":  "High",
                                                "reproduced":  true,
                                                "known":  "",
-                                               "earlier":  "seen before on this PC 2026-12-20 16:22 (1 time(s))",
+                                               "earlier":  "seen before on this PC 2026-12-21 11:13 (1 time(s))",
                                                "fingerprint":  "UI-EXPECTED-SCREEN|Dashboard.Overview|expected Dashboard.Inventory, MAC# shows Dashboard.Overview",
                                                "report":  false,
                                                "scenario":  "Dashboard.Inventory/inv-chip-low"
@@ -187,7 +187,7 @@
                           "revert":  "revert skipped: a message of class confirmation is in front and no rule says how to answer it: \u0027Are you sure you want to delete this record?\u0027",
                           "evidenceBefore":  "auto/intel/115_explore-before-inv-chip-low.png",
                           "evidenceAfter":  "auto/intel/116_explore-after-inv-chip-low.png",
-                          "ms":  1744,
+                          "ms":  1377,
                           "postDecision":  "stop",
                           "postReason":  "a confirmation message came after a safe action and no rule says how to answer it",
                           "recovery":  "NotSafe"
@@ -205,7 +205,7 @@
                          "confidence":  "High",
                          "reproduced":  true,
                          "known":  "",
-                         "earlier":  "seen before on this PC 2026-12-20 16:22 (1 time(s))",
+                         "earlier":  "seen before on this PC 2026-12-21 11:13 (1 time(s))",
                          "fingerprint":  "UI-EXPECTED-SCREEN|Dashboard.Overview|expected Dashboard.Inventory, MAC# shows Dashboard.Overview",
                          "report":  false,
                          "scenario":  "Dashboard.Inventory/inv-chip-low"
@@ -217,7 +217,7 @@
     "tours":  [
                   {
                       "name":  "first",
-                      "at":  "2026-12-20 16:23:17",
+                      "at":  "2026-12-21 11:14:06",
                       "tabs":  {
                                    "Overview":  {
                                                     "reached":  true,
@@ -552,7 +552,7 @@
                   },
                   {
                       "name":  "first",
-                      "at":  "2026-12-20 16:23:17",
+                      "at":  "2026-12-21 11:14:06",
                       "tabs":  {
                                    "Overview":  {
                                                     "reached":  true,
@@ -888,7 +888,7 @@
               ],
     "recoveries":  [
                        {
-                           "at":  "2026-12-20 16:23:25",
+                           "at":  "2026-12-21 11:14:12",
                            "context":  "Dashboard.Inventory/inv-chip-low",
                            "why":  "decision after the action: stop (a confirmation message came after a safe action and no rule says how to answer it)",
                            "expected":  "Dashboard.Inventory",
@@ -968,7 +968,7 @@
                            "confidence":  "High",
                            "evidenceBefore":  "auto/intel/118_recovery-before.png",
                            "evidenceAfter":  "auto/intel/119_recovery-after.png",
-                           "ms":  652,
+                           "ms":  643,
                            "repeatRefused":  false
                        }
                    ],
@@ -980,7 +980,7 @@
                  ],
     "actions":  7,
     "stoppedReason":  "recovery NotSafe: a confirmation message came after a safe action and no rule says how to answer it",
-    "finishedAt":  "2026-12-20 16:23:26",
+    "finishedAt":  "2026-12-21 11:14:13",
     "simulated":  true,
     "evidenceBasis":  "simulation",
     "summary":  {
@@ -1024,7 +1024,7 @@
                                              "otherRuns":  [
                                                                "SIM-RUN-1"
                                                            ],
-                                             "firstSeen":  "2026-12-20 16:23"
+                                             "firstSeen":  "2026-12-21 11:14"
                                          }
                                      ],
                       "notReproduced":  [

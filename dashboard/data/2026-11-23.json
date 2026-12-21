@@ -332,7 +332,7 @@
       "notes": "Test cases or bugs logged under it",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/990",
       "id": "e-20261123-010",
-      "assignedTo": "Mohammad Al Shellah",
+      "assignedTo": "Rahaf Abudelleh",
       "statusLog": [
         {
           "state": "New",
@@ -390,7 +390,7 @@
           "by": "Saif Aladwan"
         }
       ],
-      "refreshedAt": "2026-12-19T21:29:45+03:00"
+      "refreshedAt": "2026-12-21T16:52:02+03:00"
     },
     {
       "type": "bug_opened",

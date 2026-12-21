@@ -32,7 +32,7 @@
         "Kind":  "Simulated",
         "Result":  "Passed",
         "What":  "MAC1 never responds within the limit: NotResponding, nothing pressed",
-        "Detail":  "NotResponding, strategy wait-responsive: MAC1 does not respond; done: waited 1824 s for MAC1 to respond; after Dashboard.Overview (NotResponding); session "
+        "Detail":  "NotResponding, strategy wait-responsive: MAC1 does not respond; done: waited 2734 s for MAC1 to respond; after Dashboard.Overview (NotResponding); session "
     },
     {
         "Id":  "R34-06",
@@ -305,14 +305,14 @@
         "Kind":  "Simulated",
         "Result":  "Passed",
         "What":  "Health indicators counted (duration, stop, recoveries, not responding, session checks, second chances, data risks)",
-        "Detail":  "duration 9 s; stopped: recovery NotSafe: a confirmation message came after a safe action and no rule says how to answer it"
+        "Detail":  "duration 7 s; stopped: recovery NotSafe: a confirmation message came after a safe action and no rule says how to answer it"
     },
     {
         "Id":  "Q36-11",
         "Kind":  "Simulated",
         "Result":  "Passed",
         "What":  "PDF body (simple layout of 2026-12-20): dashboard first, and the counted recovery and evidence texts of the quality object in the appendix",
-        "Detail":  "PDF MAC1_Regression_Report_1.2.602_Smoke_ModeB_20261220-1625.pdf, html 25817 chars"
+        "Detail":  "PDF MAC1_Regression_Report_1.2.602_Smoke_ModeB_20261221-1115.pdf, html 25817 chars"
     },
     {
         "Id":  "Q36-12",

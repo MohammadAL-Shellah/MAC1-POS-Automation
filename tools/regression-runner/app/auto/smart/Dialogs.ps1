@@ -47,6 +47,7 @@ function Invoke-RRDialogRule($Ui) {
     }
     $script:RRDialogTries[$key] = @{ n = $(if ($tr -and ((Get-Date) - $tr.at).TotalSeconds -lt 60) { $tr.n + 1 } else { 1 }); at = (Get-Date) }
     $before = Save-RRIntelShot "before-$($rule.id)"
+    $script:RRLastRuleId = [string]$rule.id
     Write-RRAutoLog "Message rule $($rule.id): press '$($rule.button)' on '$($d.text)'"
     Invoke-RRClickAt $btn.CX $btn.CY 900
     # Verify: the dialog text is gone (up to 4 s), then the expected screen when the rule names one.

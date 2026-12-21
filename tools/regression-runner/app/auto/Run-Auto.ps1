@@ -20,6 +20,7 @@ $script:ConfigDir = Join-Path $script:Root 'config'
 . (Join-Path $script:AppDir 'lib\Db.ps1')
 . (Join-Path $script:AppDir 'lib\Capture.ps1')
 . (Join-Path $script:AppDir 'lib\Mac1.ps1')
+. (Join-Path $script:AppDir 'lib\Mac1Local.ps1')
 . (Join-Path $PSScriptRoot 'Mac1Screens.ps1')
 . (Join-Path $PSScriptRoot 'Cases.ps1')
 # Phase 2 step 2.1: situation analyser and Execution Intelligence Log (observe only, auto\intel.jsonl).
@@ -40,6 +41,7 @@ Initialize-RRIntel $script:AutoDir
 Remove-Item -LiteralPath $script:RRMac.stopFile -ErrorAction SilentlyContinue
 
 $script:Settings = Get-RRSettings
+$script:Settings['teamCompanyLabel'] = [string]$script:Settings['companyLabel']   # the company of the QA database (team)
 # A MAC1 user given for this run only: kept in memory, the file is deleted at once.
 $loginFile = Join-Path $script:AutoDir 'login.json'
 if (Test-Path -LiteralPath $loginFile) {
@@ -398,6 +400,38 @@ if (-not $plan.Count) { $script:Status.state = 'error'; $script:Status.message =
 try {
   # The settings this mode needs, checked before MAC1 is touched.
   Add-RRLog $(if ($Mode -eq 'B') { 'Execution mode B: Execute Without DB Checks. No database connection is made; database validations are reported as Not Verified.' } else { 'Execution mode A: Execute Full Regression (screen and database checks).' })
+  # Never on another environment than the team's (QA): MAC1's own preference says where it points.
+  $envNow = Get-RRMac1Environment; $envWant = [string]$script:Settings['environmentLabel']
+  if ($envNow -and $envWant -and $envNow -ne $envWant) { throw "RR-STOP: MAC1 on this PC points to the $envNow environment, not $envWant. The automatic run works only on $envWant." }
+  if ($envNow) { Add-RRLog "MAC1 environment on this PC: $envNow." }
+  # The tester's settings from what MAC1 itself knows on this PC (its local company data, read only; 2026-12-21).
+  try {
+    $bl = [string]$script:Settings['branchLabel']
+    # Where MAC1 is now (its header) decides the company and branch of the run (2026-12-21: the tool works on
+    # any station and company); a change during the run still pauses it.
+    if (Get-Process -Name ([string]$script:Settings['mac1Process']) -ErrorAction SilentlyContinue) {
+      try {
+        Connect-RRMac1 ([string]$script:Settings['mac1Process']) '' 10 '' | Out-Null
+        # Only the dashboard header names the company and branch (other screens put their titles there).
+        $h0 = $null; if (Test-RRDashboardShell) { $h0 = Get-RRHeaderActual (Get-RRUi) }
+        if ($h0 -and $h0.company -and $h0.branch) {
+          $teamCo = [string]$script:Settings['companyLabel']
+          if ($h0.company -ne $teamCo -or $h0.branch -ne $bl) { Add-RRLog "MAC1 is on company '$($h0.company)', branch '$($h0.branch)': the run works there (the settings say '$teamCo', '$bl')." }
+          if ($h0.company -ne $teamCo -and $script:DbOk) { $script:DbOk = $false; $script:DbWhy = "the QA database of the settings belongs to '$teamCo', and MAC1 is on '$($h0.company)'"; Add-RRLog "DB checks are skipped in this run: $($script:DbWhy)." }
+          $script:Settings['companyLabel'] = $h0.company; $script:Settings['branchLabel'] = $h0.branch; $bl = $h0.branch
+          if ($script:RunDoc) { try { $script:RunDoc.company = $h0.company; $script:RunDoc.branch = $h0.branch } catch { } }
+        }
+      } catch { }
+    }
+    $li = Get-RRMac1LocalInfo -BranchName $bl -CompanyName ([string]$script:Settings['companyLabel'])
+    Set-RRSettingsFromMac1 $li
+    # The test data for this branch (items, bay, payment methods), chosen again in every run, never saved.
+    if ($li.ok) { $script:RRBranchBays = @($li.bays); if (-not $li.bays.Count) { Add-RRLog "Branch $($li.branchName) has no bays in MAC1: work orders open without a bay." } }
+    $rd = Resolve-RRRunData $li $script:Settings
+    foreach ($k in $rd.changes.Keys) { $script:Settings[$k] = $rd.changes[$k] }
+    foreach ($n in @($rd.notes)) { Add-RRLog "Test data: $n." }
+    Add-RRLog ("Test data of this run: service '{0}', product '{1}', return item '{2}', bay '{3}'; payment methods of the branch: {4}." -f $script:Settings['autoService'], $script:Settings['autoProduct'], $script:Settings['autoReturnItem'], $script:Settings['autoBay'], $(if ($script:Settings['branchPaymentMethods']) { $script:Settings['branchPaymentMethods'] } else { 'not read' }))
+  } catch { Add-RRLog "The settings were not read from MAC1: $($_.Exception.Message)" }
   $cfg = Test-RRConfig $script:Settings $Mode
   foreach ($w in @($cfg.warnings)) { Add-RRLog "Settings warning: $w" }
   if (-not $cfg.ok) { throw ("RR-STOP: The settings are not complete for mode $Mode`: " + (@($cfg.errors) -join ' ')) }
@@ -405,7 +439,9 @@ try {
   if (-not $found.found) { throw "RR-NOAPP: MAC1 is not installed on this PC. The tool looked in: $($found.searched -join ', ')." }
   Add-RRLog "MAC1 found ($($found.how)): $($found.path)"
   if ($found.path -and $found.path -ne [string]$script:Settings['mac1Exe']) { try { Save-RRSettings ([pscustomobject]@{ mac1Exe = $found.path }) } catch { } }
-  if ($Mode -eq 'A') {
+  if ($Mode -eq 'A' -and -not $script:DbOk) {
+    Add-RRLog "Mode A, but the DB checks are off in this run ($($script:DbWhy)): every case runs through MAC1; database validations are Not Verified."
+  } elseif ($Mode -eq 'A') {
     # Mode A needs the database: without it the run does not start (choose mode B for a run without it).
     try { $db = Test-RRConnection $script:Settings 8 }
     catch { throw ("RR-STOP: Mode A needs the QA database, and it is not reachable from this PC (" + (Get-RRDbErrorText $_.Exception.Message) + '). Start a new run in mode B (Execute Without DB Checks), or fix the database settings.') }
@@ -436,6 +472,11 @@ try {
   # Phase 2 step 2.1: the state at the start of the cases, with the header company and branch.
   $s0 = Watch-RRSituation 'run start' 'before the first case' "dashboard of $($script:Settings['companyLabel']), branch $($script:Settings['branchLabel'])" ''
   if ($s0 -and $s0.Contains('header')) { Add-RRLog ("Header now: company '{0}', branch '{1}' (expected '{2}', '{3}')." -f $s0.header.company, $s0.header.branch, $script:Settings['companyLabel'], $script:Settings['branchLabel']) }
+  # The MAC1 user from the dashboard Cash Register ('<terminal> . <user name>'), for a sign-in later in the run.
+  try {
+    $cr = @(Get-RRUi | Where-Object { $_.Type -eq 'Text' -and $_.Name -match '^\s*TO_\d+\s*[\u00B7\u2022]\s*(\S.*)$' })[0]
+    if ($cr) { $cn = ([regex]::Match($cr.Name, '[\u00B7\u2022]\s*(\S.*)$')).Groups[1].Value.Trim(); $lu = Get-RRMac1LocalInfo -BranchName ([string]$script:Settings['branchLabel']) -CompanyName ([string]$script:Settings['companyLabel']) -CashierName $cn; if ($lu.user) { Set-RRSettingsFromMac1 $lu -Quiet } }
+  } catch { }
   # Phase 2 step 2.3: prove the session before the run (sign-in, company and branch of the run).
   $sc = Assert-RRSession 'before the run' -Full
   if ($sc.state -eq 'Unknown') { $sc = Wait-RRSessionFix $sc 'before the run' }
@@ -444,6 +485,12 @@ try {
   foreach ($def in $plan) {
     Assert-RRNotStopped
     $scrNow = Test-RRScreenSize
+    if (-not $scrNow.ok -and [int]$scrNow.width -le 0) {
+      # 0 x 0: MAC1 was just started again and its window is not up yet (2026-12-20). Wait for it, not a stop.
+      Add-RRLog 'The MAC1 window is not up yet (screen read as 0 x 0): waiting for MAC1.'
+      Wait-RRMac1Window
+      $scrNow = Test-RRScreenSize
+    }
     if (-not $scrNow.ok) { throw "RR-STOP: The screen changed during the run. $($scrNow.text)" }
     $script:RRMac.refocused = 0
     try { Show-RRMac1 }

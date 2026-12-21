@@ -2,11 +2,11 @@
 
 | Item | Value |
 |---|---|
-| Version | Draft 9, 14 December 2026: TC-PM-017 (2501), TC-PM-022 (2506) and TC-CD-025 (2423), the retest cases of Bugs 2516, 2517 and 2520, added to Core suite 2182 on DevOps with the user's approval (now 71 cases). Draft 8, 10 December 2026 (evening): Bugs 2516, 2517 and 2520 closed, so TC-PM-017 and 022 moved to Core (local) and TC-CD-025 added as Core (local) for their retest; Run 88 results in 6.9. Draft 7, 10 December 2026: story 2469 scope change (Credit Card with card types, Redeemed Points removed, no second digital method), 6.9 updated, Bugs 2483 and 2484 closed so TC-PM-002 and 020 added to Core suite 2182 (now 68 cases). Draft 6, 8 December 2026: story 2469 (manual payment methods) added in 6.9: 21 cases, 13 of them in the DevOps suites. Draft 5, 1 December 2026: plan trimmed from 253 to 101 cases, see section 14 |
+| Version | Draft 12, 21 December 2026: 55 cases that repeat another case or are very close to it were removed from the suites at the user's request (POS Dashboard cases kept). Now Smoke 25, Core 103, Full 37; see section 16. Draft 11, 21 December 2026: the 101 cases of section 6.10 were added to the DevOps suites (Smoke 2181 +2, Core 2182 +67, Full 2183 +32) at the user's request. Draft 10, 21 December 2026: section 6.10 added, with 101 cases (Smoke 2, Core 67, Full 32) from the 27 Closed POS stories that got test cases on 19/12/2026. Exclusions are in 8.14, 8.21 and 8.22. Draft 9, 14 December 2026: TC-PM-017 (2501), TC-PM-022 (2506) and TC-CD-025 (2423), the retest cases of Bugs 2516, 2517 and 2520, added to Core suite 2182 on DevOps with the user's approval (now 71 cases). Draft 8, 10 December 2026 (evening): Bugs 2516, 2517 and 2520 closed, so TC-PM-017 and 022 moved to Core (local) and TC-CD-025 added as Core (local) for their retest; Run 88 results in 6.9. Draft 7, 10 December 2026: story 2469 scope change (Credit Card with card types, Redeemed Points removed, no second digital method), 6.9 updated, Bugs 2483 and 2484 closed so TC-PM-002 and 020 added to Core suite 2182 (now 68 cases). Draft 6, 8 December 2026: story 2469 (manual payment methods) added in 6.9: 21 cases, 13 of them in the DevOps suites. Draft 5, 1 December 2026: plan trimmed from 253 to 101 cases, see section 14 |
 | Owner | QA, myShop (Azure DevOps project Shop) |
 | Applies to | Every MacOne app build and every Portal release in QA |
 | Detailed WO cases | [WO_Smoke_Regression.md](WO_Smoke_Regression.md) |
-| Azure DevOps | Test Plan 2115 "Release Regression", root suite 2116. Each case sits in one level only: Smoke 2181 (25), Core 2182 (71), Full 2183 (23) since 14 December 2026 (13 cases of story 2469 added on 8 December, TC-PM-002 and 020 on 10 December, TC-PM-017, 022 and TC-CD-025 on 14 December; trim of 1 December 2026 in section 14). The other REG cases marked local are not on DevOps |
+| Azure DevOps | Test Plan 2115 "Release Regression", root suite 2116. Each case sits in one level only: Smoke 2181 (25), Core 2182 (103), Full 2183 (37) since 21 December 2026 (101 cases of section 6.10 added and 55 near-duplicates removed on 21 December, section 16; 13 cases of story 2469 added on 8 December, TC-PM-002 and 020 on 10 December, TC-PM-017, 022 and TC-CD-025 on 14 December; trim of 1 December 2026 in section 14). The other REG cases marked local are not on DevOps |
 
 ## 1. How to use this plan
 
@@ -56,22 +56,23 @@ The current QA values are in [WO_Smoke_Regression.md](WO_Smoke_Regression.md), s
 
 ## 5. Summary by area
 
-Updated 1 December 2026 after the trim (section 14). Smoke, Core and Full count the cases in the DevOps suites 2181, 2182 and 2183. Local means a REG case written in this plan but not on DevOps.
+Updated 21 December 2026 after the near-duplicate review (section 16); before that, 1 December 2026 after the trim (section 14). Smoke, Core and Full count the cases in the DevOps suites 2181, 2182 and 2183. Local means a REG case written in this plan but not on DevOps.
 
 | No | Area | Story | Smoke | Core | Full | Local | Removed 1/12 | Excluded |
 |---|---|---|---|---|---|---|---|---|
 | 5.1 | Login, Opening Day and Sync | 431 | 3 | 0 | 0 | 3 | 0 | 0 |
-| 5.2 | Workorder, Invoice and Printing | WO plan 2184 (story 493 not complete) | 11 | 18 | 5 | 1 | 20 | 7 |
+| 5.2 | Workorder, Invoice and Printing | WO plan 2184 (story 493 not complete) | 9 | 13 | 4 | 1 | 28 | 7 |
 | 5.3 | Return Invoice | none | 0 | 0 | 0 | 2 | 1 | 0 |
 | 5.4 | Reports and Vouchers | 1618 | 0 | 0 | 0 | 5 | 0 | 0 |
-| 5.5 | Share Options and Printers | 1041 | 1 | 4 | 4 | 0 | 34 | 15 |
-| 5.6 | Service Reminder Sticker | 1624 | 2 | 10 | 6 | 0 | 30 | 6 |
+| 5.5 | Share Options and Printers | 1041 | 1 | 3 | 3 | 0 | 36 | 15 |
+| 5.6 | Service Reminder Sticker | 1624 | 2 | 9 | 3 | 0 | 34 | 6 |
 | 5.7 | POS Dashboard | 214 | 3 | 16 | 6 | 1 | 59 | 3 |
-| 5.7a | Vehicle Advisory (VIS) | 1718 | 1 | 6 | 1 | 0 | 8 | 35 |
-| 5.7b | Manual Payment Methods | 2469 | 1 | 16 | 1 | 12 | 0 | 2 |
+| 5.7a | Vehicle Advisory (VIS) | 1718 | 1 | 5 | 1 | 0 | 9 | 35 |
+| 5.7b | Manual Payment Methods | 2469 | 1 | 10 | 0 | 12 | 6 | 2 |
 | 5.8 | Portal | 1632 and others | 2 | 1 | 0 | 4 | 0 | 0 |
 | 5.9 | Portal and MacOne Integration | none | 1 | 0 | 0 | 8 | 0 | 0 |
-| | Total | | 25 | 71 | 23 | 36 | 152 | 68 |
+| 5.10 | Closed POS stories, not run yet (6.10) | 27 stories (1586 and 26 others) | 2 | 46 | 20 | 0 | 33 | 3 (8.14, 8.21, 8.22) |
+| | Total | | 25 | 103 | 37 | 36 | 207 | 71 |
 
 ## 6. MacOne App
 
@@ -97,23 +98,16 @@ Cases come from QA's own Workorder test plan on DevOps, "MAC1 - Workorder (QA)" 
 | Smoke | TC-WO-020 | 2215 | Price comes from the branch default price list |
 | Smoke | TC-WO-031 | 2221 | Totals for a service and a product |
 | Smoke | TC-WO-040 | 2225 | Pay the full amount in Cash |
-| Smoke | TC-WO-050 | 2234 | Invoice is created with a new number |
 | Smoke | TC-WO-053 | 2237 | Printed invoice lines and totals |
-| Smoke | TC-WO-054 | 2238 | QR code on the invoice |
 | Smoke | TC-WO-065 | 2247 | Return an invoice made from a WO |
 | Smoke | TC-WO-070 | 2248 | Selling a product reduces the stock |
 | Smoke | TC-WO-080 | 2254 | Paid WO and invoice appear in the portal |
-| Core | TC-WO-022 | 2217 | Apply an invoice discount |
-| Core | TC-WO-041 | 2226 | Pay with Credit Card, type Mada |
-| Core | TC-WO-060 | 2242 | Void a WO |
 | Core | TC-WO-004 | 2201 | Add a new vehicle and start a WO for it |
-| Core | TC-WO-011 | 2207 | Add a product to the cart |
 | Core | TC-WO-012 | 2208 | Change the quantity of a line |
 | Core | TC-WO-021 | 2216 | Price comes from the customer price list |
 | Core | TC-WO-024 | 2219 | Discount above Max Discount is refused |
 | Core | TC-WO-033 | 2223 | Totals after a discount |
 | Core | TC-WO-043 | 2228 | Pay one invoice with Cash and Credit Card |
-| Core | TC-WO-061 | 2243 | Leave a WO pending and continue it |
 | Core | TC-WO-063 | 2245 | Pending WO is completed on the next day |
 | Core | TC-WO-071 | 2249 | Selling a service does not move stock |
 | Core | TC-WO-072 | 2250 | Voided WO does not move stock |
@@ -124,7 +118,6 @@ Cases come from QA's own Workorder test plan on DevOps, "MAC1 - Workorder (QA)" 
 | Full | TC-WO-003 | 2200 | Search a vehicle by VIN |
 | Full | TC-WO-013 | 2209 | Remove a line |
 | Full | TC-WO-014 | 2210 | Search an item in the catalog |
-| Full | TC-WO-047 | 2232 | Switching method fills the remaining amount |
 | Full | TC-WO-064 | 2246 | Two WOs open at the same time |
 
 Removed from the regression suites on 1 December 2026 (still in the story plan): 002 (2199), 051 (2235), 052 (2236), 005 (2202), 007 (2204), 023 (2218), 030 (2220), 032 (2222), 034 (2224), 042 (2227), 045 (2230), 046 (2231), 055 (2239), 075 (2253), 083 (2257), 015 (2211), 048 (2233), 056 (2240), 057 (2241), 062 (2244).
@@ -153,17 +146,17 @@ Excluded: 006, 008, 016, 017, 018, 044, 074, see section 8 (8.2, 8.2a, 8.2b).
 | REG-APP-023 (local) | Core | Open the Return Invoice report with no Application Error | Bug 1849 |
 | REG-APP-024 (local) | Core | Invoice is not printed automatically unless configured | Bug 1833 |
 
+The TC-RPE cases of Story 1618 and the report stories 1065 and 1621 are proposed in section 6.10.E.
+
 ### 6.5 Share Options and Printers (Story 1041, plan cases TC-SOC)
 
 | Level | Case | DevOps ID | Test |
 |---|---|---|---|
 | Smoke | TC-SOC-036 | 2071 | Print a document with the configured printer, layout and print count |
-| Core | TC-SOC-010 | 2045 | Register a printer with a MAC One Printer Name |
 | Core | TC-SOC-032 | 2067 | Assign a default printer per document |
 | Core | TC-SOC-039 | 2074 | Documents are not printed automatically |
 | Core | TC-SOC-047 | 2082 | Message when the default printer is unavailable |
 | Full | TC-SOC-012 | 2047 | Printer Name must be unique within the terminal |
-| Full | TC-SOC-018 | 2053 | Test Print fails when the printer is unavailable |
 | Full | TC-SOC-030 | 2065 | Print Count rejects invalid values |
 | Full | TC-SOC-040 | 2075 | Share a document by Email |
 
@@ -180,17 +173,13 @@ Removed from the regression suites on 1 December 2026 (still in the story plan):
 | Core | TC-SST-029 | 2007 | Calculate the next date for a period in days |
 | Core | TC-SST-032 | 2010 | Print a mileage-only sticker without inventing a date |
 | Core | TC-SST-034 | 2012 | Request the current mileage when it is missing |
-| Core | TC-SST-037 | 2015 | Fit a long service name on the sticker |
 | Core | TC-SST-039 | 2017 | Do not print automatically for items with Auto Print set to No |
 | Core | TC-SST-047 | 2025 | Use the product value over the service value in a package |
 | Core | TC-SST-049 | 2027 | Apply the minimum interval in a package |
 | Core | TC-SST-051 | 2029 | Allow sticker printing only with the Print Service Sticker permission |
 | Full | TC-SST-007 | 1985 | Reject a zero or negative reminder period |
-| Full | TC-SST-008 | 1986 | Reject a zero or negative reminder mileage |
 | Full | TC-SST-018 | 1996 | Show a message when the Work Order has no eligible items |
-| Full | TC-SST-022 | 2000 | Show a clear message when the printer is unavailable |
 | Full | TC-SST-027 | 2005 | Block printing of an unconfigured item when manual entry is not allowed |
-| Full | TC-SST-041 | 2019 | Print all eligible stickers automatically from one invoice |
 
 Removed from the regression suites on 1 December 2026 (still in the story plan): 011 (1989), 014 (1992), 031 (2009), 033 (2011), 035 (2013), 048 (2026), 050 (2028), 052 (2030), 053 (2031), 001 (1978), 002 (1980), 004 (1982), 005 (1983), 006 (1984), 009 (1987), 010 (1988), 015 (1993), 016 (1994), 017 (1995), 021 (1999), 023 (2001), 024 (2002), 025 (2003), 026 (2004), 028 (2006), 030 (2008), 040 (2018), 042 (2020), 043 (2021), 045 (2023).
 
@@ -239,7 +228,6 @@ Added after Run 83 (30/11/2026, build 1.2.532, vehicle 1111BBB). License is out 
 | Smoke | TC-VIS-014 | 2335 | Add a compatible customer item to the Work Order |
 | Core | TC-VIS-021 | 2342 | Do not create or change customer items from VIS results |
 | Core | TC-VIS-030 | 2351 | Show only compatible items when the filter is enabled |
-| Core | TC-VIS-032 | 2353 | Combine Compatible with the vehicle with the other filters |
 | Core | TC-VIS-037 | 2358 | Show the same compatibility in VIS results and the item list |
 | Core | TC-VIS-046 | 2367 | Show Added to Current WO in green for services in this Work Order |
 | Core | TC-VIS-050 | 2371 | Show the completed Work Order in Vehicle History on the next visit |
@@ -258,12 +246,6 @@ Updated 10/12/2026 evening (Run 88, MAC1 1.2.586, vehicle 5281DRB, checks Q16 to
 | Level | Case | DevOps ID | Test |
 |---|---|---|---|
 | Smoke | TC-PM-011 | 2495 | Pay a Work Order in full with Tabby, all fields filled; details saved in PaymentInfoJson |
-| Core | TC-PM-001 | 2485 | Payment screen lists the six new payment methods |
-| Core | TC-PM-012 | 2496 | Pay in full with Tamara, all fields filled |
-| Core | TC-PM-013 | 2497 | Pay in full with MISPay, all fields filled |
-| Core | TC-PM-014 | 2498 | Pay in full with stc Qitaf, all fields filled |
-| Core | TC-PM-015 | 2499 | Pay in full with Al Rajhi Mokafaa, all fields filled |
-| Core | TC-PM-016 | 2500 | Pay in full with Tasheel, all fields filled |
 | Core | TC-PM-023 | 2507 | Two different digital methods on one invoice are not allowed (rev 14) |
 | Core | TC-PM-024 | 2508 | Split one invoice between a new method and Cash |
 | Core | TC-PM-026 | 2510 | POS Dashboard Cash tab lists the new methods with their amounts |
@@ -280,7 +262,6 @@ Updated 10/12/2026 evening (Run 88, MAC1 1.2.586, vehicle 5281DRB, checks Q16 to
 | Full (local) | TC-PM-003 | 2487 | Every payment method card can be reached when the grid has more rows |
 | Full (local) | TC-PM-004 | 2488 | The payment method lookup holds the new methods and one Credit Card method (DB, Q11) |
 | Full (local) | TC-PM-018 | 2502 | Holder Name is required for Tabby, Tamara, MISPay and Tasheel |
-| Full | TC-PM-019 | 2503 | Holder Mobile Number is required for all six methods |
 | Full (local) | TC-PM-021 | 2505 | stc Qitaf has no Redeemed Points field (rev 15) |
 | Full (local) | TC-PM-025 | 2509 | Remove a new-method payment line before the invoice is completed |
 | Full (local) | TC-PM-031 | 2523 | Credit Card shows Credit Number, Type and Transaction Number with the required marks |
@@ -289,6 +270,117 @@ Updated 10/12/2026 evening (Run 88, MAC1 1.2.586, vehicle 5281DRB, checks Q16 to
 | Full (local) | TC-PM-036 | 2528 | A card type added or cancelled on the Portal reaches MAC1 after sync (needs approval to change Portal data) |
 
 Not added: TC-PM-005 to 010 (fields of each method, covered by TC-PM-011 to 016, which open every method's form); TC-PM-038 (one-time check of the 10/12 data migration).
+
+### 6.10 Closed POS stories without earlier test cases (added 21/12/2026, not run yet)
+
+On 19/12/2026, test cases were written in plan 1882 for the 27 POS stories that were Closed without test cases: 1586 (About, cases 2570 to 2585) plus 26 stories (cases 2588 to 2966). Each story has a requirement suite inside a static folder named after its screen. The JSON files are in `docs/closed-stories/` and `docs/about/`. The cases below were chosen by the rules of section 3.
+
+Status: **on DevOps since 21/12/2026, not run yet**. 33 of them were removed again the same day as near-duplicates (section 16); 68 stay. The user asked for all 101 cases to be added to the suites of Test Plan 2115: Smoke 2181 (2), Core 2182 (67, now 46) and Full 2183 (32, now 20). Section 11 normally adds a case only after its first run, so these rules apply until each case has passed once:
+1. A failure of one of the two new Smoke cases (TC-MIL-002, TC-DRW-001) does not reject the build. It is reported to the user and analysed before a verdict is given.
+2. After its first run with evidence, a case keeps its level or moves to another one. If it fails or waits for an answer, it goes to section 8 and leaves its suite.
+
+Not added:
+1. Stories 356 (Demo) and 1809 (Demo Loyalty): static demo screens with no business rule.
+2. Layout, Arabic, navigation, search and paging cases of every story, following the trim rule of section 14.
+3. Cases that repeat a plan case already in place:
+   - TC-DSH-006 repeats TC-SOC-047.
+   - TC-RPT-001 and TC-RPE-011 printing repeat REG-APP-004.
+   - TC-VCL-009 for a WO voucher repeats REG-APP-021.
+   - TC-BAY-011 repeats REG-INT-005.
+   - TC-VEH-003 and TC-WO-004 are kept on purpose: TC-VEH-003 checks the vehicle record, and TC-WO-004 checks the Work Order start.
+
+#### 6.10.A Sign In, users and company
+
+| Level | Case | DevOps ID | Story | Test |
+|---|---|---|---|---|
+| Core | TC-SGN-001 | 2588 | 137 | Log in with a registered mobile number and OTP |
+| Core | TC-SGN-019 | 2606 | 137 | Change the password and log in with the new one |
+| Core | TC-SGN-020 | 2607 | 137 | Keep the user logged in after closing and reopening the app |
+| Full | TC-SGN-009 | 2596 | 137 | Show the forgot-password warning after 3 failed password attempts |
+| Full | TC-SGN-016 | 2603 | 137 | Reject an OTP after its expiry time |
+| Core | TC-MOB-006 | 2640 | 197 | KSA: store a number typed with 05 in the standard format |
+| Full | TC-MOB-009 | 2643 | 197 | KSA: reject a number with an invalid network prefix |
+| Core | TC-GDB-012 | 2623 | 139 | Open the Company Dashboard from the company card and keep the last company |
+| Full | TC-GDB-017 | 2628 | 139 | Require the admin PIN before Remove Company |
+| Core | TC-CPR-003 | 2872 | 1046 | Show the company information |
+| Core | TC-USR-008 | 2659 | 213 | Block a user and stop their access |
+| Core | TC-USR-012 | 2663 | 213 | Accept, reject or ignore a join request from the notification |
+| Core | TC-ABT-012 | 2581 | 1586 | Show the date and time of the last successful synchronization |
+| Full | TC-ABT-013 | 2582 | 1586 | Open the About screen while the application is offline |
+| Core | TC-WF-002 | 2897 | 1561 | Use the built-in workflow New > Draft > Submit when EnableWorkflow = No |
+| Core | TC-WF-004 | 2899 | 1561 | Keep mandatory validations and stock integrity with the built-in workflow |
+
+#### 6.10.B Customer, vehicle, mileage and bay
+
+| Level | Case | DevOps ID | Story | Test |
+|---|---|---|---|---|
+| Core | TC-VEH-008 | 2678 | 219 | Warn about an already registered plate and select the existing vehicle |
+| Full | TC-VEH-004 | 2674 | 219 | Reject a VIN that is not 17 characters |
+| Full | TC-VEH-015 | 2685 | 219 | Accept only past, current and next year |
+| Core | TC-CUS-004 | 2741 | 450 | Require VAT number and address for a Saudi company customer (ZATCA) |
+| Core | TC-CUS-009 | 2746 | 450 | Change the mobile number after a valid OTP |
+| Core | TC-CUS-014 | 2751 | 450 | Use a customer created on the Work Order and sync it |
+| Smoke | TC-MIL-002 | 2903 | 1567 | Accept a mileage greater than the last and show the difference |
+| Core | TC-MIL-003 | 2904 | 1567 | Reject a mileage lower than the last |
+| Core | TC-MIL-008 | 2909 | 1567 | Override a lower mileage with the permission |
+| Core | TC-MIL-011 | 2912 | 1567 | Keep a mileage history and save the mileage type on the WO |
+| Full | TC-MIL-010 | 2911 | 1567 | Not offer override to a user without the permission |
+| Core | TC-BAY-005 | 2758 | 496 | Mark a capacity-1 bay as occupied and block a second vehicle |
+| Core | TC-BAY-006 | 2759 | 496 | Return the bay to Available when the service is completed |
+| Full | TC-BAY-007 | 2760 | 496 | Allow unlimited vehicles with capacity 0 |
+
+#### 6.10.C Items and service packages on the Work Order
+
+| Level | Case | DevOps ID | Story | Test |
+|---|---|---|---|---|
+| Core | TC-IFP-016 | 2734 | 445 | Create the Item, ItemKindProperties and ItemPriceList records on save |
+| Core | TC-IFP-017 | 2735 | 445 | Show the new active item in the WO list, filters and search |
+| Full | TC-IFP-007 | 2725 | 445 | Accept an empty barcode and reject a duplicate barcode |
+| Full | TC-IFP-014 | 2732 | 445 | Reject a selling price of zero or less |
+| Core | TC-IFS-009 | 2815 | 963 | Put the price on the WO price list and continue the transaction |
+| Core | TC-IFSP-012 | 2828 | 964 | Labor Only: price is the sum of the service prices and no items are needed |
+| Core | TC-IFSP-013 | 2829 | 964 | Labor & Item: require items for the service and include their value |
+| Core | TC-IFSP-014 | 2830 | 964 | Apply Editable Qty Yes and No in the Work Order |
+| Full | TC-IFSP-007 | 2823 | 964 | Block adding the same service twice |
+| Core | TC-ITD-008 | 2774 | 497 | Show the real stock quantity and Out of Stock |
+| Core | TC-ITD-010 | 2776 | 497 | Change the price for this voucher only |
+| Core | TC-ITD-011 | 2777 | 497 | Change the price for all next vouchers |
+| Core | TC-ITD-021 | 2787 | 497 | Reset the price and keep the screen responsive after changing the unit in the cart |
+| Full | TC-ITD-019 | 2785 | 497 | Prevent removing the default unit |
+| Core | TC-SPS-014 | 2713 | 435 | Add the completed package to the WO with its tax |
+| Full | TC-SPS-015 | 2714 | 435 | Not allow an item without a defined price |
+| Core | TC-SPD-004 | 2805 | 868 | Keep the package details after saving and reopening the WO |
+
+#### 6.10.D Cash drawer and opening balance
+
+| Level | Case | DevOps ID | Story | Test |
+|---|---|---|---|---|
+| Smoke | TC-DRW-001 | 2863 | 1029 | Open the drawer for a cash payment with the default mode |
+| Core | TC-DRW-003 | 2865 | 1029 | Open the drawer only for cash with mode 'Open when payment method is cash' |
+| Core | TC-DRW-004 | 2866 | 1029 | Never open the drawer with mode 'Not opened' |
+| Core | TC-OB-017 | 2852 | 1021 | Submit and create the stock transaction |
+| Core | TC-OB-018 | 2853 | 1021 | Block editing a submitted opening balance |
+| Core | TC-OB-022 | 2857 | 1021 | Import a valid Excel file |
+| Full | TC-OB-004 | 2839 | 1021 | Block a date before the system start date |
+| Full | TC-OB-019 | 2854 | 1021 | Block an opening balance for an item already opened or with transactions |
+| Full | TC-OB-023 | 2858 | 1021 | Import a file with some invalid rows |
+
+#### 6.10.E Vouchers, reports and sharing
+
+| Level | Case | DevOps ID | Story | Test |
+|---|---|---|---|---|
+| Core | TC-VCL-009 | 2798 | 658 | Print a voucher with the template of its type |
+| Core | TC-RPE-002 | 2918 | 1618 | Invoice report: filters, columns and split payments |
+| Core | TC-RPE-003 | 2919 | 1618 | Daily Sales report: summary and details |
+| Core | TC-RPE-006 | 2922 | 1618 | Inventory Balance report: opening and closing for the period |
+| Core | TC-RPE-011 | 2927 | 1618 | End of Day report: closed by and payment totals |
+| Full | TC-RPE-013 | 2929 | 1618 | Reject Date From after Date To |
+| Full | TC-RPE-015 | 2931 | 1618 | Totals cover the whole filtered result and show a no-results message |
+| Core | TC-WOR-003 | 2937 | 1621 | Match the WO Detail report count and totals with the database |
+| Core | TC-WOR-005 | 2939 | 1621 | Match the WO report lines and totals with the WO |
+| Core | TC-DSH-010 | 2950 | 1726 | Save & Send the entered mobile to the customer |
+| Core | TC-DSH-017 | 2957 | 1726 | Keep the document status unchanged after sharing |
+| Full | TC-DSH-005 | 2945 | 1726 | Block printing when no printer is assigned |
 
 ## 7. Portal
 
@@ -341,19 +433,22 @@ These join the plan when the bug is fixed, the feature is complete, or the busin
 | 8.11a | POS Dashboard | TC-POS 060 (1963) | Not applicable: the Cash Deposit button was removed from the story |
 | 8.12d | Stock tables | Sales Return of a service item; duplicate Stock Out header (H25); duplicate Stock Adjustment number | Bug draft e-20261120-007, bug draft for H25, Bug 2287 (Story 990) |
 | 8.13 | Version update | Update environment | Bug 1861 open (Story 928) |
-| 8.14 | Company Profile | Story 1046 | Story still active, no cases yet |
+| 8.14 | About | TC-ABT-002 (2571), TC-ABT-015 (2584) | Wait for question e-20261219-018: which fields are company-specific, and how a missing value is shown. Story 1046 (Company Profile) left this row on 21/12/2026: it is Closed and its cases are proposed in 6.10.A |
 | 8.15 | Vehicle Advisory | TC-VIS 015 (2336), 049 (2370) | Needs Investigation in Run 83: add twice and Remove behaviour (business question), Stock Value drop vs sale cost after paying a WO with a VIS item (story 214 formula, question e-20261130-055) |
 | 8.16 | Vehicle Advisory | TC-VIS 016 (2337), 018 (2339), 027 (2348), 042 (2363) | Not run: Portal data preparation (016, 018), approval to disconnect the network (027), a vehicle without history (042) |
 | 8.17 | Vehicle Advisory | TC-VIS 002, 004 to 011, 013, 017, 019, 020, 022, 024 to 026, 033 to 035, 039 to 041, 043 to 045, 047, 048, 051 | Wait for business answers (dashboard questions e-20261126-006 to 018, e-20261130-054); 010 and the license lines out of scope |
 | 8.18 | Payment Methods | TC-PM-037 (2529) | The same digital method twice: expected behaviour (message or merge like Cash) waits for question PM-8. Run 88 on 1.2.586: the amount is merged into the existing line (case Passed, its expected result allows either); stays here until PM-8 is answered. TC-PM-002 and 020 left this section on 10/12/2026 (Bugs 2483 and 2484 closed, now Core) |
 | 8.19 | Payment Methods | TC-PM-030 (2514) | Not run: the network must be switched off on the test PC by the tester |
 | 8.20 | Share Options, POS Dashboard | No case excluded; watch during the run | Bug drafts of 08/12/2026: closing Share Options after a payment (X or back arrow) e-mails the invoice (e-20261208-047); Overview stays on Loading after the Shared successfully panel, restart needed (e-20261208-049) |
+| 8.21 | Item Form (Service Package) | No case written | Story 964: the story does not describe the behaviour of the pricing type "Labor & Item (fixed)". A business question is needed before a case is written |
+| 8.22 | Open Drawer | No case written | Story 1029: the story does not say which level wins when OpenCashDrawerMode is set on more than one level. A business question is needed before a case is written |
 
 ## 9. Run record
 
 | Run | Date | App build | Portal version | Level | Pass | Fail | Blocked | Not run | Decision |
 |---|---|---|---|---|---|---|---|---|---|
 | 84 | 02/12/2026 | 1.2.554 | 2026.12.2.7 | Full (Smoke + Core + Full, 101) | 76 | 3 | 8 | 14 (5 inconclusive, 5 not run, 4 paper check pending) | Go with conditions: Smoke passed; see Run84_Report.md |
+| 89 | 21/12/2026 | 1.2.606 | 2026.12.21.2 | Smoke (25) | 21 | 1 | 3 | 0 | No-Go by the Smoke stop rule (TC-SST-013 failed, draft e-20261221-007, Medium); see Run89_Business_Report.pdf |
 
 ## 10. Suggestions
 
@@ -400,6 +495,7 @@ The plan is also updated when:
 | 12.10 | TC-POS-009 (1894) added to Full 2183 after its pass in Demo Company on 24/11/2026 (Run 80). Approved by the user | 24/11/2026 |
 | 12.11 | Bugs 2286, 2288 and 2294 Closed: retest cases 1904, 1936, 1953, 1966, 1918 added to Core and removed from Excluded (8.12a, b, c). Passed in Run 82. Added to Core suite 2182 on DevOps with the user's approval (Core 78 cases) | 25/11/2026 |
 | 12.12 | Bugs 2516, 2517 and 2520 Closed (10/12): retest cases TC-PM-017 (2501), TC-PM-022 (2506) and TC-CD-025 (2423) added to Core suite 2182 on DevOps with the user's approval (Core 71 cases) | 14/12/2026 |
+| 12.13 | 101 cases of the 27 Closed POS stories (section 6.10) added to the suites at the user's request: Smoke 2181 +2 (27), Core 2182 +67 (138), Full 2183 +32 (55). They have not run yet; see the rules in 6.10 | 21/12/2026 |
 | 12.9 | Executive Summary in Smoke: TC-POS 031 (1926), 034 (1929), 036 (1931) moved from Core to Smoke, Priority set to 1. Approved by the user | 23/11/2026 |
 
 ## 13. Release day runbook
@@ -442,6 +538,7 @@ For every case:
 
 1. Update the test_run on the dashboard and the run record in section 9.
 2. Write a short report: results per level and flow, new bugs, known failures, cases not run with the reason, and a Go or No-Go recommendation with its reason.
+   Also produce a formal business report as PDF (user request, 2026-12-21): `docs/regression/runs/RunNN_Business_Report.pdf`, built like `Run89_Business_Report_Build.py`. It explains to the business what was tested and how (method, result rules, environment), the results by business area in plain language, the financial figures check, findings with business impact, checks not completed, the recommendation with the decision needed, about ten key screenshots and a glossary. The per-case evidence goes to the QA Task and the Test Run, not into this report.
 3. Hand to the user: the QR scan on a phone (REG-PRT-002), the real printer check, and the Go or No-Go decision when a Core case fails.
 
 Expected time: Smoke 2 to 3 hours, Core 1 to 2 days.
@@ -495,3 +592,67 @@ Added 17 December 2026. A local tool that guides a tester or the manager through
 | 15.13 | Recovery during a run | Business day not open (dashboard '--' or MAC1 message): opened with the Settings start cash and the step repeated; messages closed with safe buttons only and quoted in the comment; panels closed; company card opened; MAC1 restarted if closed; after a case that did not pass, back to the dashboard before the next case. Stops with a message only for: MAC1 not installed, sign-in screen, Arabic screen. Screen areas are mapped to the MAC1 window size (reference 1920 x 1032). Verified on 2026-12-17 with a read-only case (version read, day check, 1.00 mapping) |
 | 15.14 | Never stops by itself | Mouse or keyboard used: pause until the PC is free for 20 s, then go on (Stop button, 30 minutes in use, MAC1 not installed, sign-in without a saved MAC1 user, Arabic screen are the only ends). Vehicle busy or missing: second QA vehicle (autoPlate2 5282GZT), the busy work order is left untouched; missing bay: first available bay; missing return item: cheapest available item up to 45.00. Verified 2026-12-17: pause and resume with TC-POS-017 (now verified) and TC-POS-036 |
 | 15.15 | MAC1 sign-in before a run | After the precheck the tool asks for the MAC1 user name and password and signs in with them when MAC1 shows the sign-in screen: environment next to the version checked against Settings (5 taps on the version change it, repeated until it matches, else stop before signing in), then Login with username/Email, user name, password, Log In (screen layout given by the user 2026-12-17). Remember on this PC: saved in Settings with DPAPI; otherwise kept encrypted in auto\login.json, read and deleted by the runner at its start. Never sent back to the page, never logged |
+
+## 16. Near-duplicate review of 21 December 2026
+
+The user asked for fewer cases: no case that repeats another or is very close to it. POS Dashboard cases (TC-POS, TC-PM-028) were kept as they are, at the user's request. 55 cases left the suites (Smoke 2, Core 35, Full 18). They stay in their story plans and can come back at any time. Copy of the suites before the change: [review/Suites_before_dedup_2026-12-21.tsv](review/Suites_before_dedup_2026-12-21.tsv).
+
+| Old level | Case | DevOps ID | Covered by, or why removed |
+|---|---|---|---|
+| Smoke | TC-WO-054 | 2238 | Check the QR code during TC-WO-053 (same printed invoice) |
+| Smoke | TC-WO-050 | 2234 | Paying in TC-WO-040 creates the invoice; check the new number there |
+| Core | TC-SST-037 | 2015 | Layout check (trim rule) |
+| Core | TC-SOC-010 | 2045 | Registering the printer is the first step of TC-SOC-032 |
+| Core | TC-DSH-003 | 2943 | Same as Smoke TC-SOC-036 (print with the configured printer) |
+| Core | TC-WO-011 | 2207 | A product is added in Smoke TC-WO-031 (service and product) |
+| Core | TC-WO-022 | 2217 | The discount is applied inside TC-WO-033 (totals after discount) |
+| Core | TC-WO-041 | 2226 | Credit Card is paid inside TC-WO-043 (Cash and Credit Card) |
+| Core | TC-WO-060 | 2242 | The void is done inside TC-WO-072 and TC-WO-081 |
+| Core | TC-WO-061 | 2243 | Continuing a pending WO is done inside TC-WO-063 |
+| Core | TC-VEH-003 | 2673 | New vehicle created in TC-WO-004; check the vehicle record there |
+| Core | TC-VEH-022 | 2692 | Same flow as TC-WO-004 (new vehicle used in a WO) |
+| Core | TC-VIS-032 | 2353 | Filter combination; the filter itself stays in TC-VIS-030 |
+| Core | TC-PM-001 | 2485 | The six method cards are seen in TC-PM-002 (bug retest) |
+| Core | TC-PM-012 | 2496 | Each method is paid in TC-PM-017; all fields filled stays in Smoke TC-PM-011 |
+| Core | TC-PM-013 | 2497 | As TC-PM-012 |
+| Core | TC-PM-014 | 2498 | As TC-PM-012 |
+| Core | TC-PM-015 | 2499 | As TC-PM-012 |
+| Core | TC-PM-016 | 2500 | As TC-PM-012 |
+| Core | TC-ABT-005 | 2574 | The build is read from About at the start of every run (13.1.1) |
+| Core | TC-MOB-011 | 2645 | Same rule as TC-MOB-006 for another country |
+| Core | TC-GDB-016 | 2627 | Display only; the company card is opened in TC-GDB-012 |
+| Core | TC-CPR-006 | 2875 | Display only; Company Profile is checked in TC-CPR-003 |
+| Core | TC-USR-009 | 2660 | Unblock the user at the end of TC-USR-008 |
+| Core | TC-BAY-004 | 2757 | Available and Occupied are seen in TC-BAY-005 and 006 |
+| Core | TC-IFP-004 | 2722 | Defaults and tax are checked with the saved records in TC-IFP-016 |
+| Core | TC-SPS-012 | 2711 | Screen validation; the package flow stays in TC-SPS-014 |
+| Core | TC-SPD-002 | 2803 | Editable quantity is checked in TC-IFSP-014 (Yes and No) |
+| Core | TC-VCL-005 | 2794 | Filter case (trim rule) |
+| Core | TC-VCL-010 | 2799 | Status unchanged after sharing is checked in TC-DSH-017 |
+| Core | TC-OB-008 | 2843 | The value is checked while submitting in TC-OB-017 |
+| Core | TC-RPT-002 | 2880 | Same report as TC-RPE-011 (End of Day) |
+| Core | TC-RPT-004 | 2882 | Same report as TC-RPE-003 (Daily Sales) |
+| Core | TC-RPT-005 | 2883 | Same report as TC-RPE-006 (Inventory Balance) |
+| Core | TC-RPE-012 | 2928 | Work Order report is checked in TC-WOR-005 |
+| Core | TC-DSH-007 | 2947 | SMS is sent inside TC-DSH-010 |
+| Core | TC-MIL-001 | 2902 | The mileage request is the first step of Smoke TC-MIL-002 |
+| Full | TC-SOC-018 | 2053 | Unavailable printer is checked in TC-SOC-047 |
+| Full | TC-SST-022 | 2000 | Unavailable printer is checked in TC-SOC-047 |
+| Full | TC-SST-008 | 1986 | Same rule as TC-SST-007 (zero or negative value) |
+| Full | TC-SST-041 | 2019 | Automatic printing is checked in Smoke TC-SST-038 |
+| Full | TC-PM-019 | 2503 | Empty Holder Mobile is checked in TC-PM-020 |
+| Full | TC-WO-047 | 2232 | The remaining amount is checked in the split of TC-PM-024 |
+| Full | TC-MOB-010 | 2644 | Mobile validation is kept in TC-MOB-009 |
+| Full | TC-CUS-003 | 2740 | Same mobile rule as TC-MOB-009 |
+| Full | TC-DSH-009 | 2949 | Same mobile rule as TC-MOB-009 |
+| Full | TC-BAY-002 | 2755 | Duplicate code rule, kept in TC-IFP-007 and TC-SOC-012 |
+| Full | TC-ITD-005 | 2771 | Duplicate item rule, kept in TC-IFP-007 |
+| Full | TC-IFS-008 | 2814 | Same price rule as TC-IFP-014 |
+| Full | TC-SPS-016 | 2715 | Near TC-SPS-015 (item not allowed) |
+| Full | TC-SPD-003 | 2804 | Checked in TC-IFSP-014 (Editable Qty No) |
+| Full | TC-VCL-006 | 2795 | Same date rule as TC-RPE-013 |
+| Full | TC-MENU-003 | 2889 | Navigation (trim rule) |
+| Full | TC-WF-003 | 2898 | Minor; the built-in workflow is checked in TC-WF-002 |
+| Full | TC-MIL-004 | 2905 | Near TC-MIL-003 (lower mileage refused) |
+
+When a case is removed because another case covers it, its check is done in the case named here. For example, check the QR code during TC-WO-053 and unblock the user at the end of TC-USR-008.

@@ -1,5 +1,5 @@
 ﻿{
-    "generatedAt":  "2026-12-20 16:25:22",
+    "generatedAt":  "2026-12-21 11:15:58",
     "run":  "20261219-1739_1.2.602_Smoke_B",
     "build":  "SIMB-2",
     "mode":  "B",
@@ -28,8 +28,8 @@
     "exploration":  {
                         "basis":  "simulation",
                         "simulated":  true,
-                        "startedAt":  "2026-12-20 16:23:17",
-                        "finishedAt":  "2026-12-20 16:23:26",
+                        "startedAt":  "2026-12-21 11:14:06",
+                        "finishedAt":  "2026-12-21 11:14:13",
                         "stoppedReason":  "recovery NotSafe: a confirmation message came after a safe action and no rule says how to answer it",
                         "actions":  7,
                         "scenarios":  2,
@@ -304,7 +304,7 @@
                      "repeatRefused":  0,
                      "list":  [
                                   {
-                                      "at":  "2026-12-20 16:23:25",
+                                      "at":  "2026-12-21 11:14:12",
                                       "context":  "Dashboard.Inventory/inv-chip-low",
                                       "cause":  "message \u0027Are you sure you want to delete this record?\u0027 of class confirmation, with no rule",
                                       "strategy":  "none",
@@ -378,7 +378,7 @@
                   },
     "knowledgeView":  {
                           "build":  "SIMB-2",
-                          "updatedAt":  "2026-12-20 16:25:20",
+                          "updatedAt":  "2026-12-21 11:15:56",
                           "total":  54,
                           "byKind":  {
                                          "screen":  {
@@ -426,254 +426,164 @@
                                      },
                           "revalidate":  [
                                              {
-                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-chip-instock",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-chip-instock",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:23:27",
-                                                 "builds":  "SIMB-3",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-chip-low",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-chip-low",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:23:27",
-                                                 "builds":  "SIMB-3",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-chip-negative",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-chip-negative",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:23:27",
-                                                 "builds":  "SIMB-3",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-chip-out",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-chip-out",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:23:27",
-                                                 "builds":  "SIMB-3",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/%_\u0027\"\u003c\u003e",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-search/%_\u0027\"\u003c\u003e",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:22:52",
-                                                 "builds":  "SIMB-1",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/@arabic",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-search/@arabic",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:22:52",
-                                                 "builds":  "SIMB-1",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/@long256",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-search/@long256",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:22:52",
-                                                 "builds":  "SIMB-1",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-chip-all",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-chip-all",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:23:27",
-                                                 "builds":  "SIMB-3",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/  @firstItemNumber  ",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-search/  @firstItemNumber  ",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:23:27",
-                                                 "builds":  "SIMB-3",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/@arabic",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-search/@arabic",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:23:27",
-                                                 "builds":  "SIMB-3",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/@long256",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-search/@long256",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:23:27",
-                                                 "builds":  "SIMB-3",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/@firstItemWord",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-search/@firstItemWord",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:23:27",
-                                                 "builds":  "SIMB-3",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/@firstItemNumber",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-search/@firstItemNumber",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:23:27",
-                                                 "builds":  "SIMB-3",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/%_\u0027\"\u003c\u003e",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-search/%_\u0027\"\u003c\u003e",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:23:27",
-                                                 "builds":  "SIMB-3",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:23:27",
-                                                 "builds":  "SIMB-3",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/  @firstItemNumber  ",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-search/  @firstItemNumber  ",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:22:52",
-                                                 "builds":  "SIMB-1",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:22:52",
-                                                 "builds":  "SIMB-1",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
                                                  "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-chip-low",
                                                  "kind":  "scenario",
                                                  "subject":  "Dashboard.Inventory/inv-chip-low",
                                                  "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:22:52",
+                                                 "source":  "exploration 2026-12-21 11:13:45",
                                                  "builds":  "SIMB-1",
                                                  "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-chip-instock",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-chip-instock",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:22:52",
-                                                 "builds":  "SIMB-1",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/@firstItemWord",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-search/@firstItemWord",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:22:52",
-                                                 "builds":  "SIMB-1",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-chip-negative",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-chip-negative",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:22:52",
-                                                 "builds":  "SIMB-1",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
-                                             },
-                                             {
-                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-chip-out",
-                                                 "kind":  "scenario",
-                                                 "subject":  "Dashboard.Inventory/inv-chip-out",
-                                                 "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:22:52",
-                                                 "builds":  "SIMB-1",
-                                                 "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
+                                                 "lastSeen":  "2026-12-21 11:14"
                                              },
                                              {
                                                  "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/@firstItemNumber",
                                                  "kind":  "scenario",
                                                  "subject":  "Dashboard.Inventory/inv-search/@firstItemNumber",
                                                  "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:22:52",
+                                                 "source":  "exploration 2026-12-21 11:13:45",
                                                  "builds":  "SIMB-1",
                                                  "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
+                                                 "lastSeen":  "2026-12-21 11:14"
                                              },
                                              {
-                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-chip-all",
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-chip-out",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-out",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:13:45",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-chip-instock",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-instock",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:13:45",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-chip-out",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-out",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:14:14",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/@firstItemNumber",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/@firstItemNumber",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:14:14",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/@firstItemWord",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/@firstItemWord",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:13:45",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:13:45",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/  @firstItemNumber  ",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/  @firstItemNumber  ",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:13:45",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/%_\u0027\"\u003c\u003e",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/%_\u0027\"\u003c\u003e",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:14:14",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-chip-negative",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-negative",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:13:45",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:14:14",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-chip-all",
                                                  "kind":  "scenario",
                                                  "subject":  "Dashboard.Inventory/inv-chip-all",
                                                  "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:22:52",
-                                                 "builds":  "SIMB-1",
+                                                 "source":  "exploration 2026-12-21 11:14:14",
+                                                 "builds":  "SIMB-3",
                                                  "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
+                                                 "lastSeen":  "2026-12-21 11:14"
                                              },
                                              {
-                                                 "key":  "finding|UI-ERROR-AFTER-SAFE-ACTION|Dashboard.Overview|class error",
-                                                 "kind":  "finding",
-                                                 "subject":  "UI-ERROR-AFTER-SAFE-ACTION on Dashboard.Overview",
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/@long256",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/@long256",
                                                  "status":  "Historical (revalidate)",
-                                                 "source":  "A navigation, filter or search should not raise an error message (no written rule)",
+                                                 "source":  "exploration 2026-12-21 11:13:45",
                                                  "builds":  "SIMB-1",
                                                  "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:23"
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/@firstItemWord",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/@firstItemWord",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:14:14",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/  @firstItemNumber  ",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/  @firstItemNumber  ",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:14:14",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
                                              },
                                              {
                                                  "key":  "finding|UI-EXPECTED-SCREEN|Dashboard.Overview|expected Dashboard.Inventory, MAC# shows Dashboard.Overview",
@@ -683,27 +593,117 @@
                                                  "source":  "The catalog expectation of the action (screen-catalog.json)",
                                                  "builds":  "SIMB-1, SIMB-2",
                                                  "count":  2,
-                                                 "lastSeen":  "2026-12-20 16:23"
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "finding|UI-ERROR-AFTER-SAFE-ACTION|Dashboard.Overview|class error",
+                                                 "kind":  "finding",
+                                                 "subject":  "UI-ERROR-AFTER-SAFE-ACTION on Dashboard.Overview",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "A navigation, filter or search should not raise an error message (no written rule)",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-chip-all",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-all",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:13:45",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-chip-low",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-low",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:14:14",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/@arabic",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/@arabic",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:13:45",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-1|Dashboard.Inventory/inv-search/%_\u0027\"\u003c\u003e",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/%_\u0027\"\u003c\u003e",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:13:45",
+                                                 "builds":  "SIMB-1",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-chip-instock",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-instock",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:14:14",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/@long256",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/@long256",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:14:14",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-search/@arabic",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-search/@arabic",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:14:14",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
+                                             },
+                                             {
+                                                 "key":  "scenario|SIMB-3|Dashboard.Inventory/inv-chip-negative",
+                                                 "kind":  "scenario",
+                                                 "subject":  "Dashboard.Inventory/inv-chip-negative",
+                                                 "status":  "Historical (revalidate)",
+                                                 "source":  "exploration 2026-12-21 11:14:14",
+                                                 "builds":  "SIMB-3",
+                                                 "count":  1,
+                                                 "lastSeen":  "2026-12-21 11:14"
                                              },
                                              {
                                                  "key":  "screen|Dashboard.Overview",
                                                  "kind":  "screen",
                                                  "subject":  "Dashboard.Overview",
                                                  "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:25:16",
+                                                 "source":  "exploration 2026-12-21 11:15:51",
                                                  "builds":  "SIMB-1, SIMB-2, SIMK-1, SIMK-2, SIMK-3",
                                                  "count":  16,
-                                                 "lastSeen":  "2026-12-20 16:25"
+                                                 "lastSeen":  "2026-12-21 11:15"
                                              },
                                              {
                                                  "key":  "screen|Dashboard.WOinfo",
                                                  "kind":  "screen",
                                                  "subject":  "Dashboard.WOinfo",
                                                  "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:25:16",
+                                                 "source":  "exploration 2026-12-21 11:15:51",
                                                  "builds":  "SIMB-1, SIMB-2, SIMK-1, SIMK-2, SIMK-3",
                                                  "count":  16,
-                                                 "lastSeen":  "2026-12-20 16:25"
+                                                 "lastSeen":  "2026-12-21 11:15"
                                              },
                                              {
                                                  "key":  "finding|INV-CHIP-ROWS|Dashboard.Inventory|the status label of \u0027Low Stock\u0027 rows is not verified on this build",
@@ -713,17 +713,17 @@
                                                  "source":  "TC-POS-064 Expected: each tab shows the correct stock category",
                                                  "builds":  "SIMK-1",
                                                  "count":  3,
-                                                 "lastSeen":  "2026-12-20 16:25"
+                                                 "lastSeen":  "2026-12-21 11:15"
                                              },
                                              {
                                                  "key":  "scenario|SIMK-1|Dashboard.Inventory/inv-search/@arabic",
                                                  "kind":  "scenario",
                                                  "subject":  "Dashboard.Inventory/inv-search/@arabic",
                                                  "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:24:51",
+                                                 "source":  "exploration 2026-12-21 11:15:27",
                                                  "builds":  "SIMK-1",
                                                  "count":  4,
-                                                 "lastSeen":  "2026-12-20 16:25"
+                                                 "lastSeen":  "2026-12-21 11:15"
                                              },
                                              {
                                                  "key":  "catalog|Dashboard.Cash",
@@ -733,17 +733,17 @@
                                                  "source":  "screen-catalog.json",
                                                  "builds":  "SIMK-3",
                                                  "count":  1,
-                                                 "lastSeen":  "2026-12-20 16:25"
+                                                 "lastSeen":  "2026-12-21 11:15"
                                              },
                                              {
                                                  "key":  "screen|Dashboard.Cash",
                                                  "kind":  "screen",
                                                  "subject":  "Dashboard.Cash",
                                                  "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:25:16",
+                                                 "source":  "exploration 2026-12-21 11:15:51",
                                                  "builds":  "SIMB-1, SIMB-2, SIMK-1, SIMK-2, SIMK-3",
                                                  "count":  16,
-                                                 "lastSeen":  "2026-12-20 16:25"
+                                                 "lastSeen":  "2026-12-21 11:15"
                                              },
                                              {
                                                  "key":  "nav|Dashboard|tab WO info|Dashboard.WOinfo",
@@ -753,7 +753,7 @@
                                                  "source":  "cross-tab tour",
                                                  "builds":  "SIMB-1, SIMB-2, SIMK-1, SIMK-2, SIMK-3",
                                                  "count":  16,
-                                                 "lastSeen":  "2026-12-20 16:25"
+                                                 "lastSeen":  "2026-12-21 11:15"
                                              },
                                              {
                                                  "key":  "nav|Dashboard|tab Cash|Dashboard.Cash",
@@ -763,7 +763,7 @@
                                                  "source":  "cross-tab tour",
                                                  "builds":  "SIMB-1, SIMB-2, SIMK-1, SIMK-2, SIMK-3",
                                                  "count":  16,
-                                                 "lastSeen":  "2026-12-20 16:25"
+                                                 "lastSeen":  "2026-12-21 11:15"
                                              },
                                              {
                                                  "key":  "nav|Dashboard|tab Inventory|Dashboard.Inventory",
@@ -773,17 +773,17 @@
                                                  "source":  "cross-tab tour",
                                                  "builds":  "SIMB-1, SIMB-2, SIMK-1, SIMK-2, SIMK-3",
                                                  "count":  16,
-                                                 "lastSeen":  "2026-12-20 16:25"
+                                                 "lastSeen":  "2026-12-21 11:15"
                                              },
                                              {
                                                  "key":  "screen|Dashboard.Inventory",
                                                  "kind":  "screen",
                                                  "subject":  "Dashboard.Inventory",
                                                  "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:25:16",
+                                                 "source":  "exploration 2026-12-21 11:15:51",
                                                  "builds":  "SIMB-1, SIMB-2, SIMB-3, SIMK-1, SIMK-2, SIMK-3",
                                                  "count":  23,
-                                                 "lastSeen":  "2026-12-20 16:25"
+                                                 "lastSeen":  "2026-12-21 11:15"
                                              },
                                              {
                                                  "key":  "nav|Dashboard|tab Overview|Dashboard.Overview",
@@ -793,37 +793,37 @@
                                                  "source":  "cross-tab tour",
                                                  "builds":  "SIMB-1, SIMB-2, SIMK-1, SIMK-2, SIMK-3",
                                                  "count":  16,
-                                                 "lastSeen":  "2026-12-20 16:25"
+                                                 "lastSeen":  "2026-12-21 11:15"
                                              },
                                              {
                                                  "key":  "scenario|SIMK-1|Dashboard.Inventory/inv-chip-out",
                                                  "kind":  "scenario",
                                                  "subject":  "Dashboard.Inventory/inv-chip-out",
                                                  "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:24:51",
+                                                 "source":  "exploration 2026-12-21 11:15:27",
                                                  "builds":  "SIMK-1",
                                                  "count":  4,
-                                                 "lastSeen":  "2026-12-20 16:25"
+                                                 "lastSeen":  "2026-12-21 11:15"
                                              },
                                              {
                                                  "key":  "scenario|SIMK-1|Dashboard.Inventory/inv-chip-negative",
                                                  "kind":  "scenario",
                                                  "subject":  "Dashboard.Inventory/inv-chip-negative",
                                                  "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:24:51",
+                                                 "source":  "exploration 2026-12-21 11:15:27",
                                                  "builds":  "SIMK-1",
                                                  "count":  4,
-                                                 "lastSeen":  "2026-12-20 16:25"
+                                                 "lastSeen":  "2026-12-21 11:15"
                                              },
                                              {
                                                  "key":  "scenario|SIMK-1|Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
                                                  "kind":  "scenario",
                                                  "subject":  "Dashboard.Inventory/inv-search/QA_NO_MATCH_7Q9Z",
                                                  "status":  "Historical (revalidate)",
-                                                 "source":  "exploration 2026-12-20 16:24:51",
+                                                 "source":  "exploration 2026-12-21 11:15:27",
                                                  "builds":  "SIMK-1",
                                                  "count":  4,
-                                                 "lastSeen":  "2026-12-20 16:25"
+                                                 "lastSeen":  "2026-12-21 11:15"
                                              }
                                          ],
                           "rules":  [
@@ -976,7 +976,7 @@
                        }
                    ],
     "health":  {
-                   "explorationDuration":  "9 s",
+                   "explorationDuration":  "7 s",
                    "explorationStopped":  "recovery NotSafe: a confirmation message came after a safe action and no rule says how to answer it",
                    "intelRecords":  8,
                    "intelByClass":  {

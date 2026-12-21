@@ -17,9 +17,11 @@ foreach ($d in @($script:RunsDir, $script:ConfigDir)) { if (-not (Test-Path $d))
 . (Join-Path $script:AppDir 'lib\Capture.ps1')
 . (Join-Path $script:AppDir 'lib\WordReport.ps1')
 . (Join-Path $script:AppDir 'lib\Mac1.ps1')
+. (Join-Path $script:AppDir 'lib\Mac1Local.ps1')
 . (Join-Path $script:AppDir 'auto\Cases.ps1')
 # Phase 3.6: quality intelligence for the reports (reads files only; the knowledge view needs the catalog reader).
 . (Join-Path $script:AppDir 'auto\smart\Understand.ps1')
+. (Join-Path $script:AppDir 'auto\smart\Session.ps1')
 . (Join-Path $script:AppDir 'auto\smart\Knowledge.ps1')
 . (Join-Path $script:AppDir 'lib\Quality.ps1')
 
@@ -27,6 +29,83 @@ foreach ($d in @($script:RunsDir, $script:ConfigDir)) { if (-not (Test-Path $d))
 function Get-RRAutoList {
   $items = foreach ($d in (Get-RRAutoCases)) { '{"code":' + (ConvertTo-RRJsonString $d.code) + ',"flow":' + (ConvertTo-RRJsonString $d.flow) + ',"partial":' + $(if ($d.partial) { 'true' } else { 'false' }) + ',"verified":' + $(if ($d.verified -eq $false) { 'false' } else { 'true' }) + '}' }
   return '[' + ($items -join ',') + ']'
+}
+
+function Get-RRRegressionPlan {
+  $s = Get-RRSettings
+  $f = Find-RRMac1Exe ([string]$s['mac1Process']) ([string]$s['mac1Exe'])
+  $build = ''; $envNow = ''
+  $pf = Join-Path $env:LOCALAPPDATA 'Minerets\MineretsMacOne\Settings\preferences.dat'
+  if (Test-Path -LiteralPath $pf) { try { $t = [IO.File]::ReadAllText($pf); $m = [regex]::Match($t, '"LastAppVersion"\s*:\s*"([^"]*)"'); if ($m.Success) { $build = $m.Groups[1].Value } } catch { } }
+  $envNow = Get-RRMac1Environment
+  # The company MAC1 works on: the local company data written last.
+  $company = ''
+  $dd = Get-RRMac1DataDir
+  $last = @(Get-ChildItem -LiteralPath $dd -Filter '*.db*' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending)[0]
+  if ($last) { $db = Join-Path $dd (($last.Name -split '\.db')[0] + '.db'); try { $r = [RRSqlite]::Query($db, 'select CompanyName from GenCompany limit 1', $null); if ($r.Count) { $company = ([string]$r[0][0]).Trim() } } catch { } }
+  # The header of MAC1, when it is open on its dashboard, is the surest sign of the company.
+  $fromHeader = $false
+  if ($f.running) { try { Connect-RRMac1 ([string]$s['mac1Process']) '' 5 '' | Out-Null; $ui0 = Get-RRUi; $tabs0 = @($ui0 | Where-Object { $_.Type -eq 'Text' -and $_.CY -lt 360 -and $_.Name -and $_.Name.Trim() -in @('Overview', 'Sales', 'WO info', 'Cash', 'Inventory') } | ForEach-Object { $_.Name.Trim() } | Select-Object -Unique); if ($tabs0.Count -ge 4) { $hh = Get-RRHeaderActual $ui0; if ($hh.company) { $company = $hh.company; $fromHeader = $true } } } catch { } }
+  $tester = [string]$s['testerName']
+  if (-not $tester) { try { Add-Type -AssemblyName System.DirectoryServices.AccountManagement; $tester = [System.DirectoryServices.AccountManagement.UserPrincipal]::Current.DisplayName } catch { } }
+  if (-not $tester) { $tester = $env:USERNAME }
+  $mode = 'B'; $why = ''
+  $cfgA = Test-RRConfig $s 'A'
+  if ($company -and [string]$s['companyLabel'] -and $company -ne ([string]$s['companyLabel']).Trim()) { $why = "MAC1 is on '$company'; the QA database of the settings belongs to '$($s['companyLabel'])'." }
+  elseif (-not $cfgA.ok) { $why = 'Mode A settings are not complete: ' + (@($cfgA.errors) -join ' ') }
+  else { try { $c = Test-RRConnection $s 8; $mode = 'A'; $why = "The QA database $($c.database) is reachable." } catch { $why = 'The QA database is not reachable: ' + (Get-RRDbErrorText $_.Exception.Message) } }
+  return @{ ok = $true; mac1 = @{ found = [bool]$f.found; path = $f.path; running = [bool]$f.running }; build = $build; environment = $envNow; envWanted = [string]$s['environmentLabel']; company = $(if ($fromHeader) { $company } else { '' }); companyGuess = $company; tester = $tester; mode = $mode; modeWhy = $why; computer = $env:COMPUTERNAME }
+}
+
+# Start run regression: the plan, a new run of the level with every case, and the automatic run of every
+# automatic case in it (MAC1 user from Settings; its saved password is used when MAC1 asks to sign in).
+function Start-RRRegression([string]$Level = 'Full') {
+  $plan = Get-RRRegressionPlan
+  if (-not $plan.mac1.found) { throw 'MAC1 is not installed on this PC.' }
+  if ($plan.environment -and $plan.envWanted -and $plan.environment -ne $plan.envWanted) { throw "MAC1 points to the $($plan.environment) environment, not $($plan.envWanted)." }
+  $alive = @(Get-ChildItem -LiteralPath $script:RunsDir -Directory -ErrorAction SilentlyContinue | Where-Object { ((Get-RRAutoState $_.FullName) | ConvertFrom-Json).alive })
+  if ($alive.Count) { throw "An automatic run is already working: $($alive[0].Name)." }
+  $s = Get-RRSettings
+  $cs = (Read-RRText (Join-Path $script:DataDir 'cases.json')) | ConvertFrom-Json
+  $flow = (Read-RRText (Join-Path $script:DataDir 'flow.json')) | ConvertFrom-Json
+  $levels = switch ($Level) { 'Smoke' { @('Smoke') } 'Core' { @('Smoke', 'Core') } default { @('Smoke', 'Core', 'Full') } }
+  $groups = @($flow.groups)
+  $match = { param($code, $pat) if ($pat -eq '*') { return $true }; if ($pat.EndsWith('*')) { return $code.StartsWith($pat.Substring(0, $pat.Length - 1)) }; return $code -eq $pat }
+  $list = foreach ($c in @($cs.cases | Where-Object { $levels -contains $_.level })) {
+    $g = @($groups | Where-Object { @($_.match) -contains $c.code })[0]
+    if (-not $g) { $g = @($groups | Where-Object { $gg = $_; @($gg.match | Where-Object { $_ -like '*`**' -and (& $match $c.code $_) }).Count })[0] }
+    if (-not $g) { $g = $groups[-1] }
+    $o = [ordered]@{}; foreach ($pp in $c.PSObject.Properties) { $o[$pp.Name] = $pp.Value }
+    $o['group'] = $g.key; $o['groupName'] = $g.name
+    $o['_gi'] = [array]::IndexOf(@($groups | ForEach-Object { $_.key }), $g.key); $o['_li'] = [array]::IndexOf($levels, [string]$c.level)
+    [pscustomobject]$o
+  }
+  $list = @($list | Sort-Object _li, _gi, @{ e = { [regex]::Replace([string]$_.code, '\d+', { param($m) $m.Value.PadLeft(6, '0') }) } } | Select-Object * -ExcludeProperty _gi, _li)
+  $now = Get-Date; $build = ([string]$plan.build) -replace '[^A-Za-z0-9.]', ''; if (-not $build) { $build = 'unknown' }
+  $id = '{0}_{1}_{2}_{3}' -f $now.ToString('yyyyMMdd-HHmm'), $build, $Level, $plan.mode
+  $dir = Get-RRRunDir $id
+  if (Test-Path -LiteralPath (Join-Path $dir 'run.json')) { throw "The run $id exists already: wait a minute and start again." }
+  New-Item -ItemType Directory -Force -Path $dir | Out-Null
+  $stamp = $now.ToString('yyyy-MM-dd HH:mm:ss')
+  $run = [ordered]@{ schema = 1; id = $id; mode = $plan.mode; createdAt = $stamp; updatedAt = $stamp; tester = $plan.tester; build = [string]$plan.build; portal = ''; level = $Level; vehicles = ''
+    notes = "Started with Start regression. Mode $($plan.mode): $($plan.modeWhy)"
+    company = $(if ($plan.company) { $plan.company } else { [string]$s['companyLabel'] }); branch = [string]$s['branchLabel']; environment = $(if ($plan.environment) { $plan.environment } else { [string]$s['environmentLabel'] })
+    database = $(if ($plan.mode -eq 'B') { '' } else { [string]$s['sqlDatabase'] }); server = $(if ($plan.mode -eq 'B') { '' } else { [string]$s['sqlServer'] })
+    computer = $env:COMPUTERNAME; windowsUser = $env:USERNAME
+    casesSource = [ordered]@{ generatedAt = $cs.generatedAt; source = $cs.source; planVersion = '' }
+    cases = $list; results = [ordered]@{}; prep = [ordered]@{}; figures = @(); figureChecks = @(); lastParams = [ordered]@{}; decision = [ordered]@{ final = ''; reason = ''; by = '' } }
+  Write-RRText (Join-Path $dir 'run.json') (ConvertTo-Json -InputObject $run -Depth 12)
+  $sum = [ordered]@{ id = $id; createdAt = $stamp; updatedAt = $stamp; tester = $plan.tester; build = [string]$plan.build; portal = ''; level = $Level; total = $list.Count; done = 0; passed = 0; failed = 0; blocked = 0; smokeFailed = 0; decision = ''; company = $run.company; mode = $plan.mode; uiPassed = 0; branch = $run.branch; environment = $run.environment }
+  Write-RRText (Join-Path $dir 'summary.json') (ConvertTo-Json -InputObject $sum -Depth 4)
+  $inRun = @($list | ForEach-Object { [string]$_.code })
+  $codes = @(Get-RRAutoCases | Where-Object { $inRun -contains [string]$_.code } | ForEach-Object { [string]$_.code })
+  if (-not $codes.Count) { throw 'No automatic case in this level.' }
+  $script = Join-Path $script:AppDir 'auto\Run-Auto.ps1'
+  $argList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$script`"", '-RunDir', "`"$dir`"", '-RunId', $id, '-Build', "`"$build`"", '-Tester', "`"$(([string]$plan.tester) -replace '[^\w .@-]', '')`"", '-Codes', ($codes -join ','), '-Mode', $plan.mode)
+  $p = Start-Process -FilePath 'powershell.exe' -ArgumentList $argList -WindowStyle Minimized -PassThru
+  $autoDir = Join-Path $dir 'auto'; New-Item -ItemType Directory -Force -Path $autoDir | Out-Null
+  Write-RRText (Join-Path $autoDir 'status.json') (ConvertTo-RRJson ([ordered]@{ state = 'starting'; pid = $p.Id; startedAt = $stamp; updatedAt = $stamp; current = ''; currentTitle = ''; total = $codes.Count; finished = 0; codes = $codes; log = @(); message = 'Starting MAC1...' }) 4)
+  return @{ ok = $true; id = $id; pid = $p.Id; codes = $codes; plan = $plan; cases = $list.Count }
 }
 
 # The execution mode stored in a run (A or B); '' for runs made before the modes existed.
@@ -417,6 +496,27 @@ function Invoke-RRRoute($Ctx) {
       $check = @($all.checks | Where-Object { $_.id -eq [string]$b.checkId })[0]
       if (-not $check) { throw "Unknown check $($b.checkId)." }
       Send-RRJsonText $Ctx (Invoke-RRCheck (Get-RRSettings) $check $b.params $dir ([string]$b.caseCode) $b.meta)
+    }
+    '/api/regression/plan' {
+      # Phase 4.3: what "start run regression" needs, found by the tool (read only).
+      Send-RRJson $Ctx (Get-RRRegressionPlan)
+    }
+    '/api/regression/start' {
+      # Phase 4.3: start run regression in one call: the run is made here (all automatic cases of the level)
+      # and the automatic run starts; the page and Claude use the same call.
+      $b = $null; try { $b = (Read-RRBody $Ctx) | ConvertFrom-Json } catch { }
+      $lvl = if ($b -and [string]$b.level -in @('Smoke', 'Core', 'Full')) { [string]$b.level } else { 'Full' }
+      Send-RRJson $Ctx (Start-RRRegression $lvl)
+    }
+    '/api/config/from-mac1' {
+      # The tester's settings from MAC1's own data on this PC (read only; no database server is used).
+      $s = Get-RRSettings
+      $b = $null; try { $b = (Read-RRBody $Ctx) | ConvertFrom-Json } catch { }
+      $bl = if ($b -and $b.branchLabel) { [string]$b.branchLabel } else { [string]$s['branchLabel'] }
+      foreach ($k in @('branchLabel', 'branchId', 'storeIds', 'autoBay', 'mac1User', 'testerName')) { if ($b -and $b.PSObject.Properties[$k]) { $s[$k] = [string]$b.$k } }
+      $li = Get-RRMac1LocalInfo -BranchName $bl -CompanyName ([string]$s['companyLabel']) -CashierName ([string]$s['mac1User'])
+      $fx = Get-RRSettingsFromMac1 $li $s
+      Send-RRJson $Ctx @{ ok = [bool]$li.ok; message = [string]$li.message; choices = @($li.choices); info = @{ company = $li.company; branchName = $li.branchName; branchId = $li.branchId; stores = @($li.stores); bays = @($li.bays); user = $li.user }; changes = $fx.changes; notes = @($fx.notes) }
     }
     '/api/config/branch-stores' {
       # Settings, My settings: the stores linked to my branch in the database (mode A users only).

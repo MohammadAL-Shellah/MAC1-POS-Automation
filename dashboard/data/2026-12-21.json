@@ -1,0 +1,782 @@
+{
+  "date": "2026-12-21",
+  "entries": [
+    {
+      "type": "story",
+      "devopsId": 1021,
+      "storyId": 1021,
+      "title": "myShop POS - Start/Opening Balance",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-21T10:58:52+03:00",
+      "notes": "Assigned to me",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1021",
+      "id": "e-20261221-001",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-08-12T07:10:49.42Z",
+          "by": "Banan H. Al Rahamneh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-08-19T07:57:00.877Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-08-23T05:50:26.063Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-08-27T11:33:55.037Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-08-30T07:13:40.83Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-08-31T08:32:07.82Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-03T12:50:43.407Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-15T11:38:25.92Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-20T13:13:03.193Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-24T08:38:17.54Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-27T08:46:07.353Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "New",
+          "at": "2026-10-14T06:07:50.333Z",
+          "by": "Banan H. Al Rahamneh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-10-15T07:55:05.013Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-10-18T09:22:28.16Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-10-21T08:11:25.74Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "New",
+          "at": "2026-10-22T08:45:53.513Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-10-27T10:22:33.18Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-01T12:09:33.297Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-01T13:33:22.38Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-11-03T10:58:24.997Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "refreshedAt": "2026-12-21T16:52:02+03:00"
+    },
+    {
+      "type": "story",
+      "devopsId": 1561,
+      "storyId": 1561,
+      "title": "myShop POS - Default Workflow Initialization and Built-in Fallback",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-21T10:58:52+03:00",
+      "notes": "Assigned to me",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1561",
+      "id": "e-20261221-002",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-10-05T10:11:18.743Z",
+          "by": "Banan H. Al Rahamneh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-10-13T11:30:09.657Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-10-18T12:12:11.427Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-11-04T08:12:57.103Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "refreshedAt": "2026-12-21T16:52:02+03:00"
+    },
+    {
+      "type": "story",
+      "devopsId": 1809,
+      "storyId": 1809,
+      "title": "myShop POS - Demo Loyalty Screen",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-21T10:58:52+03:00",
+      "notes": "Assigned to me",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1809",
+      "id": "e-20261221-003",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-11-03T06:12:44.28Z",
+          "by": "Banan H. Al Rahamneh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-04T14:07:08.677Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-05T07:31:12.443Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-11-08T11:06:49.78Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "refreshedAt": "2026-12-21T16:52:02+03:00"
+    },
+    {
+      "type": "story",
+      "devopsId": 493,
+      "storyId": 493,
+      "title": "myShop POS - WO - Discount Screen",
+      "status": "New",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-21T10:58:52+03:00",
+      "notes": "Test cases or bugs logged under it",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/493",
+      "id": "e-20261221-004",
+      "assignedTo": "Haitham Tarakhan",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-01-04T10:31:19.677Z",
+          "by": "Banan H. Al Rahamneh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-04-28T13:22:29.563Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-05-31T15:00:57.883Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-06-02T07:48:02.433Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-06-08T11:57:42.42Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-06-11T06:26:41.663Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "New",
+          "at": "2026-06-28T15:47:03.78Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-07-30T15:19:50.233Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-08-26T08:15:45.21Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "New",
+          "at": "2026-08-30T07:13:42.933Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-01T07:57:21.13Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-12T12:34:34.773Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-14T13:03:52.19Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-14T12:35:23.05Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "New",
+          "at": "2026-11-16T09:16:30.573Z",
+          "by": "Haitham Tarakhan"
+        }
+      ],
+      "refreshedAt": "2026-12-21T16:52:02+03:00"
+    },
+    {
+      "type": "bug_opened",
+      "devopsId": 3050,
+      "storyId": 493,
+      "title": "MAC1 - POS - Discount | The system does not display the new discount in the old WO",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-21T09:39:05+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3050",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "",
+        "severity": "3 - Medium",
+        "screen": "WO / Discount"
+      },
+      "id": "e-20261221-005",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-21T06:39:05.313Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-21T06:44:03.18Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-21T07:55:32.36Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-21T16:52:02+03:00"
+    },
+    {
+      "type": "bug_closed",
+      "devopsId": 3050,
+      "storyId": 493,
+      "title": "MAC1 - POS - Discount | The system does not display the new discount in the old WO",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-21T10:55:32+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3050",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "",
+        "severity": "3 - Medium",
+        "screen": "WO / Discount"
+      },
+      "id": "e-20261221-006",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-21T06:39:05.313Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-21T06:44:03.18Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-21T07:55:32.36Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-21T16:52:02+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 1624,
+      "title": "MAC1 - Service Reminder Sticker | Printed sticker shows no Current mileage value and no Service name",
+      "notes": "Build 1.2.606, Regression Run 89 (TC-SST-013). WO TO_11000512 on 5281DRB, mileage 120,000, QA_SST Oil Change Service, template Work Order Sticker. Screen values correct: Next mileage 125,000 (120,000 + 5,000), Next date 21 Jun 2027 (21 Dec 2026 + 6 Month). Preview and printed PDF (Microsoft Print to PDF, POS-80C unavailable): 'Current mileage' label with no value, no service name; At mileage 125,000, Or by date 21/06/2027. Expected (TC-SST-013): Service Name, Current Mileage, Next Mileage, Next Date. Not verified yet whether the template in the Portal has these fields. Evidence Regression-Run89-1.2.606/TC-SST-013_*",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "3 - Medium",
+        "screen": "Workorder / Service Reminder Stickers"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-21T15:04:55+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261221-007"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 493,
+      "title": "Printed invoice (Invoice 3 Inch): the Price column shows 87 and 435 (no decimals) while the price before VAT is 86.96 and 434.78. Is the rounded price by design?",
+      "notes": "Build 1.2.606, Run 89, INV - TO_11000359 (WO TO_11000508). Totals on the same invoice are correct with 2 decimals (86.96, 434.78, 521.74, 78.26, 600.00). Evidence TC-WO-053_invoice_WO508.pdf",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-21T15:04:56+03:00",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261221-008"
+    },
+    {
+      "source": "claude",
+      "type": "test_run",
+      "storyId": 493,
+      "title": "Regression Run 89 (Smoke)",
+      "notes": "Release Regression Smoke, DevOps Test Run 89 (Plan 2115), 2026-12-21, Portal 2026.12.21.2, 25 cases. Failed TC-SST-013 (draft e-20261221-007). Blocked REG-APP-002 (day already open, Admin PIN), TC-SOC-036 and TC-SST-038 (POS-80C not connected). Question e-20261221-008.",
+      "run": {
+        "build": "1.2.606",
+        "pass": 21,
+        "fail": 1,
+        "blocked": 3,
+        "notRun": 0
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-21T16:17:27+03:00",
+      "url": null,
+      "status": "",
+      "id": "e-20261221-009"
+    },
+    {
+      "source": "claude",
+      "type": "test_run",
+      "storyId": 493,
+      "title": "Regression Run 90 (Full)",
+      "notes": "Release Regression Smoke+Core+Full, DevOps Test Run 90 (Plan 2115), 2026-12-21, Portal 2026.12.21.2, 165 cases. In progress.",
+      "run": {
+        "build": "1.2.606",
+        "pass": 0,
+        "fail": 0,
+        "blocked": 0,
+        "notRun": 165
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-21T16:53:00+03:00",
+      "url": null,
+      "status": "",
+      "id": "e-20261221-010"
+    }
+  ],
+  "team": [
+    {
+      "name": "Rahaf Abdullah",
+      "stories": [
+        {
+          "id": 213,
+          "title": "myShop POS - User List ",
+          "state": "Closed",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/213"
+        },
+        {
+          "id": 990,
+          "title": "myShop POS - Manual Stock Adjustment",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/990"
+        },
+        {
+          "id": 1726,
+          "title": "myShop POS - Document Sharing Options in POS",
+          "state": "Closed",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1726"
+        }
+      ],
+      "testcases": [],
+      "bugsOpened": [],
+      "bugsClosed": []
+    },
+    {
+      "name": "Ahmad Hayajneh",
+      "stories": [
+        {
+          "id": 137,
+          "title": "myShop POS - Sign in Screen",
+          "state": "Closed",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/137"
+        },
+        {
+          "id": 139,
+          "title": "myShop POS - General Dashboard",
+          "state": "Closed",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/139"
+        },
+        {
+          "id": 197,
+          "title": "myShop POS - Mobile Number Validations ",
+          "state": "Closed",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/197"
+        },
+        {
+          "id": 658,
+          "title": "myShop POS - Voucher List",
+          "state": "Closed",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/658"
+        },
+        {
+          "id": 1586,
+          "title": "myShop POS - About Screen",
+          "state": "Closed",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1586"
+        }
+      ],
+      "testcases": [],
+      "bugsOpened": [],
+      "bugsClosed": []
+    }
+  ],
+  "teamSyncedAt": "2026-12-21T16:52:02+03:00",
+  "mySyncedAt": "2026-12-21T16:52:02+03:00",
+  "storyRefs": {
+    "137": {
+      "title": "myShop POS - Sign in Screen",
+      "state": "Closed"
+    },
+    "139": {
+      "title": "myShop POS - General Dashboard",
+      "state": "Closed"
+    },
+    "141": {
+      "title": "myShop POS - Join a Company",
+      "state": "Resolved"
+    },
+    "167": {
+      "title": "myShop Portal - Item",
+      "state": "Resolved"
+    },
+    "173": {
+      "title": "myShop Portal - Discount",
+      "state": "Closed"
+    },
+    "180": {
+      "title": "myShop POS - Purchase Invoice",
+      "state": "Resolved"
+    },
+    "181": {
+      "title": "myShop POS - Return Purchase Invoice",
+      "state": "Resolved"
+    },
+    "197": {
+      "title": "myShop POS - Mobile Number Validations ",
+      "state": "Closed"
+    },
+    "213": {
+      "title": "myShop POS - User List ",
+      "state": "Closed"
+    },
+    "217": {
+      "title": "myShop Portal - Workflow",
+      "state": "Resolved"
+    },
+    "268": {
+      "title": "MiCAM - User Management ",
+      "state": "New"
+    },
+    "286": {
+      "title": "MiCAM - AI - Vehicle Entry Incident",
+      "state": "Active"
+    },
+    "325": {
+      "title": "MiCAM - AI - Vehicle Exit Incident",
+      "state": "Active"
+    },
+    "327": {
+      "title": "MiCAM - AI - Freon Start Service Incident",
+      "state": "Active"
+    },
+    "330": {
+      "title": "MiCAM - AI - Flush Engine Start Service Incident",
+      "state": "Active"
+    },
+    "331": {
+      "title": "MiCAM - AI - Flush Engine End Service Incident",
+      "state": "Active"
+    },
+    "332": {
+      "title": "MiCAM - AI - ATF Start Service Incident",
+      "state": "Active"
+    },
+    "333": {
+      "title": "MiCAM - AI - ATF End Service Incident",
+      "state": "Active"
+    },
+    "334": {
+      "title": "MiCAM - AI - Connection Statuses Incident",
+      "state": "New"
+    },
+    "335": {
+      "title": "MiCAM - AI - liquid spill Incident",
+      "state": "New"
+    },
+    "431": {
+      "title": "myShop POS - Opening Day",
+      "state": "Resolved"
+    },
+    "432": {
+      "title": "myShop POS - Closing Day",
+      "state": "Active"
+    },
+    "457": {
+      "title": "myShop Portal - Role - Assigned KPIs (new tab)",
+      "state": "Resolved"
+    },
+    "493": {
+      "title": "myShop POS - WO - Discount Screen",
+      "state": "New"
+    },
+    "648": {
+      "title": "MiCAM - AI - Using Mobile Phone During Service Work",
+      "state": "Active"
+    },
+    "658": {
+      "title": "myShop POS - Voucher List",
+      "state": "Closed"
+    },
+    "746": {
+      "title": "MiCAM - AI - Oil Service Incident",
+      "state": "Active"
+    },
+    "819": {
+      "title": "MiCAM - App - Dashboard",
+      "state": "New"
+    },
+    "830": {
+      "title": "MiCAM - Company Incident Types Configuration",
+      "state": "Closed"
+    },
+    "900": {
+      "title": "MiCAM - AI - Opened Hood Incident",
+      "state": "Active"
+    },
+    "901": {
+      "title": "MiCAM - AI - Closed Hood Incident",
+      "state": "Active"
+    },
+    "990": {
+      "title": "myShop POS - Manual Stock Adjustment",
+      "state": "Resolved"
+    },
+    "1011": {
+      "title": "myShop POS - Sales Return - Full Return",
+      "state": "Resolved"
+    },
+    "1021": {
+      "title": "myShop POS - Start/Opening Balance",
+      "state": "Closed"
+    },
+    "1073": {
+      "title": "MiCAM - AI - Missing Gloves",
+      "state": "Resolved"
+    },
+    "1075": {
+      "title": "MiCAM - AI - Missing Face Mask",
+      "state": "Resolved"
+    },
+    "1076": {
+      "title": "MiCAM - AI - Missing Head Protection",
+      "state": "New"
+    },
+    "1306": {
+      "title": "myShop POS - Company Version Management for Production and Test App",
+      "state": "Active"
+    },
+    "1324": {
+      "title": "MiCAM - AI - Power Steering Start Service  ",
+      "state": "New"
+    },
+    "1325": {
+      "title": "MiCAM - AI - Power Steering End Service  ",
+      "state": "New"
+    },
+    "1327": {
+      "title": "MiCAM - AI - Trash Overflow",
+      "state": "New"
+    },
+    "1337": {
+      "title": "MiCAM - AI - Fire/Smoke Incident",
+      "state": "New"
+    },
+    "1420": {
+      "title": "MiCAM - AI - Missing Safety Shoes",
+      "state": "New"
+    },
+    "1421": {
+      "title": "MiCAM - AI - Missing Safety Vest",
+      "state": "New"
+    },
+    "1423": {
+      "title": "MiCAM - AI - Missing Eye Protection",
+      "state": "New"
+    },
+    "1471": {
+      "title": "MiCAM - User ",
+      "state": "Active"
+    },
+    "1561": {
+      "title": "myShop POS - Default Workflow Initialization and Built-in Fallback",
+      "state": "Closed"
+    },
+    "1586": {
+      "title": "myShop POS - About Screen",
+      "state": "Closed"
+    },
+    "1601": {
+      "title": "MiCAM – Herfy – Test Environment Preparation",
+      "state": "Active"
+    },
+    "1603": {
+      "title": "MiCAM – Grandma Recipe – Test Environment Preparation",
+      "state": "Active"
+    },
+    "1632": {
+      "title": "myShop Portal/POS - Business Rules Einvoice KSA",
+      "state": "Closed"
+    },
+    "1636": {
+      "title": "MiCAM - AI - Fridge Open",
+      "state": "New"
+    },
+    "1718": {
+      "title": "myShop POS - Vehicle Advisory (VIS) in Work Order",
+      "state": "New"
+    },
+    "1726": {
+      "title": "myShop POS - Document Sharing Options in POS",
+      "state": "Closed"
+    },
+    "1809": {
+      "title": "myShop POS - Demo Loyalty Screen ",
+      "state": "Closed"
+    },
+    "1842": {
+      "title": "MiCAM - AI - Sandwich Counting Incident",
+      "state": "Active"
+    },
+    "2273": {
+      "title": "myShop - Support Remote control to POS (Hub)",
+      "state": "Resolved"
+    },
+    "2282": {
+      "title": "myShop Portal - Enhancement on terminal (Remote Popup) (Non developer Mode)",
+      "state": "Resolved"
+    },
+    "2313": {
+      "title": "myShop POS/Portal - Update Product feature",
+      "state": "Resolved"
+    },
+    "2380": {
+      "title": "MAC1-Report (Portal and POS): \"Inventory Item Movement\"- New Report",
+      "state": "Closed"
+    },
+    "2381": {
+      "title": "MAC1-Report: Sales Reports - New Summary and Details Sales Reports (Portal)",
+      "state": "Closed"
+    },
+    "2972": {
+      "title": "MiCAM - AI - Freon End Service Incident",
+      "state": "New"
+    },
+    "3051": {
+      "title": "MAC 1 POS - Issue with Discounts",
+      "state": "New"
+    }
+  }
+}

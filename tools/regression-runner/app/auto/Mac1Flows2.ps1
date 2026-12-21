@@ -3,6 +3,9 @@
 
 # The QA vehicles of Settings, first the one in use.
 function Get-RRPlates {
+  # The tool's own vehicle when it has one (2026-12-21): the team vehicles may belong to other customers on
+  # another company, so they are not tried then.
+  if ($script:Ctx.ownPlate) { return @([string]$script:Ctx.ownPlate) }
   $list = @()
   foreach ($p in @(@($script:Ctx.plate) + @((Get-RRSet 'autoPlate' '5281DRB') -split '[,;\s]+') + @((Get-RRSet 'autoPlate2' '5282GZT') -split '[,;\s]+'))) {
     if ($p -and $list -notcontains $p) { $list += $p }

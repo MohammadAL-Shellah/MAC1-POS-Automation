@@ -125,6 +125,7 @@ function Set-RRKeypadValue([string]$Value, $Region) {
 # Opens a new work order for a plate. Returns @{ woNo; header elements } or throws.
 function Open-RRWorkOrder([string]$Plate, [string]$Bay, [switch]$NoDayRetry) {
   $script:Ctx.bayUsed = $null
+  $script:RRLastRuleId = ''; $mileageAsked = $false
   Open-RRMenu
   $qa = Wait-RRUi -Name 'Quick Access'
   $item = @(Select-RRUi (Get-RRUi) -Name 'Workorder' -Type Text -Region @(0, $qa.CY, 380, 1040) | Sort-Object CY)[0]
@@ -148,13 +149,22 @@ function Open-RRWorkOrder([string]$Plate, [string]$Bay, [switch]$NoDayRetry) {
   $hit = Wait-RRUi -Name $Plate -Type Text -Region @(960, 150, 1920, 900) -TimeoutSec 15 -Optional
   if (-not $hit) { Block "The vehicle $Plate was not found in MAC1 (Vehicles List, Plate Number). Set another QA vehicle in Settings." }
   Invoke-RRClickAt $hit.CX $hit.CY 2500
-  $skip = Wait-RRUi -Name 'Skip' -Type Button -TimeoutSec 6 -Optional
-  if ($skip) { Invoke-RRClickAt $skip.CX $skip.CY 1500 }
+  # MAC1 1.2.605 asks the mileage first (Enter mileage, with Skip when the vehicle has a reading).
+  $mp = Wait-RRUi -Match '^\s*(Enter mileage|Skip)\s*$' -TimeoutSec 6 -Optional
+  if ($mp) { $mileageAsked = $true; if (-not (Complete-RRMileage)) { $skip = Find-RRUi -Name 'Skip' -Type Button; if ($skip) { Invoke-RRClickAt $skip.CX $skip.CY 1500 } } }
   Invoke-RRClick -Name 'Continue' -Type Button -WaitMs 3500 | Out-Null
   $deadline = (Get-Date).AddSeconds(20)
   $reusedOpen = $false
   while ((Get-Date) -lt $deadline) {
-    if (Find-RRUi -Prefix 'WO No.') { $reusedOpen = $true; break }
+    # Straight to the work order (no bay asked): an open work order of the vehicle when MAC1 said so (its
+    # open-WO box) or its cart has lines; a new one when MAC1 asked the mileage (2026-12-21, Demo Branch
+    # opens a new work order without the bay screen and with no WO number yet).
+    if (Find-RRUi -Prefix 'WO No.') {
+      Start-Sleep -Milliseconds 800
+      $hasLines = -not (Find-RRUi -Name 'There are no items added' -Type Text)
+      $reusedOpen = ($script:RRLastRuleId -like 'open-wo*') -or $hasLines -or (-not $mileageAsked -and -not ($null -ne $script:RRBranchBays))
+      break
+    }
     if (Find-RRUi -Name 'Add Bay' -Type Button) { break }
     Start-Sleep -Milliseconds 700
   }
@@ -170,7 +180,13 @@ function Open-RRWorkOrder([string]$Plate, [string]$Bay, [switch]$NoDayRetry) {
       $b = @($bays | Where-Object { (& $stateOf $_) -eq 'Available' })[0]
       if ($b) { Write-RRAutoLog "Using the available bay $($b.Name.Trim())" }
     }
-    if (-not $b) { Block "No available bay was found on the Bay screen." }
+    if (-not $b -and $bays.Count -and -not @($bays | Where-Object { & $stateOf $_ }).Count) {
+      # The Bay screen of this branch shows no Available or Occupied state (Demo Branch, 1.2.605): the bay of
+      # the run, else the first one.
+      $b = @($bays | Where-Object { $_.Name.Trim().StartsWith($Bay) })[0]; if (-not $b) { $b = $bays[0] }
+      Write-RRAutoLog "The Bay screen shows no bay state: using $($b.Name.Trim())"
+    }
+    if (-not $b) { Block "No available bay was found on the Bay screen$(if ($bays.Count) { " (bays: $((@($bays | ForEach-Object { "$($_.Name.Trim()) $(& $stateOf $_)" })) -join ', '))" })." }
     $script:Ctx.bayUsed = $b.Name.Trim()
     Invoke-RRClickAt $b.CX $b.CY 900
     Invoke-RRClick -Prefix 'Assign' -Type Button -WaitMs 4000 | Out-Null
@@ -196,6 +212,9 @@ function Get-RRWoNumber {
   if (-not $t) { return $null }
   $m = [regex]::Match($t.Name, '(WO\s*-\s*[A-Z]+_\d+)')
   if ($m.Success) { return ($m.Groups[1].Value -replace '\s*-\s*', ' - ') }
+  # Other companies show the number without the 'WO - ' part ('WO No. #TO_1000023', Demo Company 1.2.605).
+  $m = [regex]::Match($t.Name, '#\s*([A-Z]+_\d+)')
+  if ($m.Success) { return $m.Groups[1].Value }
   return $null
 }
 

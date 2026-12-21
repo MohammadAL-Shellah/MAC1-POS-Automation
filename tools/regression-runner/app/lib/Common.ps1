@@ -223,21 +223,25 @@ function Get-RRSqlPassword($Settings, [string]$Key = 'sqlPasswordEnc') {
 
 # Checks the settings needed by an execution mode before a run. Returns @{ ok; errors; warnings }.
 # Mode A needs the database settings; mode B needs none of them.
-function Test-RRConfig($Settings, [string]$Mode) {
+function Test-RRConfig($Settings, [string]$Mode, [switch]$Strict) {
   $err = @(); $warn = @()
+  # What the runner finds in MAC1 by itself at the start of every run (branch, Branch ID, stores, bay) never
+  # stops a run (2026-12-21: the tool must work for anyone it is given to); only -Strict reports them as errors.
+  $soft = { param($t) if ($Strict) { $script:RRCfgErr += $t } else { $script:RRCfgWarn += "$t (the run takes it from MAC1)" } }
+  $script:RRCfgErr = @(); $script:RRCfgWarn = @()
   $guid = '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
   foreach ($n in @($script:RRConfigNotes)) { if ($n -and $warn -notcontains $n) { $warn += $n } }
   foreach ($k in @('companyLabel', 'environmentLabel', 'mac1Process', 'autoPlate', 'autoService', 'autoProduct', 'autoReturnItem', 'autoOpeningCash')) {
     if (-not [string]$Settings[$k]) { $err += "Team setting '$k' is empty in app\data\team.json." }
   }
   if ([string]$Settings['autoOpeningCash'] -and ([string]$Settings['autoOpeningCash']) -notmatch '^\d+(\.\d+)?$') { $err += "Team setting 'autoOpeningCash' must be a number (it is '$($Settings['autoOpeningCash'])')." }
-  if (-not [string]$Settings['branchLabel']) { $err += 'Your branch name is empty: Settings, My settings, Branch name (as MAC1 shows it in its header).' }
+  if (-not [string]$Settings['branchLabel']) { & $soft 'Your branch name is empty' }
   $bid = ([string]$Settings['branchId']).Trim()
-  if ($bid -and $bid -notmatch $guid) { $err += "Your Branch ID '$bid' is not a GUID." }
+  if ($bid -and $bid -notmatch $guid) { & $soft "Your Branch ID '$bid' is not a GUID" }
   $stores = @(([string]$Settings['storeIds']) -split '[,;\s]+' | Where-Object { $_ })
-  foreach ($sid in $stores) { if ($sid -notmatch $guid) { $err += "Store ID '$sid' is not a GUID." } }
+  foreach ($sid in $stores) { if ($sid -notmatch $guid) { & $soft "Store ID '$sid' is not a GUID" } }
   $sb = ([string]$Settings['storeBranchId']).Trim()
-  if ($stores.Count -and $sb -and $bid -and $sb -ne $bid) { $err += 'Your store IDs were chosen for another branch. Choose the stores of your branch again in Settings.' }
+  if ($stores.Count -and $sb -and $bid -and $sb -ne $bid) { & $soft 'Your store IDs were chosen for another branch' }
   if ($Mode -eq 'A') {
     foreach ($k in @('sqlServer', 'sqlDatabase')) { if (-not [string]$Settings[$k]) { $err += "Mode A: team setting '$k' is empty." } }
     if (-not [string]$Settings['sqlUser']) { $err += 'Mode A: your SQL login is empty (Settings, My settings).' }
@@ -245,10 +249,11 @@ function Test-RRConfig($Settings, [string]$Mode) {
       'none' { $err += 'Mode A: no SQL password is saved for your Windows user (Settings, My settings).' }
       'unreadable' { $err += 'Mode A: the saved SQL password cannot be read by this Windows user (it was saved by another user or on another PC). Enter it again in Settings.' }
     }
-    if (-not $bid) { $err += 'Mode A: your Branch ID is empty: the DB checks need it (Settings, My settings, Stores of my branch).' }
-    if (-not $stores.Count) { $err += 'Mode A: your store IDs are empty: the stock checks need them (Settings, My settings, Stores of my branch).' }
+    if (-not $bid) { & $soft 'Mode A: your Branch ID is empty' }
+    if (-not $stores.Count) { & $soft 'Mode A: your store IDs are empty' }
   } elseif ($Mode -ne 'B') { $err += "Unknown execution mode '$Mode'." }
   if ((Get-RRSecretState $Settings 'mac1PasswordEnc') -eq 'unreadable') { $warn += 'The saved MAC1 password cannot be read by this Windows user; enter it again when the run asks.' }
+  $err += $script:RRCfgErr; $warn += $script:RRCfgWarn
   return @{ ok = (-not $err.Count); errors = $err; warnings = $warn }
 }
 

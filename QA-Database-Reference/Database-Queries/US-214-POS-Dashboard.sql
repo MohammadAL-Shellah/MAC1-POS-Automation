@@ -3260,3 +3260,122 @@ JOIN   SalInvoiceReceiptPayment p ON p.InvoiceReceiptID = r.ID JOIN GenLkpPaymen
 JOIN   SalWorkOrder wo ON wo.ID = link.WorkOrderID
 WHERE  wo.WorkOrderNumber IN ('WO - TO_11000280','WO - TO_11000281') ORDER BY r.InvoiceReceiptDate;
 -- [R23] end
+
+-- ============================================================================================================
+-- Section R, Regression Run 89 (Smoke), build 1.2.606, Portal 2026.12.21.2, 2026-12-21, QA - Company, branch Alshellah
+-- Run each block in SSMS on the QA - Company database (MacOne_255b989c...).
+-- ============================================================================================================
+
+-- [R24] start
+-- Test case: TC-WO-001, TC-WO-010, TC-WO-020, TC-WO-031, TC-WO-050, TC-VIS-014 (Regression Run 89)
+-- Purpose  : The work orders of the run, their status and the invoice each one made.
+-- Expected : 508, 509, 510 status 2 (Submitted) with one invoice each (INV 359 600.00, 360 50.00, 361 25.00);
+--            511 (1111BBB, Battery 70Ah), 512 (sticker check) and 514 (8989RGB, REG-INT-001 check) voided (status 3) with no invoice.
+-- Status   : Verified (Run 89, 2026-12-21, result matches the screen)
+SELECT wo.WorkOrderNumber, wo.DocumentStatusID AS WO_Status, v.VehiclePlate,
+       inv.InvoiceNumber, inv.InvoiceBeforeTaxAmount AS Net, inv.InvoiceTaxAmount AS VAT, inv.InvoiceTotalAmount AS Total, inv.InvoiceDate
+FROM   SalWorkOrder wo
+JOIN   AutVehicle v ON v.ID = wo.VehicleID
+LEFT JOIN SalWorkOrderInvoice link ON link.WorkOrderID = wo.ID          -- linking table (FK metadata)
+LEFT JOIN SalInvoice inv ON inv.ID = link.InvoiceID
+WHERE  wo.WorkOrderNumber IN ('WO - TO_11000508', 'WO - TO_11000509', 'WO - TO_11000510', 'WO - TO_11000511', 'WO - TO_11000512', 'WO - TO_11000514')
+ORDER BY wo.WorkOrderNumber;
+-- [R24] end
+
+-- [R25] start
+-- Test case: TC-WO-031, TC-VIS-014 (Regression Run 89)
+-- Purpose  : The lines of the run's work orders (item, quantity, price, net, tax).
+-- Expected : 508 Car Wash 1 x 86.96 and Tire - Item 1 x 434.78; 509 QA_SST Oil Change Service 43.48; 510 QA_SST Brake Check 21.74;
+--            511 Battery 70Ah 1 x 85.00 + 12.75 (the removed Oil Change line not present).
+-- Status   : Verified (Run 89, 2026-12-21, result matches the screen)
+SELECT wo.WorkOrderNumber, i.ItemName, li.*
+FROM   SalWorkOrderItem li
+JOIN   SalWorkOrder wo ON wo.ID = li.WorkOrderID
+JOIN   InvItem i ON i.ID = li.ItemID
+WHERE  wo.WorkOrderNumber IN ('WO - TO_11000508', 'WO - TO_11000509', 'WO - TO_11000510', 'WO - TO_11000511', 'WO - TO_11000512')
+ORDER BY wo.WorkOrderNumber;
+-- [R25] end
+
+-- [R26] start
+-- Test case: TC-WO-040, TC-PM-011 (Regression Run 89)
+-- Purpose  : Every payment line of the run's invoices, with the Tabby details.
+-- Expected : INV 359 Cash 600.00; INV 360 Tabby 50.00 with HolderName 'QA Run89 Holder', HolderEmail 'qa.run89@example.com',
+--            TabbyPaymentNo 'TB-RUN89-001', ReferenceNo 'REF-RUN89-001', ApprovalCode 'APR-89', CashierNotes 'Smoke Run 89 Tabby';
+--            INV 361 Cash 25.00.
+-- Status   : Verified (Run 89, 2026-12-21, result matches the screen)
+SELECT inv.InvoiceNumber, m.PaymentMethodName, p.PaymentMethodID, p.PaymentAmount, r.InvoiceReceiptDate,
+       JSON_VALUE(p.PaymentInfoJson, '$.HolderName')         AS HolderName,
+       JSON_VALUE(p.PaymentInfoJson, '$.HolderMobileNumber') AS HolderMobile,
+       JSON_VALUE(p.PaymentInfoJson, '$.HolderEmail')        AS HolderEmail,
+       JSON_VALUE(p.PaymentInfoJson, '$.TabbyPaymentNo')     AS TabbyPaymentNo,
+       JSON_VALUE(p.PaymentInfoJson, '$.ReferenceNo')        AS ReferenceNo,
+       JSON_VALUE(p.PaymentInfoJson, '$.ApprovalCode')       AS ApprovalCode,
+       JSON_VALUE(p.PaymentInfoJson, '$.CashierNotes')       AS CashierNotes
+FROM   SalInvoice inv
+JOIN   SalInvoiceReceiptInvoice ri ON ri.InvoiceID = inv.ID                  -- receipt-invoice linking table
+JOIN   SalInvoiceReceipt r ON r.ID = ri.InvoiceReceiptID
+JOIN   SalInvoiceReceiptPayment p ON p.InvoiceReceiptID = r.ID
+JOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE  inv.InvoiceNumber IN ('INV - TO_11000359', 'INV - TO_11000360', 'INV - TO_11000361')
+ORDER BY inv.InvoiceNumber;
+-- [R26] end
+
+-- [R27] start
+-- Test case: TC-WO-070, TC-WO-065 (Regression Run 89), stock quantity check
+-- Purpose  : Store rows of the run's invoices and the Tire - Item balance per store.
+-- Expected : INV 359: Tire - Item -1 at cost 55.00 in Mohammad Store Branch - 2 (balance 2 -> 1); Car Wash, Oil Change and Brake Check
+--            are services with no row; the return of INV 361 (service) adds no row.
+-- Status   : Executed (Run 89, 2026-12-21): Tire row and balance as expected; the return of INV 361 added a +1 row for the
+--            service QA_SST Brake Check at cost 0 (known, closed draft e-20261120-007)
+SELECT inv.InvoiceNumber, i.ItemName, s.StoreName, t.BaseItemQuantity, t.ItemCost, t.DocumentDate
+FROM   InvStoreTransaction t
+JOIN   InvItem i ON i.ID = t.ItemID
+JOIN   InvStore s ON s.ID = t.StoreID
+JOIN   SalInvoice inv ON inv.ID = t.DocumentID
+WHERE  inv.InvoiceNumber IN ('INV - TO_11000359', 'INV - TO_11000360', 'INV - TO_11000361')
+ORDER BY t.DocumentDate;
+SELECT s.StoreName, SUM(t.BaseItemQuantity) AS Qty_Now
+FROM   InvStoreTransaction t
+JOIN   InvStore s ON s.ID = t.StoreID
+WHERE  t.ItemID = '420DF5D9-376F-405C-BA38-9D4C53C6A883'      -- Tire - Item
+GROUP BY s.StoreName;
+-- [R27] end
+
+-- [R28] start
+-- Test case: TC-WO-065 (Regression Run 89)
+-- Purpose  : Return RTN - TO_11000036 of INV - TO_11000361 and its Cash refund.
+-- Expected : Return 25.00 (21.74 + 3.26), one refund line Cash 25.00.
+-- Status   : Verified (Run 89, 2026-12-21, result matches the screen)
+SELECT r.ReturnNumber, r.ReturnDate, r.ReturnBeforeTaxAmount, r.ReturnTaxAmount, r.ReturnTotalAmount, r.DocumentStatusID
+FROM   SalReturn r
+WHERE  r.ReturnNumber = 'RTN - TO_11000036';
+SELECT rr.ReturnReceiptDate, m.PaymentMethodName, p.PaymentAmount
+FROM   SalReturnReceiptPayment p
+JOIN   SalReturnReceipt rr ON rr.ID = p.ReturnReceiptID
+JOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE  rr.BranchID = 'ff31fb19-e1c3-4f75-834b-7341cfe74817' AND CAST(rr.ReturnReceiptDate AS DATE) = '2026-12-21';
+-- [R28] end
+
+-- [R29] start
+-- Test case: TC-POS-005, TC-POS-022, TC-POS-031 and the Executive Summary check (Regression Run 89)
+-- Purpose  : Today's totals of branch Alshellah from the database, to compare with the Overview and Cash tabs.
+-- Expected : Invoices 675.00 (net 586.96, VAT 88.04); returns 25.00 (21.74, 3.26); Daily Sales 650.00, Net 565.22, VAT 84.78;
+--            Cash received 625.00, refunded 25.00; Tabby 50.00; cost of goods 55.00, Gross Profit 510.22.
+-- Status   : Verified (Run 89, 2026-12-21, result matches the screen)
+DECLARE @B UNIQUEIDENTIFIER = 'ff31fb19-e1c3-4f75-834b-7341cfe74817', @D DATE = '2026-12-21';
+SELECT 'Invoices' AS Doc, COUNT(*) AS Cnt, SUM(InvoiceTotalAmount) AS Total, SUM(InvoiceBeforeTaxAmount) AS Net, SUM(InvoiceTaxAmount) AS VAT
+FROM   SalInvoice WHERE BranchID = @B AND CAST(InvoiceDate AS DATE) = @D AND DocumentStatusID = 2
+UNION ALL
+SELECT 'Returns', COUNT(*), SUM(ReturnTotalAmount), SUM(ReturnBeforeTaxAmount), SUM(ReturnTaxAmount)
+FROM   SalReturn WHERE BranchID = @B AND CAST(ReturnDate AS DATE) = @D;
+SELECT m.PaymentMethodName, SUM(p.PaymentAmount) AS Received
+FROM   SalInvoiceReceiptPayment p
+JOIN   SalInvoiceReceipt r ON r.ID = p.InvoiceReceiptID
+JOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE  r.BranchID = @B AND CAST(r.InvoiceReceiptDate AS DATE) = @D
+GROUP BY m.PaymentMethodName;
+SELECT SUM(-t.BaseItemQuantity * t.ItemCost) AS COGS_Today
+FROM   InvStoreTransaction t
+JOIN   SalInvoice inv ON inv.ID = t.DocumentID
+WHERE  inv.BranchID = @B AND CAST(inv.InvoiceDate AS DATE) = @D;
+-- [R29] end

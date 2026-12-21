@@ -1,0 +1,26 @@
+Case	TCID	Outcome	Comment
+REG-APP-001	2263	Passed	Login with username/Email (QA user from .env) on V 1.2.606 QA; My companies shows QA - Company; dashboard opens on branch Alshellah, day TO_11000057.
+REG-APP-002	2264	Blocked	Day TO_11000057 was already open since 09:27 with Opening Cash Balance 500.00 before the run started; a new Open Day needs Close Day first, which needs the Admin PIN (blocker e-20261202-019). Opening balance 500 shown on Cash tab.
+REG-APP-003	2265	Passed	Portal change (new customer QA_REG89 Customer and vehicle 8989RGB, both Submitted) reached the app after Menu > System & Devices > Sync: 'Sync Completed'; plate search finds 8989RGB KIA SPORTAGE.
+TC-WO-001	2198	Passed	WO TO_11000508 opened on 5281DRB, mileage 52,000 saved, Bay - 01 assigned (DB R24: status 2 after payment).
+TC-WO-010	2206	Passed	Car Wash added to WO 508 once, qty 1, 100.00 / Box (DB R25 line Car Wash qty 1).
+TC-WO-020	2215	Passed	Prices from the branch default price list: Car Wash 100.00, Tire - Item 500.00 (incl. VAT); invoice price list Default in the Portal.
+TC-WO-031	2221	Passed	Cart total 600.00, Sub-total 521.74, Tax 78.26 for Car Wash + Tire; DB R24 INV 359 net 521.74, VAT 78.26, total 600.00.
+TC-WO-040	2225	Passed	Paid 600.00 in Cash, Remaining 0, Share Options opened; DB R26 one Cash line 600.00.
+TC-WO-050	2234	Passed	New invoice INV - TO_11000359 created for WO 508 (DB R24 link SalWorkOrderInvoice, Submitted).
+TC-WO-053	2237	Passed	Checked on the print output (POS-80C unavailable, printed with Microsoft Print to PDF): lines Car Wash 86.96 + 13.04 = 100.00, Tire 434.78 + 65.22 = 500.00, totals 521.74 / 78.26 / 600.00, Cash 600.00, mileage 52000. Paper not seen. Note: Price column shows 87 and 435 without decimals (question e-20261221-008).
+TC-WO-054	2238	Passed	QR on the invoice decoded (ZATCA TLV): seller QA - Company, VAT 312345678912333, time 2026-12-21T14:46:20, total 600.00, VAT 78.26.
+TC-WO-065	2247	Passed	WO TO_11000510 QA_SST Brake Check 25.00 Cash (INV 361), Full Return RTN - TO_11000036 Customer Return, refund Cash 25.00 (DB R28: 21.74 + 3.26, refund line Cash 25). Known: the return added a +1 store row for the service (closed draft e-20261120-007).
+TC-WO-070	2248	Passed	Tire - Item in Mohammad Store Branch - 2: 2 -> 1 on Inventory tab; Stock Value -55.00; DB R27 row -1 at cost 55.00, balance 1.
+TC-WO-080	2254	Passed	Portal: WO - TO_11000508 Submitted; Sales Invoice INV - TO_11000359 Submitted, Mohammad Al-Khatib, price list Default, 521.74 + 78.26 = 600.00.
+TC-VIS-014	2335	Passed	WO TO_11000511 on 1111BBB, Vehicle Advisory > Add on Battery 70Ah: cart shows it once, qty 1, 97.75; totals 85.00 + 12.75 (DB R25 one line). WO voided after the check.
+TC-PM-011	2495	Passed	Run on 5281DRB with 50.00 (WO TO_11000509, QA_SST Oil Change Service) instead of 1111AAA / 100.00 (QA vehicle rule). Tabby with all fields; Remaining 0, INV 360; DB R26 PaymentMethodID 6, 50.00, HolderName, Mobile, Email, TabbyPaymentNo, ReferenceNo, ApprovalCode, CashierNotes as typed.
+TC-SOC-036	2071	Blocked	Hard Copy offers Invoice 3 Inch on POS-80C; POS-80C is not connected ('Printer Unavailable'), so the configured printer could not print. The fallback to Microsoft Print to PDF worked. Then 'Shared successfully ... via email' was shown for a hard copy (known question e-20261217-002).
+TC-SST-013	1991	Failed	WO TO_11000512, 5281DRB at 120,000 km, QA_SST Oil Change Service: Next mileage 125,000 and Next date 21 Jun 2027 correct. The sticker preview and the printed sticker (PDF, POS-80C unavailable) show 'Current mileage' with no value and no service name. Draft e-20261221-007.
+TC-SST-038	2016	Blocked	WO TO_11000509 with QA_SST Oil Change Service paid: no sticker printed automatically and no message; the sticker printer POS-80C is not connected, so the automatic print cannot be judged.
+TC-POS-005	1890	Passed	Daily Sales after the run's documents 650.00 = 600 + 50 + 25 - 25 refund; Refunds 25.00, Fully Refunded 1 (DB R29 before other users' sales: invoices 675.00, returns 25.00).
+TC-POS-022	1907	Passed	Cash tab: Opening 500.00, Cash Sales 625.00, Cash Refunds 25.00; Expected Cash 20,547.50 -> 21,147.50 (+600.00, carries days not closed by design).
+TC-POS-031	1926	Passed	Gross Profit 510.22 = Net 565.22 - COGS 55.00 (Tire); later with other users' sales 871.62 = 926.62 - 55.00 (DB R29 COGS 55.00).
+REG-PRT-001	2267	Passed	Portal 2026.12.21.2 login with the QA user: no Application Error; Inventory > Item list loads (21 rows on the page).
+REG-PRT-002	2268	Passed	Portal Sales Invoice INV - TO_11000359 > Show in Report: Invoice 3 Inch, 1 page, same lines and totals as the app print; QR checked on the app print output (TC-WO-054).
+REG-INT-001	2270	Passed	Portal: customer QA_REG89 Customer (Default group, Dollar, billing address) Submitted, vehicle 8989RGB Passenger Car KIA SPORTAGE Submitted. App after Sync: plate found, WO header shows QA_REG89 Customer (WO 514 voided after the check).
