@@ -75,9 +75,17 @@ function New-RROwnVehicle($Ids, [switch]$DryRun) {
   $hit = Wait-RRUi -Name $Ids.customer -Type Text -Region @(1160, 160, 1920, 900) -TimeoutSec 8
   Invoke-RRClickAt $hit.CX $hit.CY 1500
   $yr = Wait-RRUi -Name 'Year' -TimeoutSec 5 -Optional
-  if ($yr) { Invoke-RRClickAt $yr.CX ($yr.CY + 30) 500; Send-RRText $Ids.year; Invoke-RRClickAt 600 820 600 }
+  # The Year field moves down when the customer is chosen: click on the field itself (the label sits in it).
+  if ($yr) { Invoke-RRClickAt $yr.CX ($yr.CY + 8) 500; Send-RRText $Ids.year; Invoke-RRClickAt 600 820 600 }
   if ($DryRun) { Write-RRAutoLog 'Dry run: Cancel instead of Create.'; Invoke-RRClick -Name 'Cancel' -Type Button -WaitMs 2500 | Out-Null; $b0 = @(Get-RRUi | Where-Object { $_.Id -eq 'BackIcon' } | Sort-Object CX)[0]; if ($b0) { Invoke-RRClickAt $b0.CX $b0.CY 2500 }; return }
   Invoke-RRClick -Name 'Create' -Type Button -WaitMs 4000 | Out-Null
+  # Create does nothing while a required field is empty (no message, seen with an empty Year, 1.2.606): when
+  # the form is still there, the + of the Year sets it and Create is pressed again.
+  if ((Find-RRUi -Name 'Create' -Type Button) -and (Find-RRUi -Name 'Vehicle Make' -Type Text)) {
+    $yr2 = @(Get-RRUi | Where-Object { $_.Name -and $_.Name.Trim() -eq 'Year' } | Sort-Object CY)[-1]
+    $plus = $null; if ($yr2) { $plus = @(Get-RRUi | Where-Object { $_.Type -in @('Button', 'Text', 'Image') -and $_.CX -gt 1050 -and $_.CX -lt 1140 -and [Math]::Abs($_.CY - ($yr2.CY + 20)) -le 35 } | Sort-Object CX)[-1] }
+    if ($plus) { Write-RRAutoLog 'Create did not save the vehicle: setting the Year with + and pressing Create again.'; Invoke-RRClickAt $plus.CX $plus.CY 800; Invoke-RRClick -Name 'Create' -Type Button -WaitMs 4000 | Out-Null }
+  }
   $seen = $false; $t0 = Get-Date
   while (((Get-Date) - $t0).TotalSeconds -lt 30 -and -not $seen) {
     if ((Find-RRUi -Name $Ids.plate -Type Text) -or (Find-RRUi -Name 'Enter mileage' -Type Text)) { $seen = $true; break }

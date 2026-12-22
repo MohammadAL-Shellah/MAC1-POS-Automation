@@ -377,3 +377,115 @@ SELECT 'Expected = Openings + In - Out',
      + (SELECT SUM(PaymentAmount) FROM CashInOnce)
      - (SELECT SUM(PaymentAmount) FROM CashOutOnce);
 GO
+
+-- =====================================================================
+-- Section C: Story update review 432 + 431 (Open Day) integration   |   2026-12-22
+-- 432 rev 121 (2026-12-17): "Add log for all actions in closing screen"; rev 127 AC lists SalWorkingDayLog and
+-- SalWorkingDayPaymentCounted. 431 revs 85-94 (2026-12-15/16): Lift in drawer, DisplayLiftCashBalance,
+-- DisplayStartbalanceValue, DefaultStartCashBalanceAmount, EditStartBalance, MustCloseDayBeforeOpening.
+-- =====================================================================
+
+-- C1
+-- Test case: Preparation (mapping, story update)
+-- Purpose  : Columns of the two tables new in the 432 AC (rev 127): the working day log and the payment counted table.
+-- Expected : SalWorkingDayLog and SalWorkingDayPaymentCounted exist with their columns (other AC tables are mapped in A1).
+-- Status   : Executed 2026-12-22 in SSMS (ReadUser, QA - Company), screenshot US432_db_Cn_raw.png
+SELECT c.TABLE_NAME, c.ORDINAL_POSITION, c.COLUMN_NAME, c.DATA_TYPE, c.IS_NULLABLE
+FROM INFORMATION_SCHEMA.COLUMNS c
+WHERE c.TABLE_NAME IN ('SalWorkingDayLog', 'SalWorkingDayPaymentCounted')
+ORDER BY c.TABLE_NAME, c.ORDINAL_POSITION;
+GO
+
+-- C2
+-- Test case: Preparation (mapping, story update)
+-- Purpose  : Foreign keys of the new tables, from metadata.
+-- Expected : SalWorkingDayLog and SalWorkingDayPaymentCounted link to SalWorkingDay (and to users or payment methods).
+-- Status   : Executed 2026-12-22 in SSMS (ReadUser, QA - Company), screenshot US432_db_Cn_raw.png
+SELECT fk.name AS FK_Name,
+       OBJECT_NAME(fk.parent_object_id) AS Child_Table, COL_NAME(fkc.parent_object_id, fkc.parent_column_id) AS Child_Column,
+       OBJECT_NAME(fk.referenced_object_id) AS Parent_Table, COL_NAME(fkc.referenced_object_id, fkc.referenced_column_id) AS Parent_Column
+FROM sys.foreign_keys fk
+JOIN sys.foreign_key_columns fkc ON fkc.constraint_object_id = fk.object_id
+WHERE OBJECT_NAME(fk.parent_object_id) IN ('SalWorkingDayLog', 'SalWorkingDayPaymentCounted')
+   OR OBJECT_NAME(fk.referenced_object_id) IN ('SalWorkingDayLog', 'SalWorkingDayPaymentCounted')
+ORDER BY Child_Table, Child_Column;
+GO
+
+-- C3
+-- Test case: Preparation (settings, 431 + 432)
+-- Purpose  : Open Day and Close Day settings after the story changes, with the branch value of Alshellah.
+-- Expected : DisplayLiftCashBalance, DisplayStartbalanceValue, DefaultStartCashBalanceAmount, MustCloseDayBeforeOpening,
+--            WorkingDayStartTime/EndTime, TillMode, AllowKeepPendingVouchersInEOD, AllowOpenCloseWorkingDay, HideNetCash.
+-- Status   : Executed 2026-12-22 in SSMS (ReadUser, QA - Company), screenshot US432_db_Cn_raw.png
+SELECT s.ID, s.SettingCode, s.SettingValue AS DefaultValue,
+       (SELECT TOP 1 v.SettingValue FROM GenSettingValueCompany v WHERE v.SettingID = s.ID) AS CompanyValue,
+       (SELECT TOP 1 v.SettingValue FROM GenSettingValueBranch v JOIN GenBranch b ON b.ID = v.BranchID
+         WHERE v.SettingID = s.ID AND b.BranchName = 'Alshellah') AS AlshellahValue,
+       STUFF((SELECT ', ' + o.SettingOptionName + '=' + o.SettingValue FROM GenLkpSettingOption o WHERE o.SettingID = s.ID FOR XML PATH('')), 1, 2, '') AS Options
+FROM GenLkpSetting s
+WHERE s.SettingCode LIKE '%Lift%' OR s.SettingCode LIKE '%StartBalance%' OR s.SettingCode LIKE '%StartCash%'
+   OR s.SettingCode LIKE '%WorkingDay%' OR s.SettingCode LIKE '%CloseDay%' OR s.SettingCode LIKE '%Till%'
+   OR s.SettingCode LIKE '%EOD%' OR s.SettingCode LIKE '%NetCash%' OR s.SettingCode LIKE '%LeftCash%'
+   OR s.SettingCode LIKE '%Keep%' OR s.SettingCode LIKE '%Discrepancy%' OR s.SettingCode LIKE '%Opening%'
+ORDER BY s.SettingCode;
+GO
+
+-- C4
+-- Test case: Preparation (permissions, 431 + 432)
+-- Purpose  : Permissions of both stories after the changes.
+-- Expected : CloseWorkingDay, EditNetAmountValue, OpenCashDrawer, EditStartBalance, OpenWorkingDay (or similar).
+-- Status   : Executed 2026-12-22 in SSMS (ReadUser, QA - Company), screenshot US432_db_Cn_raw.png
+SELECT p.ID, p.SystemPermissionCode, p.SystemPermissionName
+FROM SecLkpSystemPermission p
+WHERE p.SystemPermissionCode LIKE '%Day%' OR p.SystemPermissionCode LIKE '%Balance%' OR p.SystemPermissionCode LIKE '%Drawer%'
+   OR p.SystemPermissionCode LIKE '%NetAmount%' OR p.SystemPermissionCode LIKE '%Void%' OR p.SystemPermissionCode LIKE '%Holding%'
+ORDER BY p.ID;
+GO
+
+-- C5
+-- Test case: Preparation (current data)
+-- Purpose  : Working days of Alshellah now (open and closed), with close amounts and rows in the new tables.
+-- Expected : Closed days have IsClosed = 1 and close amounts; log and payment counted rows exist for closed days.
+-- Status   : Executed 2026-12-22 in SSMS (ReadUser, QA - Company), screenshot US432_db_Cn_raw.png
+SELECT w.WorkingDayNumber, CONVERT(varchar(10), w.WorkingDayDate, 120) AS DayDate, w.IsClosed,
+       CONVERT(varchar(16), w.OpenDate, 120) AS Opened, CONVERT(varchar(16), w.CloseDate, 120) AS Closed,
+       w.OpenBalanceCashAmount, w.CloseSystemCashAmount, w.CloseActualCashAmount, w.CloseDepositCashAmount, w.CloseLeftCashAmount,
+       (SELECT COUNT(*) FROM SalWorkingDayCashCounted c WHERE c.WorkingDayID = w.ID) AS CashCountedRows,
+       (SELECT COUNT(*) FROM SalCashDrawerLog l WHERE l.WorkingDayID = w.ID) AS DrawerLogRows
+FROM SalWorkingDay w
+JOIN GenBranch b ON b.ID = w.BranchID
+WHERE b.BranchName = 'Alshellah'
+ORDER BY w.WorkingDayDate DESC, w.OpenDate DESC;
+GO
+
+-- C6
+-- Test case: Preparation (log, 432 "Add log for all actions in closing screen", 6.2, 6.3)
+-- Purpose  : Open and close history of the Alshellah days in SalWorkingDayLog, newest first, with the user.
+-- Expected : One row per open and per close (IsClosed 0 or 1) with the amounts of that moment; reopen visible as a new row.
+-- Status   : Executed 2026-12-22 in SSMS (ReadUser, QA - Company), screenshot US432_db_Cn_raw.png
+SELECT TOP 40 w.WorkingDayNumber, CONVERT(varchar(10), w.WorkingDayDate, 120) AS DayDate,
+       l.IsClosed, CONVERT(varchar(19), l.CreatedDate, 120) AS LogTime, u.UserName,
+       l.OpenBalanceCashAmount, l.CloseSystemCashAmount, l.CloseActualCashAmount, l.CloseDepositCashAmount, l.CloseLeftCashAmount,
+       w.IsClosed AS DayIsClosedNow
+FROM SalWorkingDayLog l
+JOIN SalWorkingDay w ON w.ID = l.WorkingDayID
+JOIN GenBranch b ON b.ID = w.BranchID
+LEFT JOIN SecSystemUser u ON u.ID = l.SystemUserID
+WHERE b.BranchName = 'Alshellah'
+ORDER BY l.CreatedDate DESC;
+GO
+
+-- C7
+-- Test case: TC-CD-053, TC-CD-061
+-- Purpose  : Day 2026-11-16 after the walkthrough of build 1.2.610 (counted 910, Left 2000 typed, drawer opened without a reason, left with the back arrow).
+-- Expected : IsClosed = 0, all close amounts 0, no counted rows, no drawer log rows, no working day log rows from 2026-12-22 for this day.
+-- Status   : Verified 2026-12-22 in SSMS (ReadUser, QA - Company): IsClosed 0, amounts 0, no counted, drawer or log rows
+SELECT w.WorkingDayNumber, CONVERT(varchar(10), w.WorkingDayDate, 120) AS DayDate, w.IsClosed,
+       w.OpenBalanceCashAmount, w.CloseSystemCashAmount, w.CloseActualCashAmount, w.CloseDepositCashAmount, w.CloseLeftCashAmount,
+       (SELECT COUNT(*) FROM SalWorkingDayCashCounted c WHERE c.WorkingDayID = w.ID) AS CountedRows,
+       (SELECT COUNT(*) FROM SalCashDrawerLog l WHERE l.WorkingDayID = w.ID) AS DrawerLogRows,
+       (SELECT COUNT(*) FROM SalWorkingDayLog g WHERE g.WorkingDayID = w.ID) AS DayLogRows, w.ModifiedOn
+FROM SalWorkingDay w
+JOIN GenBranch b ON b.ID = w.BranchID
+WHERE b.BranchName = 'Alshellah' AND w.WorkingDayDate = '2026-11-16';
+GO

@@ -1,0 +1,74 @@
+{
+ "currency": "SAR",
+ "rounding": "Values as stored (2 decimals on screen, 6 in the database); no rounding applied before comparison",
+ "scope": "Branch Alshellah, all users; Sales tab read at 04:30 and 04:33, Cash tab at 03:50, Executive Summary at 03:59 on 22/12/2026",
+ "items": [
+  {
+   "metric": "Daily Sales 22/12 (incl. VAT, after returns)",
+   "screen": 2000.09,
+   "database": 2000.09,
+   "query": "R51",
+   "testCase": "TC-POS-078",
+   "scope": "Whole day, all users"
+  },
+  {
+   "metric": "Sales 21/12 to 22/12 (incl. VAT, after returns)",
+   "screen": 4101.12,
+   "database": 4101.12,
+   "query": "R51",
+   "testCase": "TC-POS-078",
+   "scope": "Two days, all users"
+  },
+  {
+   "metric": "Refunds 22/12",
+   "screen": 40.0,
+   "database": 40.0,
+   "query": "R34, R51",
+   "testCase": "TC-POS-046",
+   "scope": "Whole day"
+  },
+  {
+   "metric": "Gross Profit 22/12 at 03:59",
+   "screen": 1581.84,
+   "database": 1581.84,
+   "query": "R35",
+   "testCase": "TC-POS-031",
+   "scope": "Whole day",
+   "note": "Net 1,721.84 minus COGS 140.00; cost basis question e-20261130-055 still open"
+  },
+  {
+   "metric": "Tabby received 22/12",
+   "screen": 250.0,
+   "database": 250.0,
+   "query": "R32, R44",
+   "testCase": "TC-PM-011",
+   "scope": "Whole day"
+  },
+  {
+   "metric": "Tamara received 22/12",
+   "screen": 100.0,
+   "database": 100.0,
+   "query": "R44",
+   "testCase": "TC-PM-026",
+   "scope": "Whole day"
+  },
+  {
+   "metric": "Expected Cash Balance at 01:29",
+   "screen": 21993.66,
+   "database": null,
+   "query": "R30",
+   "testCase": "TC-POS-022",
+   "scope": "27 open days",
+   "note": "Rule over open days is question e-20261222-001"
+  },
+  {
+   "metric": "Inventory Value",
+   "screen": 693096.56,
+   "database": null,
+   "query": "Not run",
+   "testCase": "TC-POS-029",
+   "scope": "All stores of the branch",
+   "note": "No database recalculation was run"
+  }
+ ]
+}

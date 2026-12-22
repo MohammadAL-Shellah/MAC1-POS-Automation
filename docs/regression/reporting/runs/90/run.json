@@ -1,0 +1,38 @@
+{
+  "runId": 90,
+  "testPlanId": 2115,
+  "title": "Release Regression Smoke+Core+Full",
+  "executionDate": "2026-12-21",
+  "executionWindow": "16:55 to 18:25 (Asia/Amman)",
+  "mode": "A (UI + database)",
+  "preparedBy": "Mohammad Alshellah, Quality Assurance",
+  "environment": {
+    "posVersion": "1.2.606",
+    "posBuild": "946",
+    "posReleaseDate": "2026-12-20",
+    "portalVersion": "2026.12.21.2",
+    "apiVersion": "2026.12.21.2",
+    "databaseVersion": "2026.12.21.2",
+    "environment": "QA",
+    "company": "QA - Company",
+    "branch": "Alshellah",
+    "terminal": "TO_11 (M-ALSHELLAH)",
+    "businessDay": "TO_11000057, opened 2026-12-21 09:27 with 500.00",
+    "currency": "SAR",
+    "source": "About screen of MAC1 read during the run (evidence TC-ABT-012_ui_1_about_screen.png)"
+  },
+  "resultsFile": "../../../runs/Run90_results.tsv",
+  "evidenceFolder": "../../../../../QA-Database-Reference/Screenshots/Regression-Run90-1.2.606",
+  "historicalRuns": {"89": {"date": "2026-12-21", "build": "1.2.606", "evidenceFolder": "../../../../../QA-Database-Reference/Screenshots/Regression-Run89-1.2.606"}},
+  "historicalMarker": "Result of Regression Run 89",
+  "releaseCriteria": {
+    "source": "docs/regression/Regression_Plan.md sections 2, 3 and 13.2",
+    "rules": [
+      "A failed Smoke case rejects the build unless the business formally accepts it.",
+      "A failed Core case is reported to the user at once and needs a business decision.",
+      "Open High-severity findings need a fix and retest, or a formal risk acceptance, before release."
+    ]
+  },
+  "documents": "Work orders TO_11000515, 516, 517, 520 and pending 429 (paid); invoices INV - TO_11000364 to 368; credit note RTN - TO_11000037; WOs 518, 521, 522, 523 voided after their checks; items TO_11000015 and 016; opening balance OP - TO_11000023",
+  "printers": "Receipt and sticker printer POS-80C not connected; Microsoft Print to PDF used"
+}

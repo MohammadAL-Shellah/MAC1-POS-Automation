@@ -3379,3 +3379,850 @@ FROM   InvStoreTransaction t
 JOIN   SalInvoice inv ON inv.ID = t.DocumentID
 WHERE  inv.BranchID = @B AND CAST(inv.InvoiceDate AS DATE) = @D;
 -- [R29] end
+
+-- ============================================================================================================
+-- Section S, Regression Run 90 (Smoke + Core + Full), build 1.2.606, Portal 2026.12.21.2, 2026-12-21, QA - Company, branch Alshellah
+-- Run each block in SSMS on the QA - Company database (MacOne_255b989c...).
+-- ============================================================================================================
+
+-- [S1] start
+-- Test case: TC-WO-001, TC-WO-010, TC-WO-031, TC-WO-040, TC-WO-050 (Regression Run 90)
+-- Purpose  : WO - TO_11000515 (5281DRB, Bay - 01), its lines with tax, and invoice INV - TO_11000364 with its payment.
+-- Expected : WO status 2 with one invoice 500.30 (net 448.09, VAT 52.21) as on the screen; lines RService, Sticker Item,
+--            QA_SST AC Check, Item Price -01; one Cash payment 500.30.
+-- Status   : Written
+SELECT wo.WorkOrderNumber, wo.DocumentStatusID AS WO_Status, v.VehiclePlate, inv.InvoiceNumber,
+       inv.InvoiceBeforeTaxAmount AS Net, inv.InvoiceTaxAmount AS VAT, inv.InvoiceTotalAmount AS Total
+FROM   SalWorkOrder wo
+JOIN   AutVehicle v ON v.ID = wo.VehicleID
+LEFT JOIN SalWorkOrderInvoice link ON link.WorkOrderID = wo.ID
+LEFT JOIN SalInvoice inv ON inv.ID = link.InvoiceID
+WHERE  wo.WorkOrderNumber = 'WO - TO_11000515';
+SELECT i.ItemName, i.ItemTypeID, li.*
+FROM   SalWorkOrderItem li
+JOIN   SalWorkOrder wo ON wo.ID = li.WorkOrderID
+JOIN   InvItem i ON i.ID = li.ItemID
+WHERE  wo.WorkOrderNumber = 'WO - TO_11000515';
+SELECT inv.InvoiceNumber, m.PaymentMethodName, p.PaymentAmount
+FROM   SalInvoice inv
+JOIN   SalInvoiceReceiptInvoice ri ON ri.InvoiceID = inv.ID
+JOIN   SalInvoiceReceipt r ON r.ID = ri.InvoiceReceiptID
+JOIN   SalInvoiceReceiptPayment p ON p.InvoiceReceiptID = r.ID
+JOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE  inv.InvoiceNumber = 'INV - TO_11000364';
+-- [S1] end
+
+-- [S2] start
+-- Test case: TC-WO-070, TC-WO-071, stock quantity check, TC-POS-031 Gross Profit (Regression Run 90)
+-- Purpose  : Store rows written by INV - TO_11000364 (products only, at item cost) and today's cost of goods sold.
+-- Expected : one Stock Out row per product line at its cost, no row for the services; Inventory Value fell by 162.00 on the
+--            dashboard, so the cost of the rows should add up to 162.00; Gross Profit = Net Sales - COGS.
+-- Status   : Written
+SELECT inv.InvoiceNumber, i.ItemName, s.StoreName, t.BaseItemQuantity, t.ItemCost, t.BaseItemQuantity * t.ItemCost AS CostValue
+FROM   InvStoreTransaction t
+JOIN   InvItem i ON i.ID = t.ItemID
+JOIN   InvStore s ON s.ID = t.StoreID
+JOIN   SalInvoice inv ON inv.ID = t.DocumentID
+WHERE  inv.InvoiceNumber = 'INV - TO_11000364';
+DECLARE @B UNIQUEIDENTIFIER = 'ff31fb19-e1c3-4f75-834b-7341cfe74817', @D DATE = '2026-12-21';
+SELECT SUM(-t.BaseItemQuantity * t.ItemCost) AS COGS_Today
+FROM   InvStoreTransaction t
+JOIN   SalInvoice inv ON inv.ID = t.DocumentID
+WHERE  inv.BranchID = @B AND CAST(inv.InvoiceDate AS DATE) = @D;
+-- [S2] end
+
+-- [S3] start
+-- Test case: stock quantity check after INV - TO_11000364, TC-POS-019, TC-POS-017, TC-POS-071 (Regression Run 90)
+-- Purpose  : Current quantity per store of Sticker Item and Item Price -01 (running total of InvStoreTransaction), and today's
+--            work orders of branch Alshellah by status.
+-- Expected : Sticker Item in Mohammad store - Branch Store = 44 as on the Inventory tab; WOs today 9 (6 status 2, 3 status 3).
+-- Status   : Written
+SELECT i.ItemName, s.StoreName, SUM(t.BaseItemQuantity) AS Qty_Now
+FROM   InvStoreTransaction t
+JOIN   InvItem i ON i.ID = t.ItemID
+JOIN   InvStore s ON s.ID = t.StoreID
+WHERE  i.ItemName IN ('Sticker Item', 'Item Price -01')
+GROUP BY i.ItemName, s.StoreName
+ORDER BY i.ItemName, s.StoreName;
+SELECT wo.DocumentStatusID, COUNT(*) AS WOs
+FROM   SalWorkOrder wo
+WHERE  wo.BranchID = 'ff31fb19-e1c3-4f75-834b-7341cfe74817' AND CAST(wo.WorkOrderDate AS DATE) = '2026-12-21'
+GROUP BY wo.DocumentStatusID;
+-- [S3] end
+
+-- [S4] start
+-- Test case: TC-PM-011, TC-PM-017, TC-PM-022, TC-PM-024, TC-WO-063 (Regression Run 90)
+-- Purpose  : WO - TO_11000429 (5282GZT, opened 18/12/2026 by the tool, completed today) and the two payment lines of
+--            INV - TO_11000365 with the Tabby details saved in PaymentInfoJson.
+-- Expected : WO date 2026-12-18, invoice date 2026-12-21, total 302.36; Tabby 200.00 with HolderName 'عميل تابي - QA #90',
+--            HolderMobileNumber with 771367208, HolderEmail 'qa.run90@example.com', TabbyPaymentNo 'TB-RUN90-001',
+--            ReferenceNo 'REF-RUN90/001', ApprovalCode 'APR-90', CashierNotes 'ملاحظة: دفعة جزئية & Run 90'; Cash 102.36.
+-- Status   : Written
+SELECT wo.WorkOrderNumber, wo.WorkOrderDate, wo.DocumentStatusID, inv.InvoiceNumber, inv.InvoiceDate, inv.InvoiceTotalAmount
+FROM   SalWorkOrder wo
+LEFT JOIN SalWorkOrderInvoice link ON link.WorkOrderID = wo.ID
+LEFT JOIN SalInvoice inv ON inv.ID = link.InvoiceID
+WHERE  wo.WorkOrderNumber = 'WO - TO_11000429';
+SELECT m.PaymentMethodName, p.PaymentAmount, j.[key], j.[value]
+FROM   SalInvoice inv
+JOIN   SalInvoiceReceiptInvoice ri ON ri.InvoiceID = inv.ID
+JOIN   SalInvoiceReceipt r ON r.ID = ri.InvoiceReceiptID
+JOIN   SalInvoiceReceiptPayment p ON p.InvoiceReceiptID = r.ID
+JOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+OUTER APPLY OPENJSON(p.PaymentInfoJson) j
+WHERE  inv.InvoiceNumber = 'INV - TO_11000365'
+ORDER BY m.PaymentMethodName;
+-- [S4] end
+
+-- [S5] start
+-- Test case: TC-WO-065, TC-POS-005, TC-POS-022, TC-POS-031, TC-POS-034, TC-POS-043, TC-POS-046, Executive Summary (Regression Run 90)
+-- Purpose  : Return RTN - TO_11000037 of INV - TO_11000366 with its Cash refund, and today's totals of branch Alshellah
+--            after the Run 90 documents (INV 364, 365, 366 and RTN 37).
+-- Expected : RTN 37 = 40.00 (34.78 + 5.22), refund Cash 40.00; invoices 8 = 1,918.28 (net 1,707.19, VAT 211.09)... minus returns
+--            65.00 (56.52, 8.48) gives Daily Sales 1,853.28, Net 1,637.63 (Overview), Output VAT 215.65 after returns;
+--            COGS today 85.00 (55.00 + 30.00 Item Price - 02), Gross Profit 1,552.63 as on the Executive Summary.
+-- Status   : Written
+SELECT r.ReturnNumber, r.ReturnDate, r.ReturnBeforeTaxAmount, r.ReturnTaxAmount, r.ReturnTotalAmount, r.DocumentStatusID
+FROM   SalReturn r
+WHERE  r.ReturnNumber = 'RTN - TO_11000037';
+DECLARE @B5 UNIQUEIDENTIFIER = 'ff31fb19-e1c3-4f75-834b-7341cfe74817', @D5 DATE = '2026-12-21';
+SELECT 'Invoices' AS Doc, COUNT(*) AS Cnt, SUM(InvoiceTotalAmount) AS Total, SUM(InvoiceBeforeTaxAmount) AS Net, SUM(InvoiceTaxAmount) AS VAT
+FROM   SalInvoice WHERE BranchID = @B5 AND CAST(InvoiceDate AS DATE) = @D5 AND DocumentStatusID = 2
+UNION ALL
+SELECT 'Returns', COUNT(*), SUM(ReturnTotalAmount), SUM(ReturnBeforeTaxAmount), SUM(ReturnTaxAmount)
+FROM   SalReturn WHERE BranchID = @B5 AND CAST(ReturnDate AS DATE) = @D5;
+SELECT m.PaymentMethodName, SUM(p.PaymentAmount) AS Refunded
+FROM   SalReturnReceiptPayment p
+JOIN   SalReturnReceipt rr ON rr.ID = p.ReturnReceiptID
+JOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE  rr.BranchID = @B5 AND CAST(rr.ReturnReceiptDate AS DATE) = @D5
+GROUP BY m.PaymentMethodName;
+SELECT inv.InvoiceNumber, i.ItemName, t.BaseItemQuantity, t.ItemCost
+FROM   InvStoreTransaction t
+JOIN   InvItem i ON i.ID = t.ItemID
+JOIN   SalInvoice inv ON inv.ID = t.DocumentID
+WHERE  inv.BranchID = @B5 AND CAST(inv.InvoiceDate AS DATE) = @D5
+ORDER BY inv.InvoiceNumber;
+-- [S5] end
+
+-- [S6] start
+-- Test case: TC-VIS-014, TC-WO-043, TC-PM-034, TC-WO-072 (Regression Run 90)
+-- Purpose  : WO - TO_11000517 (1111BBB, Battery 70Ah from VIS + RService) paid Cash 100.00 + Credit Card Visa 97.75, and
+--            WO - TO_11000518 (Sticker Item) voided: status 3, no invoice and no store row.
+-- Expected : 517 status 2 with one invoice 197.75; payments Cash 100.00 and Credit Card 97.75 with CreditCardTypeID of Visa,
+--            masked CardNumber and TransactionNo TX-RUN90-01; 518 status 3, no invoice, no InvStoreTransaction row.
+-- Status   : Written
+SELECT wo.WorkOrderNumber, wo.DocumentStatusID, inv.InvoiceNumber, inv.InvoiceTotalAmount, i.ItemName, li.ItemQuantity, li.ItemPrice
+FROM   SalWorkOrder wo
+LEFT JOIN SalWorkOrderInvoice link ON link.WorkOrderID = wo.ID
+LEFT JOIN SalInvoice inv ON inv.ID = link.InvoiceID
+LEFT JOIN SalWorkOrderItem li ON li.WorkOrderID = wo.ID
+LEFT JOIN InvItem i ON i.ID = li.ItemID
+WHERE  wo.WorkOrderNumber IN ('WO - TO_11000517', 'WO - TO_11000518')
+ORDER BY wo.WorkOrderNumber;
+SELECT m.PaymentMethodName, p.PaymentAmount, j.[key], j.[value]
+FROM   SalWorkOrder wo
+JOIN   SalWorkOrderInvoice link ON link.WorkOrderID = wo.ID
+JOIN   SalInvoiceReceiptInvoice ri ON ri.InvoiceID = link.InvoiceID
+JOIN   SalInvoiceReceipt r ON r.ID = ri.InvoiceReceiptID
+JOIN   SalInvoiceReceiptPayment p ON p.InvoiceReceiptID = r.ID
+JOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+OUTER APPLY OPENJSON(p.PaymentInfoJson) j
+WHERE  wo.WorkOrderNumber = 'WO - TO_11000517';
+SELECT COUNT(*) AS StoreRows_WO518
+FROM   InvStoreTransaction t
+JOIN   SalWorkOrder wo ON wo.ID = t.DocumentID
+WHERE  wo.WorkOrderNumber = 'WO - TO_11000518';
+-- [S6] end
+
+-- [S7] start
+-- Test case: TC-CPR-003 Company Profile (Regression Run 90)
+-- Purpose  : Company record shown on Company Profile > Information (name, VAT number, address, contact).
+-- Expected : QA - Company, Automotive, VAT 312345678912333, Saudi Arabia, jedah, jedah 1, 12332, Jedah Street, 1233, maca,
+--            966512225477 as on the screen.
+-- Status   : Written
+SELECT j.[key] AS Field, j.[value] AS Value                 -- one row per column of the company record
+FROM   OPENJSON((SELECT TOP 1 * FROM GenCompany FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)) j
+WHERE  j.[value] IS NOT NULL AND j.[key] NOT LIKE '%ID';
+-- [S7] end
+
+-- [S8] start
+-- Test case: TC-WOR-003 Work Order Detail report count (Regression Run 90)
+-- Purpose  : Work orders of vehicle 1111BBB dated 21/11/2026 to 21/12/2026, to compare with the 36 pages of the report.
+-- Expected : 36 work orders, the last two WO - TO_11000517 (status 2, 197.75) and WO - TO_11000518 (status 3).
+-- Status   : Written
+SELECT COUNT(*) AS WOs_1111BBB, MIN(wo.WorkOrderDate) AS FirstWO, MAX(wo.WorkOrderDate) AS LastWO
+FROM   SalWorkOrder wo
+JOIN   AutVehicle v ON v.ID = wo.VehicleID
+WHERE  v.VehiclePlate = '1111BBB' AND CAST(wo.WorkOrderDate AS DATE) BETWEEN '2026-11-21' AND '2026-12-21';
+SELECT x.DocumentStatusID, x.Lines, COUNT(*) AS WOs
+FROM  (SELECT wo.DocumentStatusID,
+              CASE WHEN EXISTS (SELECT 1 FROM SalWorkOrderItem li WHERE li.WorkOrderID = wo.ID) THEN 'has lines' ELSE 'no lines' END AS Lines
+       FROM   SalWorkOrder wo
+       JOIN   AutVehicle v ON v.ID = wo.VehicleID
+       WHERE  v.VehiclePlate = '1111BBB' AND CAST(wo.WorkOrderDate AS DATE) BETWEEN '2026-11-21' AND '2026-12-21') x
+GROUP BY x.DocumentStatusID, x.Lines;
+-- [S8] end
+
+-- [S9] start
+-- Test case: TC-IFP-016, TC-IFS-009 (Regression Run 90)
+-- Purpose  : The two items made on My items > New item: QA Run90 Product (TO_11000015, General, New Items, Each, 15 %, 57.50)
+--            and QA Run90 Service (TO_11000016, Services Group, Each, 15 %, 46.00); and the price tables that hold their price.
+-- Expected : both in InvItem, active, taxable, with their type (1 product, 2 service); a price row 50.00 / 40.00 net
+--            (57.50 / 46.00 with VAT) in the price list table.
+-- Status   : Written
+SELECT i.ItemNumber, j.[key] AS Field, j.[value] AS Value     -- one row per filled column of each new item
+FROM   InvItem i
+CROSS APPLY OPENJSON((SELECT i2.* FROM InvItem i2 WHERE i2.ID = i.ID FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)) j
+WHERE  i.ItemNumber IN ('TO_11000015', 'TO_11000016') AND j.[value] IS NOT NULL AND j.[key] NOT IN ('ID')
+ORDER BY i.ItemNumber;
+SELECT t.name AS PriceTable FROM sys.tables t WHERE t.name LIKE '%Price%' ORDER BY t.name;   -- metadata: where prices are kept
+SELECT i.ItemNumber, x.js AS PriceListItemRow                   -- price rows that point to the new items (column names not assumed)
+FROM   InvItem i
+CROSS APPLY (SELECT (SELECT p.* FOR JSON PATH, WITHOUT_ARRAY_WRAPPER) AS js FROM SalPriceListItem p) x
+WHERE  i.ItemNumber IN ('TO_11000015', 'TO_11000016') AND x.js LIKE '%' + CAST(i.ID AS VARCHAR(36)) + '%';
+-- [S9] end
+
+-- [S10] start
+-- Test case: TC-OB-017 Opening Balance submit (Regression Run 90), stock quantity check
+-- Purpose  : Store rows of QA Run90 Product (TO_11000015) after OP - TO_11000023 (Mohammad store - Branch Store, 5 x 30.00).
+-- Expected : one +5 row at ItemCost 30.00 in Mohammad store - Branch Store, running total 5.
+-- Status   : Written
+SELECT s.StoreName, t.BaseItemQuantity, t.ItemCost, t.DocumentDate, t.DocumentTypeID,
+       SUM(t.BaseItemQuantity) OVER (PARTITION BY t.StoreID ORDER BY t.DocumentDate) AS RunningQty
+FROM   InvStoreTransaction t
+JOIN   InvItem i ON i.ID = t.ItemID
+JOIN   InvStore s ON s.ID = t.StoreID
+WHERE  i.ItemNumber = 'TO_11000015';
+-- [S10] end
+
+-- ============================================================================================================
+-- Section R, Regression Run 91 (Smoke + Core + Full), build 1.2.606, Portal 2026.12.21.2, 2026-12-22, QA - Company, branch Alshellah
+-- ============================================================================================================
+
+-- [R30] start
+-- Test case: TC-POS-022, TC-CD-025, REG-APP-002 (Regression Run 91), user request 2026-12-22: check the money of the days not closed
+-- Purpose  : Every working day of branch Alshellah that is not closed, with its opening cash, cash received (each payment once),
+--            cash refunded and net, oldest first, with a running total; then the grand total = Expected Cash Balance.
+-- Expected : Grand total = Expected Cash Balance on the POS Dashboard (21,993.66 at 01:29 after day 13/11 was closed with 406.50
+--            deposited and day TO_11000058 opened with 500.00; before: 21,900.16).
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91)
+WITH OpenDays AS (
+    SELECT w.ID, w.WorkingDayNumber, w.OpenBalanceCashAmount
+    FROM   SalWorkingDay w JOIN GenBranch b ON b.ID = w.BranchID
+    WHERE  b.BranchName = 'Alshellah' AND w.IsClosed = 0
+),
+CashIn AS (
+    SELECT DISTINCT p.ID, p.PaymentAmount, i.WorkingDayID
+    FROM   SalInvoiceReceiptPayment p
+    JOIN   SalInvoiceReceiptInvoice ri ON ri.InvoiceReceiptID = p.InvoiceReceiptID        -- receipt-invoice linking table
+    JOIN   SalInvoice i ON i.ID = ri.InvoiceID
+    JOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+    WHERE  m.PaymentMethodName = 'Cash'
+),
+CashOut AS (
+    SELECT DISTINCT p.ID, p.PaymentAmount, r.WorkingDayID
+    FROM   SalReturnReceiptPayment p
+    JOIN   SalReturnReceiptReturn rr ON rr.ReturnReceiptID = p.ReturnReceiptID            -- receipt-return linking table
+    JOIN   SalReturn r ON r.ID = rr.ReturnID
+    JOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+    WHERE  m.PaymentMethodName = 'Cash'
+),
+Dep AS (
+    SELECT d.WorkingDayID, SUM(d.DepositAmount) AS Amount
+    FROM   SalBankDepositWorkingDay d                                                  -- deposit-working day linking table
+    GROUP BY d.WorkingDayID
+),
+PerDay AS (
+    SELECT d.WorkingDayNumber, w.OpenDate,
+           d.OpenBalanceCashAmount                                                   AS Opening,
+           ISNULL((SELECT SUM(PaymentAmount) FROM CashIn  c WHERE c.WorkingDayID = d.ID), 0) AS CashIn,
+           ISNULL((SELECT SUM(PaymentAmount) FROM CashOut c WHERE c.WorkingDayID = d.ID), 0) AS CashOut,
+           ISNULL((SELECT Amount FROM Dep x WHERE x.WorkingDayID = d.ID), 0)                AS Deposited
+    FROM   OpenDays d JOIN SalWorkingDay w ON w.ID = d.ID
+)
+SELECT WorkingDayNumber, CONVERT(varchar(10), OpenDate, 120) AS Opened, Opening, CashIn, CashOut, Deposited,
+       Opening + CashIn - CashOut - Deposited AS DayNet,
+       SUM(Opening + CashIn - CashOut - Deposited) OVER (ORDER BY OpenDate, WorkingDayNumber) AS RunningTotal
+INTO   #R30
+FROM   PerDay;
+SELECT COUNT(*) AS OpenDays, SUM(Opening) AS Openings, SUM(CashIn) AS CashIn, SUM(CashOut) AS CashOut, SUM(Deposited) AS Deposited,
+       SUM(Opening + CashIn - CashOut - Deposited)               AS A_AllOpenings_In_Out_Dep,
+       500 + SUM(CashIn - CashOut - Deposited)                   AS B_TodayOpening_In_Out_Dep,
+       500 + SUM(CashIn - CashOut)                               AS C_TodayOpening_In_Out
+FROM   #R30;
+SELECT * FROM #R30 ORDER BY Opened, WorkingDayNumber;
+DROP TABLE #R30;
+-- [R30] end
+
+-- [R31] start
+-- Test case: TC-WO-001, 010, 012, 013, 031, 033, 040, 050, 072, TC-WO-004, TC-VIS-014, TC-SPD-004, TC-ITD-010 (Regression Run 91)
+-- Purpose  : The work orders of Run 91 (WO - TO_11000524 to 533), their status, vehicle and invoice.
+-- Expected : 524 (5281DRB) INV 369 799.99; 525 (5282GZT) INV 370 202.35; 526 (5281DRB) INV 371 40.00; 527 (1111BBB) INV 372 197.75;
+--            528 voided; 529 (5281DRB) INV 373 90.00; 530 (9191RGB) INV 374 100.00; 531 (5282GZT) INV 375 260.00; 532 voided; 533 deleted or empty.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91)
+SELECT wo.WorkOrderNumber, wo.DocumentStatusID AS WO_Status, v.VehiclePlate,
+       inv.InvoiceNumber, inv.InvoiceBeforeTaxAmount AS Net, inv.InvoiceDiscountAmount AS Disc, inv.InvoiceTaxAmount AS VAT, inv.InvoiceTotalAmount AS Total
+FROM   SalWorkOrder wo
+JOIN   AutVehicle v ON v.ID = wo.VehicleID
+LEFT JOIN SalWorkOrderInvoice link ON link.WorkOrderID = wo.ID          -- linking table (FK metadata)
+LEFT JOIN SalInvoice inv ON inv.ID = link.InvoiceID
+WHERE  wo.WorkOrderNumber BETWEEN 'WO - TO_11000524' AND 'WO - TO_11000533'
+ORDER BY wo.WorkOrderNumber;
+-- [R31] end
+
+-- [R32] start
+-- Test case: TC-WO-040, 043, TC-PM-011, 017, 020, 022, 024, 028 (Regression Run 91), and the card number masking of draft e-20261221-011
+-- Purpose  : Every payment line of the Run 91 invoices with its method and details (Tabby Arabic text, Credit Card number, Tasheel).
+-- Expected : INV 369 Cash 799.99; 370 Tabby 150.00 (Holder 'عميل تابي - QA #91', notes 'ملاحظة: دفعة جزئية & Run 91') + Cash 52.35;
+--            371 Cash 40; 372 Cash 100 + Credit Card Visa 97.75 (card number masked?); 373 Cash 90; 374 Tasheel 100; 375 Cash 260.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91)
+SELECT inv.InvoiceNumber, m.PaymentMethodName, p.PaymentMethodID, p.PaymentAmount,
+       JSON_VALUE(p.PaymentInfoJson, '$.HolderName')   AS HolderName,
+       JSON_VALUE(p.PaymentInfoJson, '$.CashierNotes') AS CashierNotes,
+       JSON_VALUE(p.PaymentInfoJson, '$.ReferenceNo')  AS ReferenceNo,
+       JSON_VALUE(p.PaymentInfoJson, '$.CardNumber')   AS CardNumber,
+       p.PaymentInfoJson
+FROM   SalInvoice inv
+JOIN   SalInvoiceReceiptInvoice ri ON ri.InvoiceID = inv.ID                  -- receipt-invoice linking table
+JOIN   SalInvoiceReceipt r ON r.ID = ri.InvoiceReceiptID
+JOIN   SalInvoiceReceiptPayment p ON p.InvoiceReceiptID = r.ID
+JOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE  inv.InvoiceNumber BETWEEN 'INV - TO_11000369' AND 'INV - TO_11000376'
+ORDER BY inv.InvoiceNumber, m.PaymentMethodName;
+-- [R32] end
+
+-- [R33] start
+-- Test case: TC-WO-070, 071, TC-WO-065, TC-POS-031, TC-POS-029 (Regression Run 91), stock and cost check
+-- Purpose  : Store rows written by the Run 91 invoices and the return (item, store, quantity, cost), to explain Gross Profit
+--            (screen implies cost 140.00) against Inventory Value (fell 95.00: Tire 55 + Item Price - 02 30 + Battery 10).
+-- Expected : products only: Tire - Item -1, Item Price - 02 -1, Battery 70Ah -1, Sticker Item -1; services no row.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91)
+SELECT inv.InvoiceNumber, i.ItemName, s.StoreName, t.BaseItemQuantity, t.ItemCost, -t.BaseItemQuantity * t.ItemCost AS CostOut, t.DocumentDate
+FROM   InvStoreTransaction t
+JOIN   InvItem i ON i.ID = t.ItemID
+JOIN   InvStore s ON s.ID = t.StoreID
+JOIN   SalInvoice inv ON inv.ID = t.DocumentID
+WHERE  inv.InvoiceNumber BETWEEN 'INV - TO_11000369' AND 'INV - TO_11000376'
+ORDER BY t.DocumentDate;
+-- [R33] end
+
+-- [R34] start
+-- Test case: TC-WO-065, TC-POS-046, TC-PM-029 (Regression Run 91)
+-- Purpose  : Return RTN - TO_11000038 of INV - TO_11000371 and its Cash refund.
+-- Expected : 34.78 + 5.22 = 40.00, one Cash refund line 40.00.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91)
+SELECT r.ReturnNumber, r.ReturnDate, r.ReturnBeforeTaxAmount, r.ReturnTaxAmount, r.ReturnTotalAmount, r.DocumentStatusID,
+       (SELECT SUM(p.PaymentAmount) FROM SalReturnReceiptPayment p JOIN SalReturnReceiptReturn rr ON rr.ReturnReceiptID = p.ReturnReceiptID WHERE rr.ReturnID = r.ID) AS Refunded
+FROM   SalReturn r
+WHERE  r.ReturnNumber = 'RTN - TO_11000038';
+-- [R34] end
+
+-- [R35] start
+-- Test case: TC-POS-005, 013, 022, 023, 027, 034, 036, 043, 058, 074, TC-PM-026, 028 (Regression Run 91)
+-- Purpose  : Totals of 22/12/2026 for branch Alshellah: invoices, returns, payments per method, cost of goods.
+-- Expected : Daily Sales 1,650.09 at the end of the sale flow (7 invoices 1,690.09 minus return 40.00) once INV 375 is in;
+--            cash 1,252.34 received, 40.00 refunded; Tabby 150.00, Credit Card 97.75, Tasheel 100.00.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91)
+DECLARE @B91 UNIQUEIDENTIFIER = 'ff31fb19-e1c3-4f75-834b-7341cfe74817', @D91 DATE = '2026-12-22';
+SELECT 'Invoices' AS Doc, COUNT(*) AS Cnt, SUM(InvoiceTotalAmount) AS Total, SUM(InvoiceBeforeTaxAmount) AS Net, SUM(InvoiceTaxAmount) AS VAT
+FROM   SalInvoice WHERE BranchID = @B91 AND CAST(InvoiceDate AS DATE) = @D91 AND DocumentStatusID = 2
+UNION ALL
+SELECT 'Returns', COUNT(*), SUM(ReturnTotalAmount), SUM(ReturnBeforeTaxAmount), SUM(ReturnTaxAmount)
+FROM   SalReturn WHERE BranchID = @B91 AND CAST(ReturnDate AS DATE) = @D91;
+SELECT m.PaymentMethodName, SUM(p.PaymentAmount) AS Received
+FROM   SalInvoiceReceiptPayment p
+JOIN   SalInvoiceReceipt r ON r.ID = p.InvoiceReceiptID
+JOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE  r.BranchID = @B91 AND CAST(r.InvoiceReceiptDate AS DATE) = @D91
+GROUP BY m.PaymentMethodName;
+SELECT SUM(-t.BaseItemQuantity * t.ItemCost) AS COGS_Today
+FROM   InvStoreTransaction t JOIN SalInvoice inv ON inv.ID = t.DocumentID
+WHERE  inv.BranchID = @B91 AND CAST(inv.InvoiceDate AS DATE) = @D91;
+-- [R35] end
+
+-- [R36] start
+-- Test case: TC-IFP-016, TC-OB-017, TC-OB-022, TC-OB-023 (Regression Run 91), stock quantity check
+-- Purpose  : The new product QA Run91 Product (TO_11000017) in InvItem, its price row, and its store rows after OP - TO_11000024.
+-- Expected : InvItem row (product, active, taxable); price row 50.00 net (57.50 with VAT); one +5 row at 30.00 in Mohammad store - Branch Store.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91)
+SELECT i.ItemNumber, j.[key] AS Field, j.[value] AS Value
+FROM   InvItem i
+CROSS APPLY OPENJSON((SELECT i2.* FROM InvItem i2 WHERE i2.ID = i.ID FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)) j
+WHERE  i.ItemNumber = 'TO_11000017' AND j.[value] IS NOT NULL AND j.[key] NOT IN ('ID');
+SELECT i.ItemNumber, x.js AS PriceListItemRow
+FROM   InvItem i
+CROSS APPLY (SELECT (SELECT p.* FOR JSON PATH, WITHOUT_ARRAY_WRAPPER) AS js FROM SalPriceListItem p) x
+WHERE  i.ItemNumber = 'TO_11000017' AND x.js LIKE '%' + CAST(i.ID AS VARCHAR(36)) + '%';
+SELECT s.StoreName, t.BaseItemQuantity, t.ItemCost, t.DocumentDate
+FROM   InvStoreTransaction t JOIN InvItem i ON i.ID = t.ItemID JOIN InvStore s ON s.ID = t.StoreID
+WHERE  i.ItemNumber = 'TO_11000017';
+-- [R36] end
+
+-- [R37] start
+-- Test case: TC-WO-004, TC-VEH-015, REG-INT-001, TC-MIL-011 (Regression Run 91)
+-- Purpose  : Vehicle 9191RGB made in the app (KIA SPORTAGE 2026, customer QA_REG89 Customer) and the mileage of WO 524 on 5281DRB.
+-- Expected : AutVehicle row 9191RGB with its customer and year 2026; WO 524 mileage 53000.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91)
+SELECT v.VehiclePlate, v.VehicleVin, v.VehicleYear, c.CustomerName, v.DocumentStatusID
+FROM   AutVehicle v LEFT JOIN SalCustomer c ON c.ID = v.CustomerID
+WHERE  v.VehiclePlate IN ('9191RGB', '9292RGB');
+SELECT wo.WorkOrderNumber, j.[key] AS Field, j.[value] AS Value
+FROM   SalWorkOrder wo
+CROSS APPLY OPENJSON((SELECT w2.* FROM SalWorkOrder w2 WHERE w2.ID = wo.ID FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)) j
+WHERE  wo.WorkOrderNumber = 'WO - TO_11000524' AND j.[key] LIKE '%ileage%';
+-- [R37] end
+
+-- [R38] start
+-- Test case: TC-WOR-003 Work Order Detail report count (Regression Run 91)
+-- Purpose  : Work orders of vehicle 5282GZT dated 22/11/2026 to 22/12/2026, to compare with the 30 pages of the report.
+-- Expected : 30 work orders with lines (one page per WO), the rest without lines or voided.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91)
+SELECT x.DocumentStatusID, x.Lines, COUNT(*) AS WOs
+FROM  (SELECT wo.DocumentStatusID,
+              CASE WHEN EXISTS (SELECT 1 FROM SalWorkOrderItem li WHERE li.WorkOrderID = wo.ID) THEN 'has lines' ELSE 'no lines' END AS Lines
+       FROM   SalWorkOrder wo
+       JOIN   AutVehicle v ON v.ID = wo.VehicleID
+       WHERE  v.VehiclePlate = '5282GZT' AND CAST(wo.WorkOrderDate AS DATE) BETWEEN '2026-11-22' AND '2026-12-22') x
+GROUP BY x.DocumentStatusID, x.Lines;
+-- [R38] end
+
+-- [R39] start
+-- Test case: TC-RPE-006 Inventory Balance report (Regression Run 91)
+-- Purpose  : Store rows of Sticker Item (TO_11000008) in Mohammad store - Branch Store, with the running total.
+-- Expected : balance 55 before 22/11/2026, then -2, -2, -1, -2, -3, -1, -1 = 43 on 22/12/2026 (report closing balance 43).
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91)
+SELECT s.StoreName, CONVERT(varchar(10), t.DocumentDate, 120) AS DocDate, t.BaseItemQuantity, t.ItemCost,
+       SUM(t.BaseItemQuantity) OVER (PARTITION BY t.StoreID ORDER BY t.DocumentDate ROWS UNBOUNDED PRECEDING) AS RunningQty
+FROM   InvStoreTransaction t JOIN InvItem i ON i.ID = t.ItemID JOIN InvStore s ON s.ID = t.StoreID
+WHERE  i.ItemNumber = 'TO_11000008'
+ORDER BY s.StoreName, t.DocumentDate;
+-- [R39] end
+
+-- [R40] start
+-- Test case: TC-CUS-004, TC-MOB-006, TC-IFP-007 (Regression Run 91)
+-- Purpose  : The customers and items created in Run 91: phone stored with 966, company customer saved without VAT number,
+--            item without barcode and the item with barcode 1234567890 (only one).
+-- Expected : 'QA Run91 MOB' 966519191091; 'QA Run91 ZATCA Co' 966512919104, no VAT number; TO_11000018 no barcode;
+--            TO_11000019 barcode 1234567890; no TO_11000020.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91)
+SELECT c.CustomerName, c.CustomerMobileNumber, c.DocumentStatusID, js.[value] AS VatNumber
+FROM   SalCustomer c
+OUTER APPLY (SELECT j.[value] FROM OPENJSON((SELECT c2.* FROM SalCustomer c2 WHERE c2.ID = c.ID FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)) j
+             WHERE j.[key] LIKE '%Vat%' OR j.[key] LIKE '%Tax%Number%') js
+WHERE  c.CustomerName LIKE 'QA Run91%';
+SELECT i.ItemNumber, i.ItemName, j.[key] AS Field, j.[value] AS Value
+FROM   InvItem i
+CROSS APPLY OPENJSON((SELECT i2.* FROM InvItem i2 WHERE i2.ID = i.ID FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)) j
+WHERE  i.ItemNumber IN ('TO_11000018', 'TO_11000019', 'TO_11000020') AND j.[key] LIKE '%arcode%';
+SELECT COUNT(*) AS ItemsWithBarcode1234567890
+FROM   InvItem i
+CROSS APPLY OPENJSON((SELECT i2.* FROM InvItem i2 WHERE i2.ID = i.ID FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)) j
+WHERE  j.[key] LIKE '%arcode%' AND j.[value] = '1234567890';
+-- [R40] end
+
+-- [R41] start
+-- Test case: TC-IFP-007 (Regression Run 91)
+-- Purpose  : Find the table that stores item barcodes (InvItem has no barcode column, R40), from the metadata.
+-- Expected : one or more tables with a column named like Barcode.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91)
+SELECT TABLE_NAME, COLUMN_NAME, DATA_TYPE
+FROM   INFORMATION_SCHEMA.COLUMNS
+WHERE  COLUMN_NAME LIKE '%arcode%'
+ORDER BY TABLE_NAME;
+-- [R41] end
+
+-- [R42] start
+-- Test case: TC-IFP-007 (Regression Run 91)
+-- Purpose  : Barcode rows (InvItemUnitBarcode, found by R41) with value 1234567890, and the barcode rows of TO_11000018 to 020.
+-- Expected : exactly one row with 1234567890 (item TO_11000019); TO_11000018 has no barcode row; TO_11000020 does not exist.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91)
+SELECT b.ItemBarcode, (SELECT b2.* FROM InvItemUnitBarcode b2 WHERE b2.ID = b.ID FOR JSON PATH, WITHOUT_ARRAY_WRAPPER) AS BarcodeRow
+FROM   InvItemUnitBarcode b
+WHERE  b.ItemBarcode = '1234567890';
+SELECT i.ItemNumber, i.ItemName, i.ID AS ItemID
+FROM   InvItem i
+WHERE  i.ItemNumber IN ('TO_11000018', 'TO_11000019', 'TO_11000020');
+-- [R42] end
+
+-- [R43] start
+-- Test case: TC-POS-087 Exclude inactive items from Inventory (Regression Run 91)
+-- Purpose  : Items that are not active and still have stock rows in a store of branch Alshellah, with their quantity and value,
+--            to search them on the POS Dashboard Inventory tab (Item Details in MAC1 has no Active switch for an existing item).
+-- Expected : the inactive items listed here are not shown on the Inventory tab and are not in its counts or Stock Value.
+-- Status   : Executed 22/12/2026 in SSMS: 0 rows
+SELECT i.ItemNumber, i.ItemName, j.[key] AS ActiveField, j.[value] AS ActiveValue, s.StoreName,
+       SUM(t.BaseItemQuantity) AS Qty, SUM(t.BaseItemQuantity * t.ItemCost) AS CostValue
+FROM   InvItem i
+CROSS APPLY OPENJSON((SELECT i2.* FROM InvItem i2 WHERE i2.ID = i.ID FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)) j
+JOIN   InvStoreTransaction t ON t.ItemID = i.ID
+JOIN   InvStore s ON s.ID = t.StoreID
+WHERE  j.[key] LIKE '%Active%' AND j.[value] IN ('false', '0')
+GROUP BY i.ItemNumber, i.ItemName, j.[key], j.[value], s.StoreName
+ORDER BY i.ItemNumber;
+-- [R43] end
+
+-- [R44] start
+-- Test case: TC-PM-011 full Tabby (WO - TO_11000537), TC-PM-026 Tamara (WO - TO_11000538) (Regression Run 91)
+-- Purpose  : The invoices of WO 537 and 538 and their payment lines with every field of PaymentInfoJson.
+-- Expected : WO 537 one Tabby line 100.00 with Holder 'QA Run91 Tabby Full', email qa.run91@example.com, TB-RUN91-011,
+--            REF-RUN91-011, AP91011, notes 'Run 91 full Tabby'; WO 538 one Tamara line 100.00 with Holder 'QA Run91 Tamara'.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91)
+SELECT wo.WorkOrderNumber, inv.InvoiceNumber, inv.InvoiceTotalAmount, m.PaymentMethodName, p.PaymentAmount, p.PaymentInfoJson
+FROM   SalWorkOrder wo
+JOIN   SalWorkOrderInvoice link ON link.WorkOrderID = wo.ID                     -- linking table (FK metadata)
+JOIN   SalInvoice inv ON inv.ID = link.InvoiceID
+JOIN   SalInvoiceReceiptInvoice ri ON ri.InvoiceID = inv.ID                    -- receipt-invoice linking table
+JOIN   SalInvoiceReceiptPayment p ON p.InvoiceReceiptID = ri.InvoiceReceiptID
+JOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE  wo.WorkOrderNumber IN ('WO - TO_11000537', 'WO - TO_11000538')
+ORDER BY wo.WorkOrderNumber;
+-- [R44] end
+
+-- [R45] start
+-- Test case: TC-CUS-014 Customer created on the Work Order and synced (Regression Run 91)
+-- Purpose  : Customer 'QA Run91 WO Customer' (made inside the New Vehicle step of the WO flow), vehicle 9393RGB and
+--            WO - TO_11000539 on the server database after Sync Completed.
+-- Expected : one customer row 966519191093, vehicle 9393RGB (TOYOTA CAMRY 2026) linked to it, WO 539 with that customer and INV 100.00.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91)
+SELECT c.CustomerName, c.CustomerMobileNumber, c.DocumentStatusID, v.VehiclePlate, v.VehicleVin, v.VehicleYear
+FROM   SalCustomer c LEFT JOIN AutVehicle v ON v.CustomerID = c.ID
+WHERE  c.CustomerName = 'QA Run91 WO Customer';
+SELECT wo.WorkOrderNumber, wo.DocumentStatusID, c.CustomerName, v.VehiclePlate, inv.InvoiceNumber, inv.InvoiceTotalAmount
+FROM   SalWorkOrder wo
+JOIN   AutVehicle v ON v.ID = wo.VehicleID
+LEFT JOIN SalCustomer c ON c.ID = wo.CustomerID
+LEFT JOIN SalWorkOrderInvoice link ON link.WorkOrderID = wo.ID          -- linking table (FK metadata)
+LEFT JOIN SalInvoice inv ON inv.ID = link.InvoiceID
+WHERE  wo.WorkOrderNumber = 'WO - TO_11000539';
+-- [R45] end
+
+-- [R46] start
+-- Test case: TC-IFSP-012 Labor Only package (Regression Run 91)
+-- Purpose  : Package 'QA Run91 Pkg Labor' (TO_11000020, Car Wash + Battery Inspection, no items) made in MAC1: its InvItem row,
+--            its price list rows, to explain why the WO catalog search does not find it.
+-- Expected : InvItem row; a price row of 105.75 with VAT (100.00 + 5.75) if the price is the sum of the services.
+-- Status   : Executed 22/12/2026 in SSMS: item row, no price list row
+SELECT i.ItemNumber, i.ItemName, j.[key] AS Field, j.[value] AS Value
+FROM   InvItem i
+CROSS APPLY OPENJSON((SELECT i2.* FROM InvItem i2 WHERE i2.ID = i.ID FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)) j
+WHERE  i.ItemNumber = 'TO_11000020' AND j.[value] IS NOT NULL;
+SELECT i.ItemNumber, x.js AS PriceListItemRow
+FROM   InvItem i
+CROSS APPLY (SELECT (SELECT p.* FOR JSON PATH, WITHOUT_ARRAY_WRAPPER) AS js FROM SalPriceListItem p) x
+WHERE  i.ItemNumber = 'TO_11000020' AND x.js LIKE '%' + CAST(i.ID AS VARCHAR(36)) + '%';
+-- [R46] end
+
+-- [R47] start
+-- Test case: TC-BAY-005, TC-BAY-007 (Regression Run 91)
+-- Purpose  : All bays with every field (status, branch, capacity, occupied), to see why the two Portal bays made in Run 91
+--            (Bay - QA_R91_CAP1 capacity 1, Bay - QA_R91_CAP0 capacity 0) are not offered on the MAC1 Add Bay step.
+-- Expected : the Run 91 bays on branch Alshellah, submitted, like Bay - 01, Bay - 02 and Bay - QA_INT.
+-- Status   : Executed 22/12/2026 in SSMS: no Run 91 bay (Portal Submit failed)
+SELECT j.[key] AS Field,
+       MAX(CASE WHEN b.BayName = 'Bay - 01 '         THEN j.[value] END) AS [Bay - 01],
+       MAX(CASE WHEN b.BayName = 'Bay - QA_R91_CAP1' THEN j.[value] END) AS [QA_R91_CAP1],
+       MAX(CASE WHEN b.BayName = 'Bay - QA_R91_CAP0' THEN j.[value] END) AS [QA_R91_CAP0]
+FROM   AutBay b
+CROSS APPLY OPENJSON((SELECT b2.* FROM AutBay b2 WHERE b2.ID = b.ID FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)) j
+WHERE  b.BayName IN ('Bay - 01 ', 'Bay - QA_R91_CAP1', 'Bay - QA_R91_CAP0')
+GROUP BY j.[key];
+-- [R47] end
+
+-- [R48] start
+-- Test case: TC-BAY-005, TC-BAY-007 (Regression Run 91)
+-- Purpose  : Bays whose name contains R91 or that changed on 22/12/2026 (R47 found no bay with the exact Run 91 names).
+-- Expected : the two bays submitted in the Portal at 04:17 to 04:19.
+-- Status   : Executed 22/12/2026 in SSMS: 0 rows
+SELECT BayName, MaximumVehicleCapacity, DocumentStatusID, BranchID, ModifiedOn
+FROM   AutBay
+WHERE  BayName LIKE '%R91%' OR ModifiedOn >= '2026-12-22'
+ORDER BY ModifiedOn DESC;
+-- [R48] end
+
+-- [R49] start
+-- Test case: TC-IFS-009 New service on the WO price list (Regression Run 91)
+-- Purpose  : Service 'QA Run91 Service' (TO_11000021, price 50.00) made in MAC1: its price list rows and its line on WO - TO_11000541.
+-- Expected : a price row of 50.00 on the price list of the WO; WO 541 one line 50.00, invoice 50.00 paid in Cash.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91)
+SELECT i.ItemNumber, x.js AS PriceListItemRow
+FROM   InvItem i
+CROSS APPLY (SELECT (SELECT p.* FOR JSON PATH, WITHOUT_ARRAY_WRAPPER) AS js FROM SalPriceListItem p) x
+WHERE  i.ItemNumber = 'TO_11000021' AND x.js LIKE '%' + CAST(i.ID AS VARCHAR(36)) + '%';
+SELECT wo.WorkOrderNumber, inv.InvoiceNumber, inv.InvoiceBeforeTaxAmount AS Net, inv.InvoiceTaxAmount AS VAT, inv.InvoiceTotalAmount AS Total
+FROM   SalWorkOrder wo
+JOIN   SalWorkOrderInvoice link ON link.WorkOrderID = wo.ID                     -- linking table (FK metadata)
+JOIN   SalInvoice inv ON inv.ID = link.InvoiceID
+WHERE  wo.WorkOrderNumber = 'WO - TO_11000541';
+-- [R49] end
+
+-- [R50] start
+-- Test case: TC-VIS-021 VIS results do not create or change items (Regression Run 91)
+-- Purpose  : Count of items and the newest item, run before and after the Vehicle Advisory (VIS) step on 1111BBB.
+-- Expected : the same count and the same newest item before and after VIS (21 Run 91 items end at TO_11000021).
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91)
+SELECT COUNT(*) AS Items, MAX(ItemNumber) AS MaxItemNumber, SYSDATETIME() AS CheckedAt FROM InvItem;
+-- [R50] end
+
+-- [R51] start
+-- Test case: TC-POS-078 Both ends of a custom range are included (Regression Run 91)
+-- Purpose  : Submitted invoices and returns of branch Alshellah per day on 20/12, 21/12 and 22/12/2026, to compare with the Sales tab
+--            for From = To = 22/12 (11 invoices, 1 refund, 2,000.09) and From 21/12 To 22/12 (21 invoices, 3 refunds, 4,101.12).
+-- Expected : 21/12 + 22/12 = 21 invoices and 3 returns; 20/12 not counted.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91)
+DECLARE @B78 UNIQUEIDENTIFIER = 'ff31fb19-e1c3-4f75-834b-7341cfe74817';
+SELECT CAST(InvoiceDate AS DATE) AS DocDay, 'Invoices' AS Doc, COUNT(*) AS Cnt, SUM(InvoiceTotalAmount) AS Total
+FROM   SalInvoice WHERE BranchID = @B78 AND DocumentStatusID = 2 AND CAST(InvoiceDate AS DATE) BETWEEN '2026-12-20' AND '2026-12-22'
+GROUP BY CAST(InvoiceDate AS DATE)
+UNION ALL
+SELECT CAST(ReturnDate AS DATE), 'Returns', COUNT(*), SUM(ReturnTotalAmount)
+FROM   SalReturn WHERE BranchID = @B78 AND CAST(ReturnDate AS DATE) BETWEEN '2026-12-20' AND '2026-12-22'
+GROUP BY CAST(ReturnDate AS DATE)
+ORDER BY DocDay, Doc;
+-- [R51] end
+
+-- [R52] start
+-- Test case: TC-POS-019, TC-POS-063 Inventory stock states (Regression Run 91)
+-- Purpose  : Same rules as L2 (25/11): every active product of branch Alshellah per item and store, classified Negative (< 0),
+--            Out of Stock (= 0), Low Stock (0 < qty <= min) or In Stock, to compare with the Inventory tab of 22/12/2026 04:13.
+-- Expected : UI All 408, In Stock 366, Low Stock 1, Out of Stock 40, Negative 1 (item x store rows), Stock Value 693,096.56.
+-- Status   : Executed 22/12/2026 in SSMS: MISMATCH with the Inventory tab (see TC-POS-019)
+WITH BranchStores AS (
+    SELECT StoreID FROM InvStoreBranch WHERE BranchID = 'ff31fb19-e1c3-4f75-834b-7341cfe74817'
+),
+Items AS (
+    SELECT Item.ID AS ItemID
+    FROM   InvItem AS Item
+    WHERE  Item.DocumentStatusID = 2
+      AND  Item.ItemTypeID IN (1, 3)
+      AND (Item.IsApplyToAllBranch = 1
+           OR EXISTS (SELECT 1 FROM InvItemBranch AS IB WHERE IB.ItemID = Item.ID AND IB.BranchID = 'ff31fb19-e1c3-4f75-834b-7341cfe74817'))
+),
+Pairs AS (
+    SELECT Trx.ItemID, Trx.StoreID
+    FROM   InvStoreTransaction AS Trx
+    WHERE  Trx.StoreID IN (SELECT StoreID FROM BranchStores) AND Trx.ItemID IN (SELECT ItemID FROM Items)
+    UNION
+    SELECT Setup.ItemID, Setup.StoreID
+    FROM   InvStoreItem AS Setup
+    WHERE  Setup.StoreID IN (SELECT StoreID FROM BranchStores) AND Setup.ItemID IN (SELECT ItemID FROM Items)
+),
+Rows AS (
+    SELECT Items.ItemID, Pairs.StoreID,
+           ISNULL((SELECT SUM(Trx.BaseItemQuantity) FROM InvStoreTransaction AS Trx
+                   WHERE Trx.ItemID = Items.ItemID AND Trx.StoreID = Pairs.StoreID), 0) AS Quantity,
+           ISNULL((SELECT MAX(Setup.ItemMinQuantity) FROM InvStoreItem AS Setup
+                   WHERE Setup.ItemID = Items.ItemID AND Setup.StoreID = Pairs.StoreID), 0) AS Min_Quantity
+    FROM   Items
+    LEFT JOIN Pairs ON Pairs.ItemID = Items.ItemID
+),
+Classified AS (
+    SELECT Rows.ItemID, ISNULL(Store.StoreName, '(no store)') AS Store_Name,
+           CASE WHEN Quantity < 0 THEN '4 Negative'
+                WHEN Quantity = 0 THEN '3 Out of Stock'
+                WHEN Min_Quantity > 0 AND Quantity <= Min_Quantity THEN '2 Low Stock'
+                ELSE '1 In Stock' END AS Category
+    FROM   Rows
+    LEFT JOIN InvStore AS Store ON Store.ID = Rows.StoreID
+)
+SELECT Category, COUNT(DISTINCT ItemID) AS Items, COUNT(*) AS Item_Store_Rows
+FROM   Classified GROUP BY Category
+UNION ALL
+SELECT '0 All', COUNT(DISTINCT ItemID), COUNT(*) FROM Classified
+ORDER BY Category;
+-- [R52] end
+
+-- [R53] start
+-- Test case: TC-RPE-011 End of Day report (Regression Run 91, continued 22/12/2026)
+-- Purpose  : Every stored field of the working days of 13/11/2026 (closed in Run 91 at 01:26 with 406.50 counted) and 22/11/2026
+--            (not closed), next to each other, to compare with the End of Day report (13/11: Expected 521.50, Actual 406.50,
+--            Difference -115.00, Closed By m.alshellah, Closing At 01:26:21; 22/11: Status Submitted, Closed By m.alshellah,
+--            Closing At 09:45:42 = Open At, Expected 845.00, Actual 0.00).
+-- Expected : 13/11 IsClosed = 1 with its closing user and time; 22/11 IsClosed = 0 and no closing user or time.
+-- Status   : Executed 22/12/2026 in SSMS: MISMATCH with the End of Day report (see TC-RPE-011)
+SELECT j.[key] AS Field,
+       MAX(CASE WHEN CAST(w.OpenDate AS DATE) = '2026-11-13' THEN j.[value] END) AS Day_13_11,
+       MAX(CASE WHEN CAST(w.OpenDate AS DATE) = '2026-11-22' THEN j.[value] END) AS Day_22_11
+FROM   SalWorkingDay w
+JOIN   GenBranch b ON b.ID = w.BranchID
+CROSS APPLY OPENJSON((SELECT w2.* FROM SalWorkingDay w2 WHERE w2.ID = w.ID FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)) j
+WHERE  b.BranchName = 'Alshellah' AND CAST(w.OpenDate AS DATE) IN ('2026-11-13', '2026-11-22')
+GROUP BY j.[key]
+ORDER BY j.[key];
+-- [R53] end
+
+-- [R54] start
+-- Test case: TC-OB-004 Opening Balance date before the system start date; TC-WF-002 / TC-WF-004 EnableWorkflow (Regression Run 91, continued)
+-- Purpose  : Company and branch settings whose code mentions a start date or the workflow, and company columns with a start date,
+--            to know the system start date of QA - Company and the current EnableWorkflow value.
+-- Expected : one start date setting (or column) and EnableWorkflow at company level.
+-- Status   : Executed 22/12/2026 in SSMS: no start date setting
+SELECT 'Company' AS SettingLevel, NULL AS BranchName, s.ID, s.SettingCode, v.SettingValue, v.ModifiedOn
+FROM   GenSettingValueCompany v JOIN GenLkpSetting s ON s.ID = v.SettingID
+WHERE  s.SettingCode LIKE '%Start%' OR s.SettingCode LIKE '%Workflow%' OR s.SettingCode LIKE '%Date%'
+UNION ALL
+SELECT 'Branch', b.BranchName, s.ID, s.SettingCode, v.SettingValue, v.ModifiedOn
+FROM   GenSettingValueBranch v JOIN GenLkpSetting s ON s.ID = v.SettingID LEFT JOIN GenBranch b ON b.ID = v.BranchID
+WHERE  s.SettingCode LIKE '%Start%' OR s.SettingCode LIKE '%Workflow%' OR s.SettingCode LIKE '%Date%';
+SELECT TABLE_NAME, COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
+WHERE  (COLUMN_NAME LIKE '%Start%Date%' OR COLUMN_NAME LIKE '%Workflow%') AND TABLE_NAME LIKE 'Gen%';
+-- [R54] end
+
+-- [R55] start
+-- Test case: TC-OB-004, TC-WF-002, TC-WF-004 (Regression Run 91, continued)
+-- Purpose  : The settings whose code mentions a start date, a system date or the workflow, and the meaning of the values of
+--            setting 52 EnableWorkflow (R54: Alshellah = 1, Rahaf and czf = 2).
+-- Expected : the name of the system start date setting with its company value; EnableWorkflow options (Yes / No).
+-- Status   : Executed 22/12/2026 in SSMS: no start date setting
+SELECT s.ID, s.SettingCode,
+       (SELECT TOP 1 v.SettingValue FROM GenSettingValueCompany v WHERE v.SettingID = s.ID) AS CompanyValue,
+       (SELECT COUNT(*) FROM GenSettingValueBranch v WHERE v.SettingID = s.ID) AS BranchValues
+FROM   GenLkpSetting s
+WHERE  s.SettingCode LIKE '%Start%' OR s.SettingCode LIKE '%System%' OR s.SettingCode LIKE '%Workflow%' OR s.SettingCode LIKE '%Opening%'
+ORDER BY s.ID;
+SELECT TABLE_NAME, COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME LIKE 'GenLkpSetting%Option%' OR TABLE_NAME LIKE 'GenSettingOption%';
+-- [R55] end
+
+-- [R56] start
+-- Test case: TC-IFSP-013, TC-IFSP-014 (Regression Run 91, continued)
+-- Purpose  : The Labor & Item packages made in MAC1: QA Run91 Pkg LI (TO_11000022, Car Wash without any item, price 150.00) and
+--            QA Run91 Pkg LI2 (TO_11000023, Car Wash with item 1 QA_IG_General_01 qty 2 editable, item 2 QA_AUTO_MW9967RN_ITM010 qty 1
+--            not editable, price 200.00): the tables that hold the editable flag, the package rows and their price list rows.
+-- Expected : LI should not exist (no item); LI2 with two item lines (editable 1 and 0) and a price row, so it can be sold on a WO.
+-- Status   : Executed 22/12/2026 in SSMS (second version, JSON match for SalPriceListItem)
+SELECT TABLE_NAME, COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE COLUMN_NAME LIKE '%Editable%';
+SELECT i.ItemNumber, i.ItemName, i.DocumentStatusID, i.ItemTypeID,
+       (SELECT COUNT(*) FROM SalPriceListItem p
+        WHERE (SELECT p.* FOR JSON PATH, WITHOUT_ARRAY_WRAPPER) LIKE '%' + CAST(i.ID AS VARCHAR(36)) + '%') AS PriceListRows
+FROM   InvItem i
+WHERE  i.ItemNumber IN ('TO_11000020', 'TO_11000022', 'TO_11000023', 'SP - 00001');
+-- [R56] end
+
+-- [R57] start
+-- Test case: TC-IFSP-012, TC-IFSP-013, TC-IFSP-014 (Regression Run 91, continued)
+-- Purpose  : The InvItem fields of Package 1 (SP - 00001, made in the Portal, offered on the WO) next to QA Run91 Pkg LI2
+--            (TO_11000023, made in MAC1, not offered), only the fields that differ, plus the business category links of both.
+-- Expected : a field such as the business category or branch link that is set for Package 1 and missing for the MAC1 package.
+-- Status   : Executed 22/12/2026 in SSMS
+WITH F AS (
+    SELECT i.ItemNumber, j.[key] AS Field, j.[value] AS Value
+    FROM   InvItem i
+    CROSS APPLY OPENJSON((SELECT i2.* FROM InvItem i2 WHERE i2.ID = i.ID FOR JSON PATH, INCLUDE_NULL_VALUES, WITHOUT_ARRAY_WRAPPER)) j
+    WHERE  i.ItemNumber IN ('SP - 00001', 'TO_11000023')
+)
+SELECT Field, MAX(CASE WHEN ItemNumber = 'SP - 00001' THEN Value END) AS Package1_Portal,
+              MAX(CASE WHEN ItemNumber = 'TO_11000023' THEN Value END) AS PkgLI2_MAC1
+FROM   F GROUP BY Field
+HAVING ISNULL(MAX(CASE WHEN ItemNumber = 'SP - 00001' THEN Value END), '~') <> ISNULL(MAX(CASE WHEN ItemNumber = 'TO_11000023' THEN Value END), '~')
+   AND Field NOT IN ('ID', 'ItemNumber', 'ItemName', 'CreatedOn', 'ModifiedOn', 'ItemCode');
+SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME LIKE 'InvItem%Categor%' OR TABLE_NAME LIKE 'InvItemBranch%';
+-- [R57] end
+
+-- [R58] start
+-- Test case: TC-WO-082 New item from the Portal reaches the WO catalog (Regression Run 91, continued)
+-- Purpose  : Service QA Run91 Portal Service (QA-R91-PRT-01) submitted in the Portal at 09:35 with Is Apply To All Business Category.
+-- Expected : one InvItem row, status 2, IsApplyToAllBusinessCategory = 1.
+-- Status   : Executed 22/12/2026 in SSMS: 0 rows after the first Submit (unit missing); row present after the second Submit (portal list)
+SELECT i.ItemNumber, i.ItemName, i.DocumentStatusID, i.ItemTypeID, i.IsApplyToAllBusinessCategory, i.CreatedOn
+FROM   InvItem i
+WHERE  i.ItemNumber = 'QA-R91-PRT-01' OR i.ItemName LIKE 'QA Run91 Portal%';
+-- [R58] end
+
+-- [R59] start
+-- Test case: TC-WF-002, TC-WF-004 EnableWorkflow (Regression Run 91, continued)
+-- Purpose  : The options of setting 52 EnableWorkflow (meaning of the values 1 and 2) and the branch values, before the approved
+--            change of branch Alshellah to "No" (to be restored after the two cases).
+-- Expected : options Yes / No with their SettingValue; Alshellah = 1 today.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91, continued)
+SELECT o.SettingOptionCode, o.SettingOptionName, o.SettingValue FROM GenLkpSettingOption o WHERE o.SettingID = 52;
+SELECT b.BranchName, v.SettingValue, v.ModifiedOn
+FROM   GenSettingValueBranch v LEFT JOIN GenBranch b ON b.ID = v.BranchID
+WHERE  v.SettingID = 52;
+-- [R59] end
+
+-- [R60] start
+-- Test case: TC-WF-002, TC-WF-004 built-in workflow with EnableWorkflow = No on branch Alshellah (Regression Run 91, continued)
+-- Purpose  : Opening balance OP - TO_11000025 (QA Run91 NoBarcode TO_11000018, 2 x 10.00) saved as draft then submitted in MAC1
+--            at about 09:47 with EnableWorkflow = No: its status, its stock rows, and the tables that may keep a status history.
+-- Expected : status Submitted (2); one store row +2 at cost 10.00 in Mohammad store - Branch Store; history New > Draft > Submit if kept.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (Regression Run 91, continued)
+SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES
+WHERE  TABLE_NAME LIKE '%History%' OR TABLE_NAME LIKE '%StatusLog%' OR TABLE_NAME LIKE '%WorkflowLog%' OR TABLE_NAME LIKE '%DocumentLog%';
+SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME LIKE 'InvOpening%';
+SELECT s.StoreName, i.ItemNumber, t.BaseItemQuantity, t.ItemCost, t.DocumentDate
+FROM   InvStoreTransaction t JOIN InvItem i ON i.ID = t.ItemID JOIN InvStore s ON s.ID = t.StoreID
+WHERE  i.ItemNumber = 'TO_11000018';
+-- [R60] end
+
+-- [R61] start
+-- Test case: TC-RPE-003 Daily Sales Report (Regression Run 91, bug draft e-20261221-012)
+-- Purpose  : For every invoice and return of branch Alshellah on 22/12/2026: the payment methods and amounts actually received or
+--            refunded, and the real cost of goods from the store rows, to compare with the Daily Sales Report columns
+--            Payment Method, Payment Amount and COGS (report shows them empty, 0.00 and equal to Net Sales).
+-- Expected : methods such as Tabby + Cash, Cash + Credit Card, Tasheel, Tamara; paid amount = invoice total; COGS = item cost only.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS (evidence for bug draft e-20261221-012)
+DECLARE @B61 UNIQUEIDENTIFIER = 'ff31fb19-e1c3-4f75-834b-7341cfe74817', @D61 DATE = '2026-12-22';
+SELECT inv.InvoiceNumber AS DocNo, inv.InvoiceTotalAmount AS Total, inv.InvoiceBeforeTaxAmount AS NetWoVat,
+       (SELECT STRING_AGG(m.PaymentMethodName + ' ' + FORMAT(p.PaymentAmount, 'N2'), ' + ')
+        FROM SalInvoiceReceiptInvoice ri JOIN SalInvoiceReceiptPayment p ON p.InvoiceReceiptID = ri.InvoiceReceiptID
+        JOIN GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID WHERE ri.InvoiceID = inv.ID)              AS PaymentMethods,
+       (SELECT SUM(p.PaymentAmount) FROM SalInvoiceReceiptInvoice ri
+        JOIN SalInvoiceReceiptPayment p ON p.InvoiceReceiptID = ri.InvoiceReceiptID WHERE ri.InvoiceID = inv.ID) AS PaidAmount,
+       ISNULL((SELECT SUM(-t.BaseItemQuantity * t.ItemCost) FROM InvStoreTransaction t WHERE t.DocumentID = inv.ID), 0) AS RealCOGS
+FROM   SalInvoice inv
+WHERE  inv.BranchID = @B61 AND CAST(inv.InvoiceDate AS DATE) = @D61 AND inv.DocumentStatusID = 2
+UNION ALL
+SELECT r.ReturnNumber, -r.ReturnTotalAmount, -r.ReturnBeforeTaxAmount,
+       (SELECT STRING_AGG(m.PaymentMethodName + ' ' + FORMAT(p.PaymentAmount, 'N2'), ' + ')
+        FROM SalReturnReceiptReturn rr JOIN SalReturnReceiptPayment p ON p.ReturnReceiptID = rr.ReturnReceiptID
+        JOIN GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID WHERE rr.ReturnID = r.ID),
+       -(SELECT SUM(p.PaymentAmount) FROM SalReturnReceiptReturn rr
+         JOIN SalReturnReceiptPayment p ON p.ReturnReceiptID = rr.ReturnReceiptID WHERE rr.ReturnID = r.ID),
+       ISNULL((SELECT SUM(-t.BaseItemQuantity * t.ItemCost) FROM InvStoreTransaction t WHERE t.DocumentID = r.ID), 0)
+FROM   SalReturn r
+WHERE  r.BranchID = @B61 AND CAST(r.ReturnDate AS DATE) = @D61
+ORDER BY DocNo;
+-- [R61] end
+
+-- [R62] start
+-- Test case: TC-RPE-011 End of Day report (Regression Run 91, bug draft e-20261222-005)
+-- Purpose  : The cash of working day TO_11000024 (13/11/2026, closed 22/12 01:26 with 406.50): payments received per method and
+--            refunds per method of its documents, to explain the report figures Cash Sales 842.50, Cash In 515.00, Cash Out 93.50,
+--            Other Payment 442.50, Expected 521.50, against the system cash 406.50 stored at the close.
+-- Expected : opening 100.00 + cash received - cash refunded = 406.50.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS: received Cash 400.00 + Credit Card 442.50, 3 invoices 842.50,
+--            no return linked by WorkingDayID (evidence BUG2_5 for bug draft e-20261222-005 v2)
+DECLARE @W62 UNIQUEIDENTIFIER = (SELECT ID FROM SalWorkingDay WHERE WorkingDayNumber = 'TO_11000024');
+SELECT 'Received' AS Kind, m.PaymentMethodName, COUNT(DISTINCT p.ID) AS Lines, SUM(p.PaymentAmount) AS Amount
+FROM   SalInvoiceReceiptPayment p
+JOIN   (SELECT DISTINCT ri.InvoiceReceiptID FROM SalInvoiceReceiptInvoice ri JOIN SalInvoice i ON i.ID = ri.InvoiceID WHERE i.WorkingDayID = @W62) x
+       ON x.InvoiceReceiptID = p.InvoiceReceiptID
+JOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+GROUP BY m.PaymentMethodName
+UNION ALL
+SELECT 'Refunded', m.PaymentMethodName, COUNT(DISTINCT p.ID), SUM(p.PaymentAmount)
+FROM   SalReturnReceiptPayment p
+JOIN   (SELECT DISTINCT rr.ReturnReceiptID FROM SalReturnReceiptReturn rr JOIN SalReturn r ON r.ID = rr.ReturnID WHERE r.WorkingDayID = @W62) x
+       ON x.ReturnReceiptID = p.ReturnReceiptID
+JOIN   GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+GROUP BY m.PaymentMethodName;
+SELECT 'Invoices' AS Doc, COUNT(*) AS Cnt, SUM(InvoiceTotalAmount) AS Total FROM SalInvoice WHERE WorkingDayID = @W62 AND DocumentStatusID = 2
+UNION ALL SELECT 'Returns', COUNT(*), SUM(ReturnTotalAmount) FROM SalReturn WHERE WorkingDayID = @W62;
+-- [R62] end
+
+-- [R63] start
+-- Test case: TC-RPE-011 End of Day report (Regression Run 91, bug draft e-20261222-005)
+-- Purpose  : Cash drawer movements (Cash In / Cash Out) and returns linked to working day TO_11000024 (13/11/2026), to explain the
+--            report Cash In 515.00 and Cash Out 93.50 next to the cash received 400.00 (R62).
+-- Expected : the source of 515.00 and 93.50.
+-- Status   : Written, Executed and Verified 22/12/2026 in SSMS: only one SalCashDrawerLog row for the day (the close, 22/12 01:26,
+--            no amounts); no Cash In movement explains 515.00 (evidence BUG2_6 for bug draft e-20261222-005 v2)
+DECLARE @W63 UNIQUEIDENTIFIER = (SELECT ID FROM SalWorkingDay WHERE WorkingDayNumber = 'TO_11000024');
+SELECT TABLE_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE COLUMN_NAME = 'WorkingDayID' ORDER BY TABLE_NAME;
+SELECT j.[key] AS Field, j.[value] AS Value
+FROM   SalCashDrawerLog d CROSS APPLY OPENJSON((SELECT d2.* FROM SalCashDrawerLog d2 WHERE d2.ID = d.ID FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)) j
+WHERE  d.WorkingDayID = @W63;
+SELECT j.[key] AS Field, j.[value] AS Value
+FROM   SalWorkingDayCashCounted c CROSS APPLY OPENJSON((SELECT c2.* FROM SalWorkingDayCashCounted c2 WHERE c2.ID = c.ID FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)) j
+WHERE  c.WorkingDayID = @W63 AND j.[key] LIKE '%Amount%';
+-- [R63] end

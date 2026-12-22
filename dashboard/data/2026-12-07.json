@@ -11,9 +11,9 @@
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-12-07T08:58:29+03:00",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/432",
-      "status": "Active",
+      "status": "Resolved",
       "id": "e-20261207-001",
-      "assignedTo": "Haitham Tarakhan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
@@ -131,7 +131,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-21T16:52:02+03:00"
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
     },
     {
       "source": "claude",
@@ -177,10 +177,10 @@
       "timestamp": "2026-12-07T08:58:49+03:00",
       "notes": "",
       "url": null,
-      "status": "open",
+      "status": "answered",
       "question": {
-        "answer": "",
-        "answeredOn": null
+        "answer": "From US 2316 (Phase II) on DevOps, 2026-12-22: WorkingDayMode Opened (no list of days), cash transfer before EOD shown read only in Counted Payment, EODClosingType variance check (Blind, Semi Blind, Normal) with EODDiscrepancyAmountPerDay, and the discrepancy alert steps.",
+        "answeredOn": "2026-12-22"
       },
       "id": "e-20261207-004"
     },
@@ -415,10 +415,10 @@
       "timestamp": "2026-12-07T09:21:54+03:00",
       "notes": "",
       "url": null,
-      "status": "open",
+      "status": "answered",
       "question": {
-        "answer": "",
-        "answeredOn": null
+        "answer": "Observed on 1.2.610 (2026-12-22): the PIN dialog is replaced by a Username and Password panel with no offline text while online. The offline case is still to be tested (TC-CD-005).",
+        "answeredOn": "2026-12-22"
       },
       "id": "e-20261207-018"
     },
@@ -1577,7 +1577,7 @@
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-21T16:52:02+03:00"
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
     },
     {
       "type": "bug_opened",
@@ -1627,7 +1627,7 @@
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-21T16:52:02+03:00"
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
     },
     {
       "type": "bug_closed",

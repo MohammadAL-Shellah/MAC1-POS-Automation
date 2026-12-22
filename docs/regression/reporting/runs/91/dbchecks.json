@@ -1,0 +1,363 @@
+[
+ {
+  "id": "R30",
+  "testCases": [
+   "TC-POS-022",
+   "TC-CD-025",
+   "REG-APP-002"
+  ],
+  "description": "Cash of the 27 working days not closed (opening, cash in, refunds, deposits, running total)",
+  "status": "Inconclusive",
+  "expected": "Total equal to the Expected Cash Balance 21,993.66",
+  "actual": "Three possible rules give 24,813.65 / 22,098.93 / 19,983.65; question e-20261222-001",
+  "evidence": "TC-POS-022_db_R30_open_days_cash.png",
+  "executedAt": "2026-12-22 01:35"
+ },
+ {
+  "id": "R31",
+  "testCases": [
+   "TC-WO-001",
+   "TC-WO-010",
+   "TC-WO-031",
+   "TC-WO-040",
+   "TC-WO-072",
+   "TC-WO-004"
+  ],
+  "description": "Work orders 524 to 533 with vehicle and invoice",
+  "status": "Passed",
+  "expected": "524 INV 369 799.99, 525 INV 370 202.35, 526 INV 371 40.00, 527 INV 372 197.75, 528 voided, 529 INV 373 90.00, 530 INV 374 100.00, 531 INV 375 260.00",
+  "actual": "As expected",
+  "evidence": "TC-WO-050_db_R31_work_orders.png",
+  "executedAt": "2026-12-22 02:40"
+ },
+ {
+  "id": "R32",
+  "testCases": [
+   "TC-WO-043",
+   "TC-PM-022",
+   "TC-PM-024",
+   "TC-PM-028"
+  ],
+  "description": "Payment lines and PaymentInfoJson of invoices 369 to 376",
+  "status": "Failed (finding e-20261221-011)",
+  "expected": "Methods and amounts as paid; card number masked",
+  "actual": "Methods, amounts and Arabic text as typed; card number stored in full",
+  "evidence": "TC-PM-024_db_R32_payments.png",
+  "executedAt": "2026-12-22 02:45"
+ },
+ {
+  "id": "R33",
+  "testCases": [
+   "TC-WO-070",
+   "TC-WO-071",
+   "TC-POS-029"
+  ],
+  "description": "Store rows of the Run 91 invoices",
+  "status": "Passed",
+  "expected": "One row per product, none for services",
+  "actual": "Tire -1, Item Price - 02 -1, Battery 70Ah -1, Sticker Item -1",
+  "evidence": "TC-WO-070_db_R33_store_rows.png",
+  "executedAt": "2026-12-22 02:47"
+ },
+ {
+  "id": "R34",
+  "testCases": [
+   "TC-WO-065",
+   "TC-POS-046",
+   "TC-PM-029"
+  ],
+  "description": "Return RTN - TO_11000038 and its Cash refund",
+  "status": "Passed",
+  "expected": "34.78 + 5.22 = 40.00, one Cash refund 40.00",
+  "actual": "As expected",
+  "evidence": "TC-WO-065_db_R34_return.png",
+  "executedAt": "2026-12-22 02:48"
+ },
+ {
+  "id": "R35",
+  "testCases": [
+   "TC-POS-005",
+   "TC-POS-031",
+   "TC-POS-034"
+  ],
+  "description": "Day totals, payments per method and COGS of 22/12",
+  "status": "Passed",
+  "expected": "Totals equal to the dashboard; COGS 140.00",
+  "actual": "As expected (gross profit 1,721.84 - 140.00 = 1,581.84)",
+  "evidence": "TC-POS-005_db_R35_day_totals.png",
+  "executedAt": "2026-12-22 02:50"
+ },
+ {
+  "id": "R36",
+  "testCases": [
+   "TC-IFP-016",
+   "TC-OB-017"
+  ],
+  "description": "Product TO_11000017, its price row and opening balance row",
+  "status": "Passed",
+  "expected": "Product active and taxable, +5 at 30.00",
+  "actual": "As expected",
+  "evidence": "TC-IFP-016_db_R36_new_item.png",
+  "executedAt": "2026-12-22 02:52"
+ },
+ {
+  "id": "R38",
+  "testCases": [
+   "TC-WOR-003"
+  ],
+  "description": "WOs of 5282GZT 22/11 to 22/12",
+  "status": "Passed",
+  "expected": "30 WOs with lines (30 report pages)",
+  "actual": "24 submitted + 6 cancelled with lines = 30; 3 cancelled without lines",
+  "evidence": "TC-WOR-003_db_R38_wos_5282GZT.png",
+  "executedAt": "2026-12-22 03:38"
+ },
+ {
+  "id": "R39",
+  "testCases": [
+   "TC-RPE-006"
+  ],
+  "description": "Running stock of Sticker Item TO_11000008",
+  "status": "Passed",
+  "expected": "Closing 43 in Mohammad store - Branch Store",
+  "actual": "43",
+  "evidence": "TC-RPE-006_db_R39_sticker_running.png",
+  "executedAt": "2026-12-22 03:38"
+ },
+ {
+  "id": "R40",
+  "testCases": [
+   "TC-CUS-004",
+   "TC-MOB-006"
+  ],
+  "description": "Customers made in MAC1 in Run 91",
+  "status": "Passed",
+  "expected": "966519191091 and 966512919104; VAT empty",
+  "actual": "As expected",
+  "evidence": "TC-IFP-007_db_R40_customers_items.png",
+  "executedAt": "2026-12-22 03:39"
+ },
+ {
+  "id": "R42",
+  "testCases": [
+   "TC-IFP-007"
+  ],
+  "description": "Barcode rows with 1234567890 (InvItemUnitBarcode)",
+  "status": "Passed",
+  "expected": "One row; no item TO_11000020 with it",
+  "actual": "One row, TO_11000018 and 019 only",
+  "evidence": "TC-IFP-007_db_R42_barcode.png",
+  "executedAt": "2026-12-22 03:41"
+ },
+ {
+  "id": "R43",
+  "testCases": [
+   "TC-POS-087"
+  ],
+  "description": "Inactive items with stock",
+  "status": "Inconclusive",
+  "expected": "At least one inactive item with stock",
+  "actual": "0 rows, case blocked",
+  "evidence": "TC-POS-087_db_R43_inactive_items.png",
+  "executedAt": "2026-12-22 03:43"
+ },
+ {
+  "id": "R44",
+  "testCases": [
+   "TC-PM-011",
+   "TC-PM-026"
+  ],
+  "description": "Invoices of WO 537 (Tabby) and 538 (Tamara)",
+  "status": "Passed",
+  "expected": "One Tabby line 100.00 with all fields; one Tamara line 100.00",
+  "actual": "INV 376 Tabby 100.00, INV 377 Tamara 100.00, fields as typed",
+  "evidence": "TC-PM-011_db_R44_tabby_tamara.png",
+  "executedAt": "2026-12-22 03:52"
+ },
+ {
+  "id": "R45",
+  "testCases": [
+   "TC-CUS-014"
+  ],
+  "description": "Customer, vehicle and WO made on the WO flow, after sync",
+  "status": "Passed",
+  "expected": "Customer 966519191093 with 9393RGB; WO 539 with INV 100.00",
+  "actual": "As expected (INV - TO_11000378)",
+  "evidence": "TC-CUS-014_db_R45_customer_synced.png",
+  "executedAt": "2026-12-22 03:58"
+ },
+ {
+  "id": "R46",
+  "testCases": [
+   "TC-IFSP-012"
+  ],
+  "description": "Labor Only package TO_11000020",
+  "status": "Passed",
+  "expected": "Item row and price row 105.75",
+  "actual": "Item row present; catalog visibility depends on the Business Category link (added later by the user)",
+  "evidence": "TC-IFSP-012_db_R46_package.png",
+  "executedAt": "2026-12-22 04:12"
+ },
+ {
+  "id": "R48",
+  "testCases": [
+   "TC-BAY-005",
+   "TC-BAY-007"
+  ],
+  "description": "Bays changed on 22/12 (Run 91 bays)",
+  "status": "Passed",
+  "expected": "Two new bays",
+  "actual": "0 rows: the bay was tried on the hidden AutBay view, not on the Branch form; bays from the Branch form verified by the user",
+  "evidence": "TC-BAY-005_db_R48_bays_today.png",
+  "executedAt": "2026-12-22 04:22"
+ },
+ {
+  "id": "R49",
+  "testCases": [
+   "TC-IFS-009"
+  ],
+  "description": "Service TO_11000021 price rows and WO 541",
+  "status": "Inconclusive",
+  "expected": "Price row 50.00; WO 541 50.00",
+  "actual": "WO 541 INV 379 50.00 (43.48 + 6.52); no SalPriceListItem row",
+  "evidence": "TC-IFS-009_db_R49_service_price.png",
+  "executedAt": "2026-12-22 04:26"
+ },
+ {
+  "id": "R50",
+  "testCases": [
+   "TC-VIS-021"
+  ],
+  "description": "Item count before and after VIS",
+  "status": "Passed",
+  "expected": "Same count",
+  "actual": "534 and TO_2000006 before and after",
+  "evidence": "TC-VIS-021_db_R50_items_after.png",
+  "executedAt": "2026-12-22 04:28"
+ },
+ {
+  "id": "R51",
+  "testCases": [
+   "TC-POS-078"
+  ],
+  "description": "Invoices and returns per day 20 to 22/12",
+  "status": "Passed",
+  "expected": "21 invoices, 3 returns, 4,101.12 for 21-22/12",
+  "actual": "10 + 11 invoices, 2 + 1 returns, 4,206.12 - 105.00 = 4,101.12",
+  "evidence": "TC-POS-078_db_R51_per_day.png",
+  "executedAt": "2026-12-22 04:33"
+ },
+ {
+  "id": "R52",
+  "testCases": [
+   "TC-POS-019",
+   "TC-POS-063"
+  ],
+  "description": "Stock states per item and store",
+  "status": "Inconclusive",
+  "expected": "408 / 366 / 1 / 40 / 1 as on screen",
+  "actual": "424 / 367 / 1 / 31 / 25",
+  "evidence": "TC-POS-019_db_R52_stock_states.png",
+  "executedAt": "2026-12-22 04:38"
+ },
+ {
+  "id": "R53",
+  "testCases": [
+   "TC-RPE-011"
+  ],
+  "description": "Working days 13/11 (closed) and 22/11 (open), every field",
+  "status": "Failed (finding e-20261222-005)",
+  "expected": "Report Expected/Difference equal to the stored close amounts",
+  "actual": "Stored system cash 406.50 = counted 406.50; report 521.50 / -115.00",
+  "evidence": "TC-RPE-011_db_R53_working_days.png",
+  "executedAt": "2026-12-22 09:05"
+ },
+ {
+  "id": "R54",
+  "testCases": [
+   "TC-OB-004",
+   "TC-WF-002"
+  ],
+  "description": "Settings mentioning start date or workflow",
+  "status": "Inconclusive",
+  "expected": "A system start date setting",
+  "actual": "None; EnableWorkflow is a branch setting (52)",
+  "evidence": "TC-OB-004_db_R54_start_date_workflow.png",
+  "executedAt": "2026-12-22 09:13"
+ },
+ {
+  "id": "R55",
+  "testCases": [
+   "TC-OB-004"
+  ],
+  "description": "Setting codes with Start, System, Workflow, Opening",
+  "status": "Inconclusive",
+  "expected": "A start date setting",
+  "actual": "None found",
+  "evidence": "TC-OB-004_db_R55_settings.png",
+  "executedAt": "2026-12-22 09:15"
+ },
+ {
+  "id": "R56",
+  "testCases": [
+   "TC-IFSP-013",
+   "TC-IFSP-014"
+  ],
+  "description": "MAC1 packages TO_11000020/022/023 and Package 1",
+  "status": "Passed",
+  "expected": "Packages present and sellable",
+  "actual": "Packages present with status 2; catalog visibility needs the Business Category link (added by the user)",
+  "evidence": "TC-IFSP-013_db_R56_packages.png",
+  "executedAt": "2026-12-22 09:26"
+ },
+ {
+  "id": "R57",
+  "testCases": [
+   "TC-IFSP-013"
+  ],
+  "description": "Package 1 vs LI2 field differences",
+  "status": "Passed",
+  "expected": "A missing field on the MAC1 package",
+  "actual": "Only ItemSortOrder and MediaDataObjectID differ; the difference was the Business Category link",
+  "evidence": "TC-IFSP-013_db_R57_package_compare.png",
+  "executedAt": "2026-12-22 09:28"
+ },
+ {
+  "id": "R58",
+  "testCases": [
+   "TC-WO-082"
+  ],
+  "description": "Portal item QA-R91-PRT-01",
+  "status": "Passed",
+  "expected": "One InvItem row after the second Submit",
+  "actual": "Row present after the unit was added (first Submit refused)",
+  "evidence": "TC-WO-082_db_R58_portal_item.png",
+  "executedAt": "2026-12-22 09:36"
+ },
+ {
+  "id": "R59",
+  "testCases": [
+   "TC-WF-002",
+   "TC-WF-004"
+  ],
+  "description": "EnableWorkflow options and branch values",
+  "status": "Passed",
+  "expected": "1 = Yes, 2 = No; Alshellah 1 -> 2 -> 1",
+  "actual": "Changed 09:41:25 and restored 09:47:11",
+  "evidence": "TC-WF-002_db_R59_workflow_setting_restored.png",
+  "executedAt": "2026-12-22 09:47"
+ },
+ {
+  "id": "R60",
+  "testCases": [
+   "TC-WF-002",
+   "TC-WF-004"
+  ],
+  "description": "OP - TO_11000025 stock rows",
+  "status": "Passed",
+  "expected": "One row +2 at 10.00",
+  "actual": "One row +2 at 10.00, Mohammad store - Branch Store",
+  "evidence": "TC-WF-002_db_R60_opening_balance.png",
+  "executedAt": "2026-12-22 09:46"
+ }
+]

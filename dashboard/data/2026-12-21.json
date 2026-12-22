@@ -282,7 +282,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-21T16:52:02+03:00"
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
     },
     {
       "type": "bug_opened",
@@ -369,7 +369,7 @@
       "type": "bug_draft",
       "storyId": 1624,
       "title": "MAC1 - Service Reminder Sticker | Printed sticker shows no Current mileage value and no Service name",
-      "notes": "Build 1.2.606, Regression Run 89 (TC-SST-013). WO TO_11000512 on 5281DRB, mileage 120,000, QA_SST Oil Change Service, template Work Order Sticker. Screen values correct: Next mileage 125,000 (120,000 + 5,000), Next date 21 Jun 2027 (21 Dec 2026 + 6 Month). Preview and printed PDF (Microsoft Print to PDF, POS-80C unavailable): 'Current mileage' label with no value, no service name; At mileage 125,000, Or by date 21/06/2027. Expected (TC-SST-013): Service Name, Current Mileage, Next Mileage, Next Date. Not verified yet whether the template in the Portal has these fields. Evidence Regression-Run89-1.2.606/TC-SST-013_*",
+      "notes": "Build 1.2.606, Run 89 (TC-SST-013), WO - TO_11000512, 5281DRB, mileage 120,000, template Work Order Sticker: no service name, Current mileage without value; next mileage 125,000 and date 21/06/2027 correct. On 1.2.554 (Run 84) the other template Service Reminder Sticker showed both. Cause not verified. Evidence Regression-Run89-1.2.606/TC-SST-013_*. 22/12: opened as an UNSAVED new-bug form in Edge for the user, with annotated screenshots (Regression-Run91-1.2.606/bug-drafts). Waiting for the user to save.",
       "bug": {
         "issueType": "Incorrect Functionality",
         "qaBugType": "Happy Scenario",
@@ -425,13 +425,13 @@
       "type": "test_run",
       "storyId": 493,
       "title": "Regression Run 90 (Full)",
-      "notes": "Release Regression Smoke+Core+Full, DevOps Test Run 90 (Plan 2115), 2026-12-21, Portal 2026.12.21.2, 165 cases. In progress.",
+      "notes": "Release Regression Smoke+Core+Full, DevOps Test Run 90 (Plan 2115), build 1.2.606, Portal 2026.12.21.2, 165 cases by hand on MAC1 with SSMS checks S1-S10 (US-214 SQL): 61 Passed, 2 Failed (TC-RPE-003 draft e-20261221-012; TC-SST-013 from Run 89, draft e-20261221-007), 12 Inconclusive (counted in not run), 4 Blocked, 86 Not run (printer, Portal, OTP/sign-in, settings, time). New: card number saved unmasked, draft e-20261221-011.",
       "run": {
-        "build": "1.2.606",
-        "pass": 0,
-        "fail": 0,
-        "blocked": 0,
-        "notRun": 165
+        "build": "",
+        "pass": 61,
+        "fail": 2,
+        "blocked": 4,
+        "notRun": 98
       },
       "devopsId": null,
       "owner": "Mohammad Alshellah",
@@ -439,6 +439,45 @@
       "url": null,
       "status": "",
       "id": "e-20261221-010"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 2469,
+      "title": "Credit Card number saved in full in PaymentInfoJson (not masked) on 1.2.606",
+      "notes": "Run 91 (22/12, 1.2.606): INV - TO_11000372, Credit Card Visa 97.75, DB R32 PaymentInfoJson CardNumber saved with all 16 digits. On 1.2.584 (Q13, INV - TO_11000224) only the last 4 were saved. 22/12: opened as an UNSAVED new-bug form in Edge for the user, with annotated screenshots (Regression-Run91-1.2.606/bug-drafts). Waiting for the user to save.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "2 - High",
+        "screen": "Payment"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-21T17:32:46+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261221-011"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 1618,
+      "title": "Daily Sales Report: Payment Method empty, Payment Amount and Net Receipt 0.00, COGS equals Net Sales",
+      "notes": "22/12: opened as an UNSAVED new-bug form in Edge for the user (clear text, actual vs expected table, examples from DB R61, annotated screenshots BUG1_1/BUG1_2 in Regression-Run91-1.2.606/bug-drafts). Severity 2 - High, QA Bug Type Happy Scenario, Found in 1.2.606. Waiting for the user to save.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "2 - High",
+        "screen": "Reports - Daily Sales Report"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-21T17:39:01+03:00",
+      "url": null,
+      "status": "logged as 3085",
+      "id": "e-20261221-012",
+      "loggedAs": 3085
     }
   ],
   "team": [

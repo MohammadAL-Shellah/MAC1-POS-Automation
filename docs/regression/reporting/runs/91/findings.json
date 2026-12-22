@@ -1,0 +1,230 @@
+[
+ {
+  "id": "e-20261221-011",
+  "type": "Defect (bug draft)",
+  "title": "Full credit card number saved in PaymentInfoJson (not masked)",
+  "severity": "High",
+  "area": "Payment and invoice",
+  "testCases": [
+   "TC-WO-043"
+  ],
+  "description": "Reproduced in Run 91: INV - TO_11000372 Cash 100.00 + Credit Card Visa 97.75; the database stores the full card number in PaymentInfoJson (query R32). On build 1.2.584 it was stored masked.",
+  "technicalImpact": "Card data stored in clear text in SalInvoiceReceiptPayment.PaymentInfoJson.",
+  "businessImpact": "Customer card data exposure: security and compliance risk. Regression from an earlier build.",
+  "evidence": [
+   "TC-PM-024_db_R32_payments.png"
+  ],
+  "bugReference": "Not logged on DevOps yet (draft)",
+  "status": "Open",
+  "retest": "Fix not verified",
+  "owner": "Not recorded",
+  "highlight": "Security"
+ },
+ {
+  "id": "e-20261221-012",
+  "type": "Defect (bug)",
+  "title": "Daily Sales Report: Payment Method and Payment Amount empty, COGS equals Net Sales, Returns and Net Receipt totals wrong",
+  "severity": "High",
+  "area": "POS Dashboard figures and reports",
+  "testCases": [
+   "TC-RPE-003"
+  ],
+  "description": "Reproduced in Run 91: Daily Sales Report of 22/12/2026 and of 22/11 to 22/12: Payment Method empty and Payment Amount 0.00 on every row; COGS equals Net; Returns shows a count.",
+  "technicalImpact": "Report columns not filled from the receipt and stock tables.",
+  "businessImpact": "The report cannot be used to reconcile payments or cost.",
+  "evidence": [
+   "BUG1_1_daily_sales_report_22-12.png",
+   "BUG1_2_db_real_payments_cogs.png"
+  ],
+  "bugReference": "Bug 3085",
+  "status": "Open (New on DevOps)",
+  "retest": "Fix not verified",
+  "owner": "Not recorded",
+  "highlight": "Financial reporting"
+ },
+ {
+  "id": "e-20261222-005",
+  "type": "Defect (bug)",
+  "title": "End of Day report: Expected Cash wrong for a closed day (shortage -115.00 that did not happen); open days shown as closed",
+  "severity": "High",
+  "area": "POS Dashboard figures and reports",
+  "testCases": [
+   "TC-RPE-011"
+  ],
+  "description": "Day 13/11 (TO_11000024) was closed correctly (IsClosed = 1, system cash = counted cash = 406.50). The report shows Cash In 515.00 while the cash received that day was 400.00 (R62) and no cash drawer movement exists (R63), so Expected Cash is 521.50 instead of 406.50 and Difference -115.00 instead of 0.00. Days not closed (IsClosed = 0) are listed with Closed By and Closing At = Open At and a shortage. Open At shown without AM/PM.",
+  "technicalImpact": "Report Cash In does not match the cash payments of the day; report ignores IsClosed and reads closing fields filled at day open.",
+  "businessImpact": "Cash reconciliation report shows a shortage that did not happen and lists open days as closed.",
+  "evidence": [
+   "BUG2_1_end_of_day_13-11_closed_day.png",
+   "BUG2_5_db_day_13-11_cash.png",
+   "BUG2_6_db_no_cash_in.png",
+   "BUG2_4_end_of_day_22-11_open_day.png"
+  ],
+  "bugReference": "Bug 3086",
+  "status": "Open (New on DevOps)",
+  "retest": "Fix not verified",
+  "owner": "Not recorded",
+  "highlight": "Financial reporting"
+ },
+ {
+  "id": "e-20261221-007",
+  "type": "Defect (bug draft)",
+  "title": "Service reminder sticker missing current mileage and service name",
+  "severity": "Medium",
+  "area": "Printing, sharing and service stickers",
+  "testCases": [
+   "TC-SST-013"
+  ],
+  "description": "Recorded in Run 89; not re-tested in Run 91 because the POS-80C printer was not connected (TC-SST-013 Blocked).",
+  "technicalImpact": "Sticker template fields empty.",
+  "businessImpact": "Lower value of the reminder; no money or stock effect.",
+  "evidence": [],
+  "bugReference": "Not logged on DevOps yet (draft)",
+  "status": "Open (not re-tested)",
+  "retest": "Fix not verified",
+  "owner": "Not recorded"
+ },
+ {
+  "id": "e-20261122-005",
+  "type": "Business question",
+  "title": "Totals round differently from the lines",
+  "severity": "Low",
+  "area": "Work Order: vehicle, customer, bay, mileage, cart and prices",
+  "testCases": [
+   "TC-WO-012",
+   "TC-WO-053"
+  ],
+  "description": "WO 524 lines add up to 800.00, invoice total 799.99; Car Wash qty 2 shows 199.99; WO 529 Car Wash + Brake Check 125.01.",
+  "technicalImpact": "Rounding of the net price before VAT.",
+  "businessImpact": "0.01 differences on invoices.",
+  "evidence": [
+   "TC-WO-053_invoice_WO524.pdf"
+  ],
+  "bugReference": "Business question, no bug",
+  "status": "Awaiting business answer",
+  "retest": "Fix not verified",
+  "owner": "Not recorded"
+ },
+ {
+  "id": "e-20261222-001",
+  "type": "Business question",
+  "title": "Expected Cash Balance with 27 working days not closed: which formula?",
+  "severity": "Inconclusive",
+  "area": "POS Dashboard figures and reports",
+  "testCases": [
+   "TC-POS-022"
+  ],
+  "description": "Screen 21,993.66 at 01:29; database R30 gives 24,813.65 (all openings + cash in - refunds - deposits), 22,098.93 (today's opening, no deposits) or 19,983.65 (today's opening and deposits). The change per document is correct (21,900.16 - 406.50 + 500.00).",
+  "technicalImpact": "The rule over open days is not documented.",
+  "businessImpact": "The cash a cashier is asked to hand over may be misunderstood.",
+  "evidence": [
+   "TC-POS-022_db_R30_open_days_cash.png"
+  ],
+  "bugReference": "Business question, no bug",
+  "status": "Awaiting business answer",
+  "retest": "Fix not verified",
+  "owner": "Not recorded"
+ },
+ {
+  "id": "e-20261130-055",
+  "type": "Business question",
+  "title": "Inventory value and cost basis do not follow the stock rows",
+  "severity": "Inconclusive",
+  "area": "POS Dashboard figures and reports",
+  "testCases": [
+   "TC-POS-029"
+  ],
+  "description": "Inventory Value fell 10.00 for the Battery while its store row cost is 55.00, and rose 62.00 instead of 150.00 after opening balance OP - TO_11000024 (5 x 30.00).",
+  "technicalImpact": "Cost source of the dashboard differs from InvStoreTransaction.ItemCost.",
+  "businessImpact": "Gross profit and inventory value may be misstated.",
+  "evidence": [
+   "TC-POS-029_ui_1_inventory_value_after_ob.png"
+  ],
+  "bugReference": "Business question, no bug",
+  "status": "Awaiting business answer",
+  "retest": "Fix not verified",
+  "owner": "Not recorded"
+ },
+ {
+  "id": "RUN91-F08",
+  "type": "Suspected issue",
+  "title": "Inventory tab Negative and Out of Stock counts differ from the database",
+  "severity": "Inconclusive",
+  "area": "POS Dashboard figures and reports",
+  "testCases": [
+   "TC-POS-019",
+   "TC-POS-063"
+  ],
+  "description": "Screen at 04:13: All 408, In Stock 366, Low 1, Out of Stock 40, Negative 1. Database R52: 424 rows, In 367, Low 1, Out 31, Negative 25. Same pattern as 25/11.",
+  "technicalImpact": "Negative rows of one store are not classified as Negative on screen.",
+  "businessImpact": "Stock alerts may hide negative stock.",
+  "evidence": [
+   "TC-POS-019_db_R52_stock_states.png"
+  ],
+  "bugReference": "Not logged",
+  "status": "Needs investigation",
+  "retest": "Fix not verified",
+  "owner": "Not recorded"
+ },
+ {
+  "id": "RUN91-F10",
+  "type": "Suspected issue",
+  "title": "Saudi company customer saved without VAT number and address",
+  "severity": "Inconclusive",
+  "area": "Work Order: vehicle, customer, bay, mileage, cart and prices",
+  "testCases": [
+   "TC-CUS-004"
+  ],
+  "description": "QA Run91 ZATCA Co saved as Company with no VAT number and no address (R40). The case expects both to be required.",
+  "technicalImpact": "No validation on the customer form.",
+  "businessImpact": "Possible ZATCA gap for B2B invoices.",
+  "evidence": [
+   "TC-CUS-004_ui_3_after_create.png"
+  ],
+  "bugReference": "Not logged",
+  "status": "Business confirmation",
+  "retest": "Fix not verified",
+  "owner": "Not recorded"
+ },
+ {
+  "id": "RUN91-F11",
+  "type": "Suspected issue",
+  "title": "Add New Vehicle: Create does nothing and shows no message without a valid 17-character VIN",
+  "severity": "Inconclusive",
+  "area": "Work Order: vehicle, customer, bay, mileage, cart and prices",
+  "testCases": [
+   "TC-VEH-004",
+   "TC-CUS-014"
+  ],
+  "description": "12-character VIN or no VIN: Create does nothing and no message is shown; with a 17-character VIN the vehicle is created (\"Failed to decode VIN\" note shown).",
+  "technicalImpact": "Validation message missing.",
+  "businessImpact": "Cashier does not know why the vehicle is not saved.",
+  "evidence": [
+   "TC-VEH-004_ui_1_vin_12_chars.png"
+  ],
+  "bugReference": "Related draft e-20261202-016",
+  "status": "Needs investigation",
+  "retest": "Fix not verified",
+  "owner": "Not recorded"
+ },
+ {
+  "id": "RUN91-F12",
+  "type": "Suspected issue",
+  "title": "No system start date: opening balance accepts any past date",
+  "severity": "Inconclusive",
+  "area": "Work Order life cycle, returns and stock",
+  "testCases": [
+   "TC-OB-004"
+  ],
+  "description": "No start date setting exists (R54, R55); the opening balance date picker accepts 30/09/2025 and 01/05/2024 and Next continues.",
+  "technicalImpact": "Back-dated stock documents possible.",
+  "businessImpact": "Stock history can be changed far in the past.",
+  "evidence": [
+   "TC-OB-004_ui_4_date_01-05-2024.png"
+  ],
+  "bugReference": "Not logged",
+  "status": "Business definition needed",
+  "retest": "Fix not verified",
+  "owner": "Not recorded"
+ }
+]

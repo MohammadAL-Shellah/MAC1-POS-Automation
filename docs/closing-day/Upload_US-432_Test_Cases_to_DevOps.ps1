@@ -1,9 +1,10 @@
-# Uploads the US-432 Closing Day test cases (US-432_Test_Cases.json) to plan 1882, in a requirement suite for story 432.
+﻿# Uploads the US-432 Closing Day test cases (US-432_Test_Cases.json) to plan 1882, in a requirement suite for story 432.
 # Expected result goes on the last step only. Idempotent via US-432_Test_Cases_DevOps_IDs.json.
 # Attaches the annotated POS and SSMS screenshots (QA-Database-Reference/Screenshots/US-432-Closing-Day/TC-CD-xxx_*.png)
 # to their test case, once (skipped when the case already has that file attached).
 # Run without -Apply for a dry run.
-param([switch]$Apply)
+# -Update <ids>: rewrites title, steps, description and tags of those existing cases (for example after a story review).
+param([switch]$Apply, [string[]]$Update)
 $ErrorActionPreference = 'Stop'; $D = [string][char]0x2014
 $coll = "https://devops2.minerets.com/DefaultCollection"; $base = "$coll/Shop"
 $plan = 1882; $story = 432
@@ -33,8 +34,9 @@ function DescHtml($c) {
   $h = "<p><b>Story:</b> 432 myShop POS - Closing Day. <b>Group:</b> $(X $c.group). <b>Story section:</b> $(X $c.sec). <b>Category:</b> $(X $c.cat).</p>"
   if ($c.pre.Count) { $h += "<p><b>Preconditions:</b></p><ol>" + (($c.pre | % { "<li>$(X $_)</li>" }) -join '') + "</ol>" }
   $h += "<p><b>DB check:</b> $(X $c.db). SQL file: QA-Database-Reference/Database-Queries/US-432-Closing-Day.sql (run in SSMS).</p>"
-  $h += "<p><b>Screen:</b> matched to MAC1 build 1.2.566 (906) on 2026-12-07. Evidence per execution: annotated POS and SSMS screenshots.</p>"
-  if ($c.q) { $h += "<p><b>Open question:</b> $(X $c.q) (QA dashboard entry e-20261207-0$($c.q -replace '\D',''))</p>" }
+  $h += "<p><b>Screen:</b> labels checked on MAC1 build 1.2.610 (950) on 2026-12-22 (sign-in, open days list, Counted Payment, Cash Deposit). Not seen yet: Void, Complete and Keep buttons, Summary Z-Report, Open Day form. Evidence per execution: annotated POS and SSMS screenshots.</p>"
+  if ($c.q -match 'e-\d{8}-\d{3}') { $h += "<p><b>Open question:</b> QA dashboard entry $(X $c.q)</p>" }
+  elseif ($c.q) { $h += "<p><b>Open question:</b> $(X $c.q) (QA dashboard entry e-20261207-0$($c.q -replace '\D',''))</p>" }
   $h
 }
 
@@ -46,7 +48,21 @@ function Patch($id, $ops) {
 "parsed: $($cases.Count) cases"
 $files = @(Get-ChildItem $shots -Filter 'TC-CD-*.png')
 "screenshots: $($files.Count)"
-if (-not $Apply) { $c = $cases[0]; "$($c.id) $D $($c.title)"; $files | % { $_.Name }; return }
+$newCases = @($cases | ? { -not (Has $_.id) }); "new cases to create: $($newCases.Count)"
+if ($Update) { "cases to update: $(@($Update).Count)" }
+if (-not $Apply) { $newCases | % { "  + $($_.id) $D $($_.title)" }; @($Update) | ? { $_ } | % { "  ~ $_ -> $($state.$_)" }; return }
+
+if ($Update) {
+  foreach ($c in @($cases | ? { $Update -contains $_.id })) {
+    $tags = @('Closing Day', 'US-432'); if ($c.q) { $tags += 'Needs Clarification' }
+    $r = Patch $state.($c.id) @(
+      @{ op = 'add'; path = '/fields/System.Title'; value = "$($c.id) $D $($c.title)" },
+      @{ op = 'add'; path = '/fields/System.Tags'; value = ($tags -join '; ') },
+      @{ op = 'add'; path = '/fields/System.Description'; value = (DescHtml $c) },
+      @{ op = 'add'; path = '/fields/Microsoft.VSTS.TCM.Steps'; value = (StepsXml @($c.steps) $c.exp) })
+    "updated $($c.id) $($r.id) rev $($r.rev)"
+  }
+}
 
 # 1. Requirement suite for story 432 in plan 1882 (create once)
 if (-not (Has 'suite')) {
@@ -98,6 +114,6 @@ foreach ($f in $files) {
   if (@($wi.relations | ? { $_.rel -eq 'AttachedFile' -and $_.attributes.name -eq $f.Name }).Count) { "$tc already has $($f.Name)"; continue }
   $up = Invoke-RestMethod -UseDefaultCredentials -Method Post -Uri "$base/_apis/wit/attachments?fileName=$([uri]::EscapeDataString($f.Name))&api-version=5.0" -ContentType 'application/octet-stream' -InFile $f.FullName
   $kind = if ($f.Name -like '*_db_*') { 'SSMS result' } else { 'POS screen' }
-  Patch $wid @(@{ op = 'add'; path = '/relations/-'; value = @{ rel = 'AttachedFile'; url = $up.url; attributes = @{ comment = "$kind, walkthrough before upload, 2026-12-07, MAC1 1.2.566 (906), QA - Company, branch Alshellah" } } }) | Out-Null
+  Patch $wid @(@{ op = 'add'; path = '/relations/-'; value = @{ rel = 'AttachedFile'; url = $up.url; attributes = @{ comment = "$kind, walkthrough before execution, 2026-12-22, MAC1 1.2.610 (950), QA - Company, branch Alshellah" } } }) | Out-Null
   "$tc ($wid) + $($f.Name)"
 }

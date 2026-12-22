@@ -148,6 +148,13 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 | B3 | Opening user of open days 17 to 19 Nov | SalWorkingDay, SecSystemUser, GenBranch | SELECT | TC-CD-009 | W E V | 2026-12-07 |
 | B4 | Opening amounts of a working day | SalWorkingDay | SELECT | TC-CD-033 | W E | 2026-12-07 |
 | B5 | Cash per open day with running total vs Expected Cash Balance | SalWorkingDay, SalInvoiceReceiptPayment, SalInvoiceReceiptInvoice, SalInvoice, SalReturnReceiptPayment, SalReturnReceiptReturn, SalReturn, SalBankDepositWorkingDay, GenLkpPaymentMethod, GenBranch | SELECT | TC-CD-032, 047 to 049 | W E (16,171.16 vs 18,625.05) | 2026-12-07 |
+| C1 | Columns of SalWorkingDayLog and SalWorkingDayPaymentCounted (432 AC rev 127) | INFORMATION_SCHEMA | SELECT | Story review | W E (log table exists, payment counted table missing) | 2026-12-22 |
+| C2 | FKs of the new tables | sys.foreign_keys | SELECT | Story review | W E V (metadata) | 2026-12-22 |
+| C3 | Open Day and Close Day settings with company and Alshellah values | GenLkpSetting, GenLkpSettingOption, GenSettingValueCompany, GenSettingValueBranch, GenBranch | SELECT | TC-CD-074 to 084, 101, 103 | W E | 2026-12-22 |
+| C4 | Permissions of 431 and 432 | SecLkpSystemPermission | SELECT | TC-CD-078, 102 | W E | 2026-12-22 |
+| C5 | Alshellah working days with open, close and left amounts and row counts | SalWorkingDay, SalWorkingDayCashCounted, SalCashDrawerLog, GenBranch | SELECT | TC-CD-067 to 086, 093 | W E | 2026-12-22 |
+| C6 | Open and close history in SalWorkingDayLog | SalWorkingDayLog, SalWorkingDay, GenBranch, SecSystemUser | SELECT | TC-CD-067 to 069, 086 | W E | 2026-12-22 |
+| C7 | Day 2026-11-16 unchanged after the 1.2.610 walkthrough | SalWorkingDay, SalWorkingDayCashCounted, SalCashDrawerLog, SalWorkingDayLog, GenBranch | SELECT | TC-CD-053, 061 | W E V | 2026-12-22 |
 
 ## US-2469 Manual payment methods ([file](Database-Queries/US-2469-Manual-Payment-Methods.sql))
 
@@ -172,6 +179,17 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 | Q17 | Run 88 PaymentInfoJson fields (OPENJSON) | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceiptPayment, GenLkpPaymentMethod | SELECT | TC-PM-014, 020, 021 (Run 88) | W E V | 2026-12-10 |
 | Q18 | Per invoice of the day: payment lines, digital methods and most lines of one method | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceiptPayment, GenLkpPaymentMethod | SELECT | TC-PM-023, 037 (Run 88) | W E V | 2026-12-10 |
 | Q19 | Stock chain of the run 88 work orders: status, service item, Stock Out lines, store transactions | SalWorkOrder, SalWorkOrderItem, GenLkpDocumentStatus, InvItemService, InvStockOut, InvStockOutItem, InvStoreTransaction | SELECT | Stock check, Run 88 | W E V | 2026-12-10 |
+
+## US-990 Manual Stock Adjustment ([file](Database-Queries/US-990-Manual-Stock-Adjustment.sql))
+
+| # | Query purpose | Tables | Operation | Verifies | Status | Added |
+|---|---|---|---|---|---|---|
+| A1 | Columns of the stock adjustment tables (7 per row) | INFORMATION_SCHEMA.COLUMNS (%StockAdjustment%) | SELECT | Mapping | W E | 2026-12-22 |
+| A2 | Foreign keys of the stock adjustment tables | sys.foreign_keys, sys.foreign_key_columns | SELECT | Mapping | W E | 2026-12-22 |
+| A3 | Adjustment types with reasons; document statuses | InvLkpStockAdjustmentType, InvStockAdjustmentTypeReason, GenLkpDocumentStatus | SELECT | Mapping | W E | 2026-12-22 |
+| A4 | Settings 44, 45, 46, 52 with options; stock adjustment permissions | GenLkpSetting, GenLkpSettingOption, SecLkpSystemPermission | SELECT | Mapping | W E | 2026-12-22 |
+| A5 | Latest adjustment requests and the adjustments made from them | InvStockAdjustmentRequest(Item), InvStockAdjustmentRequestStockAdjustment, InvStockAdjustment(Item), GenLkpDocumentStatus | SELECT | Mapping | W E | 2026-12-22 |
+| A6 | Store ledger rows of the latest adjustments | InvStockAdjustment(Item), InvLkpStockAdjustmentType, InvStoreTransaction, InvStockIn, InvStockOut | SELECT | Mapping | W E | 2026-12-22 |
 
 ## General: MAC1 local Sync storage, SQLite copy ([file](Database-Queries/General-Queries.sql))
 
@@ -230,6 +248,10 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 | SyncUpload, SyncDelete, SalWorkOrder (local SQLite) | General |
 | AutVehicle, AutVehicleMake, AutVehicleModel, SalWorkOrder, SalWorkOrderItem, SalWorkOrderInvoice, InvItem, InvItemService, InvItemBatch(Cost), InvStoreTransaction (VIS) | 1718 |
 | Regression Run 84 (02/12/2026, build 1.2.554): R3-R18 in US-214 Section R (WO lines, invoice/receipt via SalWorkOrderInvoice, return, stock InvStoreTransaction, InvItemService interval, Overview/VAT totals incl. ProInvoice/ProReturn, stock status), R19-R20 in US-1718 (item count, vehicle history) | 214, 1718, Regression |
-| SalWorkingDay, SalWorkingDayCashCounted, SalCashDrawerLog(Reason), SalLkpCashDrawerReason, SalBankDeposit(WorkingDay), GenLkpSetting(Option), GenSettingValueCompany/Branch, SecLkpSystemPermission, GenLkpCurrencyDenomination | 432 |
+| SalWorkingDay, SalWorkingDayLog, SalWorkingDayCashCounted, SalCashDrawerLog(Reason), SalLkpCashDrawerReason, SalBankDeposit(WorkingDay), GenLkpSetting(Option), GenSettingValueCompany/Branch, SecLkpSystemPermission, GenLkpCurrencyDenomination | 432 |
 | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceipt, SalInvoiceReceiptPayment (PaymentMethodID, PaymentAmount, PaymentInfoJson), GenLkpPaymentMethod (IDs 6 to 11) | 2469 |
 | Regression Run 89 Smoke (21/12/2026, build 1.2.606): R24-R29 in US-214 Section R (WO status and invoice link, WO lines, payments with Tabby PaymentInfoJson, stock rows and Tire balance per store, return and refund, day totals and COGS) | 214, Regression |
+| Regression Run 91 Full from the start (22/12/2026, build 1.2.606): R30-R52 in US-214 Section R (cash of the 27 open days, WOs 524-541, payments with PaymentInfoJson incl. Tabby and Tamara, store rows, return, day totals and COGS, new items and barcodes InvItemUnitBarcode, customers made in MAC1 and on the WO, bays AutBay, WO Detail count, Inventory Balance running total, inactive items, item count around VIS, per-day totals for the date range, stock states) | 214, Regression |
+| Regression Run 91 continued (22/12/2026 08:54-09:50, build 1.2.606): R53-R60 in US-214 Section R (End of Day report vs SalWorkingDay close amounts, settings for start date and EnableWorkflow GenLkpSettingOption / GenSettingValueBranch, MAC1 service packages and price rows, Portal item, opening balance stock row under EnableWorkflow = No) | 214, Regression |
+| Bug draft evidence Run 91 (22/12/2026): R61 in US-214 Section R (Daily Sales Report vs real payment methods, paid amount and store-row COGS per invoice and return of 22/12) | 214, Regression |
+| Bug draft evidence Run 91 (22/12/2026): R62 and R63 in US-214 Section R (End of Day: cash received per method on working day TO_11000024 of 13/11, and cash drawer movements of that day) | 214, Regression |

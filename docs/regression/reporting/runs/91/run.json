@@ -1,0 +1,38 @@
+{
+  "runId": 91,
+  "testPlanId": 2115,
+  "title": "Release Regression Smoke+Core+Full (from the start)",
+  "executionDate": "2026-12-22",
+  "executionWindow": "01:19 to 04:35 and 08:54 to 09:50 (Asia/Amman), continued in the same Test Run",
+  "mode": "A (UI + database)",
+  "preparedBy": "Mohammad Alshellah, Quality Assurance",
+  "environment": {
+    "posVersion": "1.2.606",
+    "posBuild": "946",
+    "posReleaseDate": "2026-12-20",
+    "portalVersion": "2026.12.21.2",
+    "apiVersion": "2026.12.21.2",
+    "databaseVersion": "2026.12.21.2",
+    "environment": "QA",
+    "company": "QA - Company",
+    "branch": "Alshellah",
+    "terminal": "TO_11 (M-ALSHELLAH)",
+    "businessDay": "TO_11000058, opened 2026-12-22 01:28 with 500.00 (day 13/11 closed with the sign-in user, 406.50 deposited; the other 26 old days stay open by business decision)",
+    "currency": "SAR",
+    "source": "About screen of MAC1 read during the run (evidence TC-ABT-012_ui_1_about_screen.png)"
+  },
+  "resultsFile": "../../../runs/Run91_results.tsv",
+  "evidenceFolder": "../../../../../QA-Database-Reference/Screenshots/Regression-Run91-1.2.606",
+  "historicalRuns": {},
+  "historicalMarker": null,
+  "releaseCriteria": {
+    "source": "docs/regression/Regression_Plan.md sections 2, 3 and 13.2",
+    "rules": [
+      "A failed Smoke case rejects the build unless the business formally accepts it.",
+      "A failed Core case is reported to the user at once and needs a business decision.",
+      "Open High-severity findings need a fix and retest, or a formal risk acceptance, before release."
+    ]
+  },
+  "documents": "Work orders WO - TO_11000524 to 542; invoices INV - TO_11000369 to 379; credit note RTN - TO_11000038; opening balance OP - TO_11000024; items TO_11000017 to 021; customers QA Run91 ZATCA Co, QA Run91 MOB, QA Run91 WO Customer; vehicles 9191RGB, 9393RGB (MAC1) and 9292RGB (Portal); WOs 528, 532, 535, 536, 542 voided and 534, 540 deleted after their checks; continued: WOs 543 (voided), 544, 545, 546 (deleted); items TO_11000022, 023 (packages), QA-R91-PRT-01 (Portal); opening balance OP - TO_11000025; EnableWorkflow of Alshellah set to No 09:41 and restored to Yes 09:47 (approved)",
+  "printers": "Receipt and sticker printer POS-80C not connected and no cash drawer; invoices printed to PDF with Microsoft Print to PDF"
+}

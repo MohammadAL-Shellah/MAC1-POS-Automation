@@ -1,0 +1,2577 @@
+{
+  "date": "2026-12-22",
+  "entries": [
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 214,
+      "title": "Expected Cash Balance with 27 working days not closed: which formula? Screen 21,993.66; DB (R30) gives 24,813.65 with all openings + cash in - cash refunds - deposits, 22,098.93 with only today's opening and no deposits, 19,983.65 with today's opening and deposits",
+      "notes": "Run 91, build 1.2.606, 2026-12-22 01:29, branch Alshellah, day TO_11000058 opened with 500.00. The change was exact: closing day 13/11 removed its 406.50 and the new day added 500.00 (21,900.16 -> 21,993.66). The total of the open days cannot be reproduced; same gap noted on 2026-12-07 (KB section 5 item 16, US-432 B5). Also day number TO_11000030 appears twice on 19/11 (two open days). Query R30 in US-214.",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T01:32:44+03:00",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-001"
+    },
+    {
+      "source": "claude",
+      "type": "blocker",
+      "storyId": 2588,
+      "title": "QA user m98 locked after 3 wrong passwords (TC-SGN-009): the correct password is refused in MAC1 and the Portal",
+      "notes": "Run 91, 2026-12-22 03:00. TC-SGN-009 typed 3 wrong passwords on purpose: 'Too many failed attempts. Please reset your password or try again.' After that the correct password (checked against .env, length 8) gives 'Incorrect password.' in MAC1 and the Portal login also fails, still at 03:05. Needs: the account unlocked or the lock time known. Lesson: run lockout cases with usernot, never with the run user.",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T03:04:44+03:00",
+      "url": null,
+      "status": "resolved",
+      "resolvedOn": "2026-12-22",
+      "id": "e-20261222-002"
+    },
+    {
+      "source": "claude",
+      "type": "test_run",
+      "storyId": 493,
+      "title": "Regression Run 91 (Smoke+Core+Full from the start)",
+      "notes": "DevOps Test Run 91, 165 of 165: 108 passed, 2 failed (TC-RPE-003, TC-RPE-011), 14 inconclusive, 41 blocked. IFSP-012/013/014 and BAY-005/007 passed by the user's verification (Business Category Oil Change Services; bays from the Branch form). Drafts e-20261222-004/006/007 withdrawn. Reports v3 attached.",
+      "run": {
+        "build": "",
+        "pass": 108,
+        "fail": 2,
+        "blocked": 41,
+        "notRun": 0
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T04:36:31+03:00",
+      "url": null,
+      "status": "",
+      "id": "e-20261222-003"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 496,
+      "title": "Portal: a new bay cannot be saved, FK_AutBay_GenBranch must not be empty (no branch field on the AutBay form)",
+      "notes": "Withdrawn 22/12 by the user: bays are defined from the Branch form in the Portal and work correctly; AutBay_ListView was opened directly by URL (not in the menu) and is not the user form.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "2 - High",
+        "screen": "Portal AutBay"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T04:36:31+03:00",
+      "url": null,
+      "status": "not a bug",
+      "id": "e-20261222-004"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 1618,
+      "title": "End of Day report: Expected Cash and Difference differ from the closed day (521.50 / -115.00 vs 406.50 / 0); open days shown as closed",
+      "notes": "v2 rewritten 22/12 (unsaved form, separate Edge window): day 13/11 IsClosed=1 is correct; report Expected 521.50 vs Close Day system cash 406.50 (Cash In 515.00 vs real cash 400.00, R62/R63) gives fake -115.00; open days (IsClosed=0) shown as closed; Open At without AM/PM. Waiting for the user to save.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "2 - High",
+        "screen": "Reports > Cash Management > End of Day"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T09:01:02+03:00",
+      "url": null,
+      "status": "logged as 3086",
+      "id": "e-20261222-005",
+      "loggedAs": 3086
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "title": "Labor & Item (fixed) service package is saved without any item",
+      "notes": "Withdrawn 22/12 by the user: a Labor & Item package without items is allowed. TC-IFSP-013 expected result to be corrected.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "3 - Medium",
+        "screen": "MAC1 My items > New item > Service package"
+      },
+      "devopsId": null,
+      "storyId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T09:27:46+03:00",
+      "url": null,
+      "status": "not a bug",
+      "id": "e-20261222-006"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "title": "Service packages created in MAC1 are not offered in the Work Order catalog (search or package group)",
+      "notes": "Withdrawn 22/12 by the user: the MAC1 packages were not added to a Business Category (Oil Change Services), so they are not offered on the WO. Test setup error, not a defect.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "2 - High",
+        "screen": "MAC1 Workorder catalog"
+      },
+      "devopsId": null,
+      "storyId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T09:27:46+03:00",
+      "url": null,
+      "status": "not a bug",
+      "id": "e-20261222-007"
+    },
+    {
+      "type": "bug_opened",
+      "devopsId": 3086,
+      "storyId": 1618,
+      "title": "MAC1 - Reports - End of Day | Expected Cash is wrong for a closed day (shortage -115.00 that did not happen) and open days are shown as closed",
+      "status": "Active",
+      "owner": "Mohammad Alshellah",
+      "source": "claude",
+      "notes": "v2 rewritten 22/12 (unsaved form, separate Edge window): day 13/11 IsClosed=1 is correct; report Expected 521.50 vs Close Day system cash 406.50 (Cash In 515.00 vs real cash 400.00, R62/R63) gives fake -115.00; open days (IsClosed=0) shown as closed; Open At without AM/PM. Waiting for the user to save.",
+      "fromDraft": "2026-12-22/e-20261222-005",
+      "timestamp": "2026-12-22T12:06:06+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3086",
+      "id": "e-20261222-008",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "2 - High",
+        "screen": "Reports > Cash Management > End of Day"
+      },
+      "assignedTo": "Raneen Al Abdalah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-22T09:04:41.767Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-22T09:26:44.267Z",
+          "by": "Raneen Al Abdalah"
+        },
+        {
+          "state": "New",
+          "at": "2026-12-22T12:56:29.06Z",
+          "by": "Raneen Al Abdalah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-22T12:57:59.403Z",
+          "by": "Raneen Al Abdalah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": false,
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "bug_opened",
+      "devopsId": 3085,
+      "storyId": 1618,
+      "title": "MAC1 - Reports - Daily Sales Report | Payment Method and Payment Amount are empty, COGS equals Net Sales, Returns and Net Receipt totals are wrong",
+      "status": "Active",
+      "owner": "Mohammad Alshellah",
+      "source": "claude",
+      "notes": "22/12: opened as an UNSAVED new-bug form in Edge for the user (clear text, actual vs expected table, examples from DB R61, annotated screenshots BUG1_1/BUG1_2 in Regression-Run91-1.2.606/bug-drafts). Severity 2 - High, QA Bug Type Happy Scenario, Found in 1.2.606. Waiting for the user to save.",
+      "fromDraft": "2026-12-21/e-20261221-012",
+      "timestamp": "2026-12-22T12:07:32+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3085",
+      "id": "e-20261222-009",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "2 - High",
+        "screen": "Reports > Sales > Daily Sales Report"
+      },
+      "assignedTo": "Raneen Al Abdalah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-22T09:02:10.977Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-22T12:57:01.833Z",
+          "by": "Raneen Al Abdalah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": false,
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "story",
+      "devopsId": 990,
+      "title": "myShop POS - Manual Stock Adjustment",
+      "notes": "Started testing 22/12/2026 (new story workflow; story Resolved, no linked test cases; Rahaf has Test Execution task 1734 Active)",
+      "storyId": 990,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T12:20:46+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/990",
+      "status": "Resolved",
+      "id": "e-20261222-010",
+      "assignedTo": "Rahaf Abudelleh",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-07-28T10:32:01.2Z",
+          "by": "Banan H. Al Rahamneh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-08-20T10:17:51.83Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-08-24T12:19:06.55Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-08-27T10:27:20.2Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-08-30T10:50:51.823Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-02T06:13:49.917Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-06T06:16:01.687Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-14T11:58:24.453Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-16T06:20:02.647Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-23T10:56:51.327Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-23T13:17:20.927Z",
+          "by": "Saif Aladwan"
+        }
+      ],
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 990,
+      "title": "US-990: Full Workflow statuses: story says New > Submitted > Approved > Posted and Development says Approved and Posted were added, but GenLkpDocumentStatus has only New, Submitted, Cancelled. Which statuses are used and when is stock updated?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T12:32:22+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-011"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 990,
+      "title": "US-990: Story lists permissions Create Adjustment, Edit Draft and Print; DB has only Submit, Approve, Post, Cancel. Which permission controls opening, creating, editing a draft and printing?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T12:32:23+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-012"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 990,
+      "title": "US-990: Where are Require Notes and Require Attachment set per reason (no flag column)? Are the story reasons (Opening Stock, Damaged, Expired...) seeded or defined per company, and where?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T12:32:23+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-013"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 990,
+      "title": "US-990: Is reason type Both in scope? Types are only Stock In and Stock Out.",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T12:32:23+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-014"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 990,
+      "title": "US-990: Is a Reason per grid line in scope? Lines store only ItemNote.",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T12:32:23+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-015"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 990,
+      "title": "US-990: Limits for quantity decimals and maximum, note length, attachment file types and size?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T12:32:23+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-016"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 990,
+      "title": "US-990: Is the same item allowed twice in one adjustment document?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T12:32:24+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-017"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 990,
+      "title": "US-990: Can a Submitted (posted) adjustment be cancelled, and does it reverse the stock?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T12:32:24+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-018"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 990,
+      "title": "US-990: Which screen uses the InvStockAdjustmentRequest tables (approval request)?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T12:32:24+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-019"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 990,
+      "title": "US-990: Unit Cost on the line: item or batch cost, or entered by the user? Some lines have cost 0.",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T12:32:24+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-020"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 990,
+      "title": "US-990: Does a manual stock adjustment appear on the Portal (inventory, reports)?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T12:32:24+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-021"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3088,
+      "storyId": 990,
+      "title": "TC-SA-001 — Open Manual Stock Adjustment from the POS menu",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:54+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3088",
+      "id": "e-20261222-022",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3089,
+      "storyId": 990,
+      "title": "TC-SA-002 — User without permission cannot open or create",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:54+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3089",
+      "id": "e-20261222-023",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3090,
+      "storyId": 990,
+      "title": "TC-SA-003 — Header defaults",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:54+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3090",
+      "id": "e-20261222-024",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3091,
+      "storyId": 990,
+      "title": "TC-SA-004 — Store is mandatory",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:54+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3091",
+      "id": "e-20261222-025",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3092,
+      "storyId": 990,
+      "title": "TC-SA-005 — Adjustment Type is mandatory",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:55+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3092",
+      "id": "e-20261222-026",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3093,
+      "storyId": 990,
+      "title": "TC-SA-006 — Adjustment Reason is mandatory (retest Bug 1350)",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:55+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3093",
+      "id": "e-20261222-027",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3094,
+      "storyId": 990,
+      "title": "TC-SA-007 — At least one item is required",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:55+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3094",
+      "id": "e-20261222-028",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3095,
+      "storyId": 990,
+      "title": "TC-SA-008 — Zero quantity is not allowed",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:55+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3095",
+      "id": "e-20261222-029",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3096,
+      "storyId": 990,
+      "title": "TC-SA-009 — Negative quantity is not allowed",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:56+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3096",
+      "id": "e-20261222-030",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3097,
+      "storyId": 990,
+      "title": "TC-SA-010 — Quantity limits: 1, decimals, very large number",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:56+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3097",
+      "id": "e-20261222-031",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3098,
+      "storyId": 990,
+      "title": "TC-SA-011 — Reason list follows the type",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:56+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3098",
+      "id": "e-20261222-032",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3099,
+      "storyId": 990,
+      "title": "TC-SA-012 — Item search lists products only (retest Bug 1340)",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:56+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3099",
+      "id": "e-20261222-033",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3100,
+      "storyId": 990,
+      "title": "TC-SA-013 — Add item by barcode scan",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:56+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3100",
+      "id": "e-20261222-034",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3101,
+      "storyId": 990,
+      "title": "TC-SA-014 — Grid values: balance, new balance, cost",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:57+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3101",
+      "id": "e-20261222-035",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3102,
+      "storyId": 990,
+      "title": "TC-SA-015 — Remove a line before saving (retest Bug 1342)",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:57+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3102",
+      "id": "e-20261222-036",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3103,
+      "storyId": 990,
+      "title": "TC-SA-016 — Same item twice in one document",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:57+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3103",
+      "id": "e-20261222-037",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3104,
+      "storyId": 990,
+      "title": "TC-SA-017 — Several items in one document",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:57+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3104",
+      "id": "e-20261222-038",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3105,
+      "storyId": 990,
+      "title": "TC-SA-018 — Notes and Reference Document",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:58+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3105",
+      "id": "e-20261222-039",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3106,
+      "storyId": 990,
+      "title": "TC-SA-019 — Reason and Notes per line",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:58+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3106",
+      "id": "e-20261222-040",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3107,
+      "storyId": 990,
+      "title": "TC-SA-020 — Save as draft does not move stock",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:58+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3107",
+      "id": "e-20261222-041",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3108,
+      "storyId": 990,
+      "title": "TC-SA-021 — Edit a draft, then submit (retest Bug 1346)",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:59+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3108",
+      "id": "e-20261222-042",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3109,
+      "storyId": 990,
+      "title": "TC-SA-022 — Adjustment numbers are unique (retest Bug 2287)",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:59+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3109",
+      "id": "e-20261222-043",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3110,
+      "storyId": 990,
+      "title": "TC-SA-023 — Cancel a draft",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:59+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3110",
+      "id": "e-20261222-044",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3111,
+      "storyId": 990,
+      "title": "TC-SA-024 — Leave the screen with unsaved changes",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:33:59+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3111",
+      "id": "e-20261222-045",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3112,
+      "storyId": 990,
+      "title": "TC-SA-025 — Post Immediately: IN adjustment updates stock at once",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:00+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3112",
+      "id": "e-20261222-046",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3113,
+      "storyId": 990,
+      "title": "TC-SA-026 — Post Immediately: OUT adjustment updates stock at once",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:00+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3113",
+      "id": "e-20261222-047",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3114,
+      "storyId": 990,
+      "title": "TC-SA-027 — Full Workflow: submit does not move stock yet",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:00+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3114",
+      "id": "e-20261222-048",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3115,
+      "storyId": 990,
+      "title": "TC-SA-028 — Full Workflow: approve",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:00+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3115",
+      "id": "e-20261222-049",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3116,
+      "storyId": 990,
+      "title": "TC-SA-029 — Full Workflow: post updates stock (retest Bug 1387)",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:00+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3116",
+      "id": "e-20261222-050",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3117,
+      "storyId": 990,
+      "title": "TC-SA-030 — Approve without the Approve permission",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:01+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3117",
+      "id": "e-20261222-051",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3118,
+      "storyId": 990,
+      "title": "TC-SA-031 — Post without the Post permission",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:01+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3118",
+      "id": "e-20261222-052",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3119,
+      "storyId": 990,
+      "title": "TC-SA-032 — Submit and Cancel without permission",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:01+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3119",
+      "id": "e-20261222-053",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3120,
+      "storyId": 990,
+      "title": "TC-SA-033 — Submitted document cannot be edited",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:01+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3120",
+      "id": "e-20261222-054",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3121,
+      "storyId": 990,
+      "title": "TC-SA-034 — Submit twice by double click",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:02+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3121",
+      "id": "e-20261222-055",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3122,
+      "storyId": 990,
+      "title": "TC-SA-035 — Cancel a submitted adjustment",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:02+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3122",
+      "id": "e-20261222-056",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3123,
+      "storyId": 990,
+      "title": "TC-SA-036 — OUT above balance, negative stock not allowed",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:02+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3123",
+      "id": "e-20261222-057",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3124,
+      "storyId": 990,
+      "title": "TC-SA-037 — OUT above balance, negative stock allowed",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:03+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3124",
+      "id": "e-20261222-058",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3125,
+      "storyId": 990,
+      "title": "TC-SA-038 — OUT equal to the balance",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:03+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3125",
+      "id": "e-20261222-059",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3126,
+      "storyId": 990,
+      "title": "TC-SA-039 — Reason that requires notes",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:03+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3126",
+      "id": "e-20261222-060",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3127,
+      "storyId": 990,
+      "title": "TC-SA-040 — Reason that requires an attachment",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:03+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3127",
+      "id": "e-20261222-061",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3128,
+      "storyId": 990,
+      "title": "TC-SA-041 — Attach an image and a document",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:04+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3128",
+      "id": "e-20261222-062",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3129,
+      "storyId": 990,
+      "title": "TC-SA-042 — Attachment limits",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:04+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3129",
+      "id": "e-20261222-063",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3130,
+      "storyId": 990,
+      "title": "TC-SA-043 — POS Dashboard Inventory after IN and OUT (retest Bug 1343)",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:04+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3130",
+      "id": "e-20261222-064",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3131,
+      "storyId": 990,
+      "title": "TC-SA-044 — Executive Summary Inventory Value",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:04+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3131",
+      "id": "e-20261222-065",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3132,
+      "storyId": 990,
+      "title": "TC-SA-045 — Item with batches",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:04+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3132",
+      "id": "e-20261222-066",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3133,
+      "storyId": 990,
+      "title": "TC-SA-046 — Item in a pack unit",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:05+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3133",
+      "id": "e-20261222-067",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3134,
+      "storyId": 990,
+      "title": "TC-SA-047 — Adjustment in a second store",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:05+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3134",
+      "id": "e-20261222-068",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3135,
+      "storyId": 990,
+      "title": "TC-SA-048 — Print draft and original voucher",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:05+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3135",
+      "id": "e-20261222-069",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3136,
+      "storyId": 990,
+      "title": "TC-SA-049 — Stock Adjustment report and Portal",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:05+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3136",
+      "id": "e-20261222-070",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3137,
+      "storyId": 990,
+      "title": "TC-SA-050 — Switch between IN and OUT keeps notes clear (retest Bug 1791)",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:06+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3137",
+      "id": "e-20261222-071",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3138,
+      "storyId": 990,
+      "title": "TC-SA-051 — Connection lost while submitting",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:06+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3138",
+      "id": "e-20261222-072",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3139,
+      "storyId": 990,
+      "title": "TC-SA-052 — Adjustment type table structure (retest Bug 1348)",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:06+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3139",
+      "id": "e-20261222-073",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3140,
+      "storyId": 990,
+      "title": "TC-SA-053 — Data integrity after the full run",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T12:34:06+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3140",
+      "id": "e-20261222-074",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "story",
+      "devopsId": 432,
+      "storyId": 432,
+      "title": "myShop POS - Closing Day",
+      "status": "Resolved",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:20:22+03:00",
+      "notes": "Assigned to me",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/432",
+      "id": "e-20261222-075",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2025-12-25T07:36:33.047Z",
+          "by": "Banan H. Al Rahamneh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-08-05T08:48:39.713Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-08-13T12:38:08.787Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-02T06:33:19.43Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-06T11:16:28.363Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-06T12:44:37.697Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "New",
+          "at": "2026-09-06T13:42:35.877Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-07T04:19:12.267Z",
+          "by": "Dania Al Hijazi"
+        },
+        {
+          "state": "New",
+          "at": "2026-09-07T07:24:44.993Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-07T07:25:17.54Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-09T05:06:55.16Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-10T08:39:12.997Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-16T05:15:00.2Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-20T11:48:53.52Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "New",
+          "at": "2026-09-22T13:37:21.04Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-10-04T08:30:32.87Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "New",
+          "at": "2026-10-08T13:19:07.55Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-18T09:01:11.71Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "New",
+          "at": "2026-11-23T08:00:55.873Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-24T06:17:44.34Z",
+          "by": "Ehab Younes"
+        },
+        {
+          "state": "New",
+          "at": "2026-11-24T06:41:30.99Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-26T05:38:45.01Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-02T13:29:19.727Z",
+          "by": "Haitham Tarakhan"
+        }
+      ],
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "432 AC (rev 127) lists table SalWorkingDayPaymentCounted, but it does not exist in the QA database (query C1). Where are the counted values per payment method stored?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T16:34:48+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-076"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "Reopened days keep their earlier close amounts (e.g. TO_11000051 2026-12-14: IsClosed 0, CloseDepositCashAmount 2,115.28; query C5). Story 6.3 says the earlier close is flagged canceled/removed: should the amounts be cleared, and where is the flag kept?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T16:34:49+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-077"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "Closed days have no rows in SalWorkingDayCashCounted (e.g. TO_11000049 counted 500.00; query C5). Are the cash calculator denomination counts meant to be saved?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T16:34:49+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-078"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 431,
+      "title": "431 rev 85 removed rule 4.3.3.2.1. Confirm: closing an old day while today is open does not change today's start balance, and its Left in Drawer is used only by the next Open Day?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T16:34:49+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-079"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 431,
+      "title": "431 4.2.1: with DisplayLiftCashBalance = No, is the Left in Drawer of the last closed day still added to Start Cash Balance (hidden), or not used? Is it the same control as 432 AllowUseLeftCashBalance, which does not exist in the database?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T16:34:50+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-080"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 431,
+      "title": "431 4.4: after cancelling the start balance screen (non-till mode), which screens may the user open (Reports, Close Day, Customers, Stock)? The story says 'may be reports only'.",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T16:34:50+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-081"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 431,
+      "title": "431 Settings: TillMode (Single till Shared) is not in the QA database (query C3). Is the till always single and shared, so two users of one branch work on the same working day?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T16:34:50+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-082"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "With no open day (all days closed), which operations are blocked with 'Operation not allowed: please open the day before proceeding': WO, payment, Return Invoice only, or also Purchase Invoice, Return Purchase, Stock Adjustment, Opening Balance and Cash Deposit?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T16:34:51+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-083"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 432,
+      "title": "MAC1 - Close Day - Cash Deposit | Left in Drawer greater than Total Counted Cash gives a negative Cash to Deposit and Close Day stays enabled",
+      "notes": "Build 1.2.610 (950), day 2026-11-16: Total 910.00, Left 2000, Cash to Deposit -1,090.00. Story 4.3: always > 0. Close Day was NOT clicked, so whether it is refused at that point is not checked yet (TC-CD-041). Evidence: TC-CD-041_ui_left_above_total_negative_deposit.png",
+      "bug": {
+        "issueType": "",
+        "qaBugType": "Other",
+        "severity": "",
+        "screen": "Close a Working Day - Cash Deposit"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T16:50:28+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261222-084"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "New Close Day design (1.2.610) differs from the story: No. of Vouchers per method is gone (3.5), equal amounts show a green Match instead of black (3.4.4), and the Left in Drawer message (4.2.2) is now 'Becomes the opening balance of the next day'. Is this the approved design?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-22T16:50:28+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261222-085"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3144,
+      "storyId": 432,
+      "title": "TC-CD-067 — Close Day writes a close row in SalWorkingDayLog",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:50:57+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3144",
+      "id": "e-20261222-086",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3145,
+      "storyId": 432,
+      "title": "TC-CD-068 — Open Day writes an open row in SalWorkingDayLog",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:50:58+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3145",
+      "id": "e-20261222-087",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3146,
+      "storyId": 432,
+      "title": "TC-CD-069 — Reopen and close again leave a full log trail",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:50:58+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3146",
+      "id": "e-20261222-088",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3147,
+      "storyId": 432,
+      "title": "TC-CD-070 — Every Holding Voucher action is applied only after Close Day",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:50:58+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3147",
+      "id": "e-20261222-089",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3148,
+      "storyId": 432,
+      "title": "TC-CD-071 — Back after choosing an action warns and applies nothing",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:50:58+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3148",
+      "id": "e-20261222-090",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3149,
+      "storyId": 432,
+      "title": "TC-CD-072 — Counted and Variance show two decimals",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:50:58+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3149",
+      "id": "e-20261222-091",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3150,
+      "storyId": 432,
+      "title": "TC-CD-073 — Counted Payment after the Credit Card change (10/12)",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:50:59+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3150",
+      "id": "e-20261222-092",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3151,
+      "storyId": 432,
+      "title": "TC-CD-074 — Left in Drawer becomes Lift in drawer and the start balance of the next Open Day",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:50:59+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3151",
+      "id": "e-20261222-093",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3152,
+      "storyId": 432,
+      "title": "TC-CD-075 — Left in Drawer 0: the next start balance is the default only",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:50:59+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3152",
+      "id": "e-20261222-094",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3153,
+      "storyId": 432,
+      "title": "TC-CD-076 — DisplayLiftCashBalance = No hides Lift in drawer",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:50:59+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3153",
+      "id": "e-20261222-095",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3154,
+      "storyId": 432,
+      "title": "TC-CD-077 — DisplayStartBalanceValue = No: start balance 0 and entered by the user",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:00+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3154",
+      "id": "e-20261222-096",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3155,
+      "storyId": 432,
+      "title": "TC-CD-078 — Start balance edit needs EditStartBalance (bug 1408)",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:00+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3155",
+      "id": "e-20261222-097",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3156,
+      "storyId": 432,
+      "title": "TC-CD-079 — Previous day not closed, user with Close Working Day: Close Day from Open Day",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:00+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3156",
+      "id": "e-20261222-098",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3157,
+      "storyId": 432,
+      "title": "TC-CD-080 — Previous day not closed: continue without closing",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:00+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3157",
+      "id": "e-20261222-099",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3158,
+      "storyId": 432,
+      "title": "TC-CD-081 — MustCloseDayBeforeOpening = Yes forces closing first",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:01+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3158",
+      "id": "e-20261222-100",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3159,
+      "storyId": 432,
+      "title": "TC-CD-082 — Previous day not closed, user without Close Working Day",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:01+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3159",
+      "id": "e-20261222-101",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3160,
+      "storyId": 432,
+      "title": "TC-CD-083 — Closing an old day while today is open does not change today's start balance",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:01+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3160",
+      "id": "e-20261222-102",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3161,
+      "storyId": 432,
+      "title": "TC-CD-084 — Cancel the start balance screen: non-till mode",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:01+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3161",
+      "id": "e-20261222-103",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3162,
+      "storyId": 432,
+      "title": "TC-CD-085 — Kept vouchers appear on the day opened next",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:01+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3162",
+      "id": "e-20261222-104",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3163,
+      "storyId": 432,
+      "title": "TC-CD-086 — Close today, reopen it, and Open Day is not asked again",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:02+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3163",
+      "id": "e-20261222-105",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3164,
+      "storyId": 432,
+      "title": "TC-CD-087 — No open day: Workorder is blocked",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:02+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3164",
+      "id": "e-20261222-106",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3165,
+      "storyId": 432,
+      "title": "TC-CD-088 — No open day: payment of an existing WO and new invoice are blocked",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:02+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3165",
+      "id": "e-20261222-107",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3166,
+      "storyId": 432,
+      "title": "TC-CD-089 — Return Invoice of an invoice from a closed day",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:02+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3166",
+      "id": "e-20261222-108",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3167,
+      "storyId": 432,
+      "title": "TC-CD-090 — No open day: non-cash operations (purchase, stock adjustment, opening balance, cash deposit)",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:03+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3167",
+      "id": "e-20261222-109",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3168,
+      "storyId": 432,
+      "title": "TC-CD-091 — Cash Deposit of a closed day",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:03+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3168",
+      "id": "e-20261222-110",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3169,
+      "storyId": 432,
+      "title": "TC-CD-092 — Vouchers List after Void, Complete and Keep",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:03+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3169",
+      "id": "e-20261222-111",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3170,
+      "storyId": 432,
+      "title": "TC-CD-093 — POS Dashboard after Close Day",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:03+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3170",
+      "id": "e-20261222-112",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3171,
+      "storyId": 432,
+      "title": "TC-CD-094 — Stock after Void and Complete in Holding Vouchers",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:03+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3171",
+      "id": "e-20261222-113",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3172,
+      "storyId": 432,
+      "title": "TC-CD-095 — Vehicle history after Complete and Void",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:04+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3172",
+      "id": "e-20261222-114",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3173,
+      "storyId": 432,
+      "title": "TC-CD-096 — End of Day report shows the Close Day values",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:04+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3173",
+      "id": "e-20261222-115",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3174,
+      "storyId": 432,
+      "title": "TC-CD-097 — Daily Sales report after Complete and Keep",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:04+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3174",
+      "id": "e-20261222-116",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3175,
+      "storyId": 432,
+      "title": "TC-CD-098 — Closed day reaches the Portal after Sync",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:04+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3175",
+      "id": "e-20261222-117",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3176,
+      "storyId": 432,
+      "title": "TC-CD-099 — Close Day offline, then Sync",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:05+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3176",
+      "id": "e-20261222-118",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3177,
+      "storyId": 432,
+      "title": "TC-CD-100 — Log Out or Exit Company in the middle of Close Day",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:05+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3177",
+      "id": "e-20261222-119",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3178,
+      "storyId": 432,
+      "title": "TC-CD-101 — Reminder appears on another screen and opens Close Day",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:05+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3178",
+      "id": "e-20261222-120",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3179,
+      "storyId": 432,
+      "title": "TC-CD-102 — Role changes from Administration > Permissions reach Close Day",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:05+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3179",
+      "id": "e-20261222-121",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3180,
+      "storyId": 432,
+      "title": "TC-CD-103 — Close Day settings changed in the Portal reach MAC1 after Sync",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:06+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3180",
+      "id": "e-20261222-122",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3181,
+      "storyId": 432,
+      "title": "TC-CD-104 — Another user or terminal of the branch during Close Day",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:06+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3181",
+      "id": "e-20261222-123",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3182,
+      "storyId": 432,
+      "title": "TC-CD-105 — Search and filter the open days",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-22T16:51:06+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3182",
+      "id": "e-20261222-124",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-22T16:52:00+03:00"
+    }
+  ],
+  "team": [
+    {
+      "name": "Rahaf Abdullah",
+      "stories": [
+        {
+          "id": 990,
+          "title": "myShop POS - Manual Stock Adjustment",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "linked work",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/990"
+        }
+      ],
+      "testcases": [],
+      "bugsOpened": [
+        {
+          "id": 3141,
+          "title": "MAC-ONE - Stock Adjustment - Add limit to reference document and notes fields",
+          "state": "New",
+          "storyId": 990,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3141",
+          "bug": {
+            "issueType": "Feature Request",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "Stock Adjustment"
+          }
+        },
+        {
+          "id": 3142,
+          "title": "MAC-ONE - Stock Adjustment - items name overlapping in the items list",
+          "state": "New",
+          "storyId": 990,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3142",
+          "bug": {
+            "issueType": "Cosmetic",
+            "qaBugType": "",
+            "severity": "3 - Medium",
+            "screen": "Stock Adjustment"
+          }
+        }
+      ],
+      "bugsClosed": []
+    },
+    {
+      "name": "Ahmad Hayajneh",
+      "stories": [
+        {
+          "id": 1011,
+          "title": "myShop POS - Sales Return - Full Return",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1011"
+        },
+        {
+          "id": 180,
+          "title": "myShop POS - Purchase Invoice",
+          "state": "Active",
+          "storyId": null,
+          "reason": "linked work",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/180"
+        }
+      ],
+      "testcases": [],
+      "bugsOpened": [
+        {
+          "id": 3071,
+          "title": "MAC ONE - POS Close Day - Cash variance from refund with negative balance is shown in green not red",
+          "state": "Resolved",
+          "storyId": 1011,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3071",
+          "bug": {
+            "issueType": "Cosmetic",
+            "qaBugType": "Other",
+            "severity": "4 - Low",
+            "screen": "Return"
+          }
+        },
+        {
+          "id": 3074,
+          "title": "MAC ONE - POS Sales Return - New return is not shown in Return Invoice list until Sync",
+          "state": "Resolved",
+          "storyId": 1011,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3074",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "4 - Low",
+            "screen": "Return"
+          }
+        },
+        {
+          "id": 3075,
+          "title": "MAC ONE - POS Sales Return - Full Return screen keeps the returned invoice selected and allows Submit again",
+          "state": "Resolved",
+          "storyId": 1011,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3075",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "Return"
+          }
+        }
+      ],
+      "bugsClosed": [
+        {
+          "id": 1226,
+          "title": "Purchase Request: Discount is not displayed when editing",
+          "state": "Closed",
+          "storyId": 180,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1226",
+          "bug": {
+            "issueType": "",
+            "qaBugType": "Other",
+            "severity": "2 - High",
+            "screen": ""
+          }
+        },
+        {
+          "id": 2987,
+          "title": "MAC ONE - POS Purchase Invoice - Reference and Note are not shown on Summary and View Details",
+          "state": "Closed",
+          "storyId": 180,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2987",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "4 - Low",
+            "screen": "Purchase Invoice"
+          }
+        }
+      ]
+    }
+  ],
+  "teamSyncedAt": "2026-12-22T16:52:00+03:00",
+  "mySyncedAt": "2026-12-22T16:52:00+03:00",
+  "storyRefs": {
+    "137": {
+      "title": "myShop POS - Sign in Screen",
+      "state": "Closed"
+    },
+    "139": {
+      "title": "myShop POS - General Dashboard",
+      "state": "Closed"
+    },
+    "167": {
+      "title": "myShop Portal - Item",
+      "state": "Active"
+    },
+    "180": {
+      "title": "myShop POS - Purchase Invoice",
+      "state": "Active"
+    },
+    "197": {
+      "title": "myShop POS - Mobile Number Validations ",
+      "state": "Closed"
+    },
+    "213": {
+      "title": "myShop POS - User List ",
+      "state": "Closed"
+    },
+    "219": {
+      "title": "myShop POS - Add a new Vehicle",
+      "state": "Closed"
+    },
+    "286": {
+      "title": "MiCAM - AI - Vehicle Entry Incident",
+      "state": "Active"
+    },
+    "325": {
+      "title": "MiCAM - AI - Vehicle Exit Incident",
+      "state": "Active"
+    },
+    "334": {
+      "title": "MiCAM - AI - Connection Statuses Incident",
+      "state": "New"
+    },
+    "335": {
+      "title": "MiCAM - AI - liquid spill Incident",
+      "state": "New"
+    },
+    "431": {
+      "title": "myShop POS - Opening Day",
+      "state": "Resolved"
+    },
+    "432": {
+      "title": "myShop POS - Closing Day",
+      "state": "Resolved"
+    },
+    "435": {
+      "title": "myShop POS - WO - Service Package Selection",
+      "state": "Closed"
+    },
+    "445": {
+      "title": "myShop POS - WO - Item Form (Add new Product with different Kinds)",
+      "state": "Closed"
+    },
+    "450": {
+      "title": "myShop POS - Add a customer",
+      "state": "Closed"
+    },
+    "493": {
+      "title": "myShop POS - WO - Discount Screen",
+      "state": "New"
+    },
+    "496": {
+      "title": "myShop POS - Define Bay",
+      "state": "Closed"
+    },
+    "497": {
+      "title": "myShop POS - WO - Item Details (Normal)",
+      "state": "Closed"
+    },
+    "617": {
+      "title": "myShop Portal - E invoice KSA Onboarding EGS units ",
+      "state": "New"
+    },
+    "647": {
+      "title": "MiCAM - AI - Human Smoking Incident ",
+      "state": "New"
+    },
+    "648": {
+      "title": "MiCAM - AI - Using Mobile Phone During Service Work",
+      "state": "New"
+    },
+    "658": {
+      "title": "myShop POS - Voucher List",
+      "state": "Closed"
+    },
+    "746": {
+      "title": "MiCAM - AI - Oil Service Incident",
+      "state": "Active"
+    },
+    "758": {
+      "title": "myShop POS - WO integrated with Camera System",
+      "state": "New"
+    },
+    "819": {
+      "title": "MiCAM - App - Dashboard",
+      "state": "New"
+    },
+    "822": {
+      "title": "MiCAM - App - Create Terminal ",
+      "state": "Closed"
+    },
+    "868": {
+      "title": "myShop POS - WO - Service Package details (chosen service(s)/items(s)) ",
+      "state": "Closed"
+    },
+    "900": {
+      "title": "MiCAM - AI - Opened Hood Incident",
+      "state": "Active"
+    },
+    "901": {
+      "title": "MiCAM - AI - Closed Hood Incident",
+      "state": "Active"
+    },
+    "928": {
+      "title": "Master - Product Version Management and Update Distribution",
+      "state": "Resolved"
+    },
+    "963": {
+      "title": "myShop POS - WO - Item Form (Add new Service)",
+      "state": "Closed"
+    },
+    "964": {
+      "title": "myShop POS - WO - Item Form (Add new Service Package)",
+      "state": "Closed"
+    },
+    "990": {
+      "title": "myShop POS - Manual Stock Adjustment",
+      "state": "Resolved"
+    },
+    "1011": {
+      "title": "myShop POS - Sales Return - Full Return",
+      "state": "Resolved"
+    },
+    "1014": {
+      "title": "MiCAM - App - Invite New User with Role-Based Permissions",
+      "state": "Closed"
+    },
+    "1021": {
+      "title": "myShop POS - Start/Opening Balance",
+      "state": "Closed"
+    },
+    "1041": {
+      "title": "myShop POS -  Share option Configurations & document assignment ",
+      "state": "Closed"
+    },
+    "1046": {
+      "title": "myShop POS - Company Profile",
+      "state": "Closed"
+    },
+    "1073": {
+      "title": "MiCAM - AI - Missing Gloves",
+      "state": "New"
+    },
+    "1075": {
+      "title": "MiCAM - AI - Missing Face Mask",
+      "state": "New"
+    },
+    "1076": {
+      "title": "MiCAM - AI - Missing Head Protection",
+      "state": "New"
+    },
+    "1306": {
+      "title": "myShop POS - Company Version Management for Production and Test App",
+      "state": "Active"
+    },
+    "1324": {
+      "title": "MiCAM - AI - Power Steering Start Service  ",
+      "state": "New"
+    },
+    "1325": {
+      "title": "MiCAM - AI - Power Steering End Service  ",
+      "state": "New"
+    },
+    "1326": {
+      "title": "MiCAM - AI - Food Dropped and Reused",
+      "state": "New"
+    },
+    "1327": {
+      "title": "MiCAM - AI - Trash Overflow",
+      "state": "New"
+    },
+    "1337": {
+      "title": "MiCAM - AI - Fire/Smoke Incident",
+      "state": "New"
+    },
+    "1420": {
+      "title": "MiCAM - AI - Missing Safety Shoes",
+      "state": "New"
+    },
+    "1421": {
+      "title": "MiCAM - AI - Missing Safety Vest",
+      "state": "New"
+    },
+    "1423": {
+      "title": "MiCAM - AI - Missing Eye Protection",
+      "state": "New"
+    },
+    "1561": {
+      "title": "myShop POS - Default Workflow Initialization and Built-in Fallback",
+      "state": "Closed"
+    },
+    "1567": {
+      "title": "myShop POS - Add Vehicle Milage to WO ",
+      "state": "Closed"
+    },
+    "1586": {
+      "title": "myShop POS - About Screen",
+      "state": "Closed"
+    },
+    "1601": {
+      "title": "MiCAM – Herfy – Test Environment Preparation",
+      "state": "Active"
+    },
+    "1603": {
+      "title": "MiCAM – Grandma Recipe – Test Environment Preparation",
+      "state": "Active"
+    },
+    "1618": {
+      "title": "myShop POS - Enhancements on Reports",
+      "state": "Closed"
+    },
+    "1621": {
+      "title": "myShop - Reports: \"WO\" - New Report to show work Orders Details",
+      "state": "Closed"
+    },
+    "1632": {
+      "title": "myShop Portal/POS - Business Rules Einvoice KSA",
+      "state": "Closed"
+    },
+    "1636": {
+      "title": "MiCAM - AI - Fridge Open",
+      "state": "New"
+    },
+    "1726": {
+      "title": "myShop POS - Document Sharing Options in POS",
+      "state": "Closed"
+    },
+    "1809": {
+      "title": "myShop POS - Demo Loyalty Screen ",
+      "state": "Closed"
+    },
+    "1842": {
+      "title": "MiCAM - AI - Sandwich Counting Incident",
+      "state": "New"
+    },
+    "2313": {
+      "title": "myShop POS/Portal - Update Product feature",
+      "state": "Resolved"
+    },
+    "2380": {
+      "title": "MAC1-Report (Portal and POS): \"Inventory Item Movement\"- New Report",
+      "state": "Closed"
+    },
+    "2381": {
+      "title": "MAC1-Report: Sales Reports - New Summary and Details Sales Reports (Portal)",
+      "state": "Closed"
+    },
+    "2972": {
+      "title": "MiCAM - AI - Freon End Service Incident",
+      "state": "New"
+    },
+    "3051": {
+      "title": "MAC 1 POS - Issue with Discounts",
+      "state": "New"
+    }
+  }
+}

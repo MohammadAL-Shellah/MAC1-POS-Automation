@@ -449,6 +449,8 @@ These join the plan when the bug is fixed, the feature is complete, or the busin
 |---|---|---|---|---|---|---|---|---|---|
 | 84 | 02/12/2026 | 1.2.554 | 2026.12.2.7 | Full (Smoke + Core + Full, 101) | 76 | 3 | 8 | 14 (5 inconclusive, 5 not run, 4 paper check pending) | Go with conditions: Smoke passed; see Run84_Report.md |
 | 89 | 21/12/2026 | 1.2.606 | 2026.12.21.2 | Smoke (25) | 21 | 1 | 3 | 0 | No-Go by the Smoke stop rule (TC-SST-013 failed, draft e-20261221-007, Medium); see Run89_Business_Report.pdf |
+| 90 | 21/12/2026 | 1.2.606 | 2026.12.21.2 | Full (Smoke + Core + Full, 165) | 61 | 2 | 4 | 98 (12 inconclusive, 86 not run) | No-Go recommended: card number saved unmasked (draft e-20261221-011), Daily Sales Report payment columns wrong (draft e-20261221-012), TC-SST-013 failed in Run 89; see Run90_Business_Report.pdf |
+| 91 | 22/12/2026 | 1.2.606 | 2026.12.21.2 | Full from the start (Smoke + Core + Full, 165), new day TO_11000058 | 108 | 2 | 41 | 14 (14 inconclusive, 0 not run; continued 08:54-09:50, 5 cases passed by user verification) | Smoke: no failure (19 pass, 1 inconclusive TC-WO-053 rounding, 4 blocked printer/drawer). No-Go recommended unless the business accepts: card number saved unmasked (draft e-20261221-011), Daily Sales Report payment columns empty (TC-RPE-003, draft e-20261221-012); new: End of Day report cash difference wrong (TC-RPE-011, draft e-20261222-005, High); saved by the user as Bug 3085 and Bug 3086. See reporting/runs/91/out (Business_Release_Report_Run_91_v5.pdf/.html, QA_Technical_Report_Run_91_v5.html/.pdf, Release_Email_Report_Run_91_v5.pdf/.html) |
 
 ## 10. Suggestions
 
@@ -538,7 +540,7 @@ For every case:
 
 1. Update the test_run on the dashboard and the run record in section 9.
 2. Write a short report: results per level and flow, new bugs, known failures, cases not run with the reason, and a Go or No-Go recommendation with its reason.
-   Also produce a formal business report as PDF (user request, 2026-12-21): `docs/regression/runs/RunNN_Business_Report.pdf`, built like `Run89_Business_Report_Build.py`. It explains to the business what was tested and how (method, result rules, environment), the results by business area in plain language, the financial figures check, findings with business impact, checks not completed, the recommendation with the decision needed, about ten key screenshots and a glossary. The per-case evidence goes to the QA Task and the Test Run, not into this report.
+   Also produce a formal business report as PDF (user request, 2026-12-21): `docs/regression/runs/RunNN_Business_Report.pdf`, built like `Run89_Business_Report_Build.py`. It explains to the business what was tested and how (method, result rules, environment), the results by business area in plain language, the financial figures check, findings with business impact, checks not completed, the recommendation with the decision needed and a glossary, in the formal layout of QA-RTR-2026-090 (Run90_Business_Report_Build.py: document control and sign-off table). No screenshots in the report (user decision 2026-12-21); all evidence goes to the results of the Test Run and the QA Task.
 3. Hand to the user: the QR scan on a phone (REG-PRT-002), the real printer check, and the Go or No-Go decision when a Core case fails.
 
 Expected time: Smoke 2 to 3 hours, Core 1 to 2 days.

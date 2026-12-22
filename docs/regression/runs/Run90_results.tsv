@@ -1,0 +1,166 @@
+Case	TCID	Outcome	Comment
+TC-WO-001	2198	Passed	WO TO_11000515 opened on 5281DRB (KIA SPORTAGE), Bay - 01 assigned (bay screen listed Bay - QA_INT 2/3, Bay - 01 1/2, Bay - 02 1/4 Available). DB S1: WO status 2 after payment, linked to INV - TO_11000364.
+TC-WO-010	2206	Passed	Services RService (100.00) and QA_SST AC Check (40.00) added to the cart from the catalog; DB S1 shows both lines with ItemTypeID 2 (service).
+TC-WO-020	2215	Passed	Cart prices equal the catalog prices of the branch default price list: RService 100.00, QA_SST AC Check 40.00, Sticker Item 210.00, Item Price -01 150.31 (catalog card shows 150.30). DB S1 ItemPrice per line matches the invoice.
+TC-WO-031	2221	Inconclusive	Cart of 2 services and 2 products: lines add up to 500.31 incl. VAT but Total shows 500.30 (Sub-total 448.09 + Tax 52.21). Printed invoice: line VAT adds up to 52.22, Total VAT 52.21. DB S1: net 448.09, VAT 52.21, total 500.30 (same as screen). Rounding rule waits for question e-20261122-005.
+TC-WO-012	2208	Inconclusive	Car Wash quantity raised to 2: line shows 200.00, Tire - Item 500.00, but Total 699.99 (Sub-total 608.69, Tax 91.30) instead of 700.00. Same rounding question e-20261122-005. Cart then cleared (Clear cart confirm) for the sale with other items.
+TC-WO-040	2225	Passed	Paid the full 500.30 in Cash: Total Paid 500.30, Remaining 0.00, Confirm Payment completed. DB S1: one Cash payment 500.30 on INV - TO_11000364.
+TC-WO-053	2237	Inconclusive	Invoice printed by itself to Microsoft Print to PDF after payment (TC-WO-053_invoice_WO515.pdf): number INV - TO_11000364, customer, plate 5281DRB, VIN, 4 lines with net/VAT/incl, Subtotal 448.09, Total VAT 52.21, Total 500.30, Cash 500.30, QR code. Line VAT adds up to 52.22 (rounding question e-20261122-005); Price column rounded (question e-20261221-008); Mileage empty.
+TC-WO-070	2248	Passed	Selling Sticker Item and Item Price -01 wrote one Stock Out row each, -1 in Mohammad store - Branch Store (DB S2). Sticker Item now 44 in that store on the Inventory tab and in DB S3 (running total). Note: both rows have ItemCost 0.00, see TC-POS-031.
+TC-WO-071	2249	Passed	RService and QA_SST AC Check (services) wrote no store row for INV - TO_11000364 (DB S2 shows only the two products).
+TC-SOC-047	2082	Passed	After Confirm Payment MAC1 showed 'Printer Unavailable: POS-80C is currently unavailable. Would you like to print using Microsoft Print to PDF?' with a printer list, Cancel and Retry; after Cancel 'Printing failed. Check that the printer is connected and available.'
+TC-SOC-039	2074	Inconclusive	The invoice was printed without a print request right after Confirm Payment (Save Print Output As for Microsoft Print to PDF, then the POS-80C message). Expected: no automatic print unless configured. The branch or document print configuration was not read, so it is not known whether auto print is on.
+TC-POS-005	1890	Passed	Overview Daily Sales went from 1,050.62 to 1,550.92 (+500.30 INV 364), then 1,853.28 after INV 365 (302.36), INV 366 (40.00) and RTN 37 (-40.00); Refunds 65.00. DB S5 gives the same 1,853.28 (invoices 1,918.28 minus returns 65.00).
+TC-POS-022	1907	Passed	Expected Cash Balance 21,147.50 -> 21,647.80 (+500.30 cash) -> 21,750.16 (+102.36 cash of INV 365, +40.00 INV 366, -40.00 cash refund RTN 37). Cash Sales Balance 1,125.30 after the first sale, Cash Refunds 25.00 then 65.00 (DB S5 Cash refunded 65.00).
+TC-POS-031	1926	Inconclusive	Gross Profit 871.62 -> 1,319.71 after INV 364 (+448.09, the whole net) while Inventory Value fell 162.00; then 1,552.63 after INV 365 (net 262.92 minus cost 30.00 of Item Price - 02, Inventory Value -30.00, consistent). DB S2/S5: the Stock Out rows of Sticker Item and Item Price -01 have ItemCost 0.00 (COGS today 85.00), so the 162.00 drop in Inventory Value is not in Gross Profit. Which cost is right waits for question e-20261130-055.
+TC-POS-034	1929	Passed	Output VAT 124.00 -> 176.21 (+52.21 INV 364) -> 215.65 after INV 365 (39.44), INV 366 (5.22) and RTN 37 (-5.22). DB S5: invoice VAT 224.13 minus return VAT 8.48 = 215.65.
+TC-POS-036	1931	Passed	Net VAT Payable 176.21 = Output VAT 176.21 - Input VAT 0.00, after the sale (before 124.00).
+TC-POS-013	1898	Passed	Invoices Today 5 -> 6, Fully Paid 6, Fully Refunded 1 after INV 364.
+TC-POS-017	1902	Passed	Total Work Orders 9: 0 Pending, 6 Completed, 3 Voided (Overview and WO info); DB S3: 6 with status 2, 3 with status 3 today.
+TC-POS-071	1918	Passed	WO info: All 9, Completed 6 (66.7%), Voided 3 (33.3%), WO - TO_11000515 Completed 500.30 at the top; DB S3 counts the same.
+TC-POS-058	1961	Passed	Cash tab: Total Net Payment Received 1,550.92 (Received 1,575.92, Refund 25.00); Net Cash 1,100.30 (70.9%); Electronic 450.62 (stc Qitaf 250.31 + Tamara 150.31 + Tabby 50.00).
+TC-POS-074	1921	Passed	Cash Sales Balance 1,125.30 and Cash Refunds Balance 25.00 match the cash receipts of the day (625.00 + 500.30) and the 25.00 cash refund.
+TC-WO-063	2245	Passed	WO - TO_11000429 on 5282GZT, opened 18/12/2026 05:24 by an earlier run and left pending with Car Wash, was continued today: Item Price - 02 and QA_SST Brake Check added, paid, INV - TO_11000365 dated 2026-12-21 17:14, 302.36 (DB S4).
+TC-PM-011	2495	Passed	Tabby with every field filled (Holder Name, Mobile +962 771367208, Email, Tabby Payment No. TB-RUN90-001, Reference No. REF-RUN90/001, Approval Code APR-90, Cashier Notes). DB S4: PaymentInfoJson holds every value as typed, Tabby 200.00 on INV - TO_11000365.
+TC-PM-017	2501	Passed	Bug 2516 retest: after each field is filled its label stays above the value (Holder Name, Holder Email, Tabby Payment No., Reference No., Approval Code, Cashier Notes).
+TC-PM-020	2504	Passed	Bug 2484 retest: letters typed in Holder Mobile Number are not accepted (77ab stays 77); a short number gives 'The number of digits entered is incorrect.'; empty gives 'Holder mobile number is required'; Holder Name empty gives 'Holder name is required'.
+TC-PM-022	2506	Passed	Bug 2517 retest: Arabic text and special characters typed in Holder Name 'عميل تابي - QA #90' and Cashier Notes 'ملاحظة: دفعة جزئية & Run 90' (and / in REF-RUN90/001) are shown and saved exactly as typed (DB S4 OPENJSON).
+TC-PM-023	2507	Passed	With Tabby 200.00 on the invoice, choosing Tamara shows 'Only one payment method besides Cash and Credit Card is allowed per invoice'; no Tamara line is added.
+TC-PM-024	2508	Passed	One invoice split between Tabby 200.00 and Cash: choosing Cash fills the remaining 102.36; INV - TO_11000365 shows 'Tabby + Cash' 302.36 on the Sales tab; DB S4 Cash 102.36 + Tabby 200.00.
+TC-PM-029	2513	Passed	Full Return of INV - TO_11000365 (Tabby 200.00 + Cash 102.36): the Select Return Method list offers Cash only; Credit Card and Tabby are marked 'Not supported'.
+TC-WO-073	2251	Blocked	Product return could not be done: the Full Return of INV - TO_11000365 (Item Price - 02 177.35, 302.36 in all) was refused with 'The refund amount (302.36) is more than the maximum refund amount allowed for Cash (50.00).' Only Full Return is offered and every product in the catalog costs more than 50.00, so the stock-back check needs a higher QA cash refund limit or a product under 50.00.
+TC-WO-024	2219	Passed	Discount - Transaction (range 1 to 10 %): value 15 gives 'Discount value must be between 1 and 10.' and is not applied (WO - TO_11000516).
+TC-WO-065	2247	Passed	INV - TO_11000366 (QA_SST AC Check 40.00 Cash, WO - TO_11000516 on 5281DRB, Bay - 02) fully returned: reason Defective Item, Credit Note Total 40.00 (VAT 5.22), refund Cash; RTN - TO_11000037 created. DB S5: return 34.78 + 5.22 = 40.00 status 2, Cash refunded 65.00 today (25.00 + 40.00). Note: the return of the service added a +1 store row (known, excluded TC-WO-074, draft e-20261120-007).
+TC-BAY-006	2759	Passed	Bay - QA_INT showed (2/3) before WO - TO_11000429 was paid and (1/3) after it was completed; Bay - 01 back to (1/2) after WO - TO_11000515 was completed.
+TC-POS-043	1939	Passed	Sales tab after the Run 90 documents: Total Sales 1,853.28, Net 1,637.63, Invoices No 8 (Overview Daily Sales 1,853.28, Refunds 65.00). DB S5: 8 invoices 1,918.28 / net 1,694.15 minus returns 65.00 / 56.52 = 1,853.28 / 1,637.63.
+TC-POS-046	1942	Passed	Refunds 25.00 -> 65.00 after RTN - TO_11000037 (40.00, dated today); Fully Refunded 1 -> 2. DB S5: 2 returns today 65.00.
+TC-VIS-014	2335	Passed	WO - TO_11000517 on 1111BBB (NISSAN NAVARA 2019, Bay - 01): Vehicle Advisory > VIS Compatible Items lists 1 compatible item, Battery 70Ah (1520865F0E, INFINITI, OEM, 97.75); Add puts it in the cart (button becomes Remove). DB S6: Battery 70Ah line 85.00 on WO 517, invoiced INV - TO_11000367.
+TC-VIS-030	2351	Passed	Filter Items > Compatible with the vehicle on + Apply: the catalog shows only Battery 70Ah with the Compatible tag (and Added 1).
+TC-VIS-037	2358	Passed	Compatible items are the same in VIS results and in the item list: Battery 70Ah only, in both places.
+TC-VIS-038	2359	Passed	After Reset of the filter, none of the 20 items on screen carries the Compatible tag (the only compatible item is Battery 70Ah).
+TC-VIS-046	2367	Passed	RService added to WO 517: VIS > Maintenance shows RService with the status 'Added to Current WO' in green; the other services show Overdue (red) or Up to Date.
+TC-VIS-050	2371	Passed	After WO 517 was paid, a new WO on 1111BBB (WO - TO_11000518) shows in Vehicle History: 21 Dec 2026, WO - TO_11000517 first, Last completed visit 21 Dec 2026, total 197.75, user m.alshellah, line RService. Note: Maintenance shows Car Wash next date 28 Apr 2273.
+TC-WO-043	2228	Passed	One invoice paid with Cash 100.00 and Credit Card 97.75 (type Visa from the Type list Visa, MasterCard, Mada; card 4111..., Txn TX-RUN90-01): lines 'Cash' and 'Credit Card - Visa **** **** **** 1111'; INV - TO_11000367 197.75 (DB S6). Finding: PaymentInfoJson CardNumber saved in full '4111111111111111' (masked on 1.2.584): bug draft e-20261221-011.
+TC-WO-072	2250	Passed	WO - TO_11000518 with Sticker Item voided (Void work order > 'Are you sure you want to cancel the current WO?' > Confirm, about 30 s): DB S6 status 3, no invoice, 0 store rows; Sticker Item stock unchanged.
+TC-ABT-012	2581	Passed	About showed Last successful sync 2026-12-21 15:25; after Menu > System & Devices > Sync ('Sync Completed') About shows 2026-12-21 17:33. Same screen: version 1.2.606, build 946, release 20 Dec 2026, Database/API/Portal 2026.12.21.2, Terminal TO_11, device M-ALSHELLAH.
+REG-APP-003	2265	Passed	Run 90: Menu > System & Devices > Sync gives 'Sync Completed' (17:33) and About shows the new sync time; Total Inventory Items 403 -> 404 after the sync. Portal-to-app change itself verified in Run 89 the same day on the same build (QA_REG89 Customer and 8989RGB).
+TC-CPR-003	2872	Passed	Company Profile > Information: QA - Company, Automotive, VAT 312345678912333, Saudi Arabia, jedah, jedah 1, 12332, Jedah Street, 1233, maca, 966512225477. DB S7 (GenCompany): same values. Note: the printed invoice Seller Address (Jedah street, Jedah, 1234, 12345) is the branch address, not the company one.
+TC-RPE-003	2919	Failed	Daily Sales Report 21/12/2026: 11 rows (9 invoices, 2 returns), Net Sales 2,051.03 and Tax 228.40 match the dashboard, but Payment Method is empty and Payment Amount 0.00 on every row (INV 365 Tabby + Cash, INV 367 Cash + Credit Card), COGS equals Net Sales on every row, Net Receipt 0.00 and Returns shows a count (2). Bug draft e-20261221-012.
+TC-RPE-006	2922	Passed	Inventory Balance 21/11 to 21/12/2026, item TO_11000008 Sticker Item, Mohammad store - Branch Store: Opening Balance 55 at the start of the period, six movements, Closing Balance 44 = DB S3 running total (44). Item Cost 20.00 until 29/11, 0.00 from 09/12 (same as the zero-cost Stock Out rows, see TC-POS-031).
+TC-RPE-013	2929	Passed	Daily Sales Report with From Date 21/12/2026: the To Date picker does not offer any day before 21/12 (earlier days are not shown), so Date From after Date To cannot be entered and no report runs. No message is shown because the invalid range cannot be selected.
+TC-WOR-005	2939	Passed	Work Order Detail for plate 1111BBB, one WO per page: page 35 WO - TO_11000517 (INV - TO_11000367, Submitted) RService 100.00 + Battery 70Ah 85.00 + 12.75 = 97.75, Grand Total 197.75, Sub Total 185.00, Tax 12.75; page 36 WO - TO_11000518 Cancelled, Sticker Item 182.61 + 27.39 = 210.00. Same as DB S6.
+TC-WOR-003	2937	Inconclusive	Work Order Detail 21/11 to 21/12/2026 for 1111BBB has 36 pages (one per WO). DB S8: 52 WOs in the range, 37 with lines (20 submitted, 17 cancelled) and 15 cancelled without lines. 36 vs 37: one WO with lines is not in the report; not yet found which one.
+TC-POS-086	1966	Passed	Cash tab: MTD sets 01/12/2026 to 21/12/2026 and the figures change (Total Net Payment Received 37,935.52, Cash 14,169.73, Electronic 23,765.79); Daily goes back to today. Invalid range: the From picker ends at today and the To picker starts at the From date, so To before From cannot be chosen.
+TC-POS-007	1892	Passed	Voided WOs (WO - TO_11000514, 518) and draft WOs are not in Daily Sales: 2,051.03 = the 9 Submitted invoices minus the 2 returns (DB S5 invoices status 2 only, plus INV 367 197.75).
+TC-POS-079	1949	Passed	Sales tab: INV - TO_11000364 Items 4, Method Cash; INV - TO_11000365 Items 3, Method 'Tabby + Cash'; INV - TO_11000359 Items 2 (multi-line); amounts equal the invoice totals.
+TC-VEH-015	2685	Passed	Add a new vehicle: Year + pressed until 2027 shows 'Vehicle year cannot be later than 2027.' (next year is the maximum).
+TC-VEH-004	2674	Inconclusive	Add a new vehicle with VIN KNDPUCAF4P71 (12 characters): Create does nothing and no message is shown (Make, Model and Customer also empty). The vehicle is not created, but the expected VIN message is not shown; not tried with only the VIN wrong, to avoid creating a duplicate of 5281DRB.
+TC-VEH-008	2678	Inconclusive	Add a new vehicle with the plate 5281DRB (already registered): no warning while typing or on Create; Create does nothing because the other required fields are empty. The duplicate-plate warning could not be reached without filling a full vehicle on an existing plate.
+TC-CUS-004	2741	Inconclusive	New Customer, type Company, name 'QA Run90 ZATCA Co', Company Name 'QA Run90 ZATCA Company', no VAT number and no billing address: Create Customer saved it (Customers 54 -> 55). The case expects VAT and address to be required in a ZATCA company; whether QA - Company / branch Alshellah is ZATCA-enabled was not confirmed (ZATCA Status is empty on the Sales tab), see TC-CUS-005.
+TC-IFP-014	2732	Passed	New item (Product): with Selling Price 0 the price pad Confirm stays disabled and Create stays disabled; after 57.50 the form shows Sub-total 50.00 and Tax 7.50 and Create is enabled.
+TC-IFP-016	2734	Inconclusive	Product QA Run90 Product created on My items > New item (General, New Items, Each, 15% Tax Procedure, Taxable, Active, Apply to all price lists, 57.50), number TO_11000015 generated. DB S9: InvItem row with ItemTypeID 1, ItemKindID 1, group, tax procedure. No SalPriceListItem row points to the item; with 'Apply to all price lists' it is not known where the price is saved, and ItemKindProperties was not checked.
+TC-IFP-017	2735	Passed	The new active product QA Run90 Product (TO_11000015, 57.50, Out of Stock) and service QA Run90 Service (TO_11000016, 46.00) appear in the WO catalog search right after they were created.
+TC-IFS-009	2815	Passed	Service QA Run90 Service created (Services Group selected by default as the only service group, Each, 15%, 46.00 = 40.00 + 6.00); it shows on the WO with 46.00, was added to the cart and paid (WO - TO_11000520, 50.00 after the one-time price change of TC-ITD-010).
+TC-ITD-010	2776	Passed	Item Details of QA Run90 Service in WO - TO_11000520: price 46.00 -> 50.00 with 'Apply one time' on, Save: cart line 50.00 (catalog card in the same WO also shows 50.00). WO paid; on the next WO - TO_11000521 the service is back to 46.00.
+TC-ITD-011	2777	Passed	Item Details in WO - TO_11000521: price 46.00 -> 48.00 with 'Apply one time' off, Save; on a new WO - TO_11000522 (5281DRB) the catalog shows QA Run90 Service 48.00.
+TC-ITD-008	2774	Passed	Item Details of Sticker Item (product) from the cart shows Quantity 121 = the stock of the branch stores (Mohammad store - Branch Store 44 + Mohammad Store Branch - 2 77, DB S3); products with no stock show Out of Stock in the catalog (QA Run90 Product).
+TC-OB-017	2852	Passed	OP - TO_11000023 (21 Dec 2026, branch Alshellah, terminal M-ALSHELLAH, Mohammad store - Branch Store): QA Run90 Product qty 5 x unit cost 30.00 = 150.00, Review Total Items 1, Total Qty 5, Total Opening Value 150.00, Submit: status Submitted in the list. DB S10: one InvStoreTransaction row +5 at ItemCost 30.00 (DocumentTypeID 20009), running total 5.
+TC-OB-018	2853	Passed	The Submitted OP - TO_11000023 offers only View Details and Share Options in its actions; there is no Edit or Delete.
+TC-OB-019	2854	Passed	A new opening balance on the same store does not offer QA Run90 Product any more (search 'QA Run90' gives no item), so the item cannot be opened twice.
+TC-SST-013	1991	Failed	Result of Regression Run 89 the same day on the same build 1.2.606 (DevOps Test Run 89): WO TO_11000512, 5281DRB at 120,000 km, QA_SST Oil Change Service: Next mileage 125,000 and Next date 21 Jun 2027 correct. The sticker preview and the printed sticker (PDF, POS-80C unavailable) show 'Current mileage' with no value and no service name. Draft e-20261221-007.
+TC-SST-038	2016	Blocked	Result of Regression Run 89 the same day on the same build 1.2.606 (DevOps Test Run 89): WO TO_11000509 with QA_SST Oil Change Service paid: no sticker printed automatically and no message; the sticker printer POS-80C is not connected, so the automatic print cannot be judged.
+TC-SOC-036	2071	Blocked	Result of Regression Run 89 the same day on the same build 1.2.606 (DevOps Test Run 89): Hard Copy offers Invoice 3 Inch on POS-80C; POS-80C is not connected ('Printer Unavailable'), so the configured printer could not print. The fallback to Microsoft Print to PDF worked. Then 'Shared successfully ... via email' was shown for a hard copy (known question e-20261217-002).
+TC-WO-080	2254	Passed	Result of Regression Run 89 the same day on the same build 1.2.606 (DevOps Test Run 89): Portal: WO - TO_11000508 Submitted; Sales Invoice INV - TO_11000359 Submitted, Mohammad Al-Khatib, price list Default, 521.74 + 78.26 = 600.00.
+REG-APP-001	2263	Passed	Result of Regression Run 89 the same day on the same build 1.2.606 (DevOps Test Run 89): Login with username/Email (QA user from .env) on V 1.2.606 QA; My companies shows QA - Company; dashboard opens on branch Alshellah, day TO_11000057.
+REG-APP-002	2264	Blocked	Result of Regression Run 89 the same day on the same build 1.2.606 (DevOps Test Run 89): Day TO_11000057 was already open since 09:27 with Opening Cash Balance 500.00 before the run started; a new Open Day needs Close Day first, which needs the Admin PIN (blocker e-20261202-019). Opening balance 500 shown on Cash tab.
+REG-PRT-001	2267	Passed	Result of Regression Run 89 the same day on the same build 1.2.606 (DevOps Test Run 89): Portal 2026.12.21.2 login with the QA user: no Application Error; Inventory > Item list loads (21 rows on the page).
+REG-PRT-002	2268	Passed	Result of Regression Run 89 the same day on the same build 1.2.606 (DevOps Test Run 89): Portal Sales Invoice INV - TO_11000359 > Show in Report: Invoice 3 Inch, 1 page, same lines and totals as the app print; QR checked on the app print output (TC-WO-054).
+REG-INT-001	2270	Passed	Result of Regression Run 89 the same day on the same build 1.2.606 (DevOps Test Run 89): Portal: customer QA_REG89 Customer (Default group, Dollar, billing address) Submitted, vehicle 8989RGB Passenger Car KIA SPORTAGE Submitted. App after Sync: plate found, WO header shows QA_REG89 Customer (WO 514 voided after the check).
+TC-DRW-001	2863	Not run	Blocked: no cash drawer is connected to this PC, so the drawer opening cannot be observed.
+TC-MIL-002	2903	Not run	Blocked: on branch Alshellah a new WO does not ask for mileage (5281DRB, 5282GZT, 1111BBB), so the mileage mode is not Mandatory; changing it needs a Portal setting change.
+TC-POS-019	1904	Not run	Not run in Run 90: not reached in the time of this run.
+TC-POS-027	1912	Not run	Not run in Run 90: not reached in the time of this run.
+TC-POS-035	1930	Not run	Not run in Run 90: not reached in the time of this run.
+TC-POS-063	1968	Not run	Not run in Run 90: not reached in the time of this run.
+TC-SOC-032	2067	Not run	Not run in Run 90: needs the receipt/sticker printer POS-80C, which is not connected on this PC (only Microsoft Print to PDF); sticker and printer configuration checks were left for a run with the printer.
+TC-SST-003	1981	Not run	Not run in Run 90: needs the receipt/sticker printer POS-80C, which is not connected on this PC (only Microsoft Print to PDF); sticker and printer configuration checks were left for a run with the printer.
+TC-SST-012	1990	Not run	Not run in Run 90: needs the receipt/sticker printer POS-80C, which is not connected on this PC (only Microsoft Print to PDF); sticker and printer configuration checks were left for a run with the printer.
+TC-SST-029	2007	Not run	Not run in Run 90: needs the receipt/sticker printer POS-80C, which is not connected on this PC (only Microsoft Print to PDF); sticker and printer configuration checks were left for a run with the printer.
+TC-SST-032	2010	Not run	Not run in Run 90: needs the receipt/sticker printer POS-80C, which is not connected on this PC (only Microsoft Print to PDF); sticker and printer configuration checks were left for a run with the printer.
+TC-SST-034	2012	Not run	Not run in Run 90: needs the receipt/sticker printer POS-80C, which is not connected on this PC (only Microsoft Print to PDF); sticker and printer configuration checks were left for a run with the printer.
+TC-SST-039	2017	Not run	Not run in Run 90: needs the receipt/sticker printer POS-80C, which is not connected on this PC (only Microsoft Print to PDF); sticker and printer configuration checks were left for a run with the printer.
+TC-SST-047	2025	Not run	Not run in Run 90: needs the receipt/sticker printer POS-80C, which is not connected on this PC (only Microsoft Print to PDF); sticker and printer configuration checks were left for a run with the printer.
+TC-SST-049	2027	Not run	Not run in Run 90: needs the receipt/sticker printer POS-80C, which is not connected on this PC (only Microsoft Print to PDF); sticker and printer configuration checks were left for a run with the printer.
+TC-SST-051	2029	Not run	Not run in Run 90: needs the receipt/sticker printer POS-80C, which is not connected on this PC (only Microsoft Print to PDF); sticker and printer configuration checks were left for a run with the printer.
+TC-WO-004	2201	Not run	Not run in Run 90: not reached in the time of this run.
+TC-WO-021	2216	Not run	Not run in Run 90: not reached in the time of this run.
+TC-WO-033	2223	Not run	Not run in Run 90: not reached in the time of this run.
+TC-WO-082	2256	Not run	Not run in Run 90: Portal check, not reached in the time of this run (Run 89 verified the Portal smoke cases the same day).
+TC-WO-084	2258	Not run	Not run in Run 90: Portal check, not reached in the time of this run (Run 89 verified the Portal smoke cases the same day).
+TC-WO-081	2255	Not run	Not run in Run 90: Portal check, not reached in the time of this run (Run 89 verified the Portal smoke cases the same day).
+TC-POS-023	1908	Not run	Not run in Run 90: not reached in the time of this run.
+TC-POS-075	1922	Not run	Not run in Run 90: not reached in the time of this run.
+TC-VIS-021	2342	Not run	Not run in Run 90: not reached in the time of this run.
+REG-PRT-003	2269	Not run	Not run in Run 90: Portal check, not reached in the time of this run (Run 89 verified the Portal smoke cases the same day).
+TC-PM-026	2510	Not run	Not run in Run 90: not reached in the time of this run.
+TC-PM-028	2512	Not run	Not run in Run 90: not reached in the time of this run.
+TC-PM-002	2486	Not run	Not run in Run 90: not reached in the time of this run.
+TC-CD-025	2423	Not run	Not run in Run 90: Close Day and the next Open Day were left for the end of the run and not reached in time (the user allows closing and opening the day again).
+TC-SGN-001	2588	Not run	Blocked: needs the sign-in screen (MAC1 has no Log out in the menu), an OTP sent to a real mobile, or a password change on the QA account.
+TC-SGN-019	2606	Not run	Blocked: needs the sign-in screen (MAC1 has no Log out in the menu), an OTP sent to a real mobile, or a password change on the QA account.
+TC-SGN-020	2607	Not run	Blocked: needs the sign-in screen (MAC1 has no Log out in the menu), an OTP sent to a real mobile, or a password change on the QA account.
+TC-GDB-012	2623	Not run	Not run in Run 90: needs another user account, the admin flows of the company card or a change to real users; not done without approval.
+TC-MOB-006	2640	Not run	Blocked: needs the sign-in screen (MAC1 has no Log out in the menu), an OTP sent to a real mobile, or a password change on the QA account.
+TC-USR-008	2659	Not run	Not run in Run 90: needs another user account, the admin flows of the company card or a change to real users; not done without approval.
+TC-USR-012	2663	Not run	Not run in Run 90: needs another user account, the admin flows of the company card or a change to real users; not done without approval.
+TC-WF-002	2897	Not run	Blocked: needs a company with EnableWorkflow = No; QA - Company setting not changed.
+TC-WF-004	2899	Not run	Blocked: needs a company with EnableWorkflow = No; QA - Company setting not changed.
+TC-CUS-009	2746	Not run	Not run in Run 90: not reached in the time of this run.
+TC-CUS-014	2751	Not run	Not run in Run 90: not reached in the time of this run.
+TC-BAY-005	2758	Not run	Blocked: no bay with capacity 1 or 0 on branch Alshellah (Bay - QA_INT 3, Bay - 01 2, Bay - 02 4); a new bay needs the Portal.
+TC-ITD-021	2787	Not run	Not run in Run 90: not reached in the time of this run.
+TC-IFSP-012	2828	Not run	Not run in Run 90: not reached in the time of this run.
+TC-IFSP-013	2829	Not run	Not run in Run 90: not reached in the time of this run.
+TC-IFSP-014	2830	Not run	Not run in Run 90: not reached in the time of this run.
+TC-MIL-003	2904	Not run	Blocked: on branch Alshellah a new WO does not ask for mileage (5281DRB, 5282GZT, 1111BBB), so the mileage mode is not Mandatory; changing it needs a Portal setting change.
+TC-MIL-008	2909	Not run	Blocked: on branch Alshellah a new WO does not ask for mileage (5281DRB, 5282GZT, 1111BBB), so the mileage mode is not Mandatory; changing it needs a Portal setting change.
+TC-MIL-011	2912	Not run	Blocked: on branch Alshellah a new WO does not ask for mileage (5281DRB, 5282GZT, 1111BBB), so the mileage mode is not Mandatory; changing it needs a Portal setting change.
+TC-SPS-014	2713	Inconclusive	WO - TO_11000523 on 1111BBB: Package 1 (5 services) completed step by step (out-of-stock tablet item refused with a message, inactive Air Filter 039 disabled, Confirm enabled only after a choice) and added to the cart with tax 615.65, but with quantity 8 (4,720.00 = 590.00 x 8) instead of 1 (close to excluded TC-WO-017, section 8.2). Package 2 services was blocked: Back Break only 18 left in stock for a required 20. WO voided after the check.
+TC-VCL-009	2798	Not run	Not run in Run 90: not reached in the time of this run.
+TC-SPD-004	2805	Not run	Not run in Run 90: not reached in the time of this run.
+TC-OB-022	2857	Not run	Not run in Run 90: not reached in the time of this run.
+TC-DRW-003	2865	Not run	Blocked: no cash drawer is connected to this PC, so the drawer opening cannot be observed.
+TC-DRW-004	2866	Not run	Blocked: no cash drawer is connected to this PC, so the drawer opening cannot be observed.
+TC-RPE-002	2918	Not run	Not run in Run 90: not reached in the time of this run.
+TC-RPE-011	2927	Not run	Not run in Run 90: Close Day and the next Open Day were left for the end of the run and not reached in time (the user allows closing and opening the day again).
+TC-DSH-010	2950	Not run	Not run in Run 90: not reached in the time of this run.
+TC-DSH-017	2957	Not run	Not run in Run 90: not reached in the time of this run.
+TC-POS-078	1948	Not run	Not run in Run 90: not reached in the time of this run.
+TC-SST-007	1985	Not run	Not run in Run 90: needs the receipt/sticker printer POS-80C, which is not connected on this PC (only Microsoft Print to PDF); sticker and printer configuration checks were left for a run with the printer.
+TC-SST-027	2005	Not run	Not run in Run 90: needs the receipt/sticker printer POS-80C, which is not connected on this PC (only Microsoft Print to PDF); sticker and printer configuration checks were left for a run with the printer.
+TC-SOC-012	2047	Not run	Not run in Run 90: needs the receipt/sticker printer POS-80C, which is not connected on this PC (only Microsoft Print to PDF); sticker and printer configuration checks were left for a run with the printer.
+TC-SOC-030	2065	Not run	Not run in Run 90: needs the receipt/sticker printer POS-80C, which is not connected on this PC (only Microsoft Print to PDF); sticker and printer configuration checks were left for a run with the printer.
+TC-WO-003	2200	Not run	Not run in Run 90: not reached in the time of this run.
+TC-WO-013	2209	Not run	Not run in Run 90: not reached in the time of this run.
+TC-WO-014	2210	Not run	Not run in Run 90: not reached in the time of this run.
+TC-WO-064	2246	Not run	Not run in Run 90: not reached in the time of this run.
+TC-SOC-040	2075	Not run	Not run in Run 90: needs the receipt/sticker printer POS-80C, which is not connected on this PC (only Microsoft Print to PDF); sticker and printer configuration checks were left for a run with the printer.
+TC-SST-018	1996	Not run	Not run in Run 90: needs the receipt/sticker printer POS-80C, which is not connected on this PC (only Microsoft Print to PDF); sticker and printer configuration checks were left for a run with the printer.
+TC-POS-087	1972	Not run	Not run in Run 90: not reached in the time of this run.
+TC-POS-029	1924	Not run	Not run in Run 90: not reached in the time of this run.
+TC-POS-009	1894	Not run	Not run in Run 90: not reached in the time of this run.
+TC-ABT-013	2582	Not run	Not run in Run 90: not reached in the time of this run.
+TC-SGN-009	2596	Not run	Blocked: needs the sign-in screen (MAC1 has no Log out in the menu), an OTP sent to a real mobile, or a password change on the QA account.
+TC-SGN-016	2603	Not run	Blocked: needs the sign-in screen (MAC1 has no Log out in the menu), an OTP sent to a real mobile, or a password change on the QA account.
+TC-GDB-017	2628	Not run	Not run in Run 90: needs another user account, the admin flows of the company card or a change to real users; not done without approval.
+TC-MOB-009	2643	Not run	Blocked: needs the sign-in screen (MAC1 has no Log out in the menu), an OTP sent to a real mobile, or a password change on the QA account.
+TC-IFP-007	2725	Not run	Not run in Run 90: not reached in the time of this run.
+TC-BAY-007	2760	Not run	Blocked: no bay with capacity 1 or 0 on branch Alshellah (Bay - QA_INT 3, Bay - 01 2, Bay - 02 4); a new bay needs the Portal.
+TC-IFSP-007	2823	Not run	Not run in Run 90: not reached in the time of this run.
+TC-MIL-010	2911	Not run	Blocked: on branch Alshellah a new WO does not ask for mileage (5281DRB, 5282GZT, 1111BBB), so the mileage mode is not Mandatory; changing it needs a Portal setting change.
+TC-SPS-015	2714	Inconclusive	Package 1, step Filter Group: Air Filter 064 with price 0.00 could be selected and the package confirmed. Whether 0.00 means no defined price (case expects it to be refused) is not confirmed.
+TC-ITD-019	2785	Not run	Not run in Run 90: not reached in the time of this run.
+TC-OB-004	2839	Not run	Not run in Run 90: not reached in the time of this run.
+TC-OB-023	2858	Not run	Not run in Run 90: not reached in the time of this run.
+TC-RPE-015	2931	Not run	Not run in Run 90: not reached in the time of this run.
+TC-DSH-005	2945	Not run	Not run in Run 90: not reached in the time of this run.

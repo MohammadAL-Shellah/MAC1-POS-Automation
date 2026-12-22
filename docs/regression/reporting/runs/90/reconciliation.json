@@ -1,0 +1,14 @@
+{
+  "currency": "SAR",
+  "rounding": "Values as stored (2 decimals on screen, 6 in the database); no rounding applied before comparison",
+  "scope": "Whole-day totals of branch Alshellah, all users, business day TO_11000057, captured after invoice 367 and before WO 520 (invoice 368, 50.00 cash)",
+  "items": [
+    {"metric": "Daily Sales (incl. VAT)", "screen": 2051.03, "database": 2051.03, "query": "S5 + invoice 367 (S6)", "testCase": "TC-POS-005", "scope": "Whole day, all users"},
+    {"metric": "Daily Net Sales (excl. VAT)", "screen": 1822.63, "database": 1822.63, "query": "S5 + S6", "testCase": "TC-POS-043", "scope": "Whole day, all users"},
+    {"metric": "Output VAT", "screen": 228.40, "database": 228.40, "query": "S5 + S6", "testCase": "TC-POS-034", "scope": "Whole day, all users"},
+    {"metric": "Refunds", "screen": 65.00, "database": 65.00, "query": "S5", "testCase": "TC-POS-046", "scope": "Whole day, all users"},
+    {"metric": "Cash refunded", "screen": 65.00, "database": 65.00, "query": "S5", "testCase": "TC-POS-022", "scope": "Whole day, all users"},
+    {"metric": "Gross Profit", "screen": 1682.63, "database": null, "query": "S2, S5 (COGS)", "testCase": "TC-POS-031", "scope": "Whole day, all users", "note": "Cost basis is an open question (e-20261130-055); the database value depends on the cost rule"},
+    {"metric": "Inventory Value", "screen": 692979.56, "database": null, "query": "Not run", "testCase": "TC-POS-029", "scope": "All stores of the branch", "note": "No database recalculation was run"}
+  ]
+}

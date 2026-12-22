@@ -1,0 +1,731 @@
+[
+ {
+  "id": "TC-SA-001",
+  "title": "Open Manual Stock Adjustment from the POS menu",
+  "cat": "Positive / UI",
+  "group": "Access and screen",
+  "steps": [
+   "User with permission.",
+   "Open the POS menu, open Manual Stock Adjustment, open a new document."
+  ],
+  "exp": "Screen opens. Header: Adjustment No., Document Status, Adjustment Type (IN / OUT), Adjustment Reason, Store, Branch (read only), Adjustment Date, Reference Document, User, Notes. Grid: Item, Item Description, Item Kind, Unit, Store Balance, Adjustment Qty, New Balance, Item Status, Unit Cost, Total Cost, Reason, Notes",
+  "db": "None",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-002",
+  "title": "User without permission cannot open or create",
+  "cat": "Negative / Permission",
+  "group": "Access and screen",
+  "steps": [
+   "usernot without the stock adjustment permission (Q2).",
+   "Open the POS menu."
+  ],
+  "exp": "The menu item is hidden or the screen refuses access",
+  "db": "SecLkpSystemPermission and the role of usernot",
+  "q": [
+   "Q2: The story lists permissions Create Adjustment, Edit Draft and Print. The database has only Submit, Approve, Post and Cancel. Which permission controls opening the screen, creating, editing a draft and printing?"
+  ],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-003",
+  "title": "Header defaults",
+  "cat": "Positive",
+  "group": "Access and screen",
+  "steps": [
+   "Open a new document."
+  ],
+  "exp": "Branch = current branch, read only; User = logged in user; Adjustment Date filled with date and time; Adjustment No. given automatically",
+  "db": "After save: BranchID, SystemUserID, TerminalID, AdjustmentDate, AdjustmentNumber",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-004",
+  "title": "Store is mandatory",
+  "cat": "Negative",
+  "group": "Header and line validations",
+  "steps": [
+   "Fill all except Store, save and submit."
+  ],
+  "exp": "Validation message; nothing saved",
+  "db": "No new InvStockAdjustment row",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-005",
+  "title": "Adjustment Type is mandatory",
+  "cat": "Negative",
+  "group": "Header and line validations",
+  "steps": [
+   "Fill all except Type, save and submit."
+  ],
+  "exp": "Validation message; nothing saved",
+  "db": "No new row",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-006",
+  "title": "Adjustment Reason is mandatory (retest Bug 1350)",
+  "cat": "Negative",
+  "group": "Header and line validations",
+  "steps": [
+   "Fill all except Reason."
+  ],
+  "exp": "Save Draft disabled or validation message; nothing saved",
+  "db": "No new row",
+  "q": [],
+  "bug": "1350"
+ },
+ {
+  "id": "TC-SA-007",
+  "title": "At least one item is required",
+  "cat": "Negative",
+  "group": "Header and line validations",
+  "steps": [
+   "Fill header, no lines, submit."
+  ],
+  "exp": "Validation message \"at least one item\"; nothing submitted",
+  "db": "No ledger row",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-008",
+  "title": "Zero quantity is not allowed",
+  "cat": "Boundary",
+  "group": "Header and line validations",
+  "steps": [
+   "Line with quantity 0, submit."
+  ],
+  "exp": "Validation message; not submitted",
+  "db": "No ledger row",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-009",
+  "title": "Negative quantity is not allowed",
+  "cat": "Negative",
+  "group": "Header and line validations",
+  "steps": [
+   "Type -5 in Adjustment Qty for IN, then for OUT."
+  ],
+  "exp": "Rejected (IN positive only; OUT entered positive)",
+  "db": "No ledger row",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-010",
+  "title": "Quantity limits: 1, decimals, very large number",
+  "cat": "Boundary",
+  "group": "Header and line validations",
+  "steps": [
+   "Quantity 1; 0.5; 999999999 (Q6)."
+  ],
+  "exp": "1 accepted; decimals and maximum as answered in Q6",
+  "db": "ItemQuantity, BaseItemQuantity",
+  "q": [
+   "Q6: Limits: decimals in quantity, maximum quantity, note length, attachment file types and size."
+  ],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-011",
+  "title": "Reason list follows the type",
+  "cat": "Positive",
+  "group": "Header and line validations",
+  "steps": [
+   "Choose IN and open the reasons, then choose OUT."
+  ],
+  "exp": "IN shows only IN reasons, OUT only OUT reasons (Q3, Q4 for \"Both\")",
+  "db": "InvStockAdjustmentTypeReason per type (A3)",
+  "q": [
+   "Q3: Reasons have no Require Notes or Require Attachment flag in the database. Where is this set per reason (Portal screen, workflow reason entry mode)? Are the story reasons (Opening Stock, Damaged, Expired, ...) seeded, or does each company define them, and where?",
+   "Q4: Reason type \"Both\" is in the story; types are only Stock In and Stock Out. Is \"Both\" in scope?"
+  ],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-012",
+  "title": "Item search lists products only (retest Bug 1340)",
+  "cat": "Positive / Negative",
+  "group": "Items and grid",
+  "steps": [
+   "Search an item by name; search the service item."
+  ],
+  "exp": "Products found; service item not listed",
+  "db": "Item kind of the line item",
+  "q": [],
+  "bug": "1340"
+ },
+ {
+  "id": "TC-SA-013",
+  "title": "Add item by barcode scan",
+  "cat": "Alternative",
+  "group": "Items and grid",
+  "steps": [
+   "Type or scan the barcode of P1."
+  ],
+  "exp": "P1 added as a line with its unit",
+  "db": "InvItemUnitBarcode of P1",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-014",
+  "title": "Grid values: balance, new balance, cost",
+  "cat": "Positive",
+  "group": "Items and grid",
+  "steps": [
+   "Add P1 qty 5 on IN, then on OUT."
+  ],
+  "exp": "Store Balance = current quantity; New Balance = balance + 5 (IN) or balance - 5 (OUT, example 25 - 3 = 22); Total Cost = qty x Unit Cost (Q10 for the source of the cost)",
+  "db": "Running total in InvStoreTransaction for P1 in the store; ItemCost",
+  "q": [
+   "Q10: Unit Cost: taken from the item cost (batch cost) or entered by the user? Some existing lines have cost 0."
+  ],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-015",
+  "title": "Remove a line before saving (retest Bug 1342)",
+  "cat": "Positive",
+  "group": "Items and grid",
+  "steps": [
+   "Add two items, remove one, save."
+  ],
+  "exp": "Removed line is gone; one line saved",
+  "db": "One InvStockAdjustmentItem row",
+  "q": [],
+  "bug": "1342"
+ },
+ {
+  "id": "TC-SA-016",
+  "title": "Same item twice in one document",
+  "cat": "Boundary",
+  "group": "Items and grid",
+  "steps": [
+   "Add P1, then P1 again."
+  ],
+  "exp": "As answered in Q7 (merge, block or allow)",
+  "db": "Lines of the document",
+  "q": [
+   "Q7: Is the same item allowed twice in one document?"
+  ],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-017",
+  "title": "Several items in one document",
+  "cat": "Positive",
+  "group": "Items and grid",
+  "steps": [
+   "Add P1, P2, P3 with different quantities, save."
+  ],
+  "exp": "All lines saved with their quantities",
+  "db": "3 lines, quantities match the screen",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-018",
+  "title": "Notes and Reference Document",
+  "cat": "Positive / Boundary",
+  "group": "Items and grid",
+  "steps": [
+   "Multi-line note with Arabic and special characters, a Reference Document; then very long text (Q6)."
+  ],
+  "exp": "Saved and shown again the same",
+  "db": "AdjustmentNote, ReferenceDocument",
+  "q": [
+   "Q6: Limits: decimals in quantity, maximum quantity, note length, attachment file types and size."
+  ],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-019",
+  "title": "Reason and Notes per line",
+  "cat": "Positive",
+  "group": "Items and grid",
+  "steps": [
+   "Fill line Reason and line Notes."
+  ],
+  "exp": "Saved per line (Q5 for line reason)",
+  "db": "ItemNote",
+  "q": [
+   "Q5: The grid has Reason and Notes per line, but lines store only ItemNote. Is a reason per line in scope?"
+  ],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-020",
+  "title": "Save as draft does not move stock",
+  "cat": "Positive",
+  "group": "Draft lifecycle",
+  "steps": [
+   "IN adjustment for P1, save as draft."
+  ],
+  "exp": "Status New; Dashboard CURRENT Qty of P1 unchanged",
+  "db": "DocumentStatusID 1; no InvStoreTransaction row",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-021",
+  "title": "Edit a draft, then submit (retest Bug 1346)",
+  "cat": "State",
+  "group": "Draft lifecycle",
+  "steps": [
+   "Open the draft, change quantity, add an item, save, submit."
+  ],
+  "exp": "Changes kept; submit works after adding an item",
+  "db": "Lines updated; ledger rows after submit only",
+  "q": [],
+  "bug": "1346"
+ },
+ {
+  "id": "TC-SA-022",
+  "title": "Adjustment numbers are unique (retest Bug 2287)",
+  "cat": "Data integrity",
+  "group": "Draft lifecycle",
+  "steps": [
+   "Create two documents one after the other, and one after reopening MAC1."
+  ],
+  "exp": "Each document has its own number",
+  "db": "No AdjustmentNumber twice in InvStockAdjustment",
+  "q": [],
+  "bug": "2287"
+ },
+ {
+  "id": "TC-SA-023",
+  "title": "Cancel a draft",
+  "cat": "State",
+  "group": "Draft lifecycle",
+  "steps": [
+   "Open a draft, Cancel."
+  ],
+  "exp": "Status Cancelled; document read only; stock unchanged",
+  "db": "DocumentStatusID 3; no ledger row",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-024",
+  "title": "Leave the screen with unsaved changes",
+  "cat": "Alternative",
+  "group": "Draft lifecycle",
+  "steps": [
+   "Fill a document, leave the screen without saving."
+  ],
+  "exp": "Behaviour recorded (prompt or discard); no data saved without the user's choice",
+  "db": "No partial row",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-025",
+  "title": "Post Immediately: IN adjustment updates stock at once",
+  "cat": "Positive / Integration",
+  "group": "Submit and post (approval mode)",
+  "steps": [
+   "Setting 44 = Post Immediately (or workflow disabled).",
+   "IN P1 qty 5, submit."
+  ],
+  "exp": "Stock of P1 in the store increases by 5 at once",
+  "db": "Status Submitted; ledger +5 at line cost; quantity before + 5 = after",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-026",
+  "title": "Post Immediately: OUT adjustment updates stock at once",
+  "cat": "Positive / Integration",
+  "group": "Submit and post (approval mode)",
+  "steps": [
+   "OUT P1 qty 3 (enough stock), submit."
+  ],
+  "exp": "Stock of P1 decreases by 3",
+  "db": "Ledger -3; quantity before - 3 = after",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-027",
+  "title": "Full Workflow: submit does not move stock yet",
+  "cat": "State",
+  "group": "Submit and post (approval mode)",
+  "steps": [
+   "Setting 44 = Full Workflow.",
+   "IN P1 qty 2, submit."
+  ],
+  "exp": "Status Submitted, stock unchanged until approved and posted (Q1, Q9)",
+  "db": "No ledger row after submit",
+  "q": [
+   "Q1: The story flow is New > Submitted > Approved > Posted, and the Development field says Approved and Posted were added, but GenLkpDocumentStatus has only New, Submitted and Cancelled. What statuses does a document pass through in Full Workflow mode, and when is stock updated?",
+   "Q9: Which screen uses the InvStockAdjustmentRequest tables (approval request)?"
+  ],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-028",
+  "title": "Full Workflow: approve",
+  "cat": "State",
+  "group": "Submit and post (approval mode)",
+  "steps": [
+   "Approver opens the submitted document, Approve."
+  ],
+  "exp": "Status Approved; stock still unchanged (Q1)",
+  "db": "Status column; no ledger row",
+  "q": [
+   "Q1: The story flow is New > Submitted > Approved > Posted, and the Development field says Approved and Posted were added, but GenLkpDocumentStatus has only New, Submitted and Cancelled. What statuses does a document pass through in Full Workflow mode, and when is stock updated?"
+  ],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-029",
+  "title": "Full Workflow: post updates stock (retest Bug 1387)",
+  "cat": "State / Integration",
+  "group": "Submit and post (approval mode)",
+  "steps": [
+   "Post the approved document."
+  ],
+  "exp": "Status Posted; stock updated; data stays on the screen after approve and post",
+  "db": "Ledger +2",
+  "q": [],
+  "bug": "1387"
+ },
+ {
+  "id": "TC-SA-030",
+  "title": "Approve without the Approve permission",
+  "cat": "Negative / Permission",
+  "group": "Submit and post (approval mode)",
+  "steps": [
+   "usernot without StockAdjustmentApprove."
+  ],
+  "exp": "Approve not available or refused",
+  "db": "Status unchanged",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-031",
+  "title": "Post without the Post permission",
+  "cat": "Negative / Permission",
+  "group": "Submit and post (approval mode)",
+  "steps": [
+   "usernot without StockAdjustmentPost."
+  ],
+  "exp": "Post not available or refused",
+  "db": "No ledger row",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-032",
+  "title": "Submit and Cancel without permission",
+  "cat": "Negative / Permission",
+  "group": "Submit and post (approval mode)",
+  "steps": [
+   "usernot without StockAdjustmentSubmit, then without StockAdjustmentCancel."
+  ],
+  "exp": "Submit, then Cancel not available or refused",
+  "db": "Status unchanged",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-033",
+  "title": "Submitted document cannot be edited",
+  "cat": "State",
+  "group": "Submit and post (approval mode)",
+  "steps": [
+   "Open a submitted document, try to change a quantity or add a line."
+  ],
+  "exp": "Fields read only",
+  "db": "Lines unchanged",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-034",
+  "title": "Submit twice by double click",
+  "cat": "Failure",
+  "group": "Submit and post (approval mode)",
+  "steps": [
+   "Double click Submit."
+  ],
+  "exp": "One document, one set of ledger rows",
+  "db": "No duplicate ledger rows or numbers",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-035",
+  "title": "Cancel a submitted adjustment",
+  "cat": "State",
+  "group": "Submit and post (approval mode)",
+  "steps": [
+   "Cancel a submitted (posted) document."
+  ],
+  "exp": "As answered in Q8 (blocked, or cancelled with stock reversed)",
+  "db": "Status; reversing ledger rows if any",
+  "q": [
+   "Q8: Can a Submitted (posted) adjustment be cancelled, and does that reverse the stock?"
+  ],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-036",
+  "title": "OUT above balance, negative stock not allowed",
+  "cat": "Negative",
+  "group": "Stock rules and settings",
+  "steps": [
+   "Setting 45 = No.",
+   "OUT P2 (balance 0) qty 1, submit."
+  ],
+  "exp": "Not posted; message \"Insufficient stock quantity for the selected item.\"",
+  "db": "No ledger row",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-037",
+  "title": "OUT above balance, negative stock allowed",
+  "cat": "Alternative",
+  "group": "Stock rules and settings",
+  "steps": [
+   "Setting 45 = Yes.",
+   "Same OUT, submit."
+  ],
+  "exp": "Posted; balance becomes -1; Dashboard status Negative",
+  "db": "Ledger -1; running total -1",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-038",
+  "title": "OUT equal to the balance",
+  "cat": "Boundary",
+  "group": "Stock rules and settings",
+  "steps": [
+   "OUT P1 qty = its full balance."
+  ],
+  "exp": "Posted; balance 0; Dashboard status Out of Stock",
+  "db": "Running total 0",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-039",
+  "title": "Reason that requires notes",
+  "cat": "Negative",
+  "group": "Stock rules and settings",
+  "steps": [
+   "Reason set to require notes (Q3).",
+   "Submit without notes, then with notes."
+  ],
+  "exp": "Blocked without notes; submits with notes",
+  "db": "AdjustmentNote",
+  "q": [
+   "Q3: Reasons have no Require Notes or Require Attachment flag in the database. Where is this set per reason (Portal screen, workflow reason entry mode)? Are the story reasons (Opening Stock, Damaged, Expired, ...) seeded, or does each company define them, and where?"
+  ],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-040",
+  "title": "Reason that requires an attachment",
+  "cat": "Negative",
+  "group": "Stock rules and settings",
+  "steps": [
+   "Setting 46 = Yes and a reason that requires an attachment (Q3).",
+   "Submit without a file, then with one."
+  ],
+  "exp": "Blocked without a file; submits with a file",
+  "db": "InvStockAdjustmentMediaDataObject row",
+  "q": [
+   "Q3: Reasons have no Require Notes or Require Attachment flag in the database. Where is this set per reason (Portal screen, workflow reason entry mode)? Are the story reasons (Opening Stock, Damaged, Expired, ...) seeded, or does each company define them, and where?"
+  ],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-041",
+  "title": "Attach an image and a document",
+  "cat": "Positive",
+  "group": "Stock rules and settings",
+  "steps": [
+   "Attach a PNG and a PDF, save, reopen."
+  ],
+  "exp": "Both attached and can be opened",
+  "db": "Two MediaDataObject rows for the document",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-042",
+  "title": "Attachment limits",
+  "cat": "Boundary",
+  "group": "Stock rules and settings",
+  "steps": [
+   "Unsupported file type; very large file (Q6)."
+  ],
+  "exp": "Rejected with a message, as answered in Q6",
+  "db": "No row for a rejected file",
+  "q": [
+   "Q6: Limits: decimals in quantity, maximum quantity, note length, attachment file types and size."
+  ],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-043",
+  "title": "POS Dashboard Inventory after IN and OUT (retest Bug 1343)",
+  "cat": "Integration",
+  "group": "Integration",
+  "steps": [
+   "Before and after TC-SA-025 and 026, open the Inventory tab for P1."
+  ],
+  "exp": "CURRENT Qty = before + in - out; status and top counters change accordingly",
+  "db": "InvStoreTransaction running total; InvStoreItem",
+  "q": [],
+  "bug": "1343"
+ },
+ {
+  "id": "TC-SA-044",
+  "title": "Executive Summary Inventory Value",
+  "cat": "Integration",
+  "group": "Integration",
+  "steps": [
+   "Before and after TC-SA-025 and 026, read the card."
+  ],
+  "exp": "Inventory Value changes by qty x cost (raise a question if the formula is unclear)",
+  "db": "Qty x cost of the ledger rows",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-045",
+  "title": "Item with batches",
+  "cat": "Integration",
+  "group": "Integration",
+  "steps": [
+   "IN and OUT for P4 with a batch."
+  ],
+  "exp": "Batch chosen or created as the screen asks; batch balance changes",
+  "db": "InvStockAdjustmentItemSerialBatch; ledger per batch",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-046",
+  "title": "Item in a pack unit",
+  "cat": "Integration",
+  "group": "Integration",
+  "steps": [
+   "IN P3 qty 1 Box of 12."
+  ],
+  "exp": "Stock increases by 12 base units",
+  "db": "ItemQuantity 1, BaseItemQuantity 12; ledger +12",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-047",
+  "title": "Adjustment in a second store",
+  "cat": "Integration",
+  "group": "Integration",
+  "steps": [
+   "IN P1 in the second store."
+  ],
+  "exp": "Only the second store changes",
+  "db": "Ledger StoreID = second store",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-048",
+  "title": "Print draft and original voucher",
+  "cat": "Integration",
+  "group": "Integration",
+  "steps": [
+   "Print a draft, then a submitted document (Share Option document Stock Adjustment)."
+  ],
+  "exp": "Draft and original printouts as configured (Q2 for the permission)",
+  "db": "None",
+  "q": [
+   "Q2: The story lists permissions Create Adjustment, Edit Draft and Print. The database has only Submit, Approve, Post and Cancel. Which permission controls opening the screen, creating, editing a draft and printing?"
+  ],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-049",
+  "title": "Stock Adjustment report and Portal",
+  "cat": "Integration",
+  "group": "Integration",
+  "steps": [
+   "Open the Stock Adjustment report (Run 91 TC-RPE-008); check the Portal (Q11)."
+  ],
+  "exp": "The new documents appear with quantity, reason and user",
+  "db": "Same documents as InvStockAdjustment",
+  "q": [
+   "Q11: Does a manual adjustment show on the Portal (inventory, reports)?"
+  ],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-050",
+  "title": "Switch between IN and OUT keeps notes clear (retest Bug 1791)",
+  "cat": "Regression",
+  "group": "Integration",
+  "steps": [
+   "Type notes on IN, switch to OUT and back."
+  ],
+  "exp": "Notes behave clearly as fixed in Bug 1791",
+  "db": "None",
+  "q": [],
+  "bug": "1791"
+ },
+ {
+  "id": "TC-SA-051",
+  "title": "Connection lost while submitting",
+  "cat": "Failure",
+  "group": "Failure, recovery and data integrity",
+  "steps": [
+   "Disconnect the network, submit, reconnect, retry."
+  ],
+  "exp": "Clear error; no half saved document; retry succeeds once",
+  "db": "Header, lines and ledger complete, no duplicates",
+  "q": [],
+  "bug": null
+ },
+ {
+  "id": "TC-SA-052",
+  "title": "Adjustment type table structure (retest Bug 1348)",
+  "cat": "Data integrity",
+  "group": "Failure, recovery and data integrity",
+  "steps": [
+   "Read the type and reason tables."
+  ],
+  "exp": "IN and OUT types with their reasons, as fixed in Bug 1348",
+  "db": "A3",
+  "q": [],
+  "bug": "1348"
+ },
+ {
+  "id": "TC-SA-053",
+  "title": "Data integrity after the full run",
+  "cat": "Data integrity",
+  "group": "Failure, recovery and data integrity",
+  "steps": [
+   "After all cases, compare documents, lines and ledger."
+  ],
+  "exp": "Each submitted line has its ledger rows; drafts and cancelled have none; no orphan rows",
+  "db": "Counts per document",
+  "q": [],
+  "bug": null
+ }
+]

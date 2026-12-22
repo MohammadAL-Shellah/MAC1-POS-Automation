@@ -14,7 +14,7 @@
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
    "Click the Menu icon, then Close Day under Quick Access."
   ],
-  "exp": "The Enter Pin Code dialog opens with Cancel and Close Day buttons; no permission message appears."
+  "exp": "The side panel 'Sign in to close the day' opens with 'Closing the day needs a user with close-day permission. Sign in with that user to continue.', Username, Password, Cancel and Sign In; no permission message appears."
  },
  {
   "id": "TC-CD-002",
@@ -35,83 +35,83 @@
  },
  {
   "id": "TC-CD-003",
-  "title": "Log in with the valid PIN",
+  "title": "Sign in to Close Day with the MAC1 user name and password",
   "group": "A. Access and login",
   "sec": "2, 2.1",
   "cat": "Positive",
   "db": "No DB impact",
   "q": "",
   "pre": [
-   "PIN from .env. MAC1 online."
+   "QA user from .env (QA_USERNAME, QA_PASSWORD). MAC1 online."
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
    "Click the Menu icon, then Close Day under Quick Access.",
-   "Type the valid PIN and click Close Day."
+   "On 'Sign in to close the day' enter the QA Username and Password and click Sign In."
   ],
-  "exp": "Close a Working Day opens with the list of open days."
+  "exp": "Close a Working Day opens on Opened Working Days with the list of open days."
  },
  {
   "id": "TC-CD-004",
-  "title": "Reject a wrong or empty PIN, and Cancel",
+  "title": "Reject empty sign-in fields and Cancel (wrong password with usernot only)",
   "group": "A. Access and login",
   "sec": "2",
   "cat": "Negative / Cancel",
   "db": "No DB impact",
   "q": "",
   "pre": [
-   "MAC1 online."
+   "User usernot for the wrong password (three failures lock m98 in MAC1 and the Portal). Run this case last."
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
    "Click the Menu icon, then Close Day.",
-   "Click Close Day with the PIN empty.",
-   "Type a wrong PIN and click Close Day.",
+   "Click Sign In with both fields empty.",
+   "Enter usernot with a wrong password and click Sign In.",
    "Click Cancel."
   ],
-  "exp": "Empty and wrong PIN are refused with a message and the list does not open; Cancel closes the dialog and returns to the previous screen."
+  "exp": "Empty fields and the wrong password are refused with a message and the list does not open; Cancel closes the dialog and returns to the previous screen."
  },
  {
   "id": "TC-CD-005",
-  "title": "Offline mode asks for the PIN and accepts the valid PIN",
+  "title": "Offline mode asks for the credentials and accepts the valid ones",
   "group": "A. Access and login",
   "sec": "2.2",
   "cat": "Alternative / Failure",
   "db": "No DB impact until sync",
   "q": "",
   "pre": [
-   "PIN from .env. Network cable or Wi-Fi off."
+   "QA user from .env. Network cable or Wi-Fi off."
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
    "Disconnect the network.",
    "Click the Menu icon, then Close Day.",
-   "Type the valid PIN and click Close Day."
+   "Enter Username and Password on the side panel and click Sign In."
   ],
-  "exp": "Enter Pin Code shows 'You're in offline mode. Please enter your valid PIN code.'; the valid PIN opens Close a Working Day. (Build 1.2.566 shows this text also while online, Q 018.)"
+  "exp": "The offline text of story 2.2 is shown only while offline (while online on 1.2.610 the panel has no offline text) and the valid credentials open Opened Working Days."
  },
  {
   "id": "TC-CD-006",
-  "title": "Offline mode rejects a wrong or empty PIN",
+  "title": "Offline mode rejects empty or wrong credentials",
   "group": "A. Access and login",
   "sec": "2.2",
   "cat": "Negative",
   "db": "No DB impact",
   "q": "",
   "pre": [
-   "Network off."
+   "Network off. usernot for the wrong password; run last."
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
    "Disconnect the network.",
    "Open Close Day.",
-   "Confirm an empty PIN, then a wrong PIN."
+   "Confirm empty fields, then usernot with a wrong password."
   ],
-  "exp": "Both are rejected and the list does not open."
+  "exp": "Both are refused and the list does not open."
  },
  {
   "id": "TC-CD-007",
-  "title": "Admin user is not asked for a PIN (bugs 1452, 1733)",
+  "title": "Admin user is not asked for an extra PIN (bugs 1452, 1733)",
   "group": "A. Access and login",
   "sec": "1.1.1",
   "cat": "Regression retest",
@@ -124,7 +124,7 @@
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header. Log in as admin.",
    "Open Close Day and log in."
   ],
-  "exp": "No PIN request appears; the list of open days opens."
+  "exp": "After the normal sign-in no second PIN or access code is asked; the list of open days opens."
  },
  {
   "id": "TC-CD-008",
@@ -139,10 +139,10 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
    "Compare the list with query A9 for branch Alshellah."
   ],
-  "exp": "All open days of the branch show, oldest to newest, with columns Date, Supervisor/cashier, Pending and Completed, matching A9 (agreed design, Q 019 answered)."
+  "exp": "Opened Working Days lists all open days of the branch, oldest first, with Date, Opened By, Holding Vouchers and Completed (counts as in query A9); the oldest day has the tag Close Day, the others a lock icon, and the badge shows the number of open days. The story asks for No. of transactions (4.1); on 1.2.610 it is split into Holding Vouchers and Completed."
  },
  {
   "id": "TC-CD-009",
@@ -157,7 +157,7 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
    "Look for day numbers of other branches (for example TO_12..., TO_5...)."
   ],
   "exp": "Only days of branch Alshellah appear."
@@ -175,10 +175,10 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "Click a newer day while an older day is still open."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "Click the lock icon of a newer day while an older day is still open."
   ],
-  "exp": "The newer day cannot be closed before the older one, as the story requires (same order, one by one)."
+  "exp": "The message 'Please close the working day of <oldest date> first.' appears and the newer day does not open (seen on 1.2.610 for 2026/11/16)."
  },
  {
   "id": "TC-CD-011",
@@ -191,12 +191,12 @@
   "pre": [],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Click Back.",
-   "Click Back again on the list."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "On Holding Vouchers click Back.",
+   "Go in again, reach Cash Deposit and click the back arrow (top left)."
   ],
-  "exp": "The list shows its days again (not empty); Back from the list does not open the company screen."
+  "exp": "Back returns to Opened Working Days with the full list; the back arrow leaves Close Day without the company screen and the day stays open (bugs 1192, 1198)."
  },
  {
   "id": "TC-CD-012",
@@ -211,11 +211,11 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
    "On step 1 Holding Vouchers compare each row with SalInvoice and SalWorkOrder of that day."
   ],
-  "exp": "Each pending invoice and WO shows Transaction Number, Transaction Type, Transaction Value (not zero), No. of items, Customer, Plate Number, Contract Number, By User and Transaction Date/Time, all matching the database (bugs 1223, 1224, 1284)."
+  "exp": "Each pending invoice and WO shows the details of story 1.2 in the columns Transaction (number, type, by user), Customer · plate, Items, Value (not zero) and Date; Contract Number is shown when the document has one. Values match the database (bugs 1223, 1224, 1284). A detail that is not on the screen is a finding."
  },
  {
   "id": "TC-CD-013",
@@ -230,10 +230,10 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
    "Select that day."
   ],
-  "exp": "Holding Vouchers shows 'There is no pending voucher' with Back and Next buttons."
+  "exp": "Holding Vouchers shows 'There is no pending voucher' with Back and Next."
  },
  {
   "id": "TC-CD-014",
@@ -248,8 +248,8 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
    "Select one pending WO and click Void.",
    "Answer Yes.",
    "Run the document status query, stock chain check and Executive Summary check."
@@ -269,8 +269,8 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
    "Select a voucher, click Void, answer No."
   ],
   "exp": "The voucher stays in the list and nothing changes in the database."
@@ -288,8 +288,8 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
    "Select two vouchers and Void, answer Yes.",
    "Select all remaining and Void, answer Yes."
   ],
@@ -308,8 +308,8 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day. Use that user.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In. Use that user.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
    "Try to void a voucher."
   ],
   "exp": "Void is not available or is refused."
@@ -327,8 +327,8 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
    "Select one pending WO and click Complete.",
    "Answer Yes.",
    "Run status, stock chain and Executive Summary checks."
@@ -348,8 +348,8 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
    "Select two vouchers."
   ],
   "exp": "Complete button is shown for the multiple selection and completes both after Yes."
@@ -367,8 +367,8 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right)."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right)."
   ],
   "exp": "Keep buttons are not shown."
  },
@@ -385,12 +385,12 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
    "Select one WO and click Keep, answer Yes.",
    "Query the WO."
   ],
-  "exp": "'Are you sure you want to keep the selected vouchers pending and move to the next working day?' appears; after Yes the WO moves to the next working day with a label; IsShiftedEOD = 1 and ShiftedFromWorkingDayID = closed day (bug 1232)."
+  "exp": "'Are you sure you want to keep the selected vouchers pending and move to the next working day?' appears; after Yes the WO moves to the next working day with a label; IsShiftedEOD = 1 and ShiftedFromWorkingDayID = closed day (bug 1232). The move happens only after Close Day is confirmed, not when Keep is chosen (bug 2473); SalWorkingDayLog has the close row."
  },
  {
   "id": "TC-CD-022",
@@ -405,8 +405,8 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
    "Select a WO and an invoice, click Keep, answer Yes."
   ],
   "exp": "Both move to the next working day with the label."
@@ -424,8 +424,8 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
    "Click Keep, enter a wrong code.",
    "Enter the valid code."
   ],
@@ -460,11 +460,11 @@
   "pre": [],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
    "Click Next to step 2 Counted Payment."
   ],
-  "exp": "All payment types appear in the system sequence (on 1.2.566: Cash, Mada Pay, Visa, Mastercard, Hala; since 2026-12-10 the lookup is Cash, Credit Card, Al Rajhi Mokafaa, Tasheel, Hala, Tabby, Tamara, MISPay, stc Qitaf; whether Close Day lists Credit Card once or per card type is open, question PM-9) with No. of Vouchers, Calculated, Counted value and Variance."
+  "exp": "Counted Payment lists the methods with vouchers in the system order with System amount, Counted and Variance; the other methods are under 'Show N methods with no vouchers' (Credit Card, Al Rajhi Mokafaa, Tasheel, Tabby, Tamara, MISPay, STC Pay on 1.2.610). Credit Card is one line (PM-9). The No. of Vouchers per method (story 3.5) is not on this screen."
  },
  {
   "id": "TC-CD-026",
@@ -479,11 +479,13 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "On Counted Payment click the pencil on the Cash row; in the calculator type Qty for 500, 100 and 5, click Confirm."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Click Next to Counted Payment, click the Cash row and then Denominations on the keypad.",
+   "On Cash denominations set Qty with - and + for 500, 200 and 10 and check Total counted.",
+   "Click Confirm."
   ],
-  "exp": "Each Subtotal and the Total Value are calculated and Total Value goes to Counted value of Cash; no denomination is duplicated (bug 1193); rows saved after closing."
+  "exp": "Each Subtotal and Total counted are calculated (500 to 0.01, none duplicated, bug 1193); after Confirm the total goes to Counted of Cash (910.00 = 500 + 2 x 200 + 10 shows Match on 1.2.610)."
  },
  {
   "id": "TC-CD-027",
@@ -496,11 +498,11 @@
   "pre": [],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "On Counted Payment type the cash total in Counted value of the Cash row."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "On Counted Payment click the Cash row and type the total in Counted or with the Enter Cash keypad."
   ],
-  "exp": "The total is accepted without denominations."
+  "exp": "The total is accepted without denominations and Variance is calculated."
  },
  {
   "id": "TC-CD-028",
@@ -513,15 +515,15 @@
   "pre": [],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Try negative, letters, more than 3 decimals and a very large value."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "On Counted Payment try a negative value, letters, more than two decimals and a very large value (for example 920900) in Counted."
   ],
-  "exp": "Needs Clarification: validation rules are not in the story (Q 016)."
+  "exp": "Expected limits are not in the story (question e-20261207-016). On 1.2.610 a very large value is accepted and shown as cash over; record what happens for each value."
  },
  {
   "id": "TC-CD-029",
-  "title": "Counted value on a method with zero calculated (bug 1194)",
+  "title": "Counted on a method with zero calculated (bug 1194)",
   "group": "D. Counted Payment",
   "sec": "2.2",
   "cat": "Regression retest",
@@ -532,15 +534,16 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Enter a counted value on that method."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "On Counted Payment open 'Show N methods with no vouchers'.",
+   "Type a counted value on a method with System amount 0.00."
   ],
   "exp": "Behaviour matches the fix of bug 1194."
  },
  {
   "id": "TC-CD-030",
-  "title": "HideNetCash = No goes to Payment Details",
+  "title": "HideNetCash = No shows System amount and Variance",
   "group": "D. Counted Payment",
   "sec": "2.3",
   "cat": "Setting",
@@ -551,15 +554,15 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
    "Fill Counted Payment and click Next."
   ],
-  "exp": "Counted Payment shows the Calculated and Variance columns (Payment Details is part of Counted Payment on 1.2.566)."
+  "exp": "Counted Payment shows System amount, the copy icon and Variance (story Payment Details is part of this step on 1.2.610)."
  },
  {
   "id": "TC-CD-031",
-  "title": "HideNetCash = Yes skips Payment Details",
+  "title": "HideNetCash = Yes hides System amount and Variance",
   "group": "D. Counted Payment",
   "sec": "2.4",
   "cat": "Setting",
@@ -570,16 +573,16 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
    "Fill Counted Payment and click Next."
   ],
-  "exp": "Calculated and Variance are hidden; Next goes to Cash Deposit."
+  "exp": "System amount, the copy icon and Variance are hidden; Next goes to Cash Deposit; the Z-Report hides the variance (story 5.1.15)."
  },
  {
   "id": "TC-CD-032",
   "title": "Net Cash, Counted and voucher count per payment type",
-  "group": "E. Counted Payment: Calculated and Variance (story Payment Details)",
+  "group": "E. Counted Payment: System amount and Variance (story Payment Details)",
   "sec": "3.1-3.3, 3.5",
   "cat": "Positive / Data",
   "db": "SalInvoiceReceiptPayment by day",
@@ -587,16 +590,16 @@
   "pre": [],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
    "On Counted Payment compare with queries B2 and B4."
   ],
-  "exp": "No. of Vouchers and Calculated per type match the day's payments; Calculated Cash includes the opening balance (628.00 = 100 + 528 on TO_11000017, Q 020); electronic Counted values are prefilled with Calculated."
+  "exp": "System amount per method equals the day's payments; System amount of Cash includes the opening balance (2026-11-16: 910.00 = 100 + 810); Counted of electronic methods is prefilled with the system amount."
  },
  {
   "id": "TC-CD-033",
   "title": "Deficit shown in red",
-  "group": "E. Counted Payment: Calculated and Variance (story Payment Details)",
+  "group": "E. Counted Payment: System amount and Variance (story Payment Details)",
   "sec": "3.4, 3.4.2",
   "cat": "Positive / UI",
   "db": "No DB impact",
@@ -604,16 +607,16 @@
   "pre": [],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Count less cash than Net Cash."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "On Counted Payment type less cash than System amount (910.00: type 900)."
   ],
-  "exp": "Variance is negative (Counted - Calculated on 1.2.566, story says Net - Counted, Q 006) and shown in red."
+  "exp": "Variance shows -10.00 in red and the footer shows 'cash short 10.00' (Counted minus System amount; the story writes Net minus Counted, question e-20261207-006)."
  },
  {
   "id": "TC-CD-034",
   "title": "Cash-over shown in green",
-  "group": "E. Counted Payment: Calculated and Variance (story Payment Details)",
+  "group": "E. Counted Payment: System amount and Variance (story Payment Details)",
   "sec": "3.4.3",
   "cat": "Positive / UI",
   "db": "No DB impact",
@@ -621,16 +624,16 @@
   "pre": [],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Count more cash than Net Cash."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "On Counted Payment type more cash than System amount."
   ],
-  "exp": "Variance shown in green."
+  "exp": "Variance shows the difference with + in green and the footer shows 'cash over <amount>'."
  },
  {
   "id": "TC-CD-035",
-  "title": "No variance shown in black",
-  "group": "E. Counted Payment: Calculated and Variance (story Payment Details)",
+  "title": "No variance shows Match",
+  "group": "E. Counted Payment: System amount and Variance (story Payment Details)",
   "sec": "3.4.4",
   "cat": "Boundary",
   "db": "No DB impact",
@@ -638,16 +641,16 @@
   "pre": [],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Count exactly Net Cash."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "On Counted Payment make Counted equal to System amount."
   ],
-  "exp": "Variance 0 shown in black."
+  "exp": "Variance shows Match and the footer has no warning (story 3.4.4 says black text; on 1.2.610 it is a green Match label, question to confirm the design)."
  },
  {
   "id": "TC-CD-036",
-  "title": "Default value copies Net Cash into Counted",
-  "group": "E. Counted Payment: Calculated and Variance (story Payment Details)",
+  "title": "Copy icon copies System amount into Counted (story Default value)",
+  "group": "E. Counted Payment: System amount and Variance (story Payment Details)",
   "sec": "3.6",
   "cat": "Positive / Permission",
   "db": "No DB impact",
@@ -657,16 +660,16 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Look for the Default value option on Counted Payment."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "On Counted Payment click the copy icon next to System amount of Cash."
   ],
-  "exp": "Counted is filled with Net Cash for each type."
+  "exp": "Counted takes the system amount and Variance shows Match."
  },
  {
   "id": "TC-CD-037",
   "title": "Counted locked without Edit Net Amount Value",
-  "group": "E. Counted Payment: Calculated and Variance (story Payment Details)",
+  "group": "E. Counted Payment: System amount and Variance (story Payment Details)",
   "sec": "3.3.1",
   "cat": "Negative / Permission",
   "db": "No DB impact",
@@ -676,11 +679,11 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Try to edit Counted and use Default value."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "On Counted Payment try to type in Counted and to use the copy icon."
   ],
-  "exp": "Counted cannot be edited and Default value is not available."
+  "exp": "Counted cannot be edited and the copy icon is not available (story 3.3.1, 3.6)."
  },
  {
   "id": "TC-CD-038",
@@ -693,11 +696,11 @@
   "pre": [],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Click Next to step 3 Cash Deposit."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Copy the cash amount, click Next to Cash Deposit."
   ],
-  "exp": "Cash Deposit Details shows the day date, Total Counted Cash = counted cash, Left in Drawer empty, Cash to Deposit = Total, and the footer 'Cash to Deposit: x'."
+  "exp": "Cash Deposit shows the day and user, Total Counted Cash, Left in Drawer 0 and Cash to Deposit = Total Counted Cash."
  },
  {
   "id": "TC-CD-039",
@@ -710,11 +713,11 @@
   "pre": [],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Type 50 in Left in Drawer."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "On Cash Deposit type 50 in Left in Drawer (keypad Enter Left in Drawer)."
   ],
-  "exp": "The note 'The left amount will be added to the balance amount for the next working day.' is shown; Cash to Deposit = Total - 50."
+  "exp": "Cash to Deposit becomes Total Counted Cash minus 50 (910.00 gives 860.00) and Left in Drawer says 'Becomes the opening balance of the next day' (replaces the story message 4.2.2 on 1.2.610)."
  },
  {
   "id": "TC-CD-040",
@@ -727,11 +730,11 @@
   "pre": [],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Enter Left 50, then clear it, then continue."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Type 50 in Left in Drawer, then clear it with the keypad, then click Close Day."
   ],
-  "exp": "Cash to Deposit returns to Total Cash and the saved value is the new one."
+  "exp": "Cash to Deposit returns to Total Counted Cash and the saved deposit is the new value."
  },
  {
   "id": "TC-CD-041",
@@ -744,11 +747,13 @@
   "pre": [],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Enter Left above Total, a negative value, then equal to Total."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "On Cash Deposit type a Left in Drawer greater than Total Counted Cash (910.00: type 2000).",
+   "Then type a value equal to the total.",
+   "Click Close Day only if the button is available."
   ],
-  "exp": "Needs Clarification (Q 007): story says deposit always > 0."
+  "exp": "Left in Drawer above the total is refused (story 4.3: Cash to Deposit always > 0). Seen on 1.2.610: Cash to Deposit shows -1,090.00 in red and Close Day stays enabled. The value equal to the total depends on question e-20261207-007."
  },
  {
   "id": "TC-CD-042",
@@ -761,11 +766,11 @@
   "pre": [],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Leave Left in Drawer empty and click Lock Day."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "On Cash Deposit leave Left in Drawer 0 and click Close Day."
   ],
-  "exp": "Lock Day is accepted and step 4 Summary Z-Report opens."
+  "exp": "Close Day is accepted and Summary Z-Report opens."
  },
  {
   "id": "TC-CD-043",
@@ -778,9 +783,9 @@
   "pre": [],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Click Lock Day and compare step 4 Summary Z-Report with the database."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Click Close Day and compare step 4 Summary Z-Report with the database."
   ],
   "exp": "Opening and closing date/time and user, number of transactions, sold, returned, net sales, returned to company qty, starting cash, collected per method, left in drawer, cash to deposit, variance, first and last invoice all show and match (bug 1315)."
  },
@@ -797,11 +802,11 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Click Lock Day."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Click Close Day."
   ],
-  "exp": "On Summary Z-Report the system value and Variance are not shown."
+  "exp": "With HideNetCash = Yes the Summary Z-Report shows no system value and no variance."
  },
  {
   "id": "TC-CD-045",
@@ -814,10 +819,11 @@
   "pre": [],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Click Lock Day, type a note on Summary Z-Report and confirm.",
-   "Query the day."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Finish Counted Payment and Cash Deposit and click Close Day.",
+   "On Summary Z-Report type a note and confirm.",
+   "Run queries C5 and C6."
   ],
   "exp": "The day is closed: IsClosed = 1, close user, date, amounts and note saved and equal to the screens."
  },
@@ -834,8 +840,8 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
    "Confirm the close."
   ],
   "exp": "The print message appears per share options and the report prints."
@@ -871,9 +877,9 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Count the cash on Counted Payment, type a Left in Drawer value, click Lock Day and finish the Z-Report.",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Count the cash on Counted Payment, type a Left in Drawer value, click Close Day and finish the Z-Report.",
    "Open POS Dashboard and note Expected Cash Balance (screenshot).",
    "Run queries B5 and B1 for the closed day."
   ],
@@ -916,7 +922,7 @@
  },
  {
   "id": "TC-CD-051",
-  "title": "Next day forces closing the previous day",
+  "title": "Next day login when the previous day is not closed (see 431 cases TC-CD-079 to 082)",
   "group": "G. Closing Report and close",
   "sec": "5.5",
   "cat": "State",
@@ -928,11 +934,11 @@
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header. next day, log in."
   ],
-  "exp": "The system forces the user to close the previous day."
+  "exp": "The Open Day flow of story 431 runs: with MustCloseDayBeforeOpening = Yes the user must close it; with No the user can close or continue (TC-CD-079 to 082 hold the detail)."
  },
  {
   "id": "TC-CD-052",
-  "title": "Next opening balance equals Left in Drawer",
+  "title": "Next opening balance equals Left in Drawer plus the default start balance",
   "group": "G. Closing Report and close",
   "sec": "4.2.2",
   "cat": "Integration",
@@ -944,7 +950,7 @@
   "steps": [
    "Open the next working day."
   ],
-  "exp": "Opening balance includes the 50 left in the drawer."
+  "exp": "Story 431 4.2: Lift in drawer shows the Left in Drawer of the last closed day and Start Cash Balance = Left in Drawer + DefaultStartCashBalanceAmount (Alshellah: 500), saved in SalWorkingDay.OpenBalanceCashAmount (detail in TC-CD-074)."
  },
  {
   "id": "TC-CD-053",
@@ -957,12 +963,12 @@
   "pre": [],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Go to Cash Deposit, then click the back arrow (top left) without Lock Day.",
-   "Run query B1."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Go to Cash Deposit and click the back arrow (top left) without Close Day.",
+   "Run queries C5 and C6."
   ],
-  "exp": "IsClosed = 0 and no counted rows are saved."
+  "exp": "MAC1 returns to the Dashboard; the day stays IsClosed = 0 and no log row, counted row or drawer row is added."
  },
  {
   "id": "TC-CD-054",
@@ -975,8 +981,8 @@
   "pre": [],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
    "Disconnect the network just before Confirm, confirm, reconnect."
   ],
   "exp": "No partial close: the day is either fully closed after sync or still open, with no duplicate rows."
@@ -994,7 +1000,7 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
    "Select the empty day and finish all tabs with 0."
   ],
   "exp": "The day closes with zero values."
@@ -1094,11 +1100,12 @@
   "pre": [],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "On Counted Payment click Open Cash Drawer."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "On Counted Payment click Open Cash Drawer.",
+   "Click Open drawer without choosing a reason."
   ],
-  "exp": "Select Drawer Reason shows five reasons (Count Payment In Cash Box, Add Cash To Cash Box, Remove Cash From Cash Box, Take Money To Deposit, Left Cash In Drawer), none selected, an optional Reason Note, and Open Cash Drawer disabled until a reason is chosen."
+  "exp": "The Open Cash Drawer panel shows five reasons (Count Payment In Cash Box, Add Cash To Cash Box, Remove Cash From Cash Box, Take Money To Deposit, Left Cash In Drawer), none selected (bug 1313), Note (optional), Cancel and Open drawer; without a reason the drawer does not open. On 1.2.610 the button does nothing and no message explains why."
  },
  {
   "id": "TC-CD-062",
@@ -1111,10 +1118,10 @@
   "pre": [],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Click Open Cash Drawer five times, choose one reason each, type a note and click Open Cash Drawer.",
-   "Query the log."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "On Counted Payment click Open Cash Drawer, choose a reason, type a note and click Open drawer. Repeat for each reason.",
+   "Run the drawer log query."
   ],
   "exp": "Five log rows with the right reason, user, note and working day."
  },
@@ -1131,9 +1138,9 @@
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Click the Menu icon (top left), then Close Day under Quick Access; on Enter Pin Code type the PIN (.env) and click Close Day.",
-   "On Close a Working Day click the oldest day in the list (arrow on the right).",
-   "Click Open Cash Drawer."
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "On Counted Payment click Open Cash Drawer (choose a reason if the panel opens)."
   ],
   "exp": "The drawer does not open and no log row is written."
  },
@@ -1188,5 +1195,761 @@
    "Wait past the reminder time."
   ],
   "exp": "No reminder appears."
+ },
+ {
+  "id": "TC-CD-067",
+  "group": "K. Story changes since 2026-12-07 (log, actions, decimals, payment methods)",
+  "title": "Close Day writes a close row in SalWorkingDayLog",
+  "sec": "Add log for all actions (rev 121), AC rev 127",
+  "cat": "Positive / Data",
+  "db": "SalWorkingDayLog, SalWorkingDay (queries C5, C6)",
+  "q": "",
+  "pre": [
+   "An open day with sales. Note the last SalWorkingDayLog row of the branch (C6)."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Finish Counted Payment and Cash Deposit, click Close Day and confirm the Summary Z-Report.",
+   "Run queries C5 and C6."
+  ],
+  "exp": "A new SalWorkingDayLog row exists for the day with IsClosed = 1, the user, the time and the same close amounts as SalWorkingDay and the Z-Report."
+ },
+ {
+  "id": "TC-CD-068",
+  "group": "K. Story changes since 2026-12-07 (log, actions, decimals, payment methods)",
+  "title": "Open Day writes an open row in SalWorkingDayLog",
+  "sec": "Add log for all actions, 431 Special History",
+  "cat": "Positive / Data",
+  "db": "SalWorkingDayLog (C6)",
+  "q": "",
+  "pre": [
+   "No open day for today (all closed)."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon, then Open Day under Quick Access.",
+   "Confirm the start balance.",
+   "Run query C6."
+  ],
+  "exp": "A new SalWorkingDayLog row with IsClosed = 0, the user, the time and OpenBalanceCashAmount equal to the confirmed start balance."
+ },
+ {
+  "id": "TC-CD-069",
+  "group": "K. Story changes since 2026-12-07 (log, actions, decimals, payment methods)",
+  "title": "Reopen and close again leave a full log trail",
+  "sec": "6.2, 6.3, Add log for all actions",
+  "cat": "State / Data",
+  "db": "SalWorkingDayLog, SalWorkingDay",
+  "q": "e-20261222-077",
+  "pre": [
+   "AllowOpenCloseWorkingDay = Yes (Alshellah). A day closed today."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Reopen today's closed day and answer Yes.",
+   "Run queries C5 and C6.",
+   "Close the day again and run C5 and C6."
+  ],
+  "exp": "The log has the close, the reopen and the second close in order; after the reopen the day is IsClosed = 0 and the earlier close is marked canceled/removed (6.3). How the flag is stored is a question: reopened days on 1.2.606 keep the old close amounts."
+ },
+ {
+  "id": "TC-CD-070",
+  "group": "K. Story changes since 2026-12-07 (log, actions, decimals, payment methods)",
+  "title": "Every Holding Voucher action is applied only after Close Day",
+  "sec": "1.3, 1.5, bug 2473",
+  "cat": "State / Data",
+  "db": "SalWorkOrder status, IsShiftedEOD, WorkingDayID",
+  "q": "",
+  "pre": [
+   "Three pending WOs on the oldest day. AllowKeepPendingVouchersInEOD = Yes."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Choose Void for WO 1, Complete for WO 2 and Keep for WO 3 and answer Yes to each message.",
+   "Before Close Day run the WO status query.",
+   "Finish Counted Payment and Cash Deposit, click Close Day and confirm the Summary Z-Report.",
+   "Run the WO status query again."
+  ],
+  "exp": "Before Close Day the three WOs are unchanged in the database; after Close Day WO 1 is voided, WO 2 completed and WO 3 moved to the next day with IsShiftedEOD = 1."
+ },
+ {
+  "id": "TC-CD-071",
+  "group": "K. Story changes since 2026-12-07 (log, actions, decimals, payment methods)",
+  "title": "Back after choosing an action warns and applies nothing",
+  "sec": "bug 2473",
+  "cat": "Negative / Cancel",
+  "db": "SalWorkOrder unchanged",
+  "q": "",
+  "pre": [
+   "A pending WO on the oldest day."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Choose Keep (or Void) for the WO and answer Yes.",
+   "Click Back without Close Day.",
+   "Run the WO status query."
+  ],
+  "exp": "A warning says an action was selected for a pending transaction; after leaving, the WO keeps its status, day and IsShiftedEOD."
+ },
+ {
+  "id": "TC-CD-072",
+  "group": "K. Story changes since 2026-12-07 (log, actions, decimals, payment methods)",
+  "title": "Counted and Variance show two decimals",
+  "sec": "2.2, bug 2471, draft e-20261207-021",
+  "cat": "Boundary / UI",
+  "db": "SalInvoiceReceiptPayment (B2)",
+  "q": "",
+  "pre": [
+   "A day with a card payment of 4,931.22 (TO_11000017) or any amount with two decimals."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Click Next to Counted Payment and read Counted and Variance of each method.",
+   "Run query B2."
+  ],
+  "exp": "Every Counted and Variance shows two decimals (4,931.22, not 4931.2199999999979) and equals the database amount."
+ },
+ {
+  "id": "TC-CD-073",
+  "group": "K. Story changes since 2026-12-07 (log, actions, decimals, payment methods)",
+  "title": "Counted Payment after the Credit Card change (10/12)",
+  "sec": "2.1, payment methods 2469",
+  "cat": "Integration",
+  "db": "SalInvoiceReceiptPayment, GenLkpPaymentMethod, card types",
+  "q": "e-20261210-003 (PM-9)",
+  "pre": [
+   "A day with Cash, Credit Card (two card types) and Tabby payments."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Click Next to Counted Payment.",
+   "Run the payments per method query for the day."
+  ],
+  "exp": "Every payment method used appears in the system order with System amount equal to the database; Credit Card is shown once or per card type as answered in PM-9."
+ },
+ {
+  "id": "TC-CD-074",
+  "group": "L. Integration with Open Day (story 431)",
+  "title": "Left in Drawer becomes Lift in drawer and the start balance of the next Open Day",
+  "sec": "432 4.2.2; 431 4.2.1, 4.2.2, 4.3.1",
+  "cat": "Integration",
+  "db": "SalWorkingDay CloseLeftCashAmount, OpenBalanceCashAmount; settings C3",
+  "q": "",
+  "pre": [
+   "DisplayLiftCashBalance = Yes, DisplayStartBalanceValue = Yes, DefaultStartCashBalanceAmount = 500 (Alshellah, C3). Only one day open."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Close the day with Left in Drawer 50 (Close Day and Z-Report).",
+   "Click the Menu icon, then Open Day under Quick Access.",
+   "Read Lift in drawer and Start Cash Balance, confirm.",
+   "Run query C5."
+  ],
+  "exp": "Open Day shows Lift in drawer 50.00 (read only) and Start Cash Balance 550.00 (50 + 500); SalWorkingDay of the closed day has CloseLeftCashAmount 50 and the new day OpenBalanceCashAmount 550."
+ },
+ {
+  "id": "TC-CD-075",
+  "group": "L. Integration with Open Day (story 431)",
+  "title": "Left in Drawer 0: the next start balance is the default only",
+  "sec": "431 4.2.1.1",
+  "cat": "Boundary",
+  "db": "SalWorkingDay (C5)",
+  "q": "",
+  "pre": [
+   "Same settings. Only one day open."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Close the day with Left in Drawer empty.",
+   "Click the Menu icon, then Open Day under Quick Access.",
+   "Read the values and confirm.",
+   "Run query C5."
+  ],
+  "exp": "Lift in drawer 0.00 and Start Cash Balance 500.00; OpenBalanceCashAmount 500."
+ },
+ {
+  "id": "TC-CD-076",
+  "group": "L. Integration with Open Day (story 431)",
+  "title": "DisplayLiftCashBalance = No hides Lift in drawer",
+  "sec": "431 4.2.1",
+  "cat": "Setting",
+  "db": "GenSettingValueBranch",
+  "q": "e-20261222-080",
+  "pre": [
+   "DisplayLiftCashBalance = No in the Portal, Sync. Last closed day has Left in Drawer 50."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon, then Open Day under Quick Access.",
+   "Read the Open Day screen and confirm.",
+   "Run query C5."
+  ],
+  "exp": "Lift in drawer is not shown; Start Cash Balance and OpenBalanceCashAmount follow the answer to the question (Left added or not)."
+ },
+ {
+  "id": "TC-CD-077",
+  "group": "L. Integration with Open Day (story 431)",
+  "title": "DisplayStartBalanceValue = No: start balance 0 and entered by the user",
+  "sec": "431 4.2.2, 4.2.1.2",
+  "cat": "Setting / Alternative",
+  "db": "SalWorkingDay.OpenBalanceCashAmount",
+  "q": "",
+  "pre": [
+   "DisplayStartBalanceValue = No in the Portal, Sync. User with EditStartBalance."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon, then Open Day under Quick Access.",
+   "Read Start Cash Balance.",
+   "Type 250 and confirm.",
+   "Run query C5."
+  ],
+  "exp": "Start Cash Balance shows 0 by default; after typing 250 the day opens with OpenBalanceCashAmount 250."
+ },
+ {
+  "id": "TC-CD-078",
+  "group": "L. Integration with Open Day (story 431)",
+  "title": "Start balance edit needs EditStartBalance (bug 1408)",
+  "sec": "431 4.3.2, Permission EditStartBalance",
+  "cat": "Negative / Permission",
+  "db": "SecLkpSystemPermission 7 (C4)",
+  "q": "",
+  "pre": [
+   "A user whose role does not have Edit Start Balance."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header. Sign in with that user.",
+   "Click the Menu icon, then Open Day under Quick Access.",
+   "Try to change Start Cash Balance."
+  ],
+  "exp": "The start balance cannot be changed; the user can only confirm the shown value."
+ },
+ {
+  "id": "TC-CD-079",
+  "group": "L. Integration with Open Day (story 431)",
+  "title": "Previous day not closed, user with Close Working Day: Close Day from Open Day",
+  "sec": "431 3.2.3, 3.2.3.2",
+  "cat": "Integration / Positive",
+  "db": "SalWorkingDay",
+  "q": "",
+  "pre": [
+   "MustCloseDayBeforeOpening = No. Yesterday still open. Sign in after WorkingDayStartTime of a new day."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Sign in to MAC1 on the new day.",
+   "On 'Previous Day Not Closed, do you want to close?' click Close Day.",
+   "Sign in on the login popup.",
+   "Close the previous day (Close Day and Z-Report).",
+   "Continue to Open Day and confirm the start balance."
+  ],
+  "exp": "The message appears; Close Day opens on the open days list; after Close Day the flow continues to Open Day and today opens; the previous day is IsClosed = 1."
+ },
+ {
+  "id": "TC-CD-080",
+  "group": "L. Integration with Open Day (story 431)",
+  "title": "Previous day not closed: continue without closing",
+  "sec": "431 3.2.3.1, 3.2.1.2",
+  "cat": "Alternative / State",
+  "db": "SalWorkingDay, POS Dashboard",
+  "q": "",
+  "pre": [
+   "Same as above."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Sign in on the new day.",
+   "Click Continue without closing (enter the access code if asked).",
+   "Open Day and confirm.",
+   "Open Close Day and the POS Dashboard."
+  ],
+  "exp": "Today opens; the previous day stays open and is still listed first in Close Day; Expected Cash Balance counts both days."
+ },
+ {
+  "id": "TC-CD-081",
+  "group": "L. Integration with Open Day (story 431)",
+  "title": "MustCloseDayBeforeOpening = Yes forces closing first",
+  "sec": "431 3.2.1.1; 432 5.5",
+  "cat": "Setting / Negative",
+  "db": "SalWorkingDay",
+  "q": "",
+  "pre": [
+   "MustCloseDayBeforeOpening = Yes in the Portal, Sync. Yesterday still open."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Sign in on the new day.",
+   "Try to continue without closing."
+  ],
+  "exp": "The user cannot open today until the previous day is closed; only Close Day (or Cancel) is offered."
+ },
+ {
+  "id": "TC-CD-082",
+  "group": "L. Integration with Open Day (story 431)",
+  "title": "Previous day not closed, user without Close Working Day",
+  "sec": "431 3.2.2, 3.2.2.1, 3.2.2.2",
+  "cat": "Negative / Permission",
+  "db": "SalWorkingDay",
+  "q": "",
+  "pre": [
+   "A cashier role without Close Working Day. Yesterday open. MustCloseDayBeforeOpening = No."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header. Sign in with the cashier on the new day.",
+   "Read the message.",
+   "Click Cancel, then sign in again and click Continue with the access code."
+  ],
+  "exp": "'Previous Day Not Closed. Contact your Administrator to close or continue.' appears; Cancel closes the popup; Continue with the access code opens today; Close Day is not reachable for this user."
+ },
+ {
+  "id": "TC-CD-083",
+  "group": "L. Integration with Open Day (story 431)",
+  "title": "Closing an old day while today is open does not change today's start balance",
+  "sec": "431 rev 85 removed 4.3.3.2.1",
+  "cat": "Integration / State",
+  "db": "SalWorkingDay OpenBalanceCashAmount of today",
+  "q": "e-20261222-079",
+  "pre": [
+   "Today open with start balance 500. An older day still open."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Close the old day with Left in Drawer 30.",
+   "Run query C5 and open the POS Dashboard."
+  ],
+  "exp": "Today's OpenBalanceCashAmount stays 500 (the removed rule no longer applies); the 30 is used by the next Open Day. Confirm with the question."
+ },
+ {
+  "id": "TC-CD-084",
+  "group": "L. Integration with Open Day (story 431)",
+  "title": "Cancel the start balance screen: non-till mode",
+  "sec": "431 4.4, 4.4.1, 4.4.2, 4.4.3",
+  "cat": "Alternative / Negative",
+  "db": "SalWorkingDay (no new day), user log",
+  "q": "e-20261222-081",
+  "pre": [
+   "No open day for today."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon, then Open Day under Quick Access.",
+   "Click Cancel on the start balance screen.",
+   "Try Workorder, Close Day and Reports.",
+   "Run query C5."
+  ],
+  "exp": "No working day is created; sales operations are refused; the screens allowed in non-till mode open as answered in the question; the cancellation is recorded. The start balance screen could not be opened on 2026-12-22 because the day was already open ('Day already opened')."
+ },
+ {
+  "id": "TC-CD-085",
+  "group": "L. Integration with Open Day (story 431)",
+  "title": "Kept vouchers appear on the day opened next",
+  "sec": "432 1.3.7.1, 1.3.7.2; 431 4",
+  "cat": "Integration",
+  "db": "SalWorkOrder IsShiftedEOD, ShiftedFromWorkingDayID, WorkingDayID",
+  "q": "",
+  "pre": [
+   "A WO kept from a closed day (TC-CD-021). No open day for today."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon, then Open Day under Quick Access.",
+   "Confirm the start balance.",
+   "Open Workorder and the POS Dashboard WO info.",
+   "Run the WO query."
+  ],
+  "exp": "After Open Day the kept WO shows with its shifted label, belongs to the new day (WorkingDayID) and counts as pending on the Dashboard."
+ },
+ {
+  "id": "TC-CD-086",
+  "group": "L. Integration with Open Day (story 431)",
+  "title": "Close today, reopen it, and Open Day is not asked again",
+  "sec": "432 6.1.4; 431 1, 2",
+  "cat": "State",
+  "db": "SalWorkingDay, SalWorkingDayLog",
+  "q": "",
+  "pre": [
+   "AllowOpenCloseWorkingDay = Yes. Today open."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "Close today.",
+   "Reopen today and answer Yes.",
+   "Create a WO and pay it.",
+   "Run queries C5 and C6."
+  ],
+  "exp": "After the reopen no new Open Day is required; the new invoice belongs to the reopened day; no second working day is created for the same date."
+ },
+ {
+  "id": "TC-CD-087",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "No open day: Workorder is blocked",
+  "sec": "432 5.4, 5.4.1; 431 comment",
+  "cat": "Negative / Integration",
+  "db": "SalWorkOrder (no new row)",
+  "q": "e-20261207-008, e-20261222-083",
+  "pre": [
+   "All working days of the branch closed, today not opened."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Open Workorder, choose 5281DRB and try to start a WO.",
+   "Run the WO count query for today."
+  ],
+  "exp": "The WO is refused with 'Operation not allowed: please open the day before proceeding' (431 comment) and no SalWorkOrder row is created."
+ },
+ {
+  "id": "TC-CD-088",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "No open day: payment of an existing WO and new invoice are blocked",
+  "sec": "432 5.4",
+  "cat": "Negative / Integration",
+  "db": "SalInvoice, SalInvoiceReceipt (no new rows)",
+  "q": "e-20261207-008, e-20261222-083",
+  "pre": [
+   "A pending WO kept to the next day; today not opened."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Open the kept WO and try to pay it.",
+   "Run the invoice count query."
+  ],
+  "exp": "Payment is refused with the same message; no invoice or receipt is created."
+ },
+ {
+  "id": "TC-CD-089",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "Return Invoice of an invoice from a closed day",
+  "sec": "432 5.4; Return Invoice",
+  "cat": "Integration",
+  "db": "SalReturn WorkingDayID, SalReturnReceiptPayment",
+  "q": "e-20261222-083",
+  "pre": [
+   "An invoice paid in cash on a day that is now closed. Today open."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Open Return Invoice and return one item of that invoice in cash.",
+   "Run the return query and open the POS Dashboard.",
+   "Close all days and try the same return again."
+  ],
+  "exp": "With today open the return is saved on today's working day and the refund lowers today's Expected Cash; the closed day's figures do not change; with no open day the return is refused."
+ },
+ {
+  "id": "TC-CD-090",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "No open day: non-cash operations (purchase, stock adjustment, opening balance, cash deposit)",
+  "sec": "432 5.4",
+  "cat": "Negative / Integration",
+  "db": "ProInvoice, InvStockAdjustment, InvOpeningBalance, SalBankDeposit",
+  "q": "e-20261222-083",
+  "pre": [
+   "All days closed, today not opened."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Try Purchase Invoice, Return Purchase Invoice, Stock Adjustment, Opening Balance and Cash Deposit one by one.",
+   "Run the count query of each table for today."
+  ],
+  "exp": "Each screen behaves as answered in the question (blocked with the message, or allowed because it is not a sales transaction); nothing is saved on a closed day."
+ },
+ {
+  "id": "TC-CD-091",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "Cash Deposit of a closed day",
+  "sec": "432 4.3; Cash & Stock > Cash Deposit",
+  "cat": "Integration",
+  "db": "SalBankDeposit, SalBankDepositWorkingDay (FK to SalWorkingDay)",
+  "q": "",
+  "pre": [
+   "A day closed with Cash to Deposit 300."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Open Cash & Stock > Cash Deposit and deposit the 300 of the closed day.",
+   "Run the deposit query and open the POS Dashboard."
+  ],
+  "exp": "The deposit links to the closed day in SalBankDepositWorkingDay with 300; the deposit is not more than the day's Cash to Deposit; Expected Cash Balance does not count the closed day again."
+ },
+ {
+  "id": "TC-CD-092",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "Vouchers List after Void, Complete and Keep",
+  "sec": "432 1.3, 1.3.7.1",
+  "cat": "Integration",
+  "db": "SalWorkOrder, SalInvoice status",
+  "q": "",
+  "pre": [
+   "Three WOs handled in TC-CD-070 (void, complete, keep)."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Open Operations > Vouchers List and find the three documents."
+  ],
+  "exp": "The voided WO shows Voided, the completed one Completed with its invoice, the kept one Pending with its shifted label on the new day."
+ },
+ {
+  "id": "TC-CD-093",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "POS Dashboard after Close Day",
+  "sec": "432 5.4; US-214",
+  "cat": "Integration",
+  "db": "SalWorkingDay, SalInvoice, SalWorkOrder",
+  "q": "e-20261222-001",
+  "pre": [
+   "Dashboard values noted before closing (screenshot)."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Finish Counted Payment and Cash Deposit, click Close Day and confirm the Summary Z-Report.",
+   "Open POS Dashboard Overview, WO info and Cash tabs (screenshots).",
+   "Run queries B6 and C5."
+  ],
+  "exp": "Cash Register card and Expected Cash Balance no longer count the closed day; Daily Sales and Executive Summary of today do not change; WO info pending count drops by the voided and completed WOs."
+ },
+ {
+  "id": "TC-CD-094",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "Stock after Void and Complete in Holding Vouchers",
+  "sec": "432 1.1 (pending transactions that affect stock)",
+  "cat": "Integration / Data",
+  "db": "InvStoreTransaction, InvStockOut, POS Dashboard Inventory",
+  "q": "",
+  "pre": [
+   "Two pending WOs with parts: one to void, one to complete. Quantities noted (stock chain, Inventory tab)."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Void the first WO, Complete the second, Close Day.",
+   "Run the stock chain queries and open the Inventory tab and Executive Summary."
+  ],
+  "exp": "The completed WO moves stock out once (InvStoreTransaction rows, CURRENT Qty down); the voided WO moves no stock; Executive Summary changes by the completed WO only."
+ },
+ {
+  "id": "TC-CD-095",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "Vehicle history after Complete and Void",
+  "sec": "432 1.3.2, 1.3.4; Customers & Vehicles",
+  "cat": "Integration",
+  "db": "SalWorkOrder, AutVehicle",
+  "q": "",
+  "pre": [
+   "Completed and voided WOs of 5281DRB from TC-CD-070."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Open Customers & Vehicles, vehicle 5281DRB, history."
+  ],
+  "exp": "The completed WO is in the visit history with its total; the voided WO is not shown as a visit."
+ },
+ {
+  "id": "TC-CD-096",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "End of Day report shows the Close Day values",
+  "sec": "US-1065 TC-RPT-001/002; draft e-20261222-005",
+  "cat": "Integration",
+  "db": "SalWorkingDay close amounts",
+  "q": "",
+  "pre": [
+   "A day closed with known counted, deposit and Left in Drawer values."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Open Reports > Cash Management > End of Day for that date.",
+   "Run query C5 for the day."
+  ],
+  "exp": "The report row shows the same open and close time, counted, system cash, deposit, Left in Drawer and variance as Close Day and SalWorkingDay; open days are not listed as closed."
+ },
+ {
+  "id": "TC-CD-097",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "Daily Sales report after Complete and Keep",
+  "sec": "US-1065 TC-RPT-003/004",
+  "cat": "Integration",
+  "db": "SalInvoice InvoiceDate, WorkingDayID",
+  "q": "",
+  "pre": [
+   "A WO completed in Holding Vouchers and a kept WO paid on the next day."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Run Reports > Daily Sales for both dates."
+  ],
+  "exp": "The completed WO's invoice is on the closed day; the kept WO's invoice is on the day it was paid; amounts match the database."
+ },
+ {
+  "id": "TC-CD-098",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "Closed day reaches the Portal after Sync",
+  "sec": "432 5.6; Sync",
+  "cat": "Integration",
+  "db": "SalWorkingDay (server)",
+  "q": "",
+  "pre": [
+   "A day closed on MAC1."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Run System & Devices > Sync.",
+   "In the Portal open the working days list of branch Alshellah (or the server database)."
+  ],
+  "exp": "The day is closed with the same close date, user and amounts on the server."
+ },
+ {
+  "id": "TC-CD-099",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "Close Day offline, then Sync",
+  "sec": "432 2.2; Sync",
+  "cat": "Failure / Recovery",
+  "db": "SalWorkingDay (local and server)",
+  "q": "",
+  "pre": [
+   "Network off."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Finish Counted Payment and Cash Deposit, click Close Day and confirm the Summary Z-Report.",
+   "Reconnect and run Sync.",
+   "Check the server database."
+  ],
+  "exp": "The day closes offline; after Sync the server has the same close, once, with no duplicate log rows."
+ },
+ {
+  "id": "TC-CD-100",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "Log Out or Exit Company in the middle of Close Day",
+  "sec": "Data integrity",
+  "cat": "Failure / Cancel",
+  "db": "SalWorkingDay, SalWorkingDayLog unchanged",
+  "q": "",
+  "pre": [
+   "An open day with a pending WO."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
+   "Choose Keep for the WO, go to Cash Deposit.",
+   "Use System & Devices > Log Out (or Exit Company), sign in again.",
+   "Run queries C5 and C6 and the WO query."
+  ],
+  "exp": "Nothing is saved: the day is open, the WO is unchanged, no log row was added."
+ },
+ {
+  "id": "TC-CD-101",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "Reminder appears on another screen and opens Close Day",
+  "sec": "432 9.1.1, 9.2.2.1",
+  "cat": "Integration",
+  "db": "No DB impact",
+  "q": "",
+  "pre": [
+   "EODStaffReminder = Yes, EODReminderTime = 5 (Alshellah, C3), WorkingDayEndTime set 7 minutes ahead."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Open Workorder and wait until 5 minutes before the end time.",
+   "Click Close day on the reminder."
+  ],
+  "exp": "The reminder shows over the Workorder screen with its text, Close day and OK; Close day opens the Close Day sign-in."
+ },
+ {
+  "id": "TC-CD-102",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "Role changes from Administration > Permissions reach Close Day",
+  "sec": "Permissions 8, 10, 13 (C4)",
+  "cat": "Integration / Permission",
+  "db": "SecRole permissions",
+  "q": "",
+  "pre": [
+   "A test role with Close Working Day, Edit Net Amount Value and Open Cash Drawer."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "In Administration > Permissions remove Open Cash Drawer and Edit Net Amount Value from the role, Sync.",
+   "Open Close Day with a user of that role.",
+   "Remove Close Working Day, Sync, and open Close Day again."
+  ],
+  "exp": "After the first change Open Cash Drawer and editing Counted are not available; after the second the user cannot open Close Day."
+ },
+ {
+  "id": "TC-CD-103",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "Close Day settings changed in the Portal reach MAC1 after Sync",
+  "sec": "432 1.4, 10; settings C3",
+  "cat": "Integration / Setting",
+  "db": "GenSettingValueBranch",
+  "q": "",
+  "pre": [
+   "Note the current values (C3)."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "In the Portal change AllowKeepPendingVouchersInEOD to No and HideNetCash to Yes for Alshellah.",
+   "Run Sync on MAC1, open Close Day on a day with a pending WO.",
+   "Restore the values and Sync."
+  ],
+  "exp": "Without Sync MAC1 keeps the old behaviour; after Sync Keep is hidden and System amount/Variance are hidden; after restoring they come back."
+ },
+ {
+  "id": "TC-CD-104",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "Another user or terminal of the branch during Close Day",
+  "sec": "432 3, 5.4",
+  "cat": "Integration / State",
+  "db": "SalWorkingDay, SalWorkOrder",
+  "q": "e-20261222-082",
+  "pre": [
+   "A second MAC1 user (or terminal) of branch Alshellah."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "User A opens Close Day on today; user B creates a WO at the same time.",
+   "User A clicks Close Day.",
+   "User B tries to save or pay the WO."
+  ],
+  "exp": "The WO of user B is either listed in Holding Vouchers before Close Day or refused after it with the no-open-day message; no document is saved on the closed day."
+ },
+ {
+  "id": "TC-CD-105",
+  "group": "B. Open days list",
+  "title": "Search and filter the open days",
+  "sec": "3 (new design, Task 3048)",
+  "cat": "Positive / Negative",
+  "db": "SalWorkingDay (A9)",
+  "q": "",
+  "pre": [
+   "Branch Alshellah has open days opened by m.alshellah and by Role User (2026-11-17)."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In.",
+   "Type Role User in 'Search by opened by', then clear it.",
+   "Open Filters, set From 2026-12-01 and To 2026-12-22 and click Apply.",
+   "Open Filters and click Reset."
+  ],
+  "exp": "The search shows only the days opened by that user; the filter shows only days in the range, still oldest first; Reset shows all days again. The days badge and the rule to close the oldest day first do not change."
  }
 ]
