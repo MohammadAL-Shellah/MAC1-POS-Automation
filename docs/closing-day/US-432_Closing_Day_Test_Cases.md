@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Target | MAC One desktop, QA - Company, branch Alshellah |
-| Azure DevOps | Plan 1882, requirement suite 2398, 105 cases (2399 to 2464 and 3144 to 3182), all in state Design, not executed yet |
+| Azure DevOps | Plan 1882, requirement suite 2398, 105 cases (2399 to 2464 and 3144 to 3182), all in state Design. Test Run 92 (2026-12-23, build 1.2.610): TC-CD-001 and 003 Passed, 002 Needs Investigation; 102 not executed yet |
 | Screens | Labels checked on build 1.2.610 (950), 2026-12-22. Expected result only on the last step |
 | SQL file | [US-432-Closing-Day.sql](../../QA-Database-Reference/Database-Queries/US-432-Closing-Day.sql), run in SSMS |
 | Story review | [US-432_Story_Review_2026-12-22.md](US-432_Story_Review_2026-12-22.md) |

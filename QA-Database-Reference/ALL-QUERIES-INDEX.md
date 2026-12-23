@@ -155,6 +155,17 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 | C5 | Alshellah working days with open, close and left amounts and row counts | SalWorkingDay, SalWorkingDayCashCounted, SalCashDrawerLog, GenBranch | SELECT | TC-CD-067 to 086, 093 | W E | 2026-12-22 |
 | C6 | Open and close history in SalWorkingDayLog | SalWorkingDayLog, SalWorkingDay, GenBranch, SecSystemUser | SELECT | TC-CD-067 to 069, 086 | W E | 2026-12-22 |
 | C7 | Day 2026-11-16 unchanged after the 1.2.610 walkthrough | SalWorkingDay, SalWorkingDayCashCounted, SalCashDrawerLog, SalWorkingDayLog, GenBranch | SELECT | TC-CD-053, 061 | W E V | 2026-12-22 |
+| D1 | FKs from the security tables to user and permission | sys.foreign_keys | SELECT | TC-CD-001 mapping | W E | 2026-12-23 |
+| D2 | Columns of user, user branch and role permission tables | INFORMATION_SCHEMA | SELECT | TC-CD-001 mapping | W E | 2026-12-23 |
+| D3 | Open working days of Alshellah, oldest first, with log row count | SalWorkingDay, SalWorkingDayLog, GenBranch | SELECT | TC-CD-001, 003 | W E (28 open days before TC-CD-003) | 2026-12-23 |
+| D4 | Tables with a role column | INFORMATION_SCHEMA | SELECT | TC-CD-001, 002 mapping | W E | 2026-12-23 |
+| D5 | Roles that hold CloseWorkingDay | SecLkpSystemPermission, SecSystemRolePagePermission | SELECT | TC-CD-001, 002 | W E | 2026-12-23 |
+| D6 | CloseWorkingDay of the QA user and usernot | SecSystemUser, FrmPermissionPolicyRolePermissionPolicyUser, SecSystemRolePagePermission, SecLkpSystemPermission | SELECT | TC-CD-001, 002 | W E V | 2026-12-23 |
+| D7 | Users without a CloseWorkingDay row | SecSystemUser, FrmPermissionPolicyRolePermissionPolicyUser, SecSystemRolePagePermission, SecLkpSystemPermission | SELECT | TC-CD-002 | W E | 2026-12-23 |
+| D8 | Columns of the role, permission and role permission tables | INFORMATION_SCHEMA | SELECT | TC-CD-002 mapping | W E | 2026-12-23 |
+| D9 | Day, Close and View permission rows of Role and M98 | SecSystemUser, FrmPermissionPolicyRolePermissionPolicyUser, SecSystemRolePagePermission, SecLkpSystemPermission | SELECT | TC-CD-002 | W E | 2026-12-23 |
+| D10 | Roles of Role, usernot and M98 with IsAdministrative and PermissionPolicy | SecSystemUser, FrmPermissionPolicyRolePermissionPolicyUser, FrmPermissionPolicyRoleBase | SELECT | TC-CD-002 | W E | 2026-12-23 |
+| D11 | Close Day permission rows of Branch Manager during Deny and after the restore | FrmPermissionPolicyRoleBase, SecSystemRolePagePermission, SecLkpSystemPermission | SELECT | TC-CD-002 | W E V | 2026-12-23 |
 
 ## US-2469 Manual payment methods ([file](Database-Queries/US-2469-Manual-Payment-Methods.sql))
 

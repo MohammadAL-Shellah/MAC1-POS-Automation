@@ -1,0 +1,432 @@
+{
+  "date": "2026-12-23",
+  "entries": [
+    {
+      "type": "story",
+      "devopsId": 432,
+      "storyId": 432,
+      "title": "myShop POS - Closing Day",
+      "status": "Resolved",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-23T10:02:32+03:00",
+      "notes": "Assigned to me",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/432",
+      "id": "e-20261223-001",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2025-12-25T07:36:33.047Z",
+          "by": "Banan H. Al Rahamneh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-08-05T08:48:39.713Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-08-13T12:38:08.787Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-02T06:33:19.43Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-06T11:16:28.363Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-06T12:44:37.697Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "New",
+          "at": "2026-09-06T13:42:35.877Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-07T04:19:12.267Z",
+          "by": "Dania Al Hijazi"
+        },
+        {
+          "state": "New",
+          "at": "2026-09-07T07:24:44.993Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-07T07:25:17.54Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-09T05:06:55.16Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-10T08:39:12.997Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-16T05:15:00.2Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-20T11:48:53.52Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "New",
+          "at": "2026-09-22T13:37:21.04Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-10-04T08:30:32.87Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "New",
+          "at": "2026-10-08T13:19:07.55Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-18T09:01:11.71Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "New",
+          "at": "2026-11-23T08:00:55.873Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-24T06:17:44.34Z",
+          "by": "Ehab Younes"
+        },
+        {
+          "state": "New",
+          "at": "2026-11-24T06:41:30.99Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-26T05:38:45.01Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-02T13:29:19.727Z",
+          "by": "Haitham Tarakhan"
+        }
+      ],
+      "refreshedAt": "2026-12-23T12:56:15+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "test_run",
+      "storyId": 432,
+      "title": "US-432 Closing Day run 1 (Test Run 92): TC-CD-001 to 003",
+      "notes": "TC-CD-001 and 003 Passed. TC-CD-002 Needs Investigation (Inconclusive in DevOps): the denied user is blocked, but Close Day is hidden and the message text differs from story 1.1.2. 102 of 105 cases not run yet.",
+      "run": {
+        "build": "1.2.610",
+        "pass": 2,
+        "fail": 0,
+        "blocked": 0,
+        "notRun": 102
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T12:29:41+03:00",
+      "url": null,
+      "status": "",
+      "id": "e-20261223-002"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "Close Day without permission (1.1.2, TC-CD-002): on 1.2.610 Close Day is hidden from the menu, and the sign-in panel says 'Sorry, you do not have permission to close the working day.' Story expects the message 'Sorry, you have not a permission to open this screen.'. Is the new behaviour approved?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T12:29:41+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261223-003"
+    }
+  ],
+  "team": [
+    {
+      "name": "Rahaf Abdullah",
+      "stories": [
+        {
+          "id": 990,
+          "title": "myShop POS - Manual Stock Adjustment",
+          "state": "Active",
+          "storyId": null,
+          "reason": "linked work",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/990"
+        }
+      ],
+      "testcases": [],
+      "bugsOpened": [
+        {
+          "id": 3299,
+          "title": "MAC-ONE - Stock Adjustment - packing size is not calculated in unit and total cost ",
+          "state": "New",
+          "storyId": 990,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3299",
+          "bug": {
+            "issueType": "Feature Request",
+            "qaBugType": "Other",
+            "severity": "2 - High",
+            "screen": "Stock Adjustment"
+          }
+        },
+        {
+          "id": 3300,
+          "title": "MAC-ONE - Stock Adjustment - Notes field is not add to the view details",
+          "state": "New",
+          "storyId": 990,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3300",
+          "bug": {
+            "issueType": "Feature Request",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "Stock Adjustment"
+          }
+        }
+      ],
+      "bugsClosed": []
+    },
+    {
+      "name": "Ahmad Hayajneh",
+      "stories": [],
+      "testcases": [],
+      "bugsOpened": [],
+      "bugsClosed": []
+    }
+  ],
+  "teamSyncedAt": "2026-12-23T12:56:15+03:00",
+  "mySyncedAt": "2026-12-23T12:56:15+03:00",
+  "storyRefs": {
+    "137": {
+      "title": "myShop POS - Sign in Screen",
+      "state": "Closed"
+    },
+    "139": {
+      "title": "myShop POS - General Dashboard",
+      "state": "Closed"
+    },
+    "180": {
+      "title": "myShop POS - Purchase Invoice",
+      "state": "Active"
+    },
+    "197": {
+      "title": "myShop POS - Mobile Number Validations ",
+      "state": "Closed"
+    },
+    "219": {
+      "title": "myShop POS - Add a new Vehicle",
+      "state": "Closed"
+    },
+    "286": {
+      "title": "MiCAM - AI - Vehicle Entry Incident",
+      "state": "New"
+    },
+    "325": {
+      "title": "MiCAM - AI - Vehicle Exit Incident",
+      "state": "New"
+    },
+    "327": {
+      "title": "MiCAM - AI - Freon Start Service Incident",
+      "state": "Active"
+    },
+    "330": {
+      "title": "MiCAM - AI - Flush Engine Start Service Incident",
+      "state": "Active"
+    },
+    "331": {
+      "title": "MiCAM - AI - Flush Engine End Service Incident",
+      "state": "Active"
+    },
+    "332": {
+      "title": "MiCAM - AI - ATF Start Service Incident",
+      "state": "Active"
+    },
+    "333": {
+      "title": "MiCAM - AI - ATF End Service Incident",
+      "state": "Active"
+    },
+    "335": {
+      "title": "MiCAM - AI - liquid spill Incident",
+      "state": "New"
+    },
+    "431": {
+      "title": "myShop POS - Opening Day",
+      "state": "Resolved"
+    },
+    "432": {
+      "title": "myShop POS - Closing Day",
+      "state": "Resolved"
+    },
+    "435": {
+      "title": "myShop POS - WO - Service Package Selection",
+      "state": "Closed"
+    },
+    "445": {
+      "title": "myShop POS - WO - Item Form (Add new Product with different Kinds)",
+      "state": "Closed"
+    },
+    "450": {
+      "title": "myShop POS - Add a customer",
+      "state": "Closed"
+    },
+    "493": {
+      "title": "myShop POS - WO - Discount Screen",
+      "state": "Active"
+    },
+    "497": {
+      "title": "myShop POS - WO - Item Details (Normal)",
+      "state": "Closed"
+    },
+    "611": {
+      "title": "MiCAM - Enhancment on Incident managment",
+      "state": "Resolved"
+    },
+    "617": {
+      "title": "myShop Portal - E invoice KSA Onboarding EGS units ",
+      "state": "New"
+    },
+    "647": {
+      "title": "MiCAM - AI - Human Smoking Incident ",
+      "state": "New"
+    },
+    "648": {
+      "title": "MiCAM - AI - Using Mobile Phone During Service Work",
+      "state": "New"
+    },
+    "758": {
+      "title": "myShop POS - WO integrated with Camera System",
+      "state": "New"
+    },
+    "819": {
+      "title": "MiCAM - App - Dashboard",
+      "state": "New"
+    },
+    "822": {
+      "title": "MiCAM - App - Create Terminal ",
+      "state": "Closed"
+    },
+    "868": {
+      "title": "myShop POS - WO - Service Package details (chosen service(s)/items(s)) ",
+      "state": "Closed"
+    },
+    "928": {
+      "title": "Master - Product Version Management and Update Distribution",
+      "state": "Resolved"
+    },
+    "964": {
+      "title": "myShop POS - WO - Item Form (Add new Service Package)",
+      "state": "Closed"
+    },
+    "990": {
+      "title": "myShop POS - Manual Stock Adjustment",
+      "state": "Active"
+    },
+    "1011": {
+      "title": "myShop POS - Sales Return - Full Return",
+      "state": "Resolved"
+    },
+    "1014": {
+      "title": "MiCAM - App - Invite New User with Role-Based Permissions",
+      "state": "Closed"
+    },
+    "1021": {
+      "title": "myShop POS - Start/Opening Balance",
+      "state": "Closed"
+    },
+    "1073": {
+      "title": "MiCAM - AI - Missing Gloves",
+      "state": "New"
+    },
+    "1075": {
+      "title": "MiCAM - AI - Missing Face Mask",
+      "state": "New"
+    },
+    "1076": {
+      "title": "MiCAM - AI - Missing Head Protection",
+      "state": "New"
+    },
+    "1306": {
+      "title": "myShop POS - Company Version Management for Production and Test App",
+      "state": "Active"
+    },
+    "1326": {
+      "title": "MiCAM - AI - Food Dropped and Reused",
+      "state": "New"
+    },
+    "1327": {
+      "title": "MiCAM - AI - Trash Overflow",
+      "state": "New"
+    },
+    "1337": {
+      "title": "MiCAM - AI - Fire/Smoke Incident",
+      "state": "New"
+    },
+    "1561": {
+      "title": "myShop POS - Default Workflow Initialization and Built-in Fallback",
+      "state": "Closed"
+    },
+    "1567": {
+      "title": "myShop POS - Add Vehicle Milage to WO ",
+      "state": "Closed"
+    },
+    "1618": {
+      "title": "myShop POS - Enhancements on Reports",
+      "state": "Closed"
+    },
+    "1621": {
+      "title": "myShop - Reports: \"WO\" - New Report to show work Orders Details",
+      "state": "Closed"
+    },
+    "1636": {
+      "title": "MiCAM - AI - Open Fridge Incident",
+      "state": "New"
+    },
+    "1842": {
+      "title": "MiCAM - AI - Sandwich Counting Incident",
+      "state": "New"
+    },
+    "2313": {
+      "title": "myShop POS/Portal - Update Product feature",
+      "state": "Resolved"
+    },
+    "2972": {
+      "title": "MiCAM - AI - Freon End Service Incident",
+      "state": "New"
+    },
+    "3301": {
+      "title": "MiCAM - App - Add Configurations per incident",
+      "state": "New"
+    }
+  }
+}

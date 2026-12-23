@@ -489,3 +489,162 @@ FROM SalWorkingDay w
 JOIN GenBranch b ON b.ID = w.BranchID
 WHERE b.BranchName = 'Alshellah' AND w.WorkingDayDate = '2026-11-16';
 GO
+
+-- =====================================================================
+-- Section D: Execution of the test cases   |   2026-12-23   |   Build 1.2.610 (950)
+-- =====================================================================
+
+-- D1
+-- Test case: TC-CD-001 (mapping: how a user gets a permission)
+-- Purpose  : Security tables that link users, roles and permissions, with their foreign keys.
+-- Expected : A path from SecSystemUser to SecLkpSystemPermission through a role table.
+-- Status   : Executed 2026-12-23 in SSMS (ReadUser, QA - Company): 6 rows, no foreign key from a user to a role
+SELECT OBJECT_NAME(f.parent_object_id) AS ChildTable, COL_NAME(c.parent_object_id, c.parent_column_id) AS ChildColumn,
+       OBJECT_NAME(f.referenced_object_id) AS ParentTable, COL_NAME(c.referenced_object_id, c.referenced_column_id) AS ParentColumn
+FROM sys.foreign_keys f
+JOIN sys.foreign_key_columns c ON c.constraint_object_id = f.object_id
+WHERE OBJECT_NAME(f.referenced_object_id) IN ('SecLkpSystemPermission', 'SecRole', 'SecSystemUser')
+  AND OBJECT_NAME(f.parent_object_id) LIKE 'Sec%'
+  AND COL_NAME(c.parent_object_id, c.parent_column_id) NOT LIKE '%CreatedBy%'
+  AND COL_NAME(c.parent_object_id, c.parent_column_id) NOT LIKE '%ModifiedBy%'
+ORDER BY ParentTable, ChildTable;
+GO
+
+-- D2
+-- Test case: TC-CD-001 (mapping: how a user gets a permission)
+-- Purpose  : Columns of the user, role and role permission tables found with D1.
+-- Expected : A role column on the user (or user branch) table and the role column of SecSystemRolePagePermission.
+-- Status   : Executed 2026-12-23 in SSMS (ReadUser, QA - Company): no role column on SecSystemUser; SecSystemRolePagePermission has RoleID
+SELECT c.TABLE_NAME, STRING_AGG(CONVERT(varchar(max), c.COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY c.ORDINAL_POSITION) AS ColumnNames
+FROM INFORMATION_SCHEMA.COLUMNS c
+WHERE c.TABLE_NAME IN ('SecSystemUserBranch', 'SecSystemRolePagePermission', 'SecSystemRole')
+   OR (c.TABLE_NAME LIKE 'Sec%Role%' AND c.COLUMN_NAME LIKE '%ID')
+   OR (c.TABLE_NAME = 'SecSystemUser' AND (c.COLUMN_NAME LIKE '%Role%' OR c.COLUMN_NAME LIKE '%UserName%' OR c.COLUMN_NAME LIKE '%Admin%'))
+GROUP BY c.TABLE_NAME
+ORDER BY c.TABLE_NAME;
+GO
+
+-- D3
+-- Test case: TC-CD-001, TC-CD-003
+-- Purpose  : Open working days of Alshellah, oldest first, to compare with the Opened Working Days list and to prove nothing changed.
+-- Expected : Same rows before and after the cases; the list on screen shows the same days in the same order.
+-- Status   : Executed 2026-12-23 11:32 in SSMS (ReadUser, QA - Company), before TC-CD-003: 28 open days, screenshot TC-CD-003_db_D3_before.png; 12:04 after it: 28, screenshot TC-CD-003_db_D3_after.png
+SELECT COUNT(*) OVER () AS OpenDays, w.WorkingDayNumber, CONVERT(varchar(10), w.WorkingDayDate, 120) AS DayDate, w.IsClosed,
+       CONVERT(varchar(16), w.OpenDate, 120) AS Opened, w.OpenBalanceCashAmount, CONVERT(varchar(19), w.ModifiedOn, 120) AS ModifiedOn,
+       (SELECT COUNT(*) FROM SalWorkingDayLog l WHERE l.WorkingDayID = w.ID) AS LogRows
+FROM SalWorkingDay w
+JOIN GenBranch b ON b.ID = w.BranchID
+WHERE b.BranchName = 'Alshellah' AND w.IsClosed = 0
+ORDER BY w.WorkingDayDate, w.OpenDate;
+GO
+
+-- D4
+-- Test case: TC-CD-001, TC-CD-002 (mapping: how a user gets a permission)
+-- Purpose  : Every table with a role column, and every column that could tie SecSystemUser to a role.
+-- Expected : One table links the user to a RoleID; otherwise the role of a user is not readable in this database.
+-- Status   : Executed 2026-12-23 in SSMS (ReadUser, QA - Company): the link is FrmPermissionPolicyRolePermissionPolicyUser (RolesID)
+SELECT c.TABLE_NAME, c.COLUMN_NAME, c.DATA_TYPE
+FROM INFORMATION_SCHEMA.COLUMNS c
+WHERE c.COLUMN_NAME LIKE '%Role%'
+   OR (c.TABLE_NAME IN ('SecSystemUser', 'SecSystemUserLoginInfo') AND c.COLUMN_NAME LIKE '%ID')
+ORDER BY c.TABLE_NAME, c.ORDINAL_POSITION;
+GO
+
+-- D5
+-- Test case: TC-CD-001, TC-CD-002
+-- Purpose  : Roles that hold the permission CloseWorkingDay.
+-- Expected : At least one RoleID, the role of the QA user among them.
+-- Status   : Executed 2026-12-23 in SSMS (ReadUser, QA - Company): 1 role holds permission 8, screenshot TC-CD-001_db_D5.png
+SELECT p.ID AS PermissionID, p.SystemPermissionCode, r.RoleID, COUNT(*) AS PermissionRows
+FROM SecLkpSystemPermission p
+LEFT JOIN SecSystemRolePagePermission r ON r.SystemPermissionID = p.ID
+WHERE p.SystemPermissionCode = 'CloseWorkingDay'
+GROUP BY p.ID, p.SystemPermissionCode, r.RoleID
+ORDER BY r.RoleID;
+GO
+
+-- D6
+-- Test case: TC-CD-001, TC-CD-002
+-- Purpose  : Does the QA user hold CloseWorkingDay, and does usernot? Roles per user through FrmPermissionPolicyRolePermissionPolicyUser.
+-- Expected : HasCloseWorkingDay = 1 for the QA user. For TC-CD-002 a user with 0 is needed.
+-- Status   : Verified 2026-12-23 in SSMS (ReadUser, QA - Company): M98 = 1 and usernot = 1, screenshot TC-CD-001_db_D6.png
+SELECT u.UserName, COUNT(DISTINCT ur.RolesID) AS Roles,
+       MAX(CASE WHEN p.SystemPermissionCode = 'CloseWorkingDay' THEN 1 ELSE 0 END) AS HasCloseWorkingDay
+FROM SecSystemUser u
+LEFT JOIN FrmPermissionPolicyRolePermissionPolicyUser ur ON ur.UsersID = u.ID
+LEFT JOIN SecSystemRolePagePermission r ON r.RoleID = ur.RolesID
+LEFT JOIN SecLkpSystemPermission p ON p.ID = r.SystemPermissionID
+WHERE u.UserName IN ('m.alshellah', 'm98', 'usernot')
+GROUP BY u.UserName
+ORDER BY u.UserName;
+GO
+
+-- D7
+-- Test case: TC-CD-002
+-- Purpose  : Users without CloseWorkingDay in any of their roles, candidates for the no-permission case.
+-- Expected : At least one active user with HasCloseWorkingDay = 0 that belongs to branch Alshellah.
+-- Status   : Executed 2026-12-23 in SSMS (ReadUser, QA - Company): 10 users have no CloseWorkingDay row, Role among them. No row does not mean denied, see D10
+SELECT u.UserName, COUNT(DISTINCT ur.RolesID) AS Roles,
+       MAX(CASE WHEN p.SystemPermissionCode = 'CloseWorkingDay' THEN 1 ELSE 0 END) AS HasCloseWorkingDay,
+       COUNT(DISTINCT r.SystemPermissionID) AS OtherPermissions
+FROM SecSystemUser u
+LEFT JOIN FrmPermissionPolicyRolePermissionPolicyUser ur ON ur.UsersID = u.ID
+LEFT JOIN SecSystemRolePagePermission r ON r.RoleID = ur.RolesID
+LEFT JOIN SecLkpSystemPermission p ON p.ID = r.SystemPermissionID
+GROUP BY u.UserName
+ORDER BY HasCloseWorkingDay, u.UserName;
+GO
+
+-- D8
+-- Test case: TC-CD-002 (mapping: allowed state and role flags)
+-- Purpose  : Columns of the role permission, permission, page and role tables, to read the allowed state and any administrator flag.
+-- Expected : A state column on SecSystemRolePagePermission and the role table with its name.
+-- Status   : Executed 2026-12-23 in SSMS (ReadUser, QA - Company): SystemPermissionTypeID on SecSystemRolePagePermission; IsAdministrative and PermissionPolicy on FrmPermissionPolicyRoleBase
+SELECT c.TABLE_NAME, c.COLUMN_NAME, c.DATA_TYPE
+FROM INFORMATION_SCHEMA.COLUMNS c
+WHERE c.TABLE_NAME IN ('SecSystemRolePagePermission', 'SecLkpSystemPermission', 'SecLkpSystemPage', 'SecSystemPage')
+   OR c.TABLE_NAME LIKE 'SecLkp%State%'
+   OR c.TABLE_NAME LIKE 'FrmPermissionPolicyRole%'
+ORDER BY c.TABLE_NAME, c.ORDINAL_POSITION;
+GO
+
+-- D9
+-- Test case: TC-CD-002
+-- Purpose  : Every permission row on closing or opening the day held by the roles of Role and M98, with its state columns.
+-- Expected : No CloseWorkingDay or ViewCloseDayScreen row for Role; M98 holds it.
+-- Status   : Executed 2026-12-23 in SSMS (ReadUser, QA - Company): M98 holds CloseWorkingDay (page 2, type 1) through role Default
+SELECT u.UserName, p.SystemPermissionCode, r.*
+FROM SecSystemUser u
+JOIN FrmPermissionPolicyRolePermissionPolicyUser ur ON ur.UsersID = u.ID
+JOIN SecSystemRolePagePermission r ON r.RoleID = ur.RolesID
+JOIN SecLkpSystemPermission p ON p.ID = r.SystemPermissionID
+WHERE u.UserName IN ('Role', 'M98')
+  AND (p.SystemPermissionCode LIKE '%Day%' OR p.SystemPermissionCode LIKE '%Close%' OR p.SystemPermissionCode LIKE '%View%')
+ORDER BY u.UserName, p.SystemPermissionCode;
+GO
+
+-- D10
+-- Test case: TC-CD-002
+-- Purpose  : Roles of Role, usernot and M98 with the administrator flag and policy (an administrative role could bypass the permission rows).
+-- Expected : IsAdministrative = 0 for every role of Role.
+-- Status   : Executed 2026-12-23 in SSMS (ReadUser, QA - Company): Role = Branch Manager, IsAdministrative 0, PermissionPolicy 2 (the screen says Allowed by the default policy)
+SELECT u.UserName, b.*
+FROM SecSystemUser u
+JOIN FrmPermissionPolicyRolePermissionPolicyUser ur ON ur.UsersID = u.ID
+JOIN FrmPermissionPolicyRoleBase b ON b.ID = ur.RolesID
+WHERE u.UserName IN ('Role', 'usernot', 'M98')
+ORDER BY u.UserName;
+GO
+
+-- D11
+-- Test case: TC-CD-002
+-- Purpose  : Permission rows of the role Branch Manager on the Close Day page (SystemPageID 2), during the temporary Deny and after the restore.
+-- Expected : During: View and CloseWorkingDay with the Deny type. After: View as Allow and no CloseWorkingDay row (as before the test).
+-- Status   : Verified 2026-12-23 in SSMS (ReadUser, QA - Company): during the test both rows type 3 (Deny); after the restore View type 1 and no CloseWorkingDay row
+SELECT b.Name AS RoleName, b.PermissionPolicy, r.SystemPageID, p.SystemPermissionCode, r.SystemPermissionTypeID, r.ModifiedOn
+FROM FrmPermissionPolicyRoleBase b
+LEFT JOIN SecSystemRolePagePermission r ON r.RoleID = b.ID AND r.SystemPageID = 2
+LEFT JOIN SecLkpSystemPermission p ON p.ID = r.SystemPermissionID
+WHERE b.Name = 'Branch Manager'
+ORDER BY p.SystemPermissionCode;
+GO

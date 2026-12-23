@@ -173,7 +173,7 @@
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-22T16:52:00+03:00"
+      "refreshedAt": "2026-12-23T12:56:15+03:00"
     },
     {
       "type": "bug_opened",
@@ -209,7 +209,7 @@
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-22T16:52:00+03:00"
+      "refreshedAt": "2026-12-23T12:56:15+03:00"
     },
     {
       "source": "claude",
@@ -221,9 +221,9 @@
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-12-22T12:20:46+03:00",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/990",
-      "status": "Resolved",
+      "status": "Active",
       "id": "e-20261222-010",
-      "assignedTo": "Rahaf Abudelleh",
+      "assignedTo": "Saif Aladwan",
       "statusLog": [
         {
           "state": "New",
@@ -279,9 +279,14 @@
           "state": "Resolved",
           "at": "2026-11-23T13:17:20.927Z",
           "by": "Saif Aladwan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-23T07:44:11.433Z",
+          "by": "Rahaf Abudelleh"
         }
       ],
-      "refreshedAt": "2026-12-22T16:52:00+03:00"
+      "refreshedAt": "2026-12-23T12:56:15+03:00"
     },
     {
       "source": "claude",
@@ -1395,7 +1400,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-22T16:52:00+03:00"
+      "refreshedAt": "2026-12-23T12:56:15+03:00"
     },
     {
       "source": "claude",
