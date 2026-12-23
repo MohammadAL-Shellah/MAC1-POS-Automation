@@ -753,7 +753,7 @@
    "Then type a value equal to the total.",
    "Click Close Day only if the button is available."
   ],
-  "exp": "Left in Drawer above the total is refused (story 4.3: Cash to Deposit always > 0). Seen on 1.2.610: Cash to Deposit shows -1,090.00 in red and Close Day stays enabled. The value equal to the total depends on question e-20261207-007."
+  "exp": "Left in Drawer above the total is refused (story 4.3: Cash to Deposit always > 0). Seen on 1.2.610: Cash to Deposit turns red and negative, and Close Day is refused with 'Cash to deposit cannot be negative.' The value equal to the total depends on question e-20261207-007."
  },
  {
   "id": "TC-CD-042",
@@ -1105,7 +1105,7 @@
    "On Counted Payment click Open Cash Drawer.",
    "Click Open drawer without choosing a reason."
   ],
-  "exp": "The Open Cash Drawer panel shows five reasons (Count Payment In Cash Box, Add Cash To Cash Box, Remove Cash From Cash Box, Take Money To Deposit, Left Cash In Drawer), none selected (bug 1313), Note (optional), Cancel and Open drawer; without a reason the drawer does not open. On 1.2.610 the button does nothing and no message explains why."
+  "exp": "The Open Cash Drawer panel shows five reasons (Count Payment In Cash Box, Add Cash To Cash Box, Remove Cash From Cash Box, Take Money To Deposit, Left Cash In Drawer), none selected (bug 1313), Note (optional), Cancel and Open drawer; without a reason the drawer does not open. On 1.2.610 the message 'Please select a reason.' appears."
  },
  {
   "id": "TC-CD-062",
@@ -1678,14 +1678,14 @@
   "db": "SalBankDeposit, SalBankDepositWorkingDay (FK to SalWorkingDay)",
   "q": "",
   "pre": [
-   "A day closed with Cash to Deposit 300."
+   "A day closed with a Cash to Deposit amount (run of 2026-12-23: 18/11 with 260.00)."
   ],
   "steps": [
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
-   "Open Cash & Stock > Cash Deposit and deposit the 300 of the closed day.",
+   "Open Cash & Stock > Cash Deposit and deposit the Cash to Deposit of the closed day.",
    "Run the deposit query and open the POS Dashboard."
   ],
-  "exp": "The deposit links to the closed day in SalBankDepositWorkingDay with 300; the deposit is not more than the day's Cash to Deposit; Expected Cash Balance does not count the closed day again."
+  "exp": "The deposit links to the closed day in SalBankDepositWorkingDay with that amount; the deposit is not more than the day's Cash to Deposit; Expected Cash Balance does not count the closed day again."
  },
  {
   "id": "TC-CD-092",
@@ -1951,5 +1951,338 @@
    "Open Filters and click Reset."
   ],
   "exp": "The search shows only the days opened by that user; the filter shows only days in the range, still oldest first; Reset shows all days again. The days badge and the rule to close the oldest day first do not change."
+ },
+ {
+  "id": "TC-CD-106",
+  "group": "H. Reopen and close again",
+  "title": "Reopen does not ask for the opening values again",
+  "sec": "6.1.4 (rev 128)",
+  "cat": "Positive",
+  "db": "SalWorkingDay, SalWorkingDayLog (D35)",
+  "q": "",
+  "pre": [
+   "AllowOpenCloseWorkingDay = Yes (Alshellah).",
+   "Today's day closed, with an amount in Left in Drawer."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Open Day under Quick Access, and click Ok on the reopen message.",
+   "Read the Cash Register card on the Dashboard.",
+   "Run D35."
+  ],
+  "exp": "The day opens at once, no start balance screen appears. Opening Cash Balance and Opening Date and Time stay those of the first opening. The log has one new row for the reopen with user and time."
+ },
+ {
+  "id": "TC-CD-107",
+  "group": "H. Reopen and close again",
+  "title": "Close and reopen the same day several times: one working day, one log row per action",
+  "sec": "6.2; AC log",
+  "cat": "Positive / Repeated",
+  "db": "SalWorkingDay, SalWorkingDayLog (D35)",
+  "q": "",
+  "pre": [
+   "AllowOpenCloseWorkingDay = Yes (Alshellah).",
+   "Today open."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon, then Close Day; sign in with Username and Password (.env), open the day, and go through Holding Vouchers, Counted Payment and Cash Deposit to Close Day on the Lock panel.",
+   "Click the Menu icon (top left), then Open Day under Quick Access, and click Ok on the reopen message.",
+   "Repeat the close and the reopen at least five times.",
+   "Run D35."
+  ],
+  "exp": "There is one working day for the date. The log has one row per open, close and reopen, in the right order, each with user and date-time; no row is missing, repeated or changed."
+ },
+ {
+  "id": "TC-CD-108",
+  "group": "H. Reopen and close again",
+  "title": "Day totals stay right after several closes",
+  "sec": "5; 6.1",
+  "cat": "Data integrity",
+  "db": "SalWorkingDay, SalWorkingDayLog (D35), SalWorkingDayPaymentCounted (D36), payments (D37)",
+  "q": "",
+  "pre": [
+   "AllowOpenCloseWorkingDay = Yes (Alshellah).",
+   "A day closed at least twice, with sales between the closes."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon, then Close Day; sign in with Username and Password (.env), open the day, and go through Holding Vouchers, Counted Payment and Cash Deposit to Close Day on the Lock panel.",
+   "Compare the Z-Report with D37: opening + cash receipts - cash refunds.",
+   "Run D35 and D36."
+  ],
+  "exp": "The Z-Report and the saved day show the money of the whole day once: sold, returned, cash, other methods, and the deposit = the sum of the deposits of every close. There is one counted row per payment method."
+ },
+ {
+  "id": "TC-CD-109",
+  "group": "H. Reopen and close again",
+  "title": "Second close after an exact count starts from Left in Drawer",
+  "sec": "3; 6",
+  "cat": "Positive / Calculation",
+  "db": "SalWorkingDay, SalWorkingDayLog (D35)",
+  "q": "e-20261223-007, 017",
+  "pre": [
+   "AllowOpenCloseWorkingDay = Yes (Alshellah).",
+   "Day closed with counted = system and an amount in Left in Drawer."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Open Day under Quick Access, and click Ok on the reopen message.",
+   "Make one cash sale.",
+   "Open Close Day and go to Counted Payment."
+  ],
+  "exp": "System amount of Cash = Left in Drawer of the close before + the cash sale. Expected Cash Balance on the Dashboard shows the same amount."
+ },
+ {
+  "id": "TC-CD-110",
+  "group": "H. Reopen and close again",
+  "title": "Reopen after a close with cash over",
+  "sec": "3; 6",
+  "cat": "Negative / Calculation",
+  "db": "SalWorkingDay, SalWorkingDayLog (D35)",
+  "q": "e-20261223-018",
+  "pre": [
+   "AllowOpenCloseWorkingDay = Yes (Alshellah).",
+   "Day closed with counted more than system (over), and an amount in Left in Drawer."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Open Day under Quick Access, and click Ok on the reopen message.",
+   "Read Expected Cash Balance on the Dashboard.",
+   "Open Close Day and go to Counted Payment, count the cash that is really in the drawer.",
+   "Close the day and run D35."
+  ],
+  "exp": "The expected cash equals the cash left in the drawer at the close before. Counting that cash gives Match; the over amount of the earlier close is not shown a second time, and an empty drawer is never negative. Rule to be confirmed by the business."
+ },
+ {
+  "id": "TC-CD-111",
+  "group": "H. Reopen and close again",
+  "title": "Reopen after a close with cash short",
+  "sec": "3; 6",
+  "cat": "Negative / Calculation",
+  "db": "SalWorkingDay, SalWorkingDayLog (D35)",
+  "q": "e-20261223-018",
+  "pre": [
+   "AllowOpenCloseWorkingDay = Yes (Alshellah).",
+   "Day closed with counted less than system (short), and an amount in Left in Drawer."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Open Day under Quick Access, and click Ok on the reopen message.",
+   "Read Expected Cash Balance on the Dashboard.",
+   "Open Close Day and go to Counted Payment, count the cash that is really in the drawer.",
+   "Close the day and run D35."
+  ],
+  "exp": "The expected cash equals the cash left in the drawer at the close before. Counting that cash gives Match; the short amount of the earlier close is not shown a second time. Rule to be confirmed by the business."
+ },
+ {
+  "id": "TC-CD-112",
+  "group": "H. Reopen and close again",
+  "title": "Reopen and close again without any movement, after an exact count",
+  "sec": "6",
+  "cat": "Boundary",
+  "db": "SalWorkingDay, SalWorkingDayLog (D35), SalWorkingDayPaymentCounted (D36)",
+  "q": "",
+  "pre": [
+   "AllowOpenCloseWorkingDay = Yes (Alshellah).",
+   "Day closed with counted = system and Left in Drawer 0."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Open Day under Quick Access, and click Ok on the reopen message.",
+   "Click the Menu icon, then Close Day; sign in with Username and Password (.env), open the day, and go through Holding Vouchers, Counted Payment and Cash Deposit to Close Day on the Lock panel.",
+   "Run D35 and D36."
+  ],
+  "exp": "System amount of Cash is 0.00, the day closes with 0.00, and the saved totals of the day do not change."
+ },
+ {
+  "id": "TC-CD-113",
+  "group": "H. Reopen and close again",
+  "title": "Payment method other than cash is counted once over two closes",
+  "sec": "2; 6",
+  "cat": "Data integrity",
+  "db": "SalWorkingDay, SalWorkingDayLog (D35), SalWorkingDayPaymentCounted (D36)",
+  "q": "e-20261223-019",
+  "pre": [
+   "AllowOpenCloseWorkingDay = Yes (Alshellah).",
+   "Today open."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Make one Hala sale and close the day.",
+   "Click the Menu icon (top left), then Open Day under Quick Access, and click Ok on the reopen message.",
+   "Close the day again without a new Hala sale.",
+   "Run D36."
+  ],
+  "exp": "The Z-Report and D36 show the Hala amount once after both closes. If Counted Payment shows only the new amounts after a reopen or the whole day is a question."
+ },
+ {
+  "id": "TC-CD-114",
+  "group": "H. Reopen and close again",
+  "title": "Kept Work Order can be used after the reopen and is in the next close",
+  "sec": "6; Holding 1.3",
+  "cat": "Integration",
+  "db": "SalWorkOrder (D34), payments (D37)",
+  "q": "",
+  "pre": [
+   "AllowOpenCloseWorkingDay = Yes (Alshellah).",
+   "A pending Work Order kept (Keep for next day) in the first close of today."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon (top left), then Open Day under Quick Access, and click Ok on the reopen message.",
+   "Open Workorder, search the plate, continue and pay the Work Order in cash.",
+   "Close the day again.",
+   "Run D34 and D37."
+  ],
+  "exp": "The kept Work Order opens with its items, its invoice belongs to the reopened day, and the payment is in the next close."
+ },
+ {
+  "id": "TC-CD-115",
+  "group": "H. Reopen and close again",
+  "title": "Cash refund on a reopened day",
+  "sec": "6; Return Invoice",
+  "cat": "Integration",
+  "db": "SalReturn WorkingDayID (D38)",
+  "q": "e-20261223-020",
+  "pre": [
+   "AllowOpenCloseWorkingDay = Yes (Alshellah).",
+   "A reopened day with a cash invoice of today, 50.00 or less (cash refund limit)."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Open Return Invoice, Full Return of the invoice, method Cash, and confirm.",
+   "Read Expected Cash Balance.",
+   "Run D38."
+  ],
+  "exp": "The return is saved on the reopened working day and Expected Cash Balance goes down by the refund. If a refund above the cash in the drawer must be refused is a question."
+ },
+ {
+  "id": "TC-CD-116",
+  "group": "H. Reopen and close again",
+  "title": "A negative counted amount cannot close the day",
+  "sec": "4",
+  "cat": "Negative / Validation",
+  "db": "SalWorkingDay, SalWorkingDayLog (D35)",
+  "q": "",
+  "pre": [
+   "An open day whose system cash is negative."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Open Close Day and go to Counted Payment.",
+   "Click the copy icon of Cash, then Next, then Close Day.",
+   "Run D35."
+  ],
+  "exp": "The day is not closed ('Cash to deposit cannot be negative.') and no log row is saved."
+ },
+ {
+  "id": "TC-CD-117",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "Close Day when no day is open",
+  "sec": "3",
+  "cat": "Negative",
+  "db": "SalWorkingDay, SalWorkingDayLog (D35)",
+  "q": "",
+  "pre": [
+   "All working days of the branch closed."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Click the Menu icon, then Close Day.",
+   "Run D35."
+  ],
+  "exp": "'No opened days' appears, no sign-in and no list are shown, and nothing is saved."
+ },
+ {
+  "id": "TC-CD-118",
+  "group": "M. Effect of Close Day on other screens",
+  "title": "Expected Cash Balance after the last open day is closed",
+  "sec": "5; Dashboard",
+  "cat": "Integration",
+  "db": "SalWorkingDay, SalWorkingDayLog (D35)",
+  "q": "e-20261223-016",
+  "pre": [
+   "Only today open, with cash; the day is then closed with an amount in Left in Drawer."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Close the day.",
+   "Refresh the Dashboard and read Expected Cash Balance."
+  ],
+  "exp": "The balance matches the cash that stays in the drawer. Rule to be confirmed by the business."
+ },
+ {
+  "id": "TC-CD-119",
+  "group": "H. Reopen and close again",
+  "title": "Reopen and second close by another user",
+  "sec": "6.2",
+  "cat": "Alternative / Permission",
+  "db": "SalWorkingDay, SalWorkingDayLog (D35)",
+  "q": "",
+  "pre": [
+   "AllowOpenCloseWorkingDay = Yes (Alshellah).",
+   "Today closed by m98; a second user who may close the day."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Sign in as the second user, reopen the day and close it again.",
+   "Run D35."
+  ],
+  "exp": "The log shows the second user on the reopen and on the second close, and m98 on the first rows; Closed By on the Z-Report is the second user."
+ },
+ {
+  "id": "TC-CD-120",
+  "group": "K. Story changes since 2026-12-07 (log, actions, decimals, payment methods)",
+  "title": "HideNumpadfromClosingDay = No (default)",
+  "sec": "10.1.5 (rev 129)",
+  "cat": "Setting / Positive",
+  "db": "GenSettingValueBranch (C3)",
+  "q": "",
+  "pre": [
+   "Setting not changed for Alshellah."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Open Close Day, go to Counted Payment and then to Cash Deposit."
+  ],
+  "exp": "The numpad is shown on both tabs."
+ },
+ {
+  "id": "TC-CD-121",
+  "group": "K. Story changes since 2026-12-07 (log, actions, decimals, payment methods)",
+  "title": "HideNumpadfromClosingDay = Yes",
+  "sec": "10.1.5 (rev 129)",
+  "cat": "Setting / Alternative",
+  "db": "GenSettingValueBranch (C3)",
+  "q": "",
+  "pre": [
+   "Note the current value (C3)."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "In the Portal set HideNumpadfromClosingDay to Yes for Alshellah and refresh MAC1.",
+   "Open Close Day, go to Counted Payment and to Cash Deposit and type the amounts.",
+   "Set the value back."
+  ],
+  "exp": "The numpad is hidden in Close Day; amounts can still be typed with the keyboard and the day can be closed. After setting it back the numpad is shown again."
+ },
+ {
+  "id": "TC-CD-122",
+  "group": "H. Reopen and close again",
+  "title": "Reopen a closed day that is not today",
+  "sec": "6.1",
+  "cat": "State",
+  "db": "SalWorkingDay, SalWorkingDayLog (D35)",
+  "q": "e-20261223-021",
+  "pre": [
+   "AllowOpenCloseWorkingDay = Yes (Alshellah).",
+   "Yesterday closed, today open or closed."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Look for a way to reopen the closed day of yesterday (Open Day, Close Day list)."
+  ],
+  "exp": "Behaves as answered in the question: only today can be reopened, or the earlier day is reopened with the message of 6.1.4 and a log row."
  }
 ]

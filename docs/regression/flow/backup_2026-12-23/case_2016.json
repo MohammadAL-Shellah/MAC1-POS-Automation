@@ -1,0 +1,112 @@
+﻿{
+    "id":  2016,
+    "rev":  6,
+    "fields":  {
+                   "System.AreaPath":  "Shop\\myShop",
+                   "System.TeamProject":  "Shop",
+                   "System.IterationPath":  "Shop",
+                   "System.WorkItemType":  "Test Case",
+                   "System.State":  "Design",
+                   "System.Reason":  "Reactivated",
+                   "System.AssignedTo":  {
+                                             "displayName":  "Mohammad Al Shellah",
+                                             "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/808e2a58-e419-4038-895d-0699f348c35d",
+                                             "_links":  {
+                                                            "avatar":  {
+                                                                           "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                                       }
+                                                        },
+                                             "id":  "808e2a58-e419-4038-895d-0699f348c35d",
+                                             "uniqueName":  "MINERETS\\m.alshellah",
+                                             "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA",
+                                             "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                         },
+                   "System.CreatedDate":  "2026-11-15T11:06:56.243Z",
+                   "System.CreatedBy":  {
+                                            "displayName":  "Mohammad Al Shellah",
+                                            "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/808e2a58-e419-4038-895d-0699f348c35d",
+                                            "_links":  {
+                                                           "avatar":  {
+                                                                          "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                                      }
+                                                       },
+                                            "id":  "808e2a58-e419-4038-895d-0699f348c35d",
+                                            "uniqueName":  "MINERETS\\m.alshellah",
+                                            "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA",
+                                            "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                        },
+                   "System.ChangedDate":  "2026-11-20T20:53:32.637Z",
+                   "System.ChangedBy":  {
+                                            "displayName":  "Mohammad Al Shellah",
+                                            "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/808e2a58-e419-4038-895d-0699f348c35d",
+                                            "_links":  {
+                                                           "avatar":  {
+                                                                          "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                                      }
+                                                       },
+                                            "id":  "808e2a58-e419-4038-895d-0699f348c35d",
+                                            "uniqueName":  "MINERETS\\m.alshellah",
+                                            "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA",
+                                            "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                        },
+                   "System.CommentCount":  0,
+                   "System.Title":  "TC-SST-038 — Print stickers automatically after the invoice is confirmed",
+                   "Microsoft.VSTS.Common.StateChangeDate":  "2026-11-16T13:48:36.913Z",
+                   "Microsoft.VSTS.Common.ActivatedDate":  "2026-11-16T13:48:36.913Z",
+                   "Microsoft.VSTS.Common.ActivatedBy":  {
+                                                             "displayName":  "Mohammad Al Shellah",
+                                                             "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/808e2a58-e419-4038-895d-0699f348c35d",
+                                                             "_links":  {
+                                                                            "avatar":  {
+                                                                                           "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                                                       }
+                                                                        },
+                                                             "id":  "808e2a58-e419-4038-895d-0699f348c35d",
+                                                             "uniqueName":  "MINERETS\\m.alshellah",
+                                                             "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA",
+                                                             "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                         },
+                   "Microsoft.VSTS.Common.ClosedDate":  "2026-11-16T13:47:41.707Z",
+                   "Microsoft.VSTS.Common.ClosedBy":  {
+                                                          "displayName":  "Mohammad Al Shellah",
+                                                          "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/808e2a58-e419-4038-895d-0699f348c35d",
+                                                          "_links":  {
+                                                                         "avatar":  {
+                                                                                        "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                                                    }
+                                                                     },
+                                                          "id":  "808e2a58-e419-4038-895d-0699f348c35d",
+                                                          "uniqueName":  "MINERETS\\m.alshellah",
+                                                          "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA",
+                                                          "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                      },
+                   "Microsoft.VSTS.Common.Priority":  1,
+                   "Microsoft.VSTS.TCM.AutomationStatus":  "Not Automated",
+                   "System.Description":  "\u003cdiv\u003e\u003cb\u003eTest case:\u003c/b\u003e TC-SST-038 \u003c/div\u003e\u003cdiv\u003e\u003cb\u003eGroup:\u003c/b\u003e 6. Automatic Sticker Printing \u003c/div\u003e\u003cdiv\u003e\u003cb\u003eStory section:\u003c/b\u003e 7 Automatic Sticker Printing \u003c/div\u003e\u003cdiv\u003e\u003cb\u003eCategory:\u003c/b\u003e Positive (regression Bug 1830) \u003c/div\u003e\u003cdiv\u003e\u003cb\u003ePreconditions/data:\u003c/b\u003e \u003c/div\u003e\u003col\u003e\u003cli\u003e\u0026quot;Oil Change Service\u0026quot; is configured with 5,000 KM and 6 Months. \u003c/li\u003e\u003cli\u003eA default sticker template and a connected printer exist for the branch. \u003c/li\u003e\u003cli\u003eMileage is entered in the \u0026quot;Enter mileage\u0026quot; panel when the vehicle is selected (the vehicle must have no open WO; do not press Skip). \u003c/li\u003e \u003c/ol\u003e\u003cdiv\u003e\u003cb\u003eNote:\u003c/b\u003e Story 1624 was edited on 16/11/2026: \u0026quot;Auto Print Service Sticker\u0026quot; is struck out. No prompt is required before automatic printing. \u003c/div\u003e\u003cdiv\u003e\u003ci\u003eUpdated 16/11/2026 after execution on MAC1 1.2.490.\u003c/i\u003e \u003c/div\u003e",
+                   "Microsoft.VSTS.TCM.Steps":  "\u003csteps id=\"0\" last=\"4\"\u003e\u003cstep id=\"2\" type=\"ActionStep\"\u003e\u003cparameterizedString isformatted=\"true\"\u003e\u0026lt;DIV\u0026gt;\u0026lt;P\u0026gt;Create a Work Order with current mileage 120,000 KM and add \u0026amp;quot;Oil Change Service\u0026amp;quot;.\u0026lt;/P\u0026gt;\u0026lt;/DIV\u0026gt;\u003c/parameterizedString\u003e\u003cparameterizedString isformatted=\"true\"\u003e\u003c/parameterizedString\u003e\u003cdescription/\u003e\u003c/step\u003e\u003cstep id=\"3\" type=\"ActionStep\"\u003e\u003cparameterizedString isformatted=\"true\"\u003e\u0026lt;DIV\u0026gt;\u0026lt;P\u0026gt;Complete the invoice and print it.\u0026lt;/P\u0026gt;\u0026lt;/DIV\u0026gt;\u003c/parameterizedString\u003e\u003cparameterizedString isformatted=\"true\"\u003e\u0026lt;DIV\u0026gt;\u0026lt;P\u0026gt;The invoice is confirmed.\u0026lt;/P\u0026gt;\u0026lt;/DIV\u0026gt;\u003c/parameterizedString\u003e\u003cdescription/\u003e\u003c/step\u003e\u003cstep id=\"4\" type=\"ActionStep\"\u003e\u003cparameterizedString isformatted=\"true\"\u003e\u0026lt;DIV\u0026gt;\u0026lt;P\u0026gt;Check the output that prints after the invoice.\u0026lt;/P\u0026gt;\u0026lt;/DIV\u0026gt;\u003c/parameterizedString\u003e\u003cparameterizedString isformatted=\"true\"\u003e\u0026lt;DIV\u0026gt;\u0026lt;P\u0026gt;The sticker prints automatically with Next Mileage 125,000 KM and Next Date + 6 months.\u0026lt;/P\u0026gt;\u0026lt;/DIV\u0026gt;\u003c/parameterizedString\u003e\u003cdescription/\u003e\u003c/step\u003e\u003c/steps\u003e"
+               },
+    "_links":  {
+                   "self":  {
+                                "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/2016"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/2016/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/2016/revisions"
+                                         },
+                   "workItemComments":  {
+                                            "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/2016/comments"
+                                        },
+                   "html":  {
+                                "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_workitems/edit/2016"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItemTypes/Test%20Case"
+                                    },
+                   "fields":  {
+                                  "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/2016"
+}

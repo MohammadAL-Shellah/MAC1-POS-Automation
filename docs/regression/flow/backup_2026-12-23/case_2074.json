@@ -1,0 +1,98 @@
+﻿{
+    "id":  2074,
+    "rev":  2,
+    "fields":  {
+                   "System.AreaPath":  "Shop\\myShop",
+                   "System.TeamProject":  "Shop",
+                   "System.IterationPath":  "Shop",
+                   "System.WorkItemType":  "Test Case",
+                   "System.State":  "Design",
+                   "System.Reason":  "New",
+                   "System.AssignedTo":  {
+                                             "displayName":  "Mohammad Al Shellah",
+                                             "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/808e2a58-e419-4038-895d-0699f348c35d",
+                                             "_links":  {
+                                                            "avatar":  {
+                                                                           "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                                       }
+                                                        },
+                                             "id":  "808e2a58-e419-4038-895d-0699f348c35d",
+                                             "uniqueName":  "MINERETS\\m.alshellah",
+                                             "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA",
+                                             "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                         },
+                   "System.CreatedDate":  "2026-11-15T13:22:40.13Z",
+                   "System.CreatedBy":  {
+                                            "displayName":  "Mohammad Al Shellah",
+                                            "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/808e2a58-e419-4038-895d-0699f348c35d",
+                                            "_links":  {
+                                                           "avatar":  {
+                                                                          "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                                      }
+                                                       },
+                                            "id":  "808e2a58-e419-4038-895d-0699f348c35d",
+                                            "uniqueName":  "MINERETS\\m.alshellah",
+                                            "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA",
+                                            "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                        },
+                   "System.ChangedDate":  "2026-11-20T20:53:26.433Z",
+                   "System.ChangedBy":  {
+                                            "displayName":  "Mohammad Al Shellah",
+                                            "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/808e2a58-e419-4038-895d-0699f348c35d",
+                                            "_links":  {
+                                                           "avatar":  {
+                                                                          "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                                      }
+                                                       },
+                                            "id":  "808e2a58-e419-4038-895d-0699f348c35d",
+                                            "uniqueName":  "MINERETS\\m.alshellah",
+                                            "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA",
+                                            "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                        },
+                   "System.CommentCount":  0,
+                   "System.Title":  "TC-SOC-039 — Documents are not printed automatically",
+                   "Microsoft.VSTS.Common.StateChangeDate":  "2026-11-15T13:22:40.13Z",
+                   "Microsoft.VSTS.Common.ActivatedDate":  "2026-11-15T13:22:40.13Z",
+                   "Microsoft.VSTS.Common.ActivatedBy":  {
+                                                             "displayName":  "Mohammad Al Shellah",
+                                                             "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/808e2a58-e419-4038-895d-0699f348c35d",
+                                                             "_links":  {
+                                                                            "avatar":  {
+                                                                                           "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                                                       }
+                                                                        },
+                                                             "id":  "808e2a58-e419-4038-895d-0699f348c35d",
+                                                             "uniqueName":  "MINERETS\\m.alshellah",
+                                                             "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA",
+                                                             "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                         },
+                   "Microsoft.VSTS.Common.Priority":  2,
+                   "Microsoft.VSTS.TCM.AutomationStatus":  "Not Automated",
+                   "System.Description":  "\u003cdiv\u003e\u003cb\u003eTest case:\u003c/b\u003e TC-SOC-039 \u003c/div\u003e\u003cdiv\u003e\u003cb\u003eGroup:\u003c/b\u003e 5. Printing and Sharing from Documents \u003c/div\u003e\u003cdiv\u003e\u003cb\u003eStory section:\u003c/b\u003e 1 Document Assignment (Is Auto flag removed) \u003c/div\u003e\u003cdiv\u003e\u003cb\u003eCategory:\u003c/b\u003e Negative / Regression (bug 1833) \u003c/div\u003e\u003cdiv\u003e\u003cb\u003ePreconditions/data:\u003c/b\u003e \u003c/div\u003e\u003col\u003e\u003cli\u003eSales Invoice has Hard Copy with a printer. \u003c/li\u003e \u003c/ol\u003e",
+                   "Microsoft.VSTS.TCM.Steps":  "\u003csteps id=\"0\" last=\"2\"\u003e\u003cstep id=\"2\" type=\"ActionStep\"\u003e\u003cparameterizedString isformatted=\"true\"\u003e\u0026lt;DIV\u0026gt;\u0026lt;P\u0026gt;Create a Sales Invoice on the POS and confirm the payment.\u0026lt;/P\u0026gt;\u0026lt;/DIV\u0026gt;\u003c/parameterizedString\u003e\u003cparameterizedString isformatted=\"true\"\u003e\u0026lt;DIV\u0026gt;\u0026lt;P\u0026gt;The invoice is not printed automatically. It prints only when the user chooses a share option.\u0026lt;/P\u0026gt;\u0026lt;/DIV\u0026gt;\u003c/parameterizedString\u003e\u003cdescription/\u003e\u003c/step\u003e\u003c/steps\u003e"
+               },
+    "_links":  {
+                   "self":  {
+                                "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/2074"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/2074/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/2074/revisions"
+                                         },
+                   "workItemComments":  {
+                                            "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/2074/comments"
+                                        },
+                   "html":  {
+                                "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_workitems/edit/2074"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItemTypes/Test%20Case"
+                                    },
+                   "fields":  {
+                                  "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/2074"
+}

@@ -648,3 +648,536 @@ LEFT JOIN SecLkpSystemPermission p ON p.ID = r.SystemPermissionID
 WHERE b.Name = 'Branch Manager'
 ORDER BY p.SystemPermissionCode;
 GO
+
+-- D12
+-- Test case: Preparation (who created the pending vouchers, before any Void, Complete or Keep)
+-- Purpose  : Columns of SalWorkOrder and SalInvoice that hold the user, status, totals and shift data.
+-- Expected : A creator column and the IsShiftedEOD columns on both tables.
+-- Status   : Executed 2026-12-23 in SSMS (ReadUser, QA - Company)
+SELECT c.TABLE_NAME, STRING_AGG(CONVERT(varchar(max), c.COLUMN_NAME), ', ') WITHIN GROUP (ORDER BY c.ORDINAL_POSITION) AS ColumnNames
+FROM INFORMATION_SCHEMA.COLUMNS c
+WHERE c.TABLE_NAME IN ('SalWorkOrder', 'SalInvoice')
+  AND (c.COLUMN_NAME LIKE '%User%' OR c.COLUMN_NAME LIKE '%Creat%' OR c.COLUMN_NAME LIKE '%Status%' OR c.COLUMN_NAME LIKE '%Shift%'
+    OR c.COLUMN_NAME LIKE '%Total%' OR c.COLUMN_NAME LIKE '%Amount%' OR c.COLUMN_NAME LIKE '%Number%' OR c.COLUMN_NAME LIKE '%Contract%' OR c.COLUMN_NAME LIKE '%Day%')
+GROUP BY c.TABLE_NAME;
+GO
+
+-- D13
+-- Test case: TC-CD-008, TC-CD-012, TC-CD-013
+-- Purpose  : Pending (status 1) and completed (status 2) documents of every open day of Alshellah, to compare with Holding Vouchers and Completed on the list.
+-- Expected : Holding Vouchers = PendingWO + PendingInv, Completed = the completed documents.
+-- Status   : Verified 2026-12-23 in SSMS (ReadUser, QA - Company)
+SELECT w.WorkingDayNumber, CONVERT(varchar(10), w.WorkingDayDate, 120) AS DayDate, w.OpenBalanceCashAmount AS OpenBal,
+       (SELECT COUNT(*) FROM SalWorkOrder o WHERE o.WorkingDayID = w.ID AND o.DocumentStatusID = 1) AS PendingWO,
+       (SELECT COUNT(*) FROM SalInvoice   i WHERE i.WorkingDayID = w.ID AND i.DocumentStatusID = 1) AS PendingInv,
+       (SELECT COUNT(*) FROM SalWorkOrder o WHERE o.WorkingDayID = w.ID AND o.DocumentStatusID = 2) AS CompletedWO,
+       (SELECT COUNT(*) FROM SalInvoice   i WHERE i.WorkingDayID = w.ID AND i.DocumentStatusID = 2) AS CompletedInv,
+       (SELECT COUNT(*) FROM SalReturn    r WHERE r.WorkingDayID = w.ID) AS Returns,
+       (SELECT STRING_AGG(CONVERT(varchar(max), o.WorkOrderNumber), ', ') FROM SalWorkOrder o WHERE o.WorkingDayID = w.ID AND o.DocumentStatusID = 1) AS PendingWONumbers
+FROM SalWorkingDay w
+JOIN GenBranch b ON b.ID = w.BranchID
+WHERE b.BranchName = 'Alshellah' AND w.IsClosed = 0
+ORDER BY w.WorkingDayDate, w.OpenDate;
+GO
+
+-- D14
+-- Test case: TC-CD-008
+-- Purpose  : Documents of the first open days of Alshellah by type and status, to explain Completed 2 on the first row of 19/11 and 9 on 22/11.
+-- Expected : A set of documents that adds up to the Completed column of the list for every day.
+-- Status   : Verified 2026-12-23 in SSMS (ReadUser, QA - Company): the 19/11 11:11 day has only cancelled WOs
+SELECT CONVERT(varchar(10), w.WorkingDayDate, 120) AS DayDate, CONVERT(varchar(16), w.OpenDate, 120) AS Opened, d.DocType, s.DocumentStatusName, COUNT(*) AS Docs
+FROM SalWorkingDay w
+JOIN GenBranch b ON b.ID = w.BranchID
+JOIN (SELECT WorkingDayID, DocumentStatusID, 'WO' AS DocType FROM SalWorkOrder
+      UNION ALL SELECT WorkingDayID, DocumentStatusID, 'Invoice' FROM SalInvoice
+      UNION ALL SELECT WorkingDayID, DocumentStatusID, 'Return' FROM SalReturn) d ON d.WorkingDayID = w.ID
+JOIN GenLkpDocumentStatus s ON s.ID = d.DocumentStatusID
+WHERE b.BranchName = 'Alshellah' AND w.IsClosed = 0 AND w.WorkingDayDate BETWEEN '2026-11-16' AND '2026-11-25'
+GROUP BY w.WorkingDayDate, w.OpenDate, d.DocType, s.DocumentStatusName
+ORDER BY w.WorkingDayDate, w.OpenDate, d.DocType, s.DocumentStatusName;
+GO
+
+-- D15
+-- Test case: TC-CD-062
+-- Purpose  : Drawer log rows of day 2026-11-16 written by Open Cash Drawer, one per reason and note.
+-- Expected : Five rows from 2026-12-23 with the user, the day and the notes 'QA TC-CD-062 reason 1' to 'reason 5'.
+-- Status   : Verified 2026-12-23 in SSMS (ReadUser, QA - Company): 5 rows
+SELECT w.WorkingDayNumber, u.UserName, l.*
+FROM SalCashDrawerLog l
+JOIN SalWorkingDay w ON w.ID = l.WorkingDayID
+JOIN GenBranch b ON b.ID = w.BranchID
+LEFT JOIN SecSystemUser u ON u.ID = l.SystemUserID
+WHERE b.BranchName = 'Alshellah' AND w.WorkingDayDate = '2026-11-16';
+GO
+
+-- D16
+-- Test case: TC-CD-008
+-- Purpose  : Every table that is linked to a working day (foreign key or WorkingDayID column), to find what else counts as Completed.
+-- Expected : A document table besides SalWorkOrder, SalInvoice and SalReturn.
+-- Status   : Executed 2026-12-23 in SSMS (ReadUser, QA - Company)
+SELECT t.name AS TableName, c.name AS ColumnName, SUM(p.rows) AS TableRows
+FROM sys.columns c
+JOIN sys.tables t ON t.object_id = c.object_id
+JOIN sys.partitions p ON p.object_id = t.object_id AND p.index_id IN (0, 1)
+WHERE c.name LIKE '%WorkingDayID%'
+GROUP BY t.name, c.name
+ORDER BY t.name, c.name;
+GO
+
+-- D17
+-- Test case: TC-CD-062
+-- Purpose  : Reason saved for each drawer log row of day 2026-11-16.
+-- Expected : reason 1 = Count Payment In Cash Box, 2 = Add Cash, 3 = Remove Cash, 4 = Take Money To Deposit, 5 = Left Cash In Drawer.
+-- Status   : Verified 2026-12-23 in SSMS (ReadUser, QA - Company): 5 rows with reason and note
+SELECT l.CreatedDate, l.ReasonNote, r.CashDrawerReasonName, x.*
+FROM SalCashDrawerLog l
+JOIN SalCashDrawerLogReason x ON x.CashDrawerLogID = l.ID
+JOIN SalLkpCashDrawerReason r ON r.ID = x.CashDrawerReasonID
+JOIN SalWorkingDay w ON w.ID = l.WorkingDayID
+JOIN GenBranch b ON b.ID = w.BranchID
+WHERE b.BranchName = 'Alshellah' AND w.WorkingDayDate = '2026-11-16'
+ORDER BY l.CreatedDate;
+GO
+
+-- D18
+-- Test case: TC-CD-043, TC-CD-045, TC-CD-067, TC-CD-097 (log)
+-- Purpose  : Days of Alshellah closed on 2026-12-23: saved close values, note and counted rows, to compare with the Z-Report.
+-- Expected : 2026-11-16: IsClosed 1, system 910, counted 910, deposit 860, left 50, note 'QA note TC-CD-045', one close log row.
+-- Status   : Verified 2026-12-23 in SSMS (ReadUser, QA - Company): equal to the Z-Reports
+SELECT w.WorkingDayNumber, CONVERT(varchar(10), w.WorkingDayDate, 120) AS DayDate, w.IsClosed, CONVERT(varchar(19), w.CloseDate, 120) AS Closed,
+       w.OpenBalanceCashAmount AS OpenBal, w.CloseSystemCashAmount AS SystemCash, w.CloseActualCashAmount AS Counted,
+       w.CloseDepositCashAmount AS Deposit, w.CloseLeftCashAmount AS LeftCash, w.WorkingDayNote,
+       (SELECT COUNT(*) FROM SalWorkingDayLog l WHERE l.WorkingDayID = w.ID AND l.IsClosed = 1) AS CloseLogRows,
+       (SELECT COUNT(*) FROM SalWorkingDayPaymentCounted c WHERE c.WorkingDayID = w.ID) AS PaymentCountedRows,
+       (SELECT COUNT(*) FROM SalWorkingDayCashCounted c WHERE c.WorkingDayID = w.ID) AS CashCountedRows
+FROM SalWorkingDay w
+JOIN GenBranch b ON b.ID = w.BranchID
+WHERE b.BranchName = 'Alshellah' AND w.CloseDate >= '2026-12-23'
+ORDER BY w.WorkingDayDate, w.OpenDate;
+GO
+
+-- D19
+-- Test case: TC-CD-045, TC-CD-032
+-- Purpose  : Counted value saved per payment method for the days closed on 2026-12-23 (new table, was missing on 2026-12-22).
+-- Expected : 2026-11-16: Cash 910 and Hala 30, as on the Z-Report.
+-- Status   : Verified 2026-12-23 in SSMS (ReadUser, QA - Company): Cash 910, Hala 30
+SELECT w.WorkingDayNumber, CONVERT(varchar(10), w.WorkingDayDate, 120) AS DayDate, c.*
+FROM SalWorkingDayPaymentCounted c
+JOIN SalWorkingDay w ON w.ID = c.WorkingDayID
+ORDER BY w.WorkingDayDate;
+GO
+
+-- D20
+-- Test case: TC-CD-008, TC-CD-032, TC-CD-043
+-- Purpose  : Cash refunds near 2026-11-19 with their own working day and their return time, for the two open days of 2026-11-19 (both TO_11000030).
+--            Close Day shows Completed 2 and system cash 25.10 for the day opened at 11:11 (opening 150.00, no documents).
+-- Expected : Refunds belong only to the day opened at 11:27. If they add up to 124.90, Close Day also takes them off the 11:11 day.
+-- Status   : Verified 2026-12-23 in SSMS (ReadUser, QA - Company): both returns belong to the 11:27 day
+SELECT w.WorkingDayNumber, CONVERT(varchar(16), w.OpenDate, 120) AS DayOpened, w.OpenBalanceCashAmount AS Opening, r.ReturnNumber,
+       CONVERT(varchar(19), r.ReturnDate, 120) AS ReturnDate, m.PaymentMethodName, p.PaymentAmount
+FROM SalReturn r
+JOIN SalWorkingDay w ON w.ID = r.WorkingDayID
+JOIN GenBranch b ON b.ID = w.BranchID
+JOIN SalReturnReceiptReturn rr ON rr.ReturnID = r.ID
+JOIN SalReturnReceiptPayment p ON p.ReturnReceiptID = rr.ReturnReceiptID
+JOIN GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE b.BranchName = 'Alshellah' AND r.ReturnDate >= '2026-11-18' AND r.ReturnDate < '2026-11-27'
+ORDER BY r.ReturnDate;
+GO
+
+-- D21
+-- Test case: TC-CD-032, TC-CD-043, TC-CD-072, TC-CD-073
+-- Purpose  : For every day closed on 2026-12-23: system amount saved per payment method against the receipts and refunds of the day (opening balance added to Cash).
+-- Expected : Difference 0 for every row. Only rows with a difference above 0.01 are listed, with the number of rows checked.
+-- Status   : Verified 2026-12-23 in SSMS (ReadUser, QA - Company): 171 rows, 1 difference (19/11 11:11 Cash, draft e-20261223-004)
+WITH Calc AS (
+    SELECT c.WorkingDayID, w.WorkingDayNumber, w.WorkingDayDate, w.OpenDate, m.PaymentMethodName, c.SystemAmount, c.ActualAmount,
+           CASE WHEN m.PaymentMethodName = 'Cash' THEN w.OpenBalanceCashAmount ELSE 0 END
+         + ISNULL((SELECT SUM(p.PaymentAmount) FROM SalInvoiceReceiptPayment p
+                   WHERE p.PaymentMethodID = c.PaymentMethodID AND p.InvoiceReceiptID IN
+                        (SELECT ri.InvoiceReceiptID FROM SalInvoiceReceiptInvoice ri JOIN SalInvoice i ON i.ID = ri.InvoiceID WHERE i.WorkingDayID = c.WorkingDayID)), 0)
+         - ISNULL((SELECT SUM(p.PaymentAmount) FROM SalReturnReceiptPayment p
+                   WHERE p.PaymentMethodID = c.PaymentMethodID AND p.ReturnReceiptID IN
+                        (SELECT rr.ReturnReceiptID FROM SalReturnReceiptReturn rr JOIN SalReturn r ON r.ID = rr.ReturnID WHERE r.WorkingDayID = c.WorkingDayID)), 0) AS Calculated
+    FROM SalWorkingDayPaymentCounted c
+    JOIN SalWorkingDay w ON w.ID = c.WorkingDayID
+    JOIN GenBranch b ON b.ID = w.BranchID
+    JOIN GenLkpPaymentMethod m ON m.ID = c.PaymentMethodID
+    WHERE b.BranchName = 'Alshellah' AND w.IsClosed = 1 AND w.CloseDate >= '2026-12-23'
+)
+SELECT 'Rows checked' AS Item, COUNT(*) AS N, NULL AS DayOpened, NULL AS Method, SUM(SystemAmount) AS SystemAmount, SUM(Calculated) AS Calculated FROM Calc
+UNION ALL
+SELECT 'Difference', 1, CONVERT(varchar(16), OpenDate, 120), PaymentMethodName, SystemAmount, Calculated FROM Calc WHERE ABS(SystemAmount - Calculated) > 0.01;
+GO
+
+-- D22
+-- Test case: TC-CD-025
+-- Purpose  : Payment methods of the system with their order, to compare with Counted Payment.
+-- Expected : Same methods in the same order as on screen (Cash, Credit Card, Al Rajhi Mokafaa, Tasheel, Hala, Tabby, Tamara, MISPay, STC Pay).
+-- Status   : Verified 2026-12-23 in SSMS (ReadUser, QA - Company): 9 methods, method 9 is named stc Qitaf
+SELECT m.*
+FROM GenLkpPaymentMethod m
+ORDER BY m.ID;
+GO
+
+-- D23
+-- Test case: TC-CD-096
+-- Purpose  : Close values of all working days of Alshellah from 2026-11-23 to 2026-12-23, closed and open, to compare with the End of Day report.
+-- Expected : The report shows the same system cash, counted cash and close time for closed days, and does not show open days (IsClosed 0) as closed.
+-- Status   : Verified 2026-12-23 in SSMS (ReadUser, QA - Company): 26 days, 9 open; MISMATCH with the End of Day report (Bug 3086)
+SELECT w.WorkingDayNumber, CONVERT(varchar(10), w.WorkingDayDate, 120) AS DayDate, w.IsClosed, CONVERT(varchar(19), w.OpenDate, 120) AS Opened,
+       CONVERT(varchar(19), w.CloseDate, 120) AS Closed, w.OpenBalanceCashAmount AS OpenBal, w.CloseSystemCashAmount AS SystemCash,
+       w.CloseActualCashAmount AS Counted, w.CloseActualCashAmount - w.CloseSystemCashAmount AS Variance,
+       w.CloseDepositCashAmount AS Deposit, w.CloseLeftCashAmount AS LeftCash
+FROM SalWorkingDay w
+JOIN GenBranch b ON b.ID = w.BranchID
+WHERE b.BranchName = 'Alshellah' AND w.WorkingDayDate >= '2026-11-23' AND w.WorkingDayDate < '2026-12-24'
+ORDER BY w.WorkingDayDate, w.OpenDate;
+GO
+
+-- D24
+-- Test case: TC-CD-096
+-- Purpose  : Cash receipts and cash refunds of 2026-12-01 and 2026-12-02 with their document date and working day.
+--            The End of Day report shows Cash In 500 and Expected Cash 600 for 2026-12-01, Close Day saved system cash 100.
+-- Expected : The cash of the documents that belong to working day 2026-12-01 explains one of the two values.
+-- Status   : Executed 2026-12-23 in SSMS (ReadUser, QA - Company): no paid document on working day 2026-12-01
+SELECT 'Invoice' AS DocType, i.InvoiceNumber AS DocNumber, i.DocumentStatusID, CONVERT(varchar(19), i.InvoiceDate, 120) AS DocDate,
+       w.WorkingDayNumber, CONVERT(varchar(10), w.WorkingDayDate, 120) AS DayDate, m.PaymentMethodName, p.PaymentAmount
+FROM SalInvoice i
+JOIN SalWorkingDay w ON w.ID = i.WorkingDayID
+JOIN GenBranch b ON b.ID = w.BranchID
+JOIN SalInvoiceReceiptInvoice ri ON ri.InvoiceID = i.ID
+JOIN SalInvoiceReceiptPayment p ON p.InvoiceReceiptID = ri.InvoiceReceiptID
+JOIN GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE b.BranchName = 'Alshellah' AND w.WorkingDayDate >= '2026-12-01' AND w.WorkingDayDate < '2026-12-03'
+UNION ALL
+SELECT 'Return', r.ReturnNumber, r.DocumentStatusID, CONVERT(varchar(19), r.ReturnDate, 120),
+       w.WorkingDayNumber, CONVERT(varchar(10), w.WorkingDayDate, 120), m.PaymentMethodName, -p.PaymentAmount
+FROM SalReturn r
+JOIN SalWorkingDay w ON w.ID = r.WorkingDayID
+JOIN GenBranch b ON b.ID = w.BranchID
+JOIN SalReturnReceiptReturn rr ON rr.ReturnID = r.ID
+JOIN SalReturnReceiptPayment p ON p.ReturnReceiptID = rr.ReturnReceiptID
+JOIN GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE b.BranchName = 'Alshellah' AND w.WorkingDayDate >= '2026-12-01' AND w.WorkingDayDate < '2026-12-03'
+ORDER BY DayDate, DocDate;
+GO
+
+-- D25
+-- Test case: TC-CD-096
+-- Purpose  : Paid invoices of Alshellah whose invoice date is not the date of their working day (made after midnight on a day still open).
+--            End of Day shows 500 too little cash on 2026-11-30 and 500 too much on 2026-12-01.
+-- Expected : A cash invoice of 500 dated 2026-12-01 that belongs to working day 2026-11-30.
+-- Status   : Verified 2026-12-23 in SSMS (ReadUser, QA - Company): INV - TO_11000174, 499.997, dated 2026-12-01, working day 2026-11-30
+SELECT i.InvoiceNumber, i.DocumentStatusID, CONVERT(varchar(19), i.InvoiceDate, 120) AS InvoiceDate, w.WorkingDayNumber,
+       CONVERT(varchar(10), w.WorkingDayDate, 120) AS DayDate, m.PaymentMethodName, p.PaymentAmount
+FROM SalInvoice i
+JOIN SalWorkingDay w ON w.ID = i.WorkingDayID
+JOIN GenBranch b ON b.ID = w.BranchID
+JOIN SalInvoiceReceiptInvoice ri ON ri.InvoiceID = i.ID
+JOIN SalInvoiceReceiptPayment p ON p.InvoiceReceiptID = ri.InvoiceReceiptID
+JOIN GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE b.BranchName = 'Alshellah' AND CAST(i.InvoiceDate AS date) <> CAST(w.WorkingDayDate AS date)
+ORDER BY i.InvoiceDate;
+GO
+
+-- D26
+-- Test case: TC-CD-091
+-- Purpose  : Cash deposits of Alshellah with the working days they belong to, newest first, next to the Cash to Deposit saved by Close Day.
+-- Expected : The deposit of 2026-12-23 (slip QA091-2312) is linked to TO_11000029 (2026-11-18) with 260, equal to CloseDepositCashAmount.
+-- Status   : Verified 2026-12-23 in SSMS (ReadUser, QA - Company): TO_11000009 linked to TO_11000029 with 260
+SELECT TOP 10 w.WorkingDayNumber, CONVERT(varchar(10), w.WorkingDayDate, 120) AS DayDate, w.IsClosed, w.CloseDepositCashAmount AS CashToDeposit,
+       w.CloseLeftCashAmount AS LeftCash, l.DepositAmount AS LinkedAmount, d.*
+FROM SalBankDepositWorkingDay l
+JOIN SalBankDeposit d ON d.ID = l.BankDepositID
+JOIN SalWorkingDay w ON w.ID = l.WorkingDayID
+JOIN GenBranch b ON b.ID = w.BranchID
+WHERE b.BranchName = 'Alshellah'
+ORDER BY d.ModifiedOn DESC;
+GO
+
+-- D27
+-- Test case: TC-CD-012, 014 to 024, 070, 071
+-- Purpose  : Pending Work Orders of Alshellah on open days with user, plate and items, to know which ones may be used for Void, Complete and Keep.
+-- Expected : The same number per day as Holding Vouchers on Close Day (20/12: 1, 21/12: 1, 22/12: 2).
+-- Status   : Verified 2026-12-23 in SSMS (ReadUser, QA - Company): 4 pending WOs, all by M98
+SELECT w.WorkingDayNumber, CONVERT(varchar(10), w.WorkingDayDate, 120) AS DayDate, o.WorkOrderNumber, u.UserName, v.VehiclePlate,
+       (SELECT COUNT(*) FROM SalWorkOrderItem i WHERE i.WorkOrderID = o.ID) AS Items, o.*
+FROM SalWorkOrder o
+JOIN SalWorkingDay w ON w.ID = o.WorkingDayID
+JOIN GenBranch b ON b.ID = w.BranchID
+LEFT JOIN SecSystemUser u ON u.ID = o.SystemUserID
+LEFT JOIN AutVehicle v ON v.ID = o.VehicleID
+WHERE b.BranchName = 'Alshellah' AND w.IsClosed = 0 AND o.DocumentStatusID = 1
+ORDER BY w.WorkingDayDate, o.WorkOrderNumber;
+GO
+
+-- D28
+-- Test case: TC-CD-014 to 022, 070, 071, 085, 092
+-- Purpose  : Status, working day and shift data of the four Work Orders used for Void, Complete and Keep, with their invoice.
+-- Expected : Nothing changes before Close Day is confirmed. After it: void = cancelled, complete = submitted with an invoice, keep = next day and IsShiftedEOD 1.
+-- Status   : Verified (2026-12-23)
+SELECT o.WorkOrderNumber, s.DocumentStatusName, w.WorkingDayNumber, CONVERT(varchar(10), w.WorkingDayDate, 120) AS DayDate, o.IsShiftedEOD,
+       f.WorkingDayNumber AS ShiftedFrom, CONVERT(varchar(19), o.ModifiedOn, 120) AS ModifiedOn,
+       (SELECT STRING_AGG(i.InvoiceNumber, ', ') FROM SalWorkOrderInvoice wi JOIN SalInvoice i ON i.ID = wi.InvoiceID WHERE wi.WorkOrderID = o.ID) AS Invoices
+FROM SalWorkOrder o
+JOIN SalWorkingDay w ON w.ID = o.WorkingDayID
+JOIN GenLkpDocumentStatus s ON s.ID = o.DocumentStatusID
+LEFT JOIN SalWorkingDay f ON f.ID = o.ShiftedFromWorkingDayID
+WHERE o.WorkOrderNumber IN ('WO - TO_11000371', 'WO - TO_11000373', 'WO - TO_11000377', 'WO - TO_11000547')
+ORDER BY o.WorkOrderNumber;
+GO
+
+-- D29
+-- Test case: TC-CD-014, TC-CD-018, TC-CD-094
+-- Purpose  : Items of the four Work Orders with the current quantity per store, to compare before and after Void, Complete and Keep.
+-- Expected : Only the completed Work Order lowers the quantity, once, by its item quantity.
+-- Status   : Verified (2026-12-23)
+SELECT o.WorkOrderNumber, i.ItemNumber, i.ItemName, st.StoreName,
+       (SELECT SUM(t.BaseItemQuantity) FROM InvStoreTransaction t WHERE t.ItemID = i.ID AND t.StoreID = st.ID) AS CurrentQty,
+       (SELECT CONVERT(varchar(19), MAX(t.DocumentDate), 120) FROM InvStoreTransaction t WHERE t.ItemID = i.ID AND t.StoreID = st.ID) AS LastMove,
+       oi.*
+FROM SalWorkOrder o
+JOIN SalWorkOrderItem oi ON oi.WorkOrderID = o.ID
+JOIN InvItem i ON i.ID = oi.ItemID
+JOIN InvStore st ON st.StoreName = 'Mohammad store - Branch Store'
+WHERE o.WorkOrderNumber IN ('WO - TO_11000371', 'WO - TO_11000373', 'WO - TO_11000377', 'WO - TO_11000547')
+ORDER BY o.WorkOrderNumber, i.ItemNumber, st.StoreName;
+GO
+
+-- D30
+-- Test case: TC-CD-018, TC-CD-094, TC-CD-097
+-- Purpose  : Invoice of the completed Work Order with its date, working day and payment.
+-- Expected : INV - TO_11000380 belongs to working day 2026-12-21 (the day being closed), 5,320.00 Cash.
+-- Status   : Verified (2026-12-23)
+SELECT i.InvoiceNumber, s.DocumentStatusName, CONVERT(varchar(19), i.InvoiceDate, 120) AS InvoiceDate, w.WorkingDayNumber,
+       CONVERT(varchar(10), w.WorkingDayDate, 120) AS DayDate, i.InvoiceTotalAmount, i.InvoiceBeforeTaxAmount, m.PaymentMethodName, p.PaymentAmount
+FROM SalInvoice i
+JOIN SalWorkingDay w ON w.ID = i.WorkingDayID
+JOIN GenLkpDocumentStatus s ON s.ID = i.DocumentStatusID
+LEFT JOIN SalInvoiceReceiptInvoice ri ON ri.InvoiceID = i.ID
+LEFT JOIN SalInvoiceReceiptPayment p ON p.InvoiceReceiptID = ri.InvoiceReceiptID
+LEFT JOIN GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE i.InvoiceNumber = 'INV - TO_11000380';
+GO
+
+-- D31
+-- Test case: TC-CD-014, TC-CD-018, TC-CD-094
+-- Purpose  : Every stock movement of the branch store on 2026-12-23 with the quantity of the item before and after it.
+-- Expected : Only the parts of the completed Work Order move out, once. The voided Work Order has no rows.
+-- Status   : Verified (2026-12-23)
+SELECT x.* FROM (
+    SELECT it.ItemNumber, it.ItemName, st.StoreName, CONVERT(varchar(19), t.DocumentDate, 120) AS DocumentDate, dt.DocumentTypeName,
+           t.BaseItemQuantity AS Qty, t.ItemCost,
+           SUM(t.BaseItemQuantity) OVER (PARTITION BY t.ItemID, t.StoreID ORDER BY t.DocumentDate, t.ID ROWS UNBOUNDED PRECEDING) AS QtyAfter, inv.InvoiceNumber
+    FROM InvStoreTransaction t
+    JOIN InvItem it ON it.ID = t.ItemID
+    JOIN InvStore st ON st.ID = t.StoreID
+    LEFT JOIN GenLkpDocumentType dt ON dt.ID = t.DocumentTypeID
+    LEFT JOIN SalInvoice inv ON inv.ID = t.DocumentID
+) x
+WHERE x.StoreName = 'Mohammad store - Branch Store' AND x.DocumentDate >= '2026-12-23'
+ORDER BY x.DocumentDate, x.ItemNumber;
+GO
+
+-- D32
+-- Test case: TC-CD-018, TC-CD-094
+-- Purpose  : Parts of Package 1 saved on WO - TO_11000377 (8 packages) and WO - TO_11000373 (1 package), to compare with the stock that moved out.
+-- Expected : Parts of 8 packages = 8 times the parts of 1 package, and the same quantities as in InvStoreTransaction.
+-- Status   : Verified (2026-12-23)
+SELECT o.WorkOrderNumber, i.ItemNumber, i.ItemName, p.*
+FROM SalWorkOrderServicePackageItem p
+JOIN SalWorkOrder o ON o.ID = p.WorkOrderID
+JOIN InvItem i ON i.ID = p.ItemID
+WHERE o.WorkOrderNumber IN ('WO - TO_11000377', 'WO - TO_11000373', 'WO - TO_11000550')
+ORDER BY o.WorkOrderNumber, i.ItemNumber;
+GO
+
+-- D33
+-- Test case: TC-CD-018, TC-CD-094
+-- Purpose  : Quantity of Package 1 on the Work Order row next to the saved quantity of each part, for the 8 package and the 1 package Work Orders.
+-- Expected : Not stated in the story. Shows if the saved part quantity follows the package quantity.
+-- Status   : Verified (2026-12-23)
+SELECT o.WorkOrderNumber, pk.ItemName AS PackageName, oi.ItemQuantity AS PackageQty, x.PartType, i.ItemNumber, i.ItemName,
+       x.ItemQuantity AS PartQty, x.BaseItemQuantity AS PartBaseQty, x.ItemTotalAmount
+FROM (
+    SELECT 'Item' AS PartType, WorkOrderID, WorkOrderItemID, ItemID, ItemQuantity, BaseItemQuantity, ItemTotalAmount FROM SalWorkOrderServicePackageItem
+    UNION ALL
+    SELECT 'Service item', WorkOrderID, WorkOrderItemID, ItemID, ItemQuantity, BaseItemQuantity, ItemTotalAmount FROM SalWorkOrderServicePackageServiceItem
+) x
+JOIN SalWorkOrder o ON o.ID = x.WorkOrderID
+JOIN SalWorkOrderItem oi ON oi.ID = x.WorkOrderItemID
+JOIN InvItem pk ON pk.ID = oi.ItemID
+JOIN InvItem i ON i.ID = x.ItemID
+WHERE o.WorkOrderNumber IN ('WO - TO_11000377', 'WO - TO_11000373', 'WO - TO_11000550')
+ORDER BY o.WorkOrderNumber, x.PartType, i.ItemNumber;
+GO
+
+-- D34
+-- Test case: TC-CD-012, TC-CD-018, TC-CD-022, TC-CD-094
+-- Purpose  : New Work Orders of 2026-12-23 on 5281DRB and 5282GZT with their saved items and the number of saved package parts.
+-- Expected : Same items, quantities and totals as the cart on the screen.
+-- Status   : Verified (2026-12-23)
+SELECT o.WorkOrderNumber, v.VehiclePlate, s.DocumentStatusName, w.WorkingDayNumber, o.IsShiftedEOD, CONVERT(varchar(19), o.ModifiedOn, 120) AS ModifiedOn,
+       i.ItemNumber, i.ItemName, oi.ItemQuantity, oi.ItemTotalAmount,
+       (SELECT COUNT(*) FROM SalWorkOrderServicePackageItem p WHERE p.WorkOrderItemID = oi.ID) AS PartItems,
+       (SELECT COUNT(*) FROM SalWorkOrderServicePackageServiceItem p WHERE p.WorkOrderItemID = oi.ID) AS ServiceParts
+FROM SalWorkOrder o
+JOIN SalWorkingDay w ON w.ID = o.WorkingDayID
+JOIN GenLkpDocumentStatus s ON s.ID = o.DocumentStatusID
+LEFT JOIN AutVehicle v ON v.ID = o.VehicleID
+LEFT JOIN SalWorkOrderItem oi ON oi.WorkOrderID = o.ID
+LEFT JOIN InvItem i ON i.ID = oi.ItemID
+WHERE o.WorkOrderNumber IN ('WO - TO_11000549', 'WO - TO_11000550', 'WO - TO_11000551', 'WO - TO_11000552')
+ORDER BY o.WorkOrderNumber, i.ItemNumber;
+GO
+
+-- D35
+-- Test case: TC-CD-056, 057, 060, 069, 086 and the repeated close and reopen cases
+-- Purpose  : Working days of Alshellah dated 2026-12-23 as they are now, then every log row of them, oldest first.
+-- Expected : One day only. One log row per open, close and reopen, in order, with the user and the amounts of that moment.
+-- Status   : Verified
+SELECT 'Day now' AS RowType, w.WorkingDayNumber, w.IsClosed, CONVERT(varchar(19), w.CloseDate, 120) AS LogTime, NULL AS UserName, w.OpenBalanceCashAmount AS OpenBal,
+       w.CloseSystemCashAmount AS SystemCash, w.CloseActualCashAmount AS Counted, w.CloseDepositCashAmount AS Deposit, w.CloseLeftCashAmount AS LeftCash, w.WorkingDayNote AS Note
+FROM SalWorkingDay w JOIN GenBranch b ON b.ID = w.BranchID
+WHERE b.BranchName = 'Alshellah' AND w.WorkingDayDate >= '2026-12-23' AND w.WorkingDayDate < '2026-12-24'
+UNION ALL
+SELECT 'Log', w.WorkingDayNumber, l.IsClosed, CONVERT(varchar(19), l.CreatedDate, 120), u.UserName, l.OpenBalanceCashAmount,
+       l.CloseSystemCashAmount, l.CloseActualCashAmount, l.CloseDepositCashAmount, l.CloseLeftCashAmount, NULL
+FROM SalWorkingDayLog l JOIN SalWorkingDay w ON w.ID = l.WorkingDayID JOIN GenBranch b ON b.ID = w.BranchID LEFT JOIN SecSystemUser u ON u.ID = l.SystemUserID
+WHERE b.BranchName = 'Alshellah' AND w.WorkingDayDate >= '2026-12-23' AND w.WorkingDayDate < '2026-12-24'
+ORDER BY RowType, LogTime;
+GO
+
+-- D36
+-- Test case: TC-CD-060, 069 and the repeated close and reopen cases
+-- Purpose  : Counted rows per payment method saved for the day 2026-12-23. Shows if a second close replaces, adds to or repeats the rows of the first close.
+-- Expected : Not stated in the story (question e-20261223-007). The total must equal the money of the day once.
+-- Status   : Verified
+SELECT w.WorkingDayNumber, m.PaymentMethodName, c.*
+FROM SalWorkingDayPaymentCounted c JOIN SalWorkingDay w ON w.ID = c.WorkingDayID JOIN GenBranch b ON b.ID = w.BranchID JOIN GenLkpPaymentMethod m ON m.ID = c.PaymentMethodID
+WHERE b.BranchName = 'Alshellah' AND w.WorkingDayDate >= '2026-12-23' AND w.WorkingDayDate < '2026-12-24'
+ORDER BY m.ID;
+GO
+
+-- D37
+-- Test case: the repeated close and reopen cases
+-- Purpose  : Every payment and refund on the working day 2026-12-23, to calculate the right cash by hand after each cycle.
+-- Expected : Opening 500 + cash receipts - cash refunds = cash of the whole day.
+-- Status   : Verified
+SELECT 'Invoice' AS DocType, i.InvoiceNumber AS DocNumber, CONVERT(varchar(19), i.InvoiceDate, 120) AS DocDate, w.WorkingDayNumber, m.PaymentMethodName, p.PaymentAmount AS Amount
+FROM SalInvoice i JOIN SalWorkingDay w ON w.ID = i.WorkingDayID JOIN GenBranch b ON b.ID = w.BranchID
+JOIN SalInvoiceReceiptInvoice ri ON ri.InvoiceID = i.ID JOIN SalInvoiceReceiptPayment p ON p.InvoiceReceiptID = ri.InvoiceReceiptID JOIN GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE b.BranchName = 'Alshellah' AND w.WorkingDayDate >= '2026-12-23' AND w.WorkingDayDate < '2026-12-24'
+UNION ALL
+SELECT 'Return', r.ReturnNumber, CONVERT(varchar(19), r.ReturnDate, 120), w.WorkingDayNumber, m.PaymentMethodName, -p.PaymentAmount
+FROM SalReturn r JOIN SalWorkingDay w ON w.ID = r.WorkingDayID JOIN GenBranch b ON b.ID = w.BranchID
+JOIN SalReturnReceiptReturn rr ON rr.ReturnID = r.ID JOIN SalReturnReceiptPayment p ON p.ReturnReceiptID = rr.ReturnReceiptID JOIN GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE b.BranchName = 'Alshellah' AND w.WorkingDayDate >= '2026-12-23' AND w.WorkingDayDate < '2026-12-24'
+ORDER BY DocDate;
+GO
+
+-- D38
+-- Test case: TC-CD-050, 084 and the repeated close and reopen cases (return while the working day is closed)
+-- Purpose  : Returns RTN - TO_11000021 and later, with the working day they were saved on and its close time (open and closed days compared).
+-- Expected : No return is saved between a close and the next reopen (story 5.4 and 5.4.1).
+-- Status   : Verified
+SELECT r.ReturnNumber, CONVERT(varchar(19), r.ReturnDate, 120) AS ReturnDate, w.WorkingDayNumber, w.IsClosed AS DayIsClosed,
+       CONVERT(varchar(19), w.CloseDate, 120) AS DayCloseDate, m.PaymentMethodName, p.PaymentAmount
+FROM SalReturn r LEFT JOIN SalWorkingDay w ON w.ID = r.WorkingDayID
+LEFT JOIN SalReturnReceiptReturn rr ON rr.ReturnID = r.ID
+LEFT JOIN SalReturnReceiptPayment p ON p.ReturnReceiptID = rr.ReturnReceiptID
+LEFT JOIN GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE r.ReturnNumber >= 'RTN - TO_11000021' AND r.ReturnNumber < 'RTN - TO_11000060'
+ORDER BY r.ReturnDate DESC;
+GO
+
+-- D39
+-- Test case: TC-CD-056, 069 (flag canceled/removed, story 6.3) and HideNumpadfromClosingDay (story 10.1.5, added 2026-12-23)
+-- Purpose  : Columns of the working day tables, and any column in the database with Numpad in its name.
+-- Expected : A column that marks a close as canceled or removed, and the HideNumpadfromClosingDay setting.
+-- Status   : Verified
+SELECT c.TABLE_NAME, c.COLUMN_NAME, c.DATA_TYPE
+FROM INFORMATION_SCHEMA.COLUMNS c
+WHERE c.TABLE_NAME IN ('SalWorkingDay', 'SalWorkingDayLog') OR c.COLUMN_NAME LIKE '%Numpad%'
+ORDER BY CASE WHEN c.COLUMN_NAME LIKE '%Numpad%' THEN 0 ELSE 1 END, CASE WHEN c.TABLE_NAME = 'SalWorkingDayLog' THEN 1 ELSE 0 END, c.ORDINAL_POSITION;
+GO
+
+-- D40
+-- Test case: TC-CD-022, TC-CD-024, TC-CD-085, TC-CD-100, TC-CD-119
+-- Purpose  : Kept Work Orders and the two Work Orders made for the Keep test: status, working day and shifted columns.
+-- Expected : Before the close IsShiftedEOD is empty; after Keep and close it is 1 with the day it was kept from.
+-- Status   : Written
+SELECT o.WorkOrderNumber, v.VehiclePlate, s.DocumentStatusName, w.WorkingDayNumber, w.IsClosed, o.IsShiftedEOD, f.WorkingDayNumber AS ShiftedFrom, CONVERT(varchar(19), o.ModifiedOn, 120) AS ModifiedOn
+FROM SalWorkOrder o
+JOIN SalWorkingDay w ON w.ID = o.WorkingDayID
+JOIN GenLkpDocumentStatus s ON s.ID = o.DocumentStatusID
+LEFT JOIN AutVehicle v ON v.ID = o.VehicleID
+LEFT JOIN SalWorkingDay f ON f.ID = o.ShiftedFromWorkingDayID
+WHERE o.WorkOrderNumber IN ('WO - TO_11000371', 'WO - TO_11000554', 'WO - TO_11000555', 'WO - TO_11000556')
+ORDER BY o.WorkOrderNumber;
+GO
+
+-- D41
+-- Test case: TC-CD-063, TC-CD-102
+-- Purpose  : Open Cash Drawer rows written on 2026-12-23, with user and reason.
+-- Expected : No row of the user Role while Open Cash Drawer is Deny for its role.
+-- Status   : Written
+SELECT CONVERT(varchar(19), l.CreatedDate, 120) AS CreatedDate, l.SystemUserID, u.UserName, r.CashDrawerReasonName, l.ReasonNote, w.WorkingDayNumber
+FROM SalCashDrawerLog l
+LEFT JOIN SalWorkingDay w ON w.ID = l.WorkingDayID
+LEFT JOIN SecSystemUser u ON u.ID = l.SystemUserID
+LEFT JOIN SalCashDrawerLogReason x ON x.CashDrawerLogID = l.ID
+LEFT JOIN SalLkpCashDrawerReason r ON r.ID = x.CashDrawerReasonID
+WHERE l.CreatedDate >= '2026-12-23'
+ORDER BY l.CreatedDate DESC;
+GO
+
+-- D42
+-- Test case: TC-CD-017, TC-CD-037, TC-CD-063, TC-CD-078, TC-CD-102
+-- Purpose  : Saved permissions of the role Branch Manager for void, net amount, drawer and start balance, on every page.
+-- Expected : During the test type 3 (Deny) on the changed ones; after the restore the same rows as before the test.
+-- Status   : Written
+SELECT b.Name AS RoleName, r.SystemPageID, p.SystemPermissionCode, r.SystemPermissionTypeID, CONVERT(varchar(19), r.ModifiedOn, 120) AS ModifiedOn
+FROM FrmPermissionPolicyRoleBase b
+JOIN SecSystemRolePagePermission r ON r.RoleID = b.ID
+JOIN SecLkpSystemPermission p ON p.ID = r.SystemPermissionID
+WHERE b.Name = 'Branch Manager' AND (r.SystemPageID = 2 OR p.SystemPermissionCode LIKE '%Drawer%' OR p.SystemPermissionCode LIKE '%Balance%')
+ORDER BY r.SystemPageID, p.SystemPermissionCode;
+GO
+
+-- D43
+-- Test case: TC-CD-063
+-- Purpose  : Every column that links a page to a permission, to find on which POS screens Open Cash Drawer exists.
+-- Expected : The table that lists the permissions of each page.
+-- Status   : Written
+SELECT c.TABLE_NAME, c.COLUMN_NAME, c.DATA_TYPE
+FROM INFORMATION_SCHEMA.COLUMNS c
+WHERE c.TABLE_NAME LIKE 'Sec%Page%'
+ORDER BY c.TABLE_NAME, c.ORDINAL_POSITION;
+GO
+
+-- D44
+-- Test case: TC-CD-056, TC-CD-069
+-- Purpose  : Full note of the drawer log row written by a reopen: it keeps the values of the close that is cancelled.
+-- Expected : One row per reopen with the close date, the user and the amounts of the close before.
+-- Status   : Written
+SELECT CONVERT(varchar(19), l.CreatedDate, 120) AS CreatedDate, LEN(l.ReasonNote) AS NoteLength, SUBSTRING(l.ReasonNote, 1, 130) AS Note1, SUBSTRING(l.ReasonNote, 131, 200) AS Note2
+FROM SalCashDrawerLog l
+JOIN SalCashDrawerLogReason x ON x.CashDrawerLogID = l.ID
+JOIN SalLkpCashDrawerReason r ON r.ID = x.CashDrawerReasonID
+WHERE l.CreatedDate >= '2026-12-23' AND r.CashDrawerReasonName = 'Working Day Reopened'
+ORDER BY l.CreatedDate DESC;
+GO
+
+-- D45
+-- Test case: TC-CD-063
+-- Purpose  : Pages on which the permission Open Cash Drawer can be set.
+-- Expected : Only the pages that were set to Deny in the test (1 Open Day, 3 Workorder).
+-- Status   : Written
+SELECT pp.SystemPageID, p.SystemPermissionCode
+FROM SecLkpSystemPagePermission pp
+JOIN SecLkpSystemPermission p ON p.ID = pp.SystemPermissionID
+WHERE p.SystemPermissionCode = 'OpenCashDrawer' OR pp.SystemPageID = 2
+ORDER BY p.SystemPermissionCode, pp.SystemPageID;
+GO

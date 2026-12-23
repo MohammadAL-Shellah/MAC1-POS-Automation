@@ -1,0 +1,166 @@
+Order	Round	Stage	StageName	Step	Case	TCID	Level	Title	Needs	Note
+1	1	1	Sign in and company	S1	REG-APP-001	2263	Smoke	Log in to the company		
+2	1	2	Open the day and bring data from the Portal	S2	REG-APP-002	2264	Smoke	Open the business day with an opening balance		Take the dashboard baseline right after it
+3	1	2	Open the day and bring data from the Portal	S3	REG-PRT-001	2267	Smoke	Portal opens and the Item list loads	Portal	
+4	1	2	Open the day and bring data from the Portal	S4	REG-INT-001	2270	Smoke	New customer and vehicle reach the app	Portal	
+5	1	2	Open the day and bring data from the Portal	S5	REG-APP-003	2265	Smoke	Sync brings a Portal change to the app	Portal	
+6	1	4	Vehicle, customer, mileage and bay	S6	TC-WO-001	2198	Smoke	Open a new WO for an existing vehicle		
+7	1	4	Vehicle, customer, mileage and bay	S7	TC-MIL-002	2903	Smoke	Accept a mileage greater than the last and show the difference		
+8	1	7	Cart, price and discount	S8	TC-WO-010	2206	Smoke	Add a service to the cart		
+9	1	7	Cart, price and discount	S9	TC-WO-020	2215	Smoke	Price comes from the branch default price list		Same line as TC-WO-010
+10	1	7	Cart, price and discount	S10	TC-WO-031	2221	Smoke	Totals for a service and a product		Service and product
+11	1	9	Vehicle Advisory (VIS)	S11	TC-VIS-014	2335	Smoke	Add a compatible customer item to the Work Order		
+12	1	10	Payment	S12	TC-WO-040	2225	Smoke	Pay the full amount in Cash		Pays the cart of TC-WO-031
+13	1	10	Payment	S13	TC-DRW-001	2863	Smoke	Open the drawer for a cash payment with the default mode	Drawer	Same payment as TC-WO-040
+14	1	10	Payment	S14	TC-WO-070	2248	Smoke	Selling a product reduces the stock		Stock query for the invoice of TC-WO-040
+15	1	10	Payment	S15	TC-PM-011	2495	Smoke	Pay a Work Order in full with Tabby, all fields filled		
+16	1	11	Invoice, printing and sharing	S16	TC-WO-053	2237	Smoke	Printed invoice lines and totals	Printer	
+17	1	11	Invoice, printing and sharing	S17	TC-SOC-036	2071	Smoke	Print a document with the configured printer, layout and print count	Printer	
+18	1	12	Service reminder sticker	S18	TC-SST-013	1991	Smoke	Print a manual sticker with mileage and date reminder	Printer	
+19	1	12	Service reminder sticker	S19	TC-SST-038	2016	Smoke	Print stickers automatically after the invoice is confirmed	Printer, Setting	Share Option Configurations, Service Reminder Stickers, Hard Copy: Auto print on. Pay a Work Order with a configured item
+20	1	13	Void and return	S20	TC-WO-065	2247	Smoke	Return an invoice made from a WO		Cash refund limit in QA is 50.00: return the invoice of a cheap service
+21	1	14	Portal check of the run	S21	TC-WO-080	2254	Smoke	Paid WO and invoice appear in the portal	Portal	Work Order and invoice of TC-WO-040
+22	1	14	Portal check of the run	S22	REG-PRT-002	2268	Smoke	Invoice report layout and QR code	Portal, Phone	The phone scans the QR code
+23	1	15	POS Dashboard	S23	TC-POS-005	1890	Smoke	Calculate Overview Daily Sales with discount and returns		Overview: sales
+24	1	15	POS Dashboard	S24	TC-POS-022	1907	Smoke	Calculate expected cash for opening cash, cash sales, and cash refund		Overview: cash
+25	1	15	POS Dashboard	S25	TC-POS-031	1926	Smoke	Calculate Gross Profit from net sales and COGS		Executive Summary
+26	2	1	Sign in and company	1.1	TC-SGN-020	2607	Core	Keep the user logged in after closing and reopening the app		Close and reopen MAC1; log out, then sign in again
+27	2	1	Sign in and company	1.2	TC-GDB-012	2623	Core	Open the Company Dashboard from the company card and keep the last company		
+28	2	1	Sign in and company	1.3	TC-CPR-003	2872	Core	Show the company information	Portal	
+29	2	2	Open the day and bring data from the Portal	2.1	TC-WO-082	2256	Core	New item from the portal reaches the WO catalog	Portal	
+30	2	2	Open the day and bring data from the Portal	2.2	TC-ABT-012	2581	Core	Show the date and time of the last successful synchronization		Read directly after the Sync of TC-WO-082
+31	2	3	Printers and sticker settings	3.1	TC-DSH-005	2945	Full	Block printing when no printer is assigned	Setting	Remove the printer assignment first; uses an invoice of round 1. TC-SOC-032 assigns it again
+32	2	3	Printers and sticker settings	3.2	TC-SOC-012	2047	Full	Printer Name must be unique within the terminal	Printer	
+33	2	3	Printers and sticker settings	3.3	TC-SOC-030	2065	Full	Print Count rejects invalid values	Printer	
+34	2	3	Printers and sticker settings	3.4	TC-SOC-032	2067	Core	Assign a default printer per document	Printer	Leaves the printer assigned for stages 11 and 12
+35	2	3	Printers and sticker settings	3.5	TC-SST-007	1985	Full	Reject a zero or negative reminder period		Invalid values first
+36	2	3	Printers and sticker settings	3.6	TC-SST-003	1981	Core	Save an item with mileage and period reminders		Leaves the item configured for stage 12
+37	2	4	Vehicle, customer, mileage and bay	4.1	TC-WO-003	2200	Full	Search a vehicle by VIN		
+38	2	4	Vehicle, customer, mileage and bay	4.2	TC-VEH-008	2678	Core	Warn about an already registered plate and select the existing vehicle		
+39	2	4	Vehicle, customer, mileage and bay	4.3	TC-VEH-004	2674	Full	Reject a VIN that is not 17 characters		New vehicle form: invalid values first
+40	2	4	Vehicle, customer, mileage and bay	4.4	TC-VEH-015	2685	Full	Accept only past, current and next year		Same form
+41	2	4	Vehicle, customer, mileage and bay	4.5	TC-WO-004	2201	Core	Add a new vehicle and start a WO for it		Same form, now saved with valid values
+42	2	4	Vehicle, customer, mileage and bay	4.6	TC-MOB-009	2643	Full	KSA: reject a number with an invalid network prefix		New customer form: invalid number first
+43	2	4	Vehicle, customer, mileage and bay	4.7	TC-MOB-006	2640	Core	KSA: store a number typed with 05 in the standard format		Same form
+44	2	4	Vehicle, customer, mileage and bay	4.8	TC-CUS-004	2741	Core	Require VAT number and address for a Saudi company customer (ZATCA)		
+45	2	4	Vehicle, customer, mileage and bay	4.9	TC-CUS-014	2751	Core	Use a customer created on the Work Order and sync it		Completes its Work Order, then Sync
+46	2	4	Vehicle, customer, mileage and bay	4.10	TC-MIL-003	2904	Core	Reject a mileage lower than the last		
+47	2	4	Vehicle, customer, mileage and bay	4.11	TC-MIL-008	2909	Core	Override a lower mileage with the permission		User with the override permission
+48	2	4	Vehicle, customer, mileage and bay	4.12	TC-MIL-011	2912	Core	Keep a mileage history and save the mileage type on the WO		Completes a Work Order
+49	2	4	Vehicle, customer, mileage and bay	4.13	TC-BAY-005	2758	Core	Mark a capacity-1 bay as occupied and block a second vehicle	Setting	Bay capacity 1
+50	2	4	Vehicle, customer, mileage and bay	4.14	TC-BAY-006	2759	Core	Return the bay to Available when the service is completed	Setting	Completes the Work Order of TC-BAY-005
+51	2	4	Vehicle, customer, mileage and bay	4.15	TC-BAY-007	2760	Full	Allow unlimited vehicles with capacity 0	Setting	Bay capacity 0; restore the bay after it
+52	2	4	Vehicle, customer, mileage and bay	4.16	TC-WO-064	2246	Full	Two WOs open at the same time		Two open Work Orders
+53	2	5	New items from the Work Order	5.1	TC-IFP-014	2732	Full	Reject a selling price of zero or less		Invalid price first
+54	2	5	New items from the Work Order	5.2	TC-IFP-016	2734	Core	Create the Item, ItemKindProperties and ItemPriceList records on save		Create the run's product, price 50.00 or less, used in stages 6 and 13
+55	2	5	New items from the Work Order	5.3	TC-IFP-007	2725	Full	Accept an empty barcode and reject a duplicate barcode		
+56	2	5	New items from the Work Order	5.4	TC-IFP-017	2735	Core	Show the new active item in the WO list, filters and search		Finds the product of TC-IFP-016
+57	2	5	New items from the Work Order	5.5	TC-IFS-009	2815	Core	Put the price on the WO price list and continue the transaction		
+58	2	6	Opening balance and stock	6.1	TC-OB-004	2839	Full	Block a date before the system start date		
+59	2	6	Opening balance and stock	6.2	TC-OB-017	2852	Core	Submit and create the stock transaction		For the product of TC-IFP-016; note Inventory Value before and after
+60	2	6	Opening balance and stock	6.3	TC-OB-018	2853	Core	Block editing a submitted opening balance		The balance of TC-OB-017
+61	2	6	Opening balance and stock	6.4	TC-OB-019	2854	Full	Block an opening balance for an item already opened or with transactions		The product of TC-OB-017 is now already opened
+62	2	6	Opening balance and stock	6.5	TC-OB-022	2857	Core	Import a valid Excel file		
+63	2	6	Opening balance and stock	6.6	TC-OB-023	2858	Full	Import a file with some invalid rows		
+64	2	6	Opening balance and stock	6.7	TC-WF-002	2897	Core	Use the built-in workflow New > Draft > Submit when EnableWorkflow = No	Setting	EnableWorkflow = No
+65	2	6	Opening balance and stock	6.8	TC-WF-004	2899	Core	Keep mandatory validations and stock integrity with the built-in workflow	Setting	Same setting; restore it after the case
+66	2	6	Opening balance and stock	6.9	TC-ITD-008	2774	Core	Show the real stock quantity and Out of Stock		
+67	2	7	Cart, price and discount	7.1	TC-WO-012	2208	Core	Change the quantity of a line		Cart with one Car Wash line
+68	2	7	Cart, price and discount	7.2	TC-WO-014	2210	Full	Search an item in the catalog		
+69	2	7	Cart, price and discount	7.3	TC-WO-013	2209	Full	Remove a line		Use a cart with a service and a product, as in TC-WO-031
+70	2	7	Cart, price and discount	7.4	TC-WO-021	2216	Core	Price comes from the customer price list		Vehicle with a customer price list
+71	2	7	Cart, price and discount	7.5	TC-ITD-010	2776	Core	Change the price for this voucher only		Price for this voucher only
+72	2	7	Cart, price and discount	7.6	TC-ITD-011	2777	Core	Change the price for all next vouchers		Price for all next vouchers; restore the price
+73	2	7	Cart, price and discount	7.7	TC-ITD-021	2787	Core	Reset the price and keep the screen responsive after changing the unit in the cart		
+74	2	7	Cart, price and discount	7.8	TC-ITD-019	2785	Full	Prevent removing the default unit		
+75	2	7	Cart, price and discount	7.9	TC-WO-024	2219	Core	Discount above Max Discount is refused		Refused discount first
+76	2	7	Cart, price and discount	7.10	TC-WO-033	2223	Core	Totals after a discount		Then the accepted discount
+77	2	8	Service packages	8.1	TC-IFSP-012	2828	Core	Labor Only: price is the sum of the service prices and no items are needed		
+78	2	8	Service packages	8.2	TC-IFSP-007	2823	Full	Block adding the same service twice		
+79	2	8	Service packages	8.3	TC-IFSP-013	2829	Core	Labor & Item: require items for the service and include their value		
+80	2	8	Service packages	8.4	TC-IFSP-014	2830	Core	Apply Editable Qty Yes and No in the Work Order		
+81	2	8	Service packages	8.5	TC-SPS-015	2714	Full	Not allow an item without a defined price		
+82	2	8	Service packages	8.6	TC-SPS-014	2713	Core	Add the completed package to the WO with its tax		
+83	2	8	Service packages	8.7	TC-SPD-004	2805	Core	Keep the package details after saving and reopening the WO		The package of TC-SPS-014
+84	2	9	Vehicle Advisory (VIS)	9.1	TC-VIS-030	2351	Core	Show only compatible items when the filter is enabled		
+85	2	9	Vehicle Advisory (VIS)	9.2	TC-VIS-037	2358	Core	Show the same compatibility in VIS results and the item list		
+86	2	9	Vehicle Advisory (VIS)	9.3	TC-VIS-038	2359	Full	Do not show the tag on items without confirmed compatibility		
+87	2	9	Vehicle Advisory (VIS)	9.4	TC-VIS-046	2367	Core	Show Added to Current WO in green for services in this Work Order		Add a compatible item as in TC-VIS-014
+88	2	9	Vehicle Advisory (VIS)	9.5	TC-VIS-021	2342	Core	Do not create or change customer items from VIS results		Take its item count query before TC-VIS-030
+89	2	9	Vehicle Advisory (VIS)	9.6	TC-VIS-050	2371	Core	Show the completed Work Order in Vehicle History on the next visit		Pay the Work Order first, then open the vehicle again
+90	2	10	Payment	10.1	TC-WO-071	2249	Core	Selling a service does not move stock		Stock query for the service line of the TC-WO-040 invoice
+91	2	10	Payment	10.2	TC-WO-043	2228	Core	Pay one invoice with Cash and Credit Card		Cash and Credit Card
+92	2	10	Payment	10.3	TC-DRW-003	2865	Core	Open the drawer only for cash with mode 'Open when payment method is cash'	Drawer, Setting	One cash and one card sale
+93	2	10	Payment	10.4	TC-DRW-004	2866	Core	Never open the drawer with mode 'Not opened'	Drawer, Setting	Restore the drawer mode after it
+94	2	10	Payment	10.5	TC-PM-002	2486	Core	Each new payment method card shows its icon		
+95	2	10	Payment	10.6	TC-PM-020	2504	Core	Holder Mobile Number rejects letters and a too short number		Invalid mobile number first
+96	2	10	Payment	10.7	TC-PM-026	2510	Core	POS Dashboard Cash tab lists the new methods with their amounts		Note the Cash tab before paying
+97	2	10	Payment	10.8	TC-PM-017	2501	Core	Pay with each new method using the required fields only		
+98	2	10	Payment	10.9	TC-PM-022	2506	Core	Arabic text and special characters in the detail fields are saved as typed		
+99	2	10	Payment	10.10	TC-PM-028	2512	Core	Executive Summary after an invoice paid with a new method		Note the Executive Summary before paying
+100	2	10	Payment	10.11	TC-PM-023	2507	Core	Two different digital methods on one invoice are not allowed		
+101	2	10	Payment	10.12	TC-PM-024	2508	Core	Split one invoice between a new method and Cash		
+102	2	11	Invoice, printing and sharing	11.1	TC-SOC-039	2074	Core	Documents are not printed automatically	Setting	Share Option Configurations, Sales Invoice, Hard Copy: Auto print off before paying; restore it after the case
+103	2	11	Invoice, printing and sharing	11.2	TC-VCL-009	2798	Core	Print a voucher with the template of its type	Printer	
+104	2	11	Invoice, printing and sharing	11.3	TC-SOC-040	2075	Full	Share a document by Email		Customer with an email the tester can open
+105	2	11	Invoice, printing and sharing	11.4	TC-DSH-010	2950	Core	Save & Send the entered mobile to the customer	Phone	Sends a real SMS; test customer only
+106	2	11	Invoice, printing and sharing	11.5	TC-DSH-017	2957	Core	Keep the document status unchanged after sharing		After printing and sending
+107	2	11	Invoice, printing and sharing	11.6	TC-SOC-047	2082	Core	Message when the default printer is unavailable	Printer	Unplug the printer; plug it in again after it
+108	2	12	Service reminder sticker	12.1	TC-SST-012	1990	Core	List only configured items from the Work Order cart	Printer	
+109	2	12	Service reminder sticker	12.2	TC-SST-032	2010	Core	Print a mileage-only sticker without inventing a date	Printer	
+110	2	12	Service reminder sticker	12.3	TC-SST-029	2007	Core	Calculate the next date for a period in days	Printer	
+111	2	12	Service reminder sticker	12.4	TC-SST-034	2012	Core	Request the current mileage when it is missing	Printer	
+112	2	12	Service reminder sticker	12.5	TC-SST-047	2025	Core	Use the product value over the service value in a package	Printer	
+113	2	12	Service reminder sticker	12.6	TC-SST-049	2027	Core	Apply the minimum interval in a package	Printer	
+114	2	12	Service reminder sticker	12.7	TC-SST-018	1996	Full	Show a message when the Work Order has no eligible items	Printer	
+115	2	12	Service reminder sticker	12.8	TC-SST-027	2005	Full	Block printing of an unconfigured item when manual entry is not allowed	Printer	Same Work Order as TC-SST-018
+116	2	12	Service reminder sticker	12.9	TC-SST-039	2017	Core	Do not print stickers automatically when Auto print is off in Share Options	Printer, Setting	Same setting: Auto print off. Restore it after the case
+117	2	13	Void and return	13.1	TC-WO-072	2250	Core	Voided WO does not move stock		Void a Work Order that has a product
+118	2	13	Void and return	13.2	TC-WO-073	2251	Core	Returning a product puts it back in stock		Sell and return the run's product (50.00 or less), so the limit does not block it
+119	2	13	Void and return	13.3	TC-PM-029	2513	Core	Return of an invoice paid with a new method is refunded in Cash only		Invoice of 50.00 or less paid with a digital method
+120	2	14	Portal check of the run	14.1	TC-WO-081	2255	Core	Voided WO shows Cancelled in the portal	Portal	Work Order voided in TC-WO-072
+121	2	14	Portal check of the run	14.2	TC-WO-084	2258	Core	Return made in the app appears in the portal	Portal	Return of TC-WO-065
+122	2	14	Portal check of the run	14.3	REG-PRT-003	2269	Core	Return invoice report layout	Portal	Same return
+123	2	15	POS Dashboard	15.1	TC-POS-007	1892	Core	Exclude ineligible documents from Overview Daily Sales		
+124	2	15	POS Dashboard	15.2	TC-POS-013	1898	Core	Count today's confirmed invoices and fully paid invoices		
+125	2	15	POS Dashboard	15.3	TC-POS-009	1894	Full	Show New Sales when yesterday is zero and today is positive		Possible only when the day before the run had no sales
+126	2	15	POS Dashboard	15.4	TC-POS-017	1902	Core	Count today's Work Orders by current status		Overview: Work Orders
+127	2	15	POS Dashboard	15.5	TC-POS-071	1918	Core	Count Work Orders by creation date and current status		
+128	2	15	POS Dashboard	15.6	TC-POS-074	1921	Core	Calculate Cash Sales Balance and Cash Refunds Balance, including split payments		
+129	2	15	POS Dashboard	15.7	TC-POS-023	1908	Core	Exclude electronic sales and electronic refunds from physical cash		
+130	2	15	POS Dashboard	15.8	TC-POS-027	1912	Core	Calculate payment-method distribution from actual confirmed collections		
+131	2	15	POS Dashboard	15.9	TC-POS-034	1929	Core	Calculate Output VAT net of sales-return VAT		
+132	2	15	POS Dashboard	15.10	TC-POS-035	1930	Core	Calculate Input VAT net of purchase-return VAT		Note Input VAT first, then submit a Purchase Invoice in MAC1 on the run day (Operations, Purchase Invoice: Air Filter 041, 100.00 + VAT 15.00, as in Run 84). Check with G-REG2
+133	2	15	POS Dashboard	15.11	TC-POS-036	1931	Core	Calculate Net VAT Payable		Output VAT minus Input VAT
+134	2	15	POS Dashboard	15.12	TC-POS-029	1924	Full	Calculate current Inventory Value		
+135	2	15	POS Dashboard	15.13	TC-POS-043	1939	Core	Calculate Sales Total Sales, Net Sales, and invoice count		Sales tab
+136	2	15	POS Dashboard	15.14	TC-POS-046	1942	Full	Calculate Refund Amount and Return Rate using return date		
+137	2	15	POS Dashboard	15.15	TC-POS-079	1949	Full	Verify Items and Method values for multi-quantity, multi-line, and split-paid documents		
+138	2	15	POS Dashboard	15.16	TC-POS-078	1948	Full	Include documents on the boundary dates of a custom range		
+139	2	15	POS Dashboard	15.17	TC-POS-058	1961	Core	Calculate Total Payment Received and payment-method breakdown		Cash tab
+140	2	15	POS Dashboard	15.18	TC-POS-086	1966	Core	Apply Cash tab period controls and reject an invalid range		
+141	2	15	POS Dashboard	15.19	TC-POS-019	1904	Core	Classify Overview inventory stock states		Inventory
+142	2	15	POS Dashboard	15.20	TC-POS-063	1968	Core	Classify Inventory stock at minimum, zero, negative, and normal levels		Inventory tab
+143	2	15	POS Dashboard	15.21	TC-POS-087	1972	Full	Exclude inactive items from Inventory counts, value, and grid		Search Air Filter 039 (Cancelled, 50 in stock on 23/12/2026). Check with G-REG1
+144	2	16	Reports	16.1	TC-RPE-003	2919	Core	Daily Sales report: summary and details		
+145	2	16	Reports	16.2	TC-RPE-002	2918	Core	Invoice report: filters, columns and split payments		
+146	2	16	Reports	16.3	TC-WOR-003	2937	Core	Match the WO Detail report count and totals with the database		
+147	2	16	Reports	16.4	TC-WOR-005	2939	Core	Match the WO report lines and totals with the WO		
+148	2	16	Reports	16.5	TC-RPE-006	2922	Core	Inventory Balance report: opening and closing for the period		
+149	2	16	Reports	16.6	TC-RPE-015	2931	Full	Totals cover the whole filtered result and show a no-results message		
+150	2	16	Reports	16.7	TC-RPE-013	2929	Full	Reject Date From after Date To		
+151	2	17	Close the day, then the next day	17.1	TC-CD-025	2423	Core	All payment types in system order		Close the run's day; keep the pending Work Order
+152	2	17	Close the day, then the next day	17.2	TC-RPE-011	2927	Core	End of Day report: closed by and payment totals		End of Day report of the closed day
+153	2	17	Close the day, then the next day	17.3	TC-WO-063	2245	Core	Pending WO is completed on the next day	Next day	Open the new day, then complete the pending Work Order
+154	2	17	Close the day, then the next day	17.4	TC-POS-075	1922	Core	Reduce Expected Cash Balance by a confirmed cash deposit	Next day	Deposit cash of the day closed in TC-CD-025
+155	2	18	Users, OTP and account security	18.1	TC-SST-051	2029	Core	Allow sticker printing only with the Print Service Sticker permission	User Role, Setting	Deny the sticker permission for Branch Manager, test, restore at once
+156	2	18	Users, OTP and account security	18.2	TC-MIL-010	2911	Full	Not offer override to a user without the permission	User Role, Setting	Workorder allowed, mileage override on Deny for Branch Manager, test, restore at once
+157	2	18	Users, OTP and account security	18.3	TC-USR-012	2663	Core	Accept, reject or ignore a join request from the notification	Second user	
+158	2	18	Users, OTP and account security	18.4	TC-USR-008	2659	Core	Block a user and stop their access	User Role	Unblock Role at the end
+159	2	18	Users, OTP and account security	18.5	TC-CUS-009	2746	Core	Change the mobile number after a valid OTP	OTP	
+160	2	18	Users, OTP and account security	18.6	TC-SGN-001	2588	Core	Log in with a registered mobile number and OTP	OTP	
+161	2	18	Users, OTP and account security	18.7	TC-SGN-016	2603	Full	Reject an OTP after its expiry time	OTP	
+162	2	18	Users, OTP and account security	18.8	TC-SGN-019	2606	Core	Change the password and log in with the new one	Second user	Test user only, not the shared QA user
+163	2	18	Users, OTP and account security	18.9	TC-GDB-017	2628	Full	Require the admin PIN before Remove Company		Cancel at the end; the company must stay
+164	2	18	Users, OTP and account security	18.10	TC-ABT-013	2582	Full	Open the About screen while the application is offline	Network off	Run at the PC, not over remote desktop
+165	2	18	Users, OTP and account security	18.11	TC-SGN-009	2596	Full	Show the forgot-password warning after 3 failed password attempts	Second user	Use usernot, never m98 or Role. Locks the account, so it is the very last case

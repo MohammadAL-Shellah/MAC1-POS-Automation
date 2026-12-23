@@ -134,7 +134,7 @@
       "devopsId": 3086,
       "storyId": 1618,
       "title": "MAC1 - Reports - End of Day | Expected Cash is wrong for a closed day (shortage -115.00 that did not happen) and open days are shown as closed",
-      "status": "Active",
+      "status": "Resolved",
       "owner": "Mohammad Alshellah",
       "source": "claude",
       "notes": "v2 rewritten 22/12 (unsaved form, separate Edge window): day 13/11 IsClosed=1 is correct; report Expected 521.50 vs Close Day system cash 406.50 (Cash In 515.00 vs real cash 400.00, R62/R63) gives fake -115.00; open days (IsClosed=0) shown as closed; Open At without AM/PM. Waiting for the user to save.",
@@ -148,7 +148,7 @@
         "severity": "2 - High",
         "screen": "Reports > Cash Management > End of Day"
       },
-      "assignedTo": "Raneen Al Abdalah",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
@@ -169,18 +169,23 @@
           "state": "Active",
           "at": "2026-12-22T12:57:59.403Z",
           "by": "Raneen Al Abdalah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-23T11:12:28.143Z",
+          "by": "Raneen Al Abdalah"
         }
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-23T12:56:15+03:00"
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 3085,
       "storyId": 1618,
       "title": "MAC1 - Reports - Daily Sales Report | Payment Method and Payment Amount are empty, COGS equals Net Sales, Returns and Net Receipt totals are wrong",
-      "status": "Active",
+      "status": "Resolved",
       "owner": "Mohammad Alshellah",
       "source": "claude",
       "notes": "22/12: opened as an UNSAVED new-bug form in Edge for the user (clear text, actual vs expected table, examples from DB R61, annotated screenshots BUG1_1/BUG1_2 in Regression-Run91-1.2.606/bug-drafts). Severity 2 - High, QA Bug Type Happy Scenario, Found in 1.2.606. Waiting for the user to save.",
@@ -194,7 +199,7 @@
         "severity": "2 - High",
         "screen": "Reports > Sales > Daily Sales Report"
       },
-      "assignedTo": "Raneen Al Abdalah",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
@@ -205,11 +210,16 @@
           "state": "Active",
           "at": "2026-12-22T12:57:01.833Z",
           "by": "Raneen Al Abdalah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-23T11:12:17.763Z",
+          "by": "Raneen Al Abdalah"
         }
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-23T12:56:15+03:00"
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
     },
     {
       "source": "claude",
@@ -286,7 +296,7 @@
           "by": "Rahaf Abudelleh"
         }
       ],
-      "refreshedAt": "2026-12-23T12:56:15+03:00"
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
     },
     {
       "source": "claude",
@@ -1400,7 +1410,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-23T12:56:15+03:00"
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
     },
     {
       "source": "claude",
@@ -1412,10 +1422,10 @@
       "timestamp": "2026-12-22T16:34:48+03:00",
       "notes": "",
       "url": null,
-      "status": "open",
+      "status": "answered",
       "question": {
-        "answer": "",
-        "answeredOn": null
+        "answer": "The table exists in the QA database since 2026-12-23 and is filled on Close Day, one row per payment method (queries D16, D19).",
+        "answeredOn": "2026-12-23"
       },
       "id": "e-20261222-076"
     },
@@ -1543,7 +1553,7 @@
       "type": "bug_draft",
       "storyId": 432,
       "title": "MAC1 - Close Day - Cash Deposit | Left in Drawer greater than Total Counted Cash gives a negative Cash to Deposit and Close Day stays enabled",
-      "notes": "Build 1.2.610 (950), day 2026-11-16: Total 910.00, Left 2000, Cash to Deposit -1,090.00. Story 4.3: always > 0. Close Day was NOT clicked, so whether it is refused at that point is not checked yet (TC-CD-041). Evidence: TC-CD-041_ui_left_above_total_negative_deposit.png",
+      "notes": "Not a bug. Executed on 1.2.610 on 2026-12-23 (day 27/11, total 514.00, left 600): Close Day is refused with 'Cash to deposit cannot be negative.' On 22/12 the button had not been clicked. Shot d2711_4_lock_panel",
       "bug": {
         "issueType": "",
         "qaBugType": "Other",
@@ -1554,7 +1564,7 @@
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-12-22T16:50:28+03:00",
       "url": null,
-      "status": "draft",
+      "status": "withdrawn",
       "id": "e-20261222-084"
     },
     {

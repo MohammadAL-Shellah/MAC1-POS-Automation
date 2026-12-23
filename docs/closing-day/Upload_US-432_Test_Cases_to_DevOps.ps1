@@ -4,7 +4,8 @@
 # to their test case, once (skipped when the case already has that file attached).
 # Run without -Apply for a dry run.
 # -Update <ids>: rewrites title, steps, description and tags of those existing cases (for example after a story review).
-param([switch]$Apply, [string[]]$Update)
+# -NoScreenshots: skips part 4. Use it since the runs attach the reference images (cases with attachments must not get more).
+param([switch]$Apply, [string[]]$Update, [switch]$NoScreenshots)
 $ErrorActionPreference = 'Stop'; $D = [string][char]0x2014
 $coll = "https://devops2.minerets.com/DefaultCollection"; $base = "$coll/Shop"
 $plan = 1882; $story = 432
@@ -34,7 +35,8 @@ function DescHtml($c) {
   $h = "<p><b>Story:</b> 432 myShop POS - Closing Day. <b>Group:</b> $(X $c.group). <b>Story section:</b> $(X $c.sec). <b>Category:</b> $(X $c.cat).</p>"
   if ($c.pre.Count) { $h += "<p><b>Preconditions:</b></p><ol>" + (($c.pre | % { "<li>$(X $_)</li>" }) -join '') + "</ol>" }
   $h += "<p><b>DB check:</b> $(X $c.db). SQL file: QA-Database-Reference/Database-Queries/US-432-Closing-Day.sql (run in SSMS).</p>"
-  $h += "<p><b>Screen:</b> labels checked on MAC1 build 1.2.610 (950) on 2026-12-22 (sign-in, open days list, Counted Payment, Cash Deposit). Not seen yet: Void, Complete and Keep buttons, Summary Z-Report, Open Day form. Evidence per execution: annotated POS and SSMS screenshots.</p>"
+  if ([int]$c.id.Substring(6) -ge 106) { $h += "<p><b>Screen:</b> labels checked on MAC1 build 1.2.610 (950) on 2026-12-23. Evidence per execution: annotated POS and SSMS screenshots.</p>" }
+  else { $h += "<p><b>Screen:</b> labels checked on MAC1 build 1.2.610 (950) on 2026-12-22 (sign-in, open days list, Counted Payment, Cash Deposit). Not seen yet: Void, Complete and Keep buttons, Summary Z-Report, Open Day form. Evidence per execution: annotated POS and SSMS screenshots.</p>" }
   if ($c.q -match 'e-\d{8}-\d{3}') { $h += "<p><b>Open question:</b> QA dashboard entry $(X $c.q)</p>" }
   elseif ($c.q) { $h += "<p><b>Open question:</b> $(X $c.q) (QA dashboard entry e-20261207-0$($c.q -replace '\D',''))</p>" }
   $h
@@ -105,6 +107,7 @@ for ($i = 0; $i -lt $add.Count; $i += 20) {
 }
 "suite $suite now has $((Invoke-RestMethod -UseDefaultCredentials -Uri "$base/_apis/test/plans/$plan/suites/$suite/testcases?api-version=5.0").count) cases"
 
+if ($NoScreenshots) { return }
 # 4. Screenshots on the test cases (annotated POS and SSMS images; raw originals stay local)
 foreach ($f in $files) {
   $tc = $f.Name.Substring(0, 9)

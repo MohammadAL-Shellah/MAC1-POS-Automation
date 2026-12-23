@@ -131,7 +131,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-23T12:56:15+03:00"
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
     },
     {
       "source": "claude",
@@ -169,6 +169,627 @@
         "answeredOn": null
       },
       "id": "e-20261223-003"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 432,
+      "title": "MAC1 - Close Day | Returns of another working day with the same date are deducted from the day being closed",
+      "notes": "Build 1.2.610, branch Alshellah. Day 2026-11-19 opened 11:11 (opening 150.00, no invoices or returns): Completed 2, system cash 25.10. Expected 0 and 150.00. The 124.90 are RTN-TO_11000017 (100.00) and RTN-TO_11000018 (24.90) of the other day of 2026-11-19, opened 11:27. Queries B5, D14, D20. Shots d1911a_2_counted, D20, B5",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "2 - High",
+        "screen": "Close Day"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T14:17:25+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261223-004"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 432,
+      "title": "MAC1 - Close Day - Counted Payment | A counted value can be entered for a payment method with zero system amount (bug 1194 is back)",
+      "notes": "Build 1.2.610, day 2026-11-16: Show 7 methods with no vouchers, Tabby (system 0.00), Counted 25 is accepted, Variance +25.00. Closed bug 1194 expects that a method with value zero cannot be clicked. TC-CD-029 (2427). Shot c029_zero_typed",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "3 - Medium",
+        "screen": "Close Day"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T14:30:41+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261223-005"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "After Close Day, Expected Cash Balance drops by the full system cash (16/11: 910.00), not by Cash to Deposit (860.00). Left in Drawer 50.00 is no longer counted although it stays in the drawer. Is this intended? (TC-CD-048, 049)",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T14:32:24+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261223-006"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "A reopened day (07/12, 13/12) shows system cash 0.00 and Cash to Deposit 0.00 on Counted Payment, Cash Deposit and the Lock panel, but the Z-Report and SalWorkingDay show the full 1,299.99 and 820.00. Which values should the second close show? (TC-CD-060)",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T14:32:24+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261223-007"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "Close Day names the payment method 'STC Pay', while GenLkpPaymentMethod and the POS Dashboard name it 'stc Qitaf'. Which name is right? (TC-CD-025)",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T14:32:24+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261223-008"
+    },
+    {
+      "source": "claude",
+      "type": "test_run",
+      "storyId": 432,
+      "title": "US-432 Closing Day run 2 (Test Run 93): 33 cases",
+      "notes": "Test Run 93, plan 1882, suite 2398. Also 5 Inconclusive (TC-CD-026, 028, 041, 048, 049) waiting for business answers. Failed: 008, 032, 043 (draft e-20261223-004), 029 (draft e-20261223-005). Run 92 holds 001 to 003.",
+      "run": {
+        "build": "1.2.610",
+        "pass": 24,
+        "fail": 4,
+        "blocked": 0,
+        "notRun": 69
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T14:40:34+03:00",
+      "url": null,
+      "status": "",
+      "id": "e-20261223-009"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "title": "MAC1 - Workorder | Service package with quantity 8 is charged 8 times but stock goes out for one package only",
+      "notes": "Reproduced on a new WO, build 1.2.610 (950). (1) WO - TO_11000377 / INV - TO_11000380: Package 1 qty 8 charged 4,720.00 (8 x 590.00), stock out for one package. (2) New WO - TO_11000550 / INV - TO_11000381 (5282GZT): Package 1 qty 2 charged 1,180.00, stock out engine oil -f 1, Air Filter 012 4 (2+2), Engine Oil 033 4, Engine Cleaner 048 6 = one package. Saved part quantities do not change when the package quantity goes from 1 to 2 (D33). Only on (1): Air Filter 012 (qty 2) has no stock movement and Air Filter 064 moved 2 while its base quantity is 4. No written rule found for package quantity vs parts. Found during TC-CD-018 and TC-CD-094. Evidence: c018_wo_screen, wo2_cart, wo2_qty2, D31_wo550, D33_2.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "2 - High",
+        "screen": "Workorder"
+      },
+      "devopsId": null,
+      "storyId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T15:08:58+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261223-010"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 432,
+      "title": "MAC1 - Close Day | Complete button is missing when several holding vouchers are selected (Bug 1283 is back)",
+      "notes": "TC-CD-019 Failed on 1.2.610 (950). 22/12: WO - TO_11000373 and WO - TO_11000547 selected, only Keep for next day and Void are shown; with one voucher Complete is shown. Same as closed Bug 1283: reopen it or open a new one, user decides. Evidence: c019_two_selected, c019_row_menu.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "3 - Medium",
+        "screen": "Close Day"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T15:12:45+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261223-011"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "Complete in Holding Vouchers pays and submits the Work Order at once, before Close Day. Should it wait for Close Day like Keep and Void?",
+      "notes": "TC-CD-070, 1.2.610 (950). WO - TO_11000377 became Submitted with INV - TO_11000380 at 15:03:58, day 21/12 was closed at 3:09 PM. Keep and Void are saved only at Close Day.",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T15:12:46+03:00",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261223-012"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 432,
+      "title": "MAC1 - Close Day | Voucher kept for the next day stays on the closed working day and has no label",
+      "notes": "TC-CD-021, 1.2.610 (950). Story 1.3.7.1: Keep moves the vouchers to the next working day and marks them with a label. WO - TO_11000371 kept when 20/12 was closed; 21/12 was already open. DB D28: IsShiftedEOD 1, ShiftedFrom TO_11000056, WorkingDayID still TO_11000056. Not listed in Holding Vouchers of 21/12, WO info Pending 0. It does show in Pending WOs on the Workorder screen and in Vouchers List as New, without a label. Check once more after the next Open Day (24/12) before the user opens it. Evidence: c021_*, D28_2_keep, D28_7_opened, c092_s11000371, c024_*.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "3 - Medium",
+        "screen": "Close Day"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T15:18:37+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261223-013"
+    },
+    {
+      "source": "claude",
+      "type": "test_run",
+      "storyId": 432,
+      "title": "Test Run 94 - US-432 Closing Day run 3",
+      "notes": "13 cases, 48 screenshots. Passed 014, 015, 016, 018, 071, 091. Failed 019 (Bug 1283 back, draft e-20261223-011), 021 and 092 (draft -013), 094 (draft -010), 096 (Bug 3086). Inconclusive 012 and 070 (question -012).",
+      "run": {
+        "build": "1.2.610",
+        "pass": 6,
+        "fail": 5,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T15:27:03+03:00",
+      "url": null,
+      "status": "",
+      "id": "e-20261223-014"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 432,
+      "title": "Cash return is completed while the working day is closed and is saved without a working day",
+      "notes": "Build 1.2.610. 23/12 closed at 15:48:17 (TO_11000059). Return Invoice > Full Return of INV - TO_11000383, Cash, Confirm Return: Return Completed, RTN - TO_11000040, 50.00 at 15:50:02. SalReturn.WorkingDayID is NULL; the 19 returns before it (RTN 21 to 39, made on open days) all have a working day (D38). The closed day kept 1,940.00 while the Dashboard showed 1,890.00. After a reopen the third Z-Report counted the refund (Returned 50.00, system 1,890.00). Story 5.4 and 5.4.1: no transaction after closing until the next working day. A new WO is blocked with 'Working day not opened'. Shots r2_retclosed_*, D38_c3, r2_dash_ret, r3d_5_zreport.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "2 - High",
+        "screen": "Return Invoice"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T15:50:55+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261223-015"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "After the day is closed, should Expected Cash Balance on the Dashboard show the cash left in the drawer? Now it stays at the full cash of the day (1,680.00 after close 1, 1,940.00 after close 2) and drops to Left in Drawer only after a reopen",
+      "notes": "Build 1.2.610, day TO_11000059. Close 1: left 100.00, screen 1,680.00, after reopen 100.00. Close 2: left 60.00, screen 1,940.00.",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T15:50:55+03:00",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261223-016"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "Working day log: which opening balance should the second close save? It saves 500.00 (first opening) although the reopen row has 100.00 and System cash 360.00 is calculated from 100.00",
+      "notes": "SalWorkingDayLog of TO_11000059 (D35): reopen 15:42:06 open 100; close 15:48:17 open 500, system 360, counted 365, deposit 305, left 60.",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T15:50:55+03:00",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261223-017"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 432,
+      "title": "After reopening a day that was closed with a cash difference, system cash does not match the cash left in the drawer and the same difference is shown again",
+      "notes": "Build 1.2.610, TO_11000059. Over: close 2 system 360, counted 365, left 60; reopen log row opening 60.00; refund 50.00, drawer 10.00, but Expected Cash Balance and Counted Payment show 5.00; counting 10.00 shows Over 5.00 again (close 3, left 0). Reopened with an empty drawer and no movement: system cash -5.00, counting 0 shows Over 5.00 a third time (close 4). Short: close 5 system 35, counted 32, left 20; after reopen Expected Cash is 23.00 (drawer 20.00) and counting 20.00 shows Short 3.00 again (close 6). Z-Report and saved day totals stay right (cash 1,930 / 1,927). Copy of -5.00 is accepted by Next and stopped only at Close Day ('Cash to deposit cannot be negative.'). A typed 0 stays '1 method not counted'. The story does not give the rule: confirm before opening the bug. Shots r3_open, r3d_2_counted, r4_open, r4_2_copy_negative, r4_x2, r4_2_zero, r6_open, r6_2_counted, D35_c6.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "3 - Medium",
+        "screen": "Close a Working Day"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T15:54:20+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261223-018"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "After a reopen, should Counted Payment show the whole day or only what came after the last close? Cash shows only the new part, but Hala shows the whole day again (50.00 already counted in the close before)",
+      "notes": "Build 1.2.610, TO_11000059, closes 5 and 6. The saved amount and the Z-Report are not doubled (Hala 50.00). Shots r5c_2_count, r6_2_count, r6c_5_zreport, D36_c6.",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T16:04:05+03:00",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261223-019"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "Should a cash refund be refused when it is more than the cash in the drawer? 40.00 was refunded with 20.00 left in the drawer and Expected Cash Balance became -17.00",
+      "notes": "Build 1.2.610, reopened day TO_11000059, RTN - TO_11000041 of INV - TO_11000385 at 16:05 on 23/12. Shots r7_open, r7_ret40_*, r7_dash_ret.",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T16:06:26+03:00",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261223-020"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "Can only today's working day be reopened, or also an earlier closed day? Open Day on MAC1 offers only the day of today",
+      "notes": "Story 6.1 speaks of a closed working day without saying which one. Build 1.2.610.",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T16:07:30+03:00",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261223-021"
+    },
+    {
+      "source": "claude",
+      "type": "test_run",
+      "storyId": 432,
+      "title": "Test Run 95 - US-432 Closing Day run 4 (close and reopen)",
+      "notes": "9 cases, 32 screenshots. Passed 057, 060, 086. Failed 050, 089 (draft e-20261223-015). Inconclusive 056, 069 (question e-20261222-077), 087, 088 (message text). New cases 106 to 122 are local, waiting for approval.",
+      "run": {
+        "build": "1.2.610",
+        "pass": 3,
+        "fail": 2,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T16:10:21+03:00",
+      "url": null,
+      "status": "",
+      "id": "e-20261223-022"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3304,
+      "storyId": 432,
+      "title": "TC-CD-106 — Reopen does not ask for the opening values again",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-23T16:13:31+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3304",
+      "id": "e-20261223-023",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3305,
+      "storyId": 432,
+      "title": "TC-CD-107 — Close and reopen the same day several times: one working day, one log row per action",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-23T16:13:31+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3305",
+      "id": "e-20261223-024",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3306,
+      "storyId": 432,
+      "title": "TC-CD-108 — Day totals stay right after several closes",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-23T16:13:31+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3306",
+      "id": "e-20261223-025",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3307,
+      "storyId": 432,
+      "title": "TC-CD-109 — Second close after an exact count starts from Left in Drawer",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-23T16:13:32+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3307",
+      "id": "e-20261223-026",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3308,
+      "storyId": 432,
+      "title": "TC-CD-110 — Reopen after a close with cash over",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-23T16:13:32+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3308",
+      "id": "e-20261223-027",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3309,
+      "storyId": 432,
+      "title": "TC-CD-111 — Reopen after a close with cash short",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-23T16:13:32+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3309",
+      "id": "e-20261223-028",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3310,
+      "storyId": 432,
+      "title": "TC-CD-112 — Reopen and close again without any movement, after an exact count",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-23T16:13:32+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3310",
+      "id": "e-20261223-029",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3311,
+      "storyId": 432,
+      "title": "TC-CD-113 — Payment method other than cash is counted once over two closes",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-23T16:13:33+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3311",
+      "id": "e-20261223-030",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3312,
+      "storyId": 432,
+      "title": "TC-CD-114 — Kept Work Order can be used after the reopen and is in the next close",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-23T16:13:33+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3312",
+      "id": "e-20261223-031",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3313,
+      "storyId": 432,
+      "title": "TC-CD-115 — Cash refund on a reopened day",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-23T16:13:33+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3313",
+      "id": "e-20261223-032",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3314,
+      "storyId": 432,
+      "title": "TC-CD-116 — A negative counted amount cannot close the day",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-23T16:13:34+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3314",
+      "id": "e-20261223-033",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3315,
+      "storyId": 432,
+      "title": "TC-CD-117 — Close Day when no day is open",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-23T16:13:34+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3315",
+      "id": "e-20261223-034",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3316,
+      "storyId": 432,
+      "title": "TC-CD-118 — Expected Cash Balance after the last open day is closed",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-23T16:13:34+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3316",
+      "id": "e-20261223-035",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3317,
+      "storyId": 432,
+      "title": "TC-CD-119 — Reopen and second close by another user",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-23T16:13:34+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3317",
+      "id": "e-20261223-036",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3318,
+      "storyId": 432,
+      "title": "TC-CD-120 — HideNumpadfromClosingDay = No (default)",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-23T16:13:34+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3318",
+      "id": "e-20261223-037",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3319,
+      "storyId": 432,
+      "title": "TC-CD-121 — HideNumpadfromClosingDay = Yes",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-23T16:13:35+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3319",
+      "id": "e-20261223-038",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
+    },
+    {
+      "type": "testcase",
+      "devopsId": 3320,
+      "storyId": 432,
+      "title": "TC-CD-122 — Reopen a closed day that is not today",
+      "status": "Design",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-23T16:13:35+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3320",
+      "id": "e-20261223-039",
+      "assignedTo": "Mohammad Al Shellah",
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "test_run",
+      "storyId": 432,
+      "title": "Test Run 96: Closing Day, repeated close and reopen (TC-CD-106 to 118)",
+      "notes": "Test Run 96, 12 cases, 41 screenshots: Passed 106, 107, 108, 109, 113, 114, 115, 116, 117; Inconclusive 110, 111 (draft e-20261223-018), 118 (question e-20261223-016)",
+      "run": {
+        "build": "1.2.610",
+        "pass": 9,
+        "fail": 0,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T16:15:52+03:00",
+      "url": null,
+      "status": "",
+      "id": "e-20261223-040"
     }
   ],
   "team": [
@@ -225,8 +846,8 @@
       "bugsClosed": []
     }
   ],
-  "teamSyncedAt": "2026-12-23T12:56:15+03:00",
-  "mySyncedAt": "2026-12-23T12:56:15+03:00",
+  "teamSyncedAt": "2026-12-23T16:28:18+03:00",
+  "mySyncedAt": "2026-12-23T16:28:18+03:00",
   "storyRefs": {
     "137": {
       "title": "myShop POS - Sign in Screen",
@@ -378,7 +999,7 @@
     },
     "1306": {
       "title": "myShop POS - Company Version Management for Production and Test App",
-      "state": "Active"
+      "state": "Resolved"
     },
     "1326": {
       "title": "MiCAM - AI - Food Dropped and Reused",
@@ -412,8 +1033,16 @@
       "title": "MiCAM - AI - Open Fridge Incident",
       "state": "New"
     },
+    "1718": {
+      "title": "myShop POS - Vehicle Advisory (VIS) in Work Order",
+      "state": "New"
+    },
     "1842": {
       "title": "MiCAM - AI - Sandwich Counting Incident",
+      "state": "New"
+    },
+    "2262": {
+      "title": "myShop POS - Assign technician(s) to WO ",
       "state": "New"
     },
     "2313": {

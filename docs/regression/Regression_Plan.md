@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | Draft 12, 21 December 2026: 55 cases that repeat another case or are very close to it were removed from the suites at the user's request (POS Dashboard cases kept). Now Smoke 25, Core 103, Full 37; see section 16. Draft 11, 21 December 2026: the 101 cases of section 6.10 were added to the DevOps suites (Smoke 2181 +2, Core 2182 +67, Full 2183 +32) at the user's request. Draft 10, 21 December 2026: section 6.10 added, with 101 cases (Smoke 2, Core 67, Full 32) from the 27 Closed POS stories that got test cases on 19/12/2026. Exclusions are in 8.14, 8.21 and 8.22. Draft 9, 14 December 2026: TC-PM-017 (2501), TC-PM-022 (2506) and TC-CD-025 (2423), the retest cases of Bugs 2516, 2517 and 2520, added to Core suite 2182 on DevOps with the user's approval (now 71 cases). Draft 8, 10 December 2026 (evening): Bugs 2516, 2517 and 2520 closed, so TC-PM-017 and 022 moved to Core (local) and TC-CD-025 added as Core (local) for their retest; Run 88 results in 6.9. Draft 7, 10 December 2026: story 2469 scope change (Credit Card with card types, Redeemed Points removed, no second digital method), 6.9 updated, Bugs 2483 and 2484 closed so TC-PM-002 and 020 added to Core suite 2182 (now 68 cases). Draft 6, 8 December 2026: story 2469 (manual payment methods) added in 6.9: 21 cases, 13 of them in the DevOps suites. Draft 5, 1 December 2026: plan trimmed from 253 to 101 cases, see section 14 |
+| Version | Draft 13, 23 December 2026: one run order for all 165 cases, 18 stages in two rounds ([flow/Regression_Flow.md](flow/Regression_Flow.md)); the DevOps suites are ordered the same way. No case added, removed or moved. Draft 12, 21 December 2026: 55 cases that repeat another case or are very close to it were removed from the suites at the user's request (POS Dashboard cases kept). Now Smoke 25, Core 103, Full 37; see section 16. Draft 11, 21 December 2026: the 101 cases of section 6.10 were added to the DevOps suites (Smoke 2181 +2, Core 2182 +67, Full 2183 +32) at the user's request. Draft 10, 21 December 2026: section 6.10 added, with 101 cases (Smoke 2, Core 67, Full 32) from the 27 Closed POS stories that got test cases on 19/12/2026. Exclusions are in 8.14, 8.21 and 8.22. Draft 9, 14 December 2026: TC-PM-017 (2501), TC-PM-022 (2506) and TC-CD-025 (2423), the retest cases of Bugs 2516, 2517 and 2520, added to Core suite 2182 on DevOps with the user's approval (now 71 cases). Draft 8, 10 December 2026 (evening): Bugs 2516, 2517 and 2520 closed, so TC-PM-017 and 022 moved to Core (local) and TC-CD-025 added as Core (local) for their retest; Run 88 results in 6.9. Draft 7, 10 December 2026: story 2469 scope change (Credit Card with card types, Redeemed Points removed, no second digital method), 6.9 updated, Bugs 2483 and 2484 closed so TC-PM-002 and 020 added to Core suite 2182 (now 68 cases). Draft 6, 8 December 2026: story 2469 (manual payment methods) added in 6.9: 21 cases, 13 of them in the DevOps suites. Draft 5, 1 December 2026: plan trimmed from 253 to 101 cases, see section 14 |
 | Owner | QA, myShop (Azure DevOps project Shop) |
 | Applies to | Every MacOne app build and every Portal release in QA |
 | Detailed WO cases | [WO_Smoke_Regression.md](WO_Smoke_Regression.md) |
@@ -14,7 +14,7 @@
 |---|---|
 | 1.1 | Choose the level from section 2 based on the type of release |
 | 1.2 | Prepare the test data in section 4 and run Sync on the MacOne app |
-| 1.3 | Run the areas in the order of section 5: Smoke first. If any Smoke case fails, stop and report, the build is rejected |
+| 1.3 | Run the cases in the order of [flow/Regression_Flow.md](flow/Regression_Flow.md): round 1 is Smoke. If any Smoke case fails, stop and report, the build is rejected. Round 2 is the rest, in the same Test Run |
 | 1.4 | Run the cases listed for the chosen level in each area. A higher level includes all cases of the lower levels |
 | 1.5 | Record the result in section 9 and log the run on the QA dashboard |
 | 1.6 | After the run, update section 8: cases whose bug was fixed move into the plan, new cases are added |
@@ -173,7 +173,7 @@ Removed from the regression suites on 1 December 2026 (still in the story plan):
 | Core | TC-SST-029 | 2007 | Calculate the next date for a period in days |
 | Core | TC-SST-032 | 2010 | Print a mileage-only sticker without inventing a date |
 | Core | TC-SST-034 | 2012 | Request the current mileage when it is missing |
-| Core | TC-SST-039 | 2017 | Do not print automatically for items with Auto Print set to No |
+| Core | TC-SST-039 | 2017 | Do not print stickers automatically when Auto print is off in Share Options |
 | Core | TC-SST-047 | 2025 | Use the product value over the service value in a package |
 | Core | TC-SST-049 | 2027 | Apply the minimum interval in a package |
 | Core | TC-SST-051 | 2029 | Allow sticker printing only with the Print Service Sticker permission |
@@ -471,6 +471,7 @@ Every story that QA tests joins this plan. The steps below are done when the fir
 | 11.2 | Add the story section | Add a subsection under section 6 (MacOne App) or section 7 (Portal) with the story ID, and list the cases per level with their DevOps IDs |
 | 11.3 | Record the exclusions | Cases that fail, have an open bug, are not applicable or wait for a business answer go to section 8 with the reason |
 | 11.4 | Update the summary | Update the counts in section 5 |
+| 11.4a | Add to the flow | Put each new case in its stage in flow/build_flow.py, update the suite counts (EXPECTED) and the case export it reads, and run it. After the cases are on DevOps, run flow/Reorder_Suites.ps1 (with approval) |
 | 11.5 | Add on DevOps | After approval, add the chosen cases to suite Smoke 2181, Core 2182 or Full 2183 in Test Plan 2115 (no tags; the case itself is not edited). Remove a case from its suite when it moves to section 8 |
 | 11.6 | Story not complete | If the main flow is important but the story is not complete, add its cases with the tag `Provisional`, as done for the Workorder |
 
@@ -498,6 +499,9 @@ The plan is also updated when:
 | 12.11 | Bugs 2286, 2288 and 2294 Closed: retest cases 1904, 1936, 1953, 1966, 1918 added to Core and removed from Excluded (8.12a, b, c). Passed in Run 82. Added to Core suite 2182 on DevOps with the user's approval (Core 78 cases) | 25/11/2026 |
 | 12.12 | Bugs 2516, 2517 and 2520 Closed (10/12): retest cases TC-PM-017 (2501), TC-PM-022 (2506) and TC-CD-025 (2423) added to Core suite 2182 on DevOps with the user's approval (Core 71 cases) | 14/12/2026 |
 | 12.13 | 101 cases of the 27 Closed POS stories (section 6.10) added to the suites at the user's request: Smoke 2181 +2 (27), Core 2182 +67 (138), Full 2183 +32 (55). They have not run yet; see the rules in 6.10 | 21/12/2026 |
+| 12.14 | One run order for the 165 cases ([flow/Regression_Flow.md](flow/Regression_Flow.md)), Smoke as a separate first round in the same Test Run, and the cases reordered inside suites 2181, 2182 and 2183. Replaces the order of 12.4. Approved by the user | 23/12/2026 |
+| 12.15 | TC-SST-038 (2016), TC-SST-039 (2017) and TC-SOC-039 (2074): preconditions and notes now name the Auto print flag of Share Option Configurations; title of TC-SST-039 changed. Steps and expected results not changed. Approved by the user | 23/12/2026 |
+| 12.16 | Printer, drawer or OTP not available: the device part counts as Passed by decision of the QA lead, with a fixed comment and its own line in the report (flow file, section 3). Exception to the rule that a Pass needs evidence, for these cases only | 23/12/2026 |
 | 12.9 | Executive Summary in Smoke: TC-POS 031 (1926), 034 (1929), 036 (1931) moved from Core to Smoke, Priority set to 1. Approved by the user | 23/11/2026 |
 
 ## 13. Release day runbook
@@ -511,7 +515,7 @@ Trigger: the user says "run regression" (or "run the regression test"). Follow t
 | 13.1.1 | Read the app build from System & Devices > About, and the Portal version | Every result and bug is tied to a build |
 | 13.1.2 | Run the dashboard sync and list bugs whose status changed since the last run | A closed bug means a retest; an open bug means a known, expected failure |
 | 13.1.3 | Read section 8 (Excluded) and `QA-Database-Reference/Relationship-Knowledge-Base.md` | Know what is out and why |
-| 13.1.4 | Check prerequisites: vehicles 5281DRB and 5282GZT, branch price list items, a real printer and a PDF printer, users with and without sticker permissions, QA database access, a Purchase Invoice in the Portal for Input VAT | Report anything missing before the run starts, not halfway |
+| 13.1.4 | Prepare what section 3 of [flow/Regression_Flow.md](flow/Regression_Flow.md) lists: vehicles 5281DRB and 5282GZT, branch price list items, QA database access, user Role with the permission each case needs, the Purchase Invoice of the run day, printer, drawer and OTP if available | Report anything missing before the run starts, not halfway |
 | 13.1.5 | Create a Test Run on DevOps from Plan 2115 with the build number, and log it on the dashboard (test_run) | Every result is stored in one place |
 | 13.1.6 | Take a dashboard baseline screenshot and run the baseline DB queries | Final figures are compared with the change the run made |
 
@@ -519,9 +523,9 @@ Trigger: the user says "run regression" (or "run the regression test"). Follow t
 
 | No | Level | Order | Stop rule |
 |---|---|---|---|
-| 13.2.1 | Smoke 2181 | Business flow order of the review page, section 3: Login, Open Day, Sync, Work Order, pricing and discount, totals and VAT, Cash and Credit Card, invoice with print and QR, void, return, stock, Portal and reports, dashboard figures | Any failure: stop, report the build as rejected, do not start Core |
-| 13.2.2 | Core 2182 | Same flow order with more detail, then the stock DB check (Stock_chain_check.sql), then Close Day | Continue on failure; report any P1 failure to the user at once |
-| 13.2.3 | Full 2183 | Only when the user asks (major release or go live) | |
+| 13.2.1 | Round 1: Smoke 2181 | The 25 cases in the order of [flow/Regression_Flow.md](flow/Regression_Flow.md), section 4. Prepare section 3 of that file first | Any failure: stop, report the build as rejected, do not start round 2 |
+| 13.2.2 | Round 2: Core 2182 | Section 5 of the same file, stages 1 to 18, without the Full cases. Run the stock DB check (Stock_chain_check.sql) before stage 17 (Close Day) | Continue on failure; report any P1 failure to the user at once |
+| 13.2.3 | Round 2: Full 2183 | Only when the user asks (major release or go live). The Full cases run inside the same stages, together with Core | As Core |
 
 For every case:
 1. Execute it in the visible app.

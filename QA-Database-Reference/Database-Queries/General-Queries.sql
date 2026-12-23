@@ -808,3 +808,32 @@ ORDER BY fk.name;
 SELECT sb.*, s.StoreName
 FROM   InvStoreBranch sb JOIN InvStore s ON s.ID = sb.StoreID
 WHERE  sb.BranchID = 'ff31fb19-e1c3-4f75-834b-7341cfe74817';
+
+-- [G-REG1] start
+-- Used by  : Regression preparation, TC-POS-087 (inactive item that has stock)
+-- Purpose  : Cancelled items (DocumentStatusID 3) with stock left in the two stores of branch Alshellah.
+-- Expected : At least one row. InvItem has no Active column: inactive means Document Status Cancelled.
+-- Status   : Executed 23/12/2026 (sqlcmd): Washer Fluid 001 qty 91, value 991.00; Air Filter 039 qty 50, value 500.00 (Branch Store)
+SELECT i.ItemNumber, i.ItemName, st.DocumentStatusName, s.StoreName,
+       SUM(t.BaseItemQuantity) AS Qty, SUM(t.BaseItemQuantity * t.ItemCost) AS CostValue
+FROM   InvItem i
+JOIN   GenLkpDocumentStatus st ON st.ID = i.DocumentStatusID
+JOIN   InvStoreTransaction t ON t.ItemID = i.ID
+JOIN   InvStore s ON s.ID = t.StoreID
+WHERE  i.DocumentStatusID = 3
+  AND  t.StoreID IN ('621d731d-a397-43a7-aa4d-6dc8be591db7', 'f833caab-dc19-43e6-8c0e-f36b80763596')
+GROUP BY i.ItemNumber, i.ItemName, st.DocumentStatusName, s.StoreName
+HAVING SUM(t.BaseItemQuantity) <> 0
+ORDER BY i.ItemNumber, s.StoreName;
+-- [G-REG1] end
+
+-- [G-REG2] start
+-- Used by  : Regression preparation, TC-POS-035 (Input VAT)
+-- Purpose  : Latest purchase invoices of branch Alshellah with date, status and VAT.
+-- Expected : On the day of the run, one Submitted invoice (DocumentStatusID 2) with VAT dated that day.
+-- Status   : Executed 23/12/2026 (sqlcmd): last Submitted one is PR - TO_11000005 of 02/12/2026, VAT 15.00
+SELECT TOP 5 InvoiceNumber, InvoiceDate, DocumentStatusID, InvoiceTotalAmount, InvoiceTaxAmount
+FROM   ProInvoice
+WHERE  BranchID = 'ff31fb19-e1c3-4f75-834b-7341cfe74817'
+ORDER BY InvoiceDate DESC;
+-- [G-REG2] end

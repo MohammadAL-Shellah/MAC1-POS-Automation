@@ -12,6 +12,8 @@ Review of the changes made to both stories since the test cases were uploaded on
 | 4 | Bugs 2471 to 2474 (2026-12-13) | Two decimals on Counted (2471 Closed), Keep setting with AC (2472 Resolved), Keep applied before Lock Day (2473 Resolved), action messages (2474 Closed) | New cases TC-CD-070 to 072; TC-CD-021 now checks that Keep is applied only after Lock Day |
 | 5 | Sign-in | Since 2026-12-22 the Admin PIN is replaced by the MAC1 user name and password (story section 2) | TC-CD-003 to 007 rewritten; every case now signs in with the MAC1 user |
 | 6 | US 2316 Phase II | WorkingDayMode Opened, cash transfer before EOD, EODClosingType variance check and discrepancy amount moved to Phase II | Question e-20261207-004 answered; these stay Not Tested in 432 |
+| 7 | 128 (2026-12-23, Banan) | 6.1.4 Allow reopen: "open the day without entering the opening values again" | New cases TC-CD-106 to 119 and 122. Works on 1.2.610 |
+| 8 | 129 (2026-12-23, Banan) | New 10.1.5 HideNumpadfromClosingDay (Yes/No (default)) | New cases TC-CD-120 and 121. The setting is not in the QA database on 1.2.610 (D39) |
 
 ## 2. Changes in US-431 Opening Day (revisions 85 to 95, 2026-12-15 and 16)
 

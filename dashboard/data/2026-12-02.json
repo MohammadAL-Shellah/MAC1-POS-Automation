@@ -116,14 +116,14 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-23T12:56:15+03:00"
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 2383,
       "storyId": 1718,
       "title": "MAC1 - VIS | Vehicle History Displays Only Records Related to the Current Branch Instead of All Branches",
-      "status": "New",
+      "status": "Resolved",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-02T12:38:52+03:00",
@@ -136,7 +136,7 @@
         "screen": "WO | VIS"
       },
       "id": "e-20261202-003",
-      "assignedTo": "Haitham Tarakhan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
@@ -162,11 +162,16 @@
           "state": "New",
           "at": "2026-12-20T06:13:53.853Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-23T12:46:37.947Z",
+          "by": "Haitham Tarakhan"
         }
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-23T12:56:15+03:00"
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
     },
     {
       "type": "bug_opened",
@@ -206,7 +211,7 @@
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-23T12:56:15+03:00"
+      "refreshedAt": "2026-12-23T16:28:18+03:00"
     },
     {
       "source": "claude",

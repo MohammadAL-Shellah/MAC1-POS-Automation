@@ -166,6 +166,34 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 | D9 | Day, Close and View permission rows of Role and M98 | SecSystemUser, FrmPermissionPolicyRolePermissionPolicyUser, SecSystemRolePagePermission, SecLkpSystemPermission | SELECT | TC-CD-002 | W E | 2026-12-23 |
 | D10 | Roles of Role, usernot and M98 with IsAdministrative and PermissionPolicy | SecSystemUser, FrmPermissionPolicyRolePermissionPolicyUser, FrmPermissionPolicyRoleBase | SELECT | TC-CD-002 | W E | 2026-12-23 |
 | D11 | Close Day permission rows of Branch Manager during Deny and after the restore | FrmPermissionPolicyRoleBase, SecSystemRolePagePermission, SecLkpSystemPermission | SELECT | TC-CD-002 | W E V | 2026-12-23 |
+| D12 | User, status and shift columns of SalWorkOrder and SalInvoice | INFORMATION_SCHEMA.COLUMNS | SELECT | Preparation | W E | 2026-12-23 |
+| D13 | Pending and completed documents per open day | SalWorkingDay, SalWorkOrder, SalInvoice, SalReturn, GenBranch | SELECT | TC-CD-008, 009, 012, 013 | W E V | 2026-12-23 |
+| D14 | Documents of the first open days by type and status | SalWorkingDay, SalWorkOrder, SalInvoice, SalReturn, GenLkpDocumentStatus | SELECT | TC-CD-008 | W E V | 2026-12-23 |
+| D15 | Drawer log of 2026-11-16 | SalCashDrawerLog, SalWorkingDay, SecSystemUser | SELECT | TC-CD-062 | W E V | 2026-12-23 |
+| D16 | Tables with a WorkingDayID column | system metadata | SELECT | Preparation | W E | 2026-12-23 |
+| D17 | Drawer reasons and notes of 2026-11-16 | SalCashDrawerLog, SalCashDrawerLogReason, SalLkpCashDrawerReason | SELECT | TC-CD-062 | W E V | 2026-12-23 |
+| D18 | Saved close values of the days closed on 2026-12-23 | SalWorkingDay, SalWorkingDayLog, SalWorkingDayPaymentCounted, SalWorkingDayCashCounted | SELECT | TC-CD-026, 039, 040, 045, 083 | W E V | 2026-12-23 |
+| D19 | Counted value per payment method | SalWorkingDayPaymentCounted, SalWorkingDay | SELECT | TC-CD-045 | W E V | 2026-12-23 |
+| D20 | Cash refunds around 2026-11-19 with their working day | SalReturn, SalReturnReceiptReturn, SalReturnReceiptPayment, SalWorkingDay | SELECT | TC-CD-008, 032, 043 | W E V | 2026-12-23 |
+| D21 | System amount per method against receipts and refunds | SalWorkingDayPaymentCounted, SalInvoiceReceiptPayment, SalReturnReceiptPayment | SELECT | TC-CD-032, 072 | W E V (1 difference, draft e-20261223-004) | 2026-12-23 |
+| D22 | Payment methods in system order | GenLkpPaymentMethod | SELECT | TC-CD-025 | W E V | 2026-12-23 |
+| D23 | Close values 23/11 to 23/12 against the End of Day report | SalWorkingDay, GenBranch | SELECT | TC-CD-096 | W E V (mismatch, Bug 3086) | 2026-12-23 |
+| D24 | Receipts and refunds of 2026-12-01 and 02 | SalInvoice, SalReturn, receipts and payments, SalWorkingDay | SELECT | TC-CD-096 | W E | 2026-12-23 |
+| D25 | Paid invoices dated on another day than their working day | SalInvoice, SalInvoiceReceiptPayment, SalWorkingDay | SELECT | TC-CD-096 | W E V | 2026-12-23 |
+| D26 | Cash deposits with their working days | SalBankDeposit, SalBankDepositWorkingDay, SalWorkingDay | SELECT | TC-CD-091 | W E V | 2026-12-23 |
+| D27 | Pending Work Orders on open days | SalWorkOrder, SalWorkOrderItem, SecSystemUser, AutVehicle, SalWorkingDay | SELECT | TC-CD-012, 014 to 024 | W E V | 2026-12-23 |
+| D28 | Status, day and shift of the voucher Work Orders | SalWorkOrder, SalWorkingDay, SalWorkOrderInvoice, SalInvoice, GenLkpDocumentStatus | SELECT | TC-CD-014 to 022, 070, 071, 085, 092 | W E V | 2026-12-23 |
+| D29 | Work Order items with current quantity | SalWorkOrder, SalWorkOrderItem, InvItem, InvStore, InvStoreTransaction | SELECT | TC-CD-014, 018, 094 | W E V | 2026-12-23 |
+| D30 | Invoice of the completed Work Order | SalInvoice, SalWorkingDay, SalInvoiceReceiptInvoice, SalInvoiceReceiptPayment | SELECT | TC-CD-018, 094, 097 | W E V | 2026-12-23 |
+| D31 | Stock movements of the branch store on 2026-12-23 | InvStoreTransaction, InvItem, InvStore, SalInvoice | SELECT | TC-CD-014, 018, 094 | W E V | 2026-12-23 |
+| D32 | Saved package parts of two Work Orders | SalWorkOrderServicePackageItem, SalWorkOrder, InvItem | SELECT | TC-CD-018, 094 | W E V | 2026-12-23 |
+| D33 | Package quantity against part quantities | SalWorkOrderServicePackageItem, SalWorkOrderServicePackageServiceItem, SalWorkOrderItem | SELECT | TC-CD-018, 094 | W E V | 2026-12-23 |
+| D34 | New Work Orders of 2026-12-23 with items and package parts | SalWorkOrder, SalWorkOrderItem, AutVehicle, SalWorkOrderServicePackageItem, SalWorkOrderServicePackageServiceItem | SELECT | TC-CD-012, 018, 022, 094 | W E V | 2026-12-23 |
+| D35 | Working day of 2026-12-23 and every log row of it | SalWorkingDay, SalWorkingDayLog, SecSystemUser | SELECT | TC-CD-056, 057, 060, 069, 086, 106 to 118 | W E V | 2026-12-23 |
+| D36 | Counted rows per payment method of 2026-12-23 | SalWorkingDayPaymentCounted, GenLkpPaymentMethod | SELECT | TC-CD-060, 069, 108, 113 | W E V | 2026-12-23 |
+| D37 | Payments and refunds on the working day 2026-12-23 | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceiptPayment, SalReturn, SalReturnReceiptPayment | SELECT | TC-CD-060, 086, 088, 108, 114 | W E V | 2026-12-23 |
+| D38 | Returns with the working day they were saved on | SalReturn, SalWorkingDay, SalReturnReceiptReturn, SalReturnReceiptPayment | SELECT | TC-CD-050, 089, 115 | W E V | 2026-12-23 |
+| D39 | Columns of the working day tables, and any Numpad column | INFORMATION_SCHEMA.COLUMNS | SELECT | TC-CD-056, 069, 120, 121 | W E V | 2026-12-23 |
 
 ## US-2469 Manual payment methods ([file](Database-Queries/US-2469-Manual-Payment-Methods.sql))
 
@@ -243,6 +271,8 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 | G-RR12 | Regression Runner: Stores of the company (for Settings) | InvStore | SELECT | Settings lookup | W E | 2026-12-17 |
 | G-RR13 | Regression Runner: Branches of the company (for Settings) | GenBranch | SELECT | Settings lookup | W E | 2026-12-17 |
 | G-RR14 | Regression Runner: Returns of an invoice (automatic run, TC-WO-065) | SalReturn, SalInvoice | SELECT | Find the RTN of a returned invoice | W E | 2026-12-17 |
+| G-REG1 | Regression preparation: Cancelled items with stock (TC-POS-087) | InvItem, InvStoreTransaction, InvStore, GenLkpDocumentStatus | SELECT | Find an inactive item that has stock | W E | 2026-12-23 |
+| G-REG2 | Regression preparation: latest purchase invoices and their VAT (TC-POS-035) | ProInvoice | SELECT | Confirm a purchase invoice dated on the day of the run | W E | 2026-12-23 |
 | G-RR15 | Regression Runner: InvStoreBranch keys and the stores of a branch (team readiness Phase 1) | InvStoreBranch, InvStore, sys.columns, sys.indexes, sys.foreign_keys | SELECT | Confirm how stores link to a branch | W E V | 2026-12-19 |
 
 ## Table lookup
