@@ -1,0 +1,12 @@
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-size:9.9pt;line-height:1.47}
+.tight table.small td{padding:1.7px 8px}.box{margin:7px 0}.check{margin:9px 0}
+th,.leg li,td{text-align:start}bdi{unicode-bidi:isolate}
+.band .num{border-right:0;border-left:2px solid #ffffff66;padding-right:0;padding-left:16px}
+ul{padding-left:0;padding-right:20px}
+.steps li{padding:3px 34px 3px 0}.steps li:before{left:auto;right:0}
+.leg li{padding-left:0;padding-right:24px}.leg li:before{left:auto;right:0}
+.box{border-left:0;border-right:5px solid}.map div{border-left:0;border-right:6px solid var(--c)}
+.path{direction:ltr;text-align:right}.path i{margin:0 7px 0 0}
+.flow s,.strip{direction:rtl}.flow s{transform:scaleX(-1)}
+.tocr i{text-align:left}.im{direction:ltr}td.ltr{unicode-bidi:plaintext;text-align:right}
+.cover div[style*="text-align:right"]{text-align:left!important}.cover h1{line-height:1.3}

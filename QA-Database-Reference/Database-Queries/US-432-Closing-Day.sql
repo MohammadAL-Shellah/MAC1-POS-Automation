@@ -1107,7 +1107,7 @@ GO
 -- Test case: TC-CD-022, TC-CD-024, TC-CD-085, TC-CD-100, TC-CD-119
 -- Purpose  : Kept Work Orders and the two Work Orders made for the Keep test: status, working day and shifted columns.
 -- Expected : Before the close IsShiftedEOD is empty; after Keep and close it is 1 with the day it was kept from.
--- Status   : Written
+-- Status   : Verified (2026-12-23)
 SELECT o.WorkOrderNumber, v.VehiclePlate, s.DocumentStatusName, w.WorkingDayNumber, w.IsClosed, o.IsShiftedEOD, f.WorkingDayNumber AS ShiftedFrom, CONVERT(varchar(19), o.ModifiedOn, 120) AS ModifiedOn
 FROM SalWorkOrder o
 JOIN SalWorkingDay w ON w.ID = o.WorkingDayID
@@ -1122,7 +1122,7 @@ GO
 -- Test case: TC-CD-063, TC-CD-102
 -- Purpose  : Open Cash Drawer rows written on 2026-12-23, with user and reason.
 -- Expected : No row of the user Role while Open Cash Drawer is Deny for its role.
--- Status   : Written
+-- Status   : Verified (2026-12-23)
 SELECT CONVERT(varchar(19), l.CreatedDate, 120) AS CreatedDate, l.SystemUserID, u.UserName, r.CashDrawerReasonName, l.ReasonNote, w.WorkingDayNumber
 FROM SalCashDrawerLog l
 LEFT JOIN SalWorkingDay w ON w.ID = l.WorkingDayID
@@ -1137,7 +1137,7 @@ GO
 -- Test case: TC-CD-017, TC-CD-037, TC-CD-063, TC-CD-078, TC-CD-102
 -- Purpose  : Saved permissions of the role Branch Manager for void, net amount, drawer and start balance, on every page.
 -- Expected : During the test type 3 (Deny) on the changed ones; after the restore the same rows as before the test.
--- Status   : Written
+-- Status   : Verified (2026-12-23)
 SELECT b.Name AS RoleName, r.SystemPageID, p.SystemPermissionCode, r.SystemPermissionTypeID, CONVERT(varchar(19), r.ModifiedOn, 120) AS ModifiedOn
 FROM FrmPermissionPolicyRoleBase b
 JOIN SecSystemRolePagePermission r ON r.RoleID = b.ID
@@ -1150,7 +1150,7 @@ GO
 -- Test case: TC-CD-063
 -- Purpose  : Every column that links a page to a permission, to find on which POS screens Open Cash Drawer exists.
 -- Expected : The table that lists the permissions of each page.
--- Status   : Written
+-- Status   : Verified (2026-12-23)
 SELECT c.TABLE_NAME, c.COLUMN_NAME, c.DATA_TYPE
 FROM INFORMATION_SCHEMA.COLUMNS c
 WHERE c.TABLE_NAME LIKE 'Sec%Page%'
@@ -1161,7 +1161,7 @@ GO
 -- Test case: TC-CD-056, TC-CD-069
 -- Purpose  : Full note of the drawer log row written by a reopen: it keeps the values of the close that is cancelled.
 -- Expected : One row per reopen with the close date, the user and the amounts of the close before.
--- Status   : Written
+-- Status   : Verified (2026-12-23)
 SELECT CONVERT(varchar(19), l.CreatedDate, 120) AS CreatedDate, LEN(l.ReasonNote) AS NoteLength, SUBSTRING(l.ReasonNote, 1, 130) AS Note1, SUBSTRING(l.ReasonNote, 131, 200) AS Note2
 FROM SalCashDrawerLog l
 JOIN SalCashDrawerLogReason x ON x.CashDrawerLogID = l.ID
@@ -1174,10 +1174,204 @@ GO
 -- Test case: TC-CD-063
 -- Purpose  : Pages on which the permission Open Cash Drawer can be set.
 -- Expected : Only the pages that were set to Deny in the test (1 Open Day, 3 Workorder).
--- Status   : Written
+-- Status   : Verified (2026-12-23)
 SELECT pp.SystemPageID, p.SystemPermissionCode
 FROM SecLkpSystemPagePermission pp
 JOIN SecLkpSystemPermission p ON p.ID = pp.SystemPermissionID
 WHERE p.SystemPermissionCode = 'OpenCashDrawer' OR pp.SystemPageID = 2
 ORDER BY p.SystemPermissionCode, pp.SystemPageID;
+GO
+
+-- D46
+-- Test case: TC-CD-023, TC-CD-059 (access card)
+-- Purpose  : Which tables and columns hold the access card / PIN code (names only, no codes are read).
+-- Expected : Metadata rows only.
+-- Status   : Verified (2026-12-23)
+SELECT t.TABLE_NAME, c.COLUMN_NAME, c.DATA_TYPE, c.CHARACTER_MAXIMUM_LENGTH AS MaxLen
+FROM INFORMATION_SCHEMA.TABLES t
+JOIN INFORMATION_SCHEMA.COLUMNS c ON c.TABLE_NAME = t.TABLE_NAME
+WHERE t.TABLE_NAME LIKE '%AccessCard%' OR c.COLUMN_NAME LIKE '%AccessCard%'
+   OR c.COLUMN_NAME LIKE '%PinCode%' OR c.COLUMN_NAME LIKE '%PIN'
+ORDER BY t.TABLE_NAME, c.ORDINAL_POSITION;
+GO
+
+-- D47
+-- Test case: TC-CD-023, TC-CD-059 (access card)
+-- Purpose  : One code typed in the test was accepted: is it the PIN of a user? Put the typed code in place of <typed code>.
+-- Expected : A user row when the code is a real PIN; no row means the check accepts a code that belongs to nobody.
+-- Status   : Executed (2026-12-23), code not kept
+SELECT u.ID, u.UserName, u.IsActive, 'code is the PIN of this user' AS Match
+FROM SecSystemUser u
+WHERE u.PinCode = '<typed code>';
+GO
+
+-- D48
+-- Test case: TC-CD-031, 044, 058, 059 and the setting cases
+-- Purpose  : Last log rows of the working day, newest first (D35 shows more rows than one screen).
+-- Expected : One row per close and reopen in the test; no row for a refused reopen.
+-- Status   : Verified (2026-12-23)
+SELECT TOP 10 w.WorkingDayNumber, l.IsClosed, CONVERT(varchar(19), l.CreatedDate, 120) AS LogTime, u.UserName, l.OpenBalanceCashAmount AS OpenBal,
+       l.CloseSystemCashAmount AS SystemCash, l.CloseActualCashAmount AS Counted, l.CloseDepositCashAmount AS Deposit, l.CloseLeftCashAmount AS LeftCash
+FROM SalWorkingDayLog l
+JOIN SalWorkingDay w ON w.ID = l.WorkingDayID
+JOIN GenBranch b ON b.ID = w.BranchID
+LEFT JOIN SecSystemUser u ON u.ID = l.SystemUserID
+WHERE b.BranchName = 'Alshellah'
+ORDER BY l.CreatedDate DESC;
+GO
+
+-- D49
+-- Test case: Preparation (pending work orders at the end of the run)
+-- Purpose  : Columns of the vehicle table, to find the vehicles that QA created.
+-- Expected : Metadata rows only.
+-- Status   : Verified (2026-12-23)
+SELECT c.ORDINAL_POSITION AS Pos, c.COLUMN_NAME, c.DATA_TYPE
+FROM INFORMATION_SCHEMA.COLUMNS c
+WHERE c.TABLE_NAME = 'AutVehicle'
+  AND (c.COLUMN_NAME LIKE '%Plate%' OR c.COLUMN_NAME LIKE 'Created%' OR c.COLUMN_NAME LIKE '%Branch%' OR c.COLUMN_NAME LIKE '%Customer%' OR c.COLUMN_NAME LIKE 'Is%')
+ORDER BY c.ORDINAL_POSITION;
+GO
+
+-- D50
+-- Test case: TC-CD-046, TC-CD-097
+-- Purpose  : Payments dated 2026-12-23 grouped by the working day of the invoice, to compare the printed End Of Day
+--            report (Cash In 7,000.00, Expected Cash 7,410.00) with the Z-Report on the screen (cash 2,090.00).
+-- Expected : Only working day 2026-12-23 counts in its End Of Day report: cash 1,680.00.
+-- Status   : Verified (2026-12-23)
+SELECT w.WorkingDayNumber, CONVERT(varchar(10), w.WorkingDayDate, 120) AS WorkingDay, COUNT(DISTINCT i.ID) AS Invoices,
+       MIN(i.InvoiceNumber) AS FirstInvoice, MAX(i.InvoiceNumber) AS LastInvoice,
+       SUM(CASE WHEN m.PaymentMethodName = 'Cash' THEN p.PaymentAmount ELSE 0 END) AS CashIn,
+       SUM(CASE WHEN m.PaymentMethodName <> 'Cash' THEN p.PaymentAmount ELSE 0 END) AS OtherPayments,
+       SUM(p.PaymentAmount) AS AllPayments
+FROM SalInvoice i JOIN SalWorkingDay w ON w.ID = i.WorkingDayID JOIN GenBranch b ON b.ID = w.BranchID
+JOIN SalInvoiceReceiptInvoice ri ON ri.InvoiceID = i.ID JOIN SalInvoiceReceiptPayment p ON p.InvoiceReceiptID = ri.InvoiceReceiptID
+JOIN GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE b.BranchName = 'Alshellah' AND i.InvoiceDate >= '2026-12-23' AND i.InvoiceDate < '2026-12-24'
+GROUP BY w.WorkingDayNumber, w.WorkingDayDate
+ORDER BY w.WorkingDayDate;
+GO
+
+-- D51
+-- Test case: TC-CD-095 and the pending Work Orders at the end of the run
+-- Purpose  : Last Work Orders of the branch with vehicle, status, total, working day and invoice.
+-- Expected : WO 559 Completed 50.00 with an invoice; WO 560 Voided without an invoice.
+-- Status   : Verified (2026-12-23)
+SELECT TOP 15 o.WorkOrderNumber, v.VehiclePlate, s.DocumentStatusName, o.WorkOrderTotalAmount, CONVERT(varchar(19), o.WorkOrderDate, 120) AS WorkOrderDate, w.WorkingDayNumber, w.IsClosed,
+       (SELECT STRING_AGG(i.InvoiceNumber, ', ') FROM SalWorkOrderInvoice wi JOIN SalInvoice i ON i.ID = wi.InvoiceID WHERE wi.WorkOrderID = o.ID) AS Invoices
+FROM SalWorkOrder o
+JOIN SalWorkingDay w ON w.ID = o.WorkingDayID
+JOIN GenBranch b ON b.ID = w.BranchID
+JOIN GenLkpDocumentStatus s ON s.ID = o.DocumentStatusID
+LEFT JOIN AutVehicle v ON v.ID = o.VehicleID
+WHERE b.BranchName = 'Alshellah'
+ORDER BY o.WorkOrderNumber DESC;
+GO
+
+-- D52
+-- Test case: stock chain check of the run on 2026-12-23
+-- Purpose  : Quantity in and out per item of the branch store on 2026-12-23 against the quantity before the day.
+-- Expected : Quantity before + movement of the day = quantity after; every movement has a document. A service moves no stock.
+-- Status   : Verified (2026-12-23)
+SELECT it.ItemNumber, it.ItemName, CASE WHEN EXISTS (SELECT 1 FROM InvItemService s WHERE s.ID = it.ID) THEN 'Service' ELSE 'Stock item' END AS ItemKind,
+       SUM(CASE WHEN t.DocumentDate < '2026-12-23' THEN t.BaseItemQuantity ELSE 0 END) AS QtyBefore,
+       SUM(CASE WHEN t.DocumentDate >= '2026-12-23' AND t.BaseItemQuantity > 0 THEN t.BaseItemQuantity ELSE 0 END) AS QtyIn,
+       SUM(CASE WHEN t.DocumentDate >= '2026-12-23' AND t.BaseItemQuantity < 0 THEN t.BaseItemQuantity ELSE 0 END) AS QtyOut,
+       SUM(t.BaseItemQuantity) AS QtyAfter,
+       STRING_AGG(CASE WHEN t.DocumentDate >= '2026-12-23' THEN dt.DocumentTypeName + ' ' + CONVERT(varchar(5), t.DocumentDate, 108) END, ', ') AS Movements
+FROM InvStoreTransaction t
+JOIN InvItem it ON it.ID = t.ItemID
+JOIN InvStore st ON st.ID = t.StoreID
+LEFT JOIN GenLkpDocumentType dt ON dt.ID = t.DocumentTypeID
+WHERE st.StoreName = 'Mohammad store - Branch Store'
+GROUP BY it.ID, it.ItemNumber, it.ItemName
+HAVING SUM(CASE WHEN t.DocumentDate >= '2026-12-23' THEN 1 ELSE 0 END) > 0
+ORDER BY it.ItemNumber;
+GO
+
+-- D53
+-- Test case: stock chain check, sales returns of a service
+-- Purpose  : Every stock row of a service item in the branch store, to see which document writes stock for a service.
+-- Expected : No rows, because a service holds no stock.
+-- Status   : Verified (2026-12-23)
+SELECT it.ItemNumber, it.ItemName, dt.DocumentTypeName, CONVERT(varchar(19), t.DocumentDate, 120) AS DocumentDate, t.BaseItemQuantity AS Qty, t.ItemCost
+FROM InvStoreTransaction t
+JOIN InvItem it ON it.ID = t.ItemID
+JOIN InvItemService s ON s.ID = it.ID
+JOIN InvStore st ON st.ID = t.StoreID
+LEFT JOIN GenLkpDocumentType dt ON dt.ID = t.DocumentTypeID
+WHERE st.StoreName = 'Mohammad store - Branch Store'
+ORDER BY t.DocumentDate DESC;
+GO
+
+-- D54
+-- Test case: TC-CD-055
+-- Purpose  : Last working days of the branch with the number of invoices, returns and Work Orders and the values saved at the close,
+--            to find days closed without any transaction and days that were opened while the day before was still open.
+-- Expected : A day without documents closes with 0 or only its opening balance; Opened and Closed show which days were open together.
+-- Status   : Verified (2026-12-23)
+SELECT TOP 18 w.WorkingDayNumber, CONVERT(varchar(10), w.WorkingDayDate, 120) AS DayDate, CONVERT(varchar(16), w.OpenDate, 120) AS Opened, CONVERT(varchar(16), w.CloseDate, 120) AS Closed, w.IsClosed,
+       (SELECT COUNT(*) FROM SalInvoice i WHERE i.WorkingDayID = w.ID) AS Invoices, (SELECT COUNT(*) FROM SalReturn r WHERE r.WorkingDayID = w.ID) AS Returns, (SELECT COUNT(*) FROM SalWorkOrder o WHERE o.WorkingDayID = w.ID) AS WOs,
+       w.OpenBalanceCashAmount AS OpenBal, w.CloseSystemCashAmount AS SystemCash, w.CloseActualCashAmount AS Counted, w.CloseLeftCashAmount AS LeftCash, w.CloseDepositCashAmount AS Deposit
+FROM SalWorkingDay w JOIN GenBranch b ON b.ID = w.BranchID
+WHERE b.BranchName = 'Alshellah'
+ORDER BY w.OpenDate DESC;
+GO
+
+-- D55
+-- Test case: Preparation (5 pending Work Orders asked by the user)
+-- Purpose  : Vehicles of QA customers and the QA vehicles, with the number of open Work Orders (status New).
+-- Expected : At least 5 vehicles without an open Work Order.
+-- Status   : Verified (2026-12-23)
+SELECT v.VehiclePlate, c.CustomerName, v.DocumentStatusID AS VehicleStatus,
+       (SELECT COUNT(*) FROM SalWorkOrder o WHERE o.VehicleID = v.ID AND o.DocumentStatusID = 1) AS OpenWOs
+FROM AutVehicle v
+LEFT JOIN SalCustomer c ON c.ID = v.CustomerID
+WHERE c.CustomerName LIKE 'QA%' OR v.VehiclePlate IN ('5281DRB', '5282GZT', '1111BBB')
+ORDER BY OpenWOs, v.VehiclePlate;
+GO
+
+-- D56
+-- Test case: TC-CD-022, TC-CD-024, TC-CD-051, TC-CD-085
+-- Purpose  : Work Orders kept from 2026-12-23 (and WO 371 kept on 2026-12-20): status, working day, shifted columns and invoice, before and after the next Open Day.
+-- Expected : After the close IsShiftedEOD = 1 and ShiftedFrom = TO_11000059; after the next Open Day the WorkingDayNumber is the new day.
+-- Status   : Verified (2026-12-24)
+SELECT o.WorkOrderNumber, v.VehiclePlate, s.DocumentStatusName, w.WorkingDayNumber, w.IsClosed, o.IsShiftedEOD, f.WorkingDayNumber AS ShiftedFrom, CONVERT(varchar(19), o.ModifiedOn, 120) AS ModifiedOn,
+       (SELECT STRING_AGG(i.InvoiceNumber + ' on ' + iw.WorkingDayNumber, ', ') FROM SalWorkOrderInvoice wi JOIN SalInvoice i ON i.ID = wi.InvoiceID JOIN SalWorkingDay iw ON iw.ID = i.WorkingDayID WHERE wi.WorkOrderID = o.ID) AS Invoices
+FROM SalWorkOrder o
+JOIN SalWorkingDay w ON w.ID = o.WorkingDayID
+JOIN GenLkpDocumentStatus s ON s.ID = o.DocumentStatusID
+LEFT JOIN AutVehicle v ON v.ID = o.VehicleID
+LEFT JOIN SalWorkingDay f ON f.ID = o.ShiftedFromWorkingDayID
+WHERE o.IsShiftedEOD = 1
+   OR o.WorkOrderNumber IN ('WO - TO_11000371', 'WO - TO_11000556', 'WO - TO_11000558', 'WO - TO_11000562', 'WO - TO_11000563', 'WO - TO_11000564', 'WO - TO_11000565', 'WO - TO_11000566')
+ORDER BY o.WorkOrderNumber DESC;
+GO
+
+-- D57
+-- Test case: TC-CD-084
+-- Purpose  : Tables that can hold a user log or event, with their row count, to look for the cancelled start balance.
+-- Expected : A table with a row for the cancellation (story 431, 4.4.2).
+-- Status   : Verified (2026-12-24)
+SELECT t.name AS TableName, SUM(p.rows) AS TableRows, MAX(t.create_date) AS CreatedOn
+FROM sys.tables t
+JOIN sys.partitions p ON p.object_id = t.object_id AND p.index_id IN (0, 1)
+WHERE t.name LIKE '%Log%' OR t.name LIKE '%Audit%' OR t.name LIKE '%History%' OR t.name LIKE '%Event%' OR t.name LIKE '%Session%'
+GROUP BY t.name
+HAVING SUM(p.rows) > 0
+ORDER BY t.name;
+GO
+
+-- D58
+-- Test case: TC-CD-024 (Executive Summary and stock check of the kept Work Order)
+-- Purpose  : Invoice of the kept WO on the new working day, with total, payment method and the number of stock rows made on 2026-12-24.
+-- Expected : INV - TO_11000391 on TO_11000060, total 50.00, Cash 50.00; a service moves no stock (0 rows).
+-- Status   : Verified (2026-12-24)
+SELECT i.InvoiceNumber, w.WorkingDayNumber, CONVERT(varchar(19), i.InvoiceDate, 120) AS InvoiceDate, i.InvoiceTotalAmount, m.PaymentMethodName, p.PaymentAmount,
+       (SELECT COUNT(*) FROM InvStoreTransaction t JOIN InvStore st ON st.ID = t.StoreID WHERE st.StoreName = 'Mohammad store - Branch Store' AND t.DocumentDate >= '2026-12-24') AS StockRowsToday
+FROM SalInvoice i
+JOIN SalWorkingDay w ON w.ID = i.WorkingDayID
+JOIN SalInvoiceReceiptInvoice ri ON ri.InvoiceID = i.ID
+JOIN SalInvoiceReceiptPayment p ON p.InvoiceReceiptID = ri.InvoiceReceiptID
+JOIN GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE i.InvoiceNumber = 'INV - TO_11000391';
 GO

@@ -2284,5 +2284,27 @@
    "Look for a way to reopen the closed day of yesterday (Open Day, Close Day list)."
   ],
   "exp": "Behaves as answered in the question: only today can be reopened, or the earlier day is reopened with the message of 6.1.4 and a log row."
+ },
+ {
+  "id": "TC-CD-123",
+  "title": "Reopen is refused after the working day end time",
+  "group": "H. Reopen and close again",
+  "sec": "6.1.3",
+  "cat": "Setting / Boundary",
+  "db": "SalWorkingDayLog (D48)",
+  "q": "",
+  "pre": [
+   "Allow Open & Close Working Day = Allowed Before End Of Working Time. Note the Working Day End Time."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "In Operational Setting set Working Day End Time a few minutes ahead and save.",
+   "Close the day.",
+   "Before the end time open the menu, click Open Day and click Cancel on the message.",
+   "After the end time click Open Day again.",
+   "Run query D48.",
+   "Set the end time back."
+  ],
+  "exp": "Before the end time the reopen question is shown. After it MAC1 refuses with a message that names the end time, and no log row is written."
  }
 ]

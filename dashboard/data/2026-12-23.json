@@ -131,7 +131,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-23T16:28:18+03:00"
+      "refreshedAt": "2026-12-24T15:17:03+03:00"
     },
     {
       "source": "claude",
@@ -194,7 +194,7 @@
       "type": "bug_draft",
       "storyId": 432,
       "title": "MAC1 - Close Day - Counted Payment | A counted value can be entered for a payment method with zero system amount (bug 1194 is back)",
-      "notes": "Build 1.2.610, day 2026-11-16: Show 7 methods with no vouchers, Tabby (system 0.00), Counted 25 is accepted, Variance +25.00. Closed bug 1194 expects that a method with value zero cannot be clicked. TC-CD-029 (2427). Shot c029_zero_typed",
+      "notes": "Build 1.2.610, day 2026-11-16: Show 7 methods with no vouchers, Tabby (system 0.00), Counted 25 is accepted, Variance +25.00. Closed bug 1194 expects that a method with value zero cannot be clicked. TC-CD-029 (2427). Shot c029_zero_typed CHECK 24/12: Bug 1194 was closed as Will not Fix, comment 06/09/2026 \"Based on business no issue\". Probably not a bug, the user decides.",
       "bug": {
         "issueType": "Incorrect Functionality",
         "qaBugType": "Other",
@@ -303,7 +303,7 @@
       "type": "bug_draft",
       "storyId": 432,
       "title": "MAC1 - Close Day | Complete button is missing when several holding vouchers are selected (Bug 1283 is back)",
-      "notes": "TC-CD-019 Failed on 1.2.610 (950). 22/12: WO - TO_11000373 and WO - TO_11000547 selected, only Keep for next day and Void are shown; with one voucher Complete is shown. Same as closed Bug 1283: reopen it or open a new one, user decides. Evidence: c019_two_selected, c019_row_menu.",
+      "notes": "TC-CD-019 Failed on 1.2.610 (950). 22/12: WO - TO_11000373 and WO - TO_11000547 selected, only Keep for next day and Void are shown; with one voucher Complete is shown. Same as closed Bug 1283: reopen it or open a new one, user decides. Evidence: c019_two_selected, c019_row_menu. CHECK 24/12: Bug 1283 says Complete is hidden on purpose for several vouchers, confirmed 09/09/2026. Probably not a bug, the user decides.",
       "bug": {
         "issueType": "Incorrect Functionality",
         "qaBugType": "Happy Scenario",
@@ -338,8 +338,8 @@
       "source": "claude",
       "type": "bug_draft",
       "storyId": 432,
-      "title": "MAC1 - Close Day | Voucher kept for the next day stays on the closed working day and has no label",
-      "notes": "TC-CD-021, 1.2.610 (950). Story 1.3.7.1: Keep moves the vouchers to the next working day and marks them with a label. WO - TO_11000371 kept when 20/12 was closed; 21/12 was already open. DB D28: IsShiftedEOD 1, ShiftedFrom TO_11000056, WorkingDayID still TO_11000056. Not listed in Holding Vouchers of 21/12, WO info Pending 0. It does show in Pending WOs on the Workorder screen and in Vouchers List as New, without a label. Check once more after the next Open Day (24/12) before the user opens it. Evidence: c021_*, D28_2_keep, D28_7_opened, c092_s11000371, c024_*.",
+      "title": "MAC1 - Close Day | Voucher kept for the next day has no shifted label on the next working day",
+      "notes": "CORRECTED on 24/12 after the next Open Day: the kept vouchers DO move. All 8 pending WOs (371, 556, 558, 562 to 566) moved to TO_11000060 when 24/12 was opened (DB D56). What stays wrong: 1) no label on the new day in WO info, Vouchers List or the Workorder screen (story 1.3.7.1); IsShiftedEOD goes back to 0 at Open Day. 2) When a later day is already open at the close, the voucher stays on the closed day until the next Open Day: WO 371 kept from 20/12 while 21/12 was open, moved only on 24/12. TC-CD-021, 022, 024, 085, 092, 1.2.610 (950). Evidence: c021_*, D28_*, TC-CD-022_*, TC-CD-024_*, TC-CD-085_*.",
       "bug": {
         "issueType": "Incorrect Functionality",
         "qaBugType": "Happy Scenario",
@@ -431,7 +431,7 @@
       "type": "bug_draft",
       "storyId": 432,
       "title": "After reopening a day that was closed with a cash difference, system cash does not match the cash left in the drawer and the same difference is shown again",
-      "notes": "Build 1.2.610, TO_11000059. Over: close 2 system 360, counted 365, left 60; reopen log row opening 60.00; refund 50.00, drawer 10.00, but Expected Cash Balance and Counted Payment show 5.00; counting 10.00 shows Over 5.00 again (close 3, left 0). Reopened with an empty drawer and no movement: system cash -5.00, counting 0 shows Over 5.00 a third time (close 4). Short: close 5 system 35, counted 32, left 20; after reopen Expected Cash is 23.00 (drawer 20.00) and counting 20.00 shows Short 3.00 again (close 6). Z-Report and saved day totals stay right (cash 1,930 / 1,927). Copy of -5.00 is accepted by Next and stopped only at Close Day ('Cash to deposit cannot be negative.'). A typed 0 stays '1 method not counted'. The story does not give the rule: confirm before opening the bug. Shots r3_open, r3d_2_counted, r4_open, r4_2_copy_negative, r4_x2, r4_2_zero, r6_open, r6_2_counted, D35_c6.",
+      "notes": "Build 1.2.610, TO_11000059. Over: close 2 system 360, counted 365, left 60; reopen log row opening 60.00; refund 50.00, drawer 10.00, but Expected Cash Balance and Counted Payment show 5.00; counting 10.00 shows Over 5.00 again (close 3, left 0). Reopened with an empty drawer and no movement: system cash -5.00, counting 0 shows Over 5.00 a third time (close 4). Short: close 5 system 35, counted 32, left 20; after reopen Expected Cash is 23.00 (drawer 20.00) and counting 20.00 shows Short 3.00 again (close 6). Z-Report and saved day totals stay right (cash 1,930 / 1,927). Copy of -5.00 is accepted by Next and stopped only at Close Day ('Cash to deposit cannot be negative.'). A typed 0 stays '1 method not counted'. The story does not give the rule: confirm before opening the bug. Shots r3_open, r3d_2_counted, r4_open, r4_2_copy_negative, r4_x2, r4_2_zero, r6_open, r6_2_counted, D35_c6. CHECK 24/12: Bug 1852 (Resolved, 1.2.467) is about the expected balance after a reopen. Confirm the rule first.",
       "bug": {
         "issueType": "Incorrect Functionality",
         "qaBugType": "Other",
@@ -790,6 +790,151 @@
       "url": null,
       "status": "",
       "id": "e-20261223-040"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 432,
+      "title": "Close Day: a user without the Open Cash Drawer permission can open the cash drawer",
+      "notes": "Build 1.2.610, TC-CD-063 and TC-CD-102. Open Cash Drawer = Deny for the role on all pages that have it (Open Day, Workorder, Return Invoice; DB D42, D45). User Role opens the drawer from Counted Payment, no message, rows 2026-12-23 16:46:30 and 17:00:52 in SalCashDrawerLog (DB D41). The Close Day page has no Open Cash Drawer permission to set. Severity to be confirmed by the user.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "2 - High",
+        "screen": "Close Day"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T17:01:30+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261223-041"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "Closing Day 6.3: a reopen writes a 'Working Day Reopened' row in SalCashDrawerLog with the values of the close before. Is this the canceled/removed mark, or is a flag on the close row in SalWorkingDayLog needed?",
+      "notes": "Same subject as e-20261222-077. DB D44",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T17:01:30+03:00",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261223-042"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "HideNetCash = Yes: should the hidden system amounts still be readable another way? The electronic methods are prefilled with the system amount in Counted, and 'Counted cash is lower than calculated cash.' appears when the cash differs.",
+      "notes": "Seen 2026-12-23 on 1.2.610 (950), TC-CD-031/044. System amount, copy icon and Variance are hidden, the Z-Report shows ***. Story 2.4 and 5.1.15 do not mention the prefill or the message.",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T17:21:24+03:00",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261223-043"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "Access card code: the user PIN is stored as plain text in SecSystemUser.PinCode. Is that intended?",
+      "notes": "Seen 2026-12-23 while testing TC-CD-023 and 059. Codes of users were not read; one typed code was matched to the QA user. No limit on wrong codes was reached in 4 tries.",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T17:21:24+03:00",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261223-044"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "Daily Sales Report: should an invoice of a WO completed at Close Day be counted on its working day or on the invoice date?",
+      "notes": "TC-CD-097, 2026-12-23. INV - TO_11000380 (5,320.00) belongs to working day 21/12 (TO_11000057) but the report shows it on 23/12 only; To Date 21/12 gives 'No data available'. So the report of 23/12 is 7,009.99, the Z-Report and Dashboard of 23/12 are 1,689.99. Payment Method is empty and Paid Amount 0.00 on every row (draft e-20261221-012). Same date rule as in Bug 3086 (End of Day report).",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T17:52:01+03:00",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261223-045"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 432,
+      "title": "MAC1 - Close Day | Printed End Of Day report does not match the Z-Report on the screen (adds invoices of another working day)",
+      "notes": "Same report and same kind of error as Bug 3086 (state Resolved on 23/12): decide between reopening 3086 and a new bug. TC-CD-046, 1.2.610. Day TO_11000059 (23/12): screen shows cash 2,090.00, variance 0.00; printed report shows Expected Cash 7,410.00, Actual 2,090.00, Difference -5,320.00. The extra 5,320.00 is INV - TO_11000380 of working day 21/12 paid on 23/12 (query D50). The printed Cash Sales 7,149.99 also includes 149.99 of other payment methods. CHECK 24/12: Bug 3086 is fixed in 2026.12.23.4, this test was on Portal 2026.12.23.1. Retest before opening.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "2 - High",
+        "screen": "Close Day"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T18:03:51+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261223-046"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "title": "MAC1 - Invoice Return | Returning a service adds quantity to the stock",
+      "notes": "Found in the stock check of story 432 on 23/12, 1.2.610. RTN 40 and RTN 41 returned services QA Run91 Service and QA_SST AC Check: each got +1 in InvStoreTransaction (Sales Return) although the sale of a service writes no stock row (queries D52, D53). CHECK 24/12: same as draft e-20261120-007, closed by the user as not needed on 25/11/2026.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "3 - Medium",
+        "screen": "Return Invoice"
+      },
+      "devopsId": null,
+      "storyId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T18:03:51+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261223-047"
+    },
+    {
+      "source": "claude",
+      "type": "test_run",
+      "storyId": 432,
+      "title": "Test Run 97: Closing Day, settings, access card, permissions, reminder, Portal and reports",
+      "notes": "Test Run 97, 36 cases, 108 screenshots: Passed 23; Failed 046 (draft e-20261223-046), 063 and 102 (draft e-20261223-041); Inconclusive 090, 093, 097, 122; Blocked 005, 006, 054, 099 (network cable), 104 (second terminal), 121 (setting missing)",
+      "run": {
+        "build": "1.2.610",
+        "pass": 23,
+        "fail": 3,
+        "blocked": 6,
+        "notRun": 0
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-23T18:13:57+03:00",
+      "url": null,
+      "status": "",
+      "id": "e-20261223-048"
     }
   ],
   "team": [

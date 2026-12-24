@@ -1,0 +1,520 @@
+{
+  "date": "2026-12-24",
+  "entries": [
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 432,
+      "title": "MAC1 - Open Day | No message after login on a new day while the previous day is still open",
+      "notes": "TC-CD-051, 1.2.610 (950), 24/12 00:03. Story 431 items 1 to 3.2: after login on a new working day the system checks the previous day and shows the message. Actual: day 23/12 (TO_11000059) open, log out and log in on 24/12: the Dashboard opens with no message. The message comes only after Menu > Open Day. Evidence: TC-CD-051_*.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "3 - Medium",
+        "screen": "Open Day"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-24T00:26:23+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261224-001"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 432,
+      "title": "MAC1 - Open Day | A user without the Edit Start Balance permission can change Start Cash Balance (Bug 1408 is back)",
+      "notes": "TC-CD-078, 1.2.610 (950). Same as Bug 1408 (Closed): decide between reopening 1408 and a new bug. Edit Start Balance = Deny for Branch Manager (DB D42 type 3). User Role changes 500.00 to 5,001.00 with the keypad, no refusal. Not saved on purpose: Open shift was not pressed, so a check at save time is not proven. Evidence: TC-CD-078_*.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "3 - Medium",
+        "screen": "Open Day"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-24T00:26:23+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261224-002"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 432,
+      "title": "MAC1 - Open Day | Previous day not closed: a user without Close Working Day gets the same options as an authorised user and no access card is asked",
+      "notes": "TC-CD-082, 1.2.610 (950). Close Working Day = Deny for Branch Manager (DB D42). Story 431 3.2.2: message 'Previous Day Not Closed. Contact your Administrator to close or continue.', Continue with access card, Cancel. Actual: MustCloseDayBeforeOpening = No: 'Previous Day Not Closed, Are you sure to continue?' with Close Day, Continue without closing, Cancel; Continue opens the start balance screen with no access card. Setting = Yes: 'Close it before opening a new day.' with Close Day and Cancel. Right: Close Day itself is refused for this user. Evidence: TC-CD-082_*. CHECK 24/12: same as Bug 1312 (Resolved, last comment asks for a recheck with a non admin user). Better to reopen 1312.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "3 - Medium",
+        "screen": "Open Day"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-24T00:26:23+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261224-003"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "Previous day not closed (431 3.2): which texts and buttons are right? The authorised user gets 'Are you sure to continue?' instead of 'do you want to close?', Continue without closing asks no access card, and after closing the day MAC1 returns to the Dashboard instead of going on to Open Day (TC-CD-079, 080)",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-24T00:26:23+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261224-004"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "MustCloseDayBeforeOpening = Yes: 431 3.2.1.1 applies 3.2.2 and 3.2.3, which include Continue with access card, but MAC1 offers only Close Day and Cancel. Is a full block right? (TC-CD-081)",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-24T00:26:24+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261224-005"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "Cancel of the start balance screen (431 4.4.2): where is the event recorded? No row in SalWorkingDayLog and no other user log table found (queries C6, D57) (TC-CD-084)",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-24T00:26:24+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261224-006"
+    },
+    {
+      "source": "claude",
+      "type": "test_run",
+      "storyId": 432,
+      "title": "Test Run 98: Closing Day, next working day, Open Day and kept vouchers",
+      "notes": "16 cases: 4 Passed (052, 068, 074, 081), 6 Failed (022, 024, 051, 078, 082, 085), 6 Inconclusive (075, 076, 077, 079, 080, 084). 67 screenshots. All 122 DevOps cases of the story now have a result (6 Blocked).",
+      "run": {
+        "build": "1.2.610",
+        "pass": 4,
+        "fail": 6,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-24T00:28:40+03:00",
+      "url": null,
+      "status": "",
+      "id": "e-20261224-007"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "Display Lift Cash Balance = No: should the cash left still be added to the start balance? MAC1 hides Lift in drawer but still adds it (TC-CD-076)",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-24T00:55:34+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261224-008"
+    },
+    {
+      "source": "claude",
+      "type": "story",
+      "devopsId": 1306,
+      "title": "myShop POS - Company Version Management for Production and Test App",
+      "notes": "Step 1: story, history and task 1803 read. MAC1 1.2.614, Portal 2026.12.23.5",
+      "storyId": 1306,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-24T14:51:26+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1306",
+      "status": "Resolved",
+      "id": "e-20261224-009",
+      "assignedTo": "Mohammad Zaini",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-09-09T11:12:12.513Z",
+          "by": "Banan H. Al Rahamneh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-10-21T05:50:27.907Z",
+          "by": "Mohammad Zaini"
+        },
+        {
+          "state": "New",
+          "at": "2026-10-27T07:07:35.61Z",
+          "by": "Mohammad Zaini"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-22T06:54:03.61Z",
+          "by": "Mohammad Zaini"
+        },
+        {
+          "state": "New",
+          "at": "2026-12-06T06:44:24.103Z",
+          "by": "Mohammad Zaini"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-16T11:08:18.47Z",
+          "by": "Mohammad Zaini"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-23T12:18:14.167Z",
+          "by": "Mohammad Zaini"
+        }
+      ],
+      "refreshedAt": "2026-12-24T15:17:03+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "story",
+      "devopsId": 2313,
+      "title": "myShop POS/Portal - Update Product feature",
+      "notes": "Step 1: story, history, comment and task 2470 read. MAC1 1.2.614, Portal 2026.12.23.5",
+      "storyId": 2313,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-24T14:51:27+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2313",
+      "status": "Resolved",
+      "id": "e-20261224-010",
+      "assignedTo": "Eslam Khalailh",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-11-29T10:19:04.05Z",
+          "by": "Banan H. Al Rahamneh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-03T07:40:31Z",
+          "by": "Mohammad Zaini"
+        },
+        {
+          "state": "New",
+          "at": "2026-12-10T13:12:00.42Z",
+          "by": "Mohammad Zaini"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-14T05:50:09.61Z",
+          "by": "Mohammad Zaini"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-15T12:55:59.017Z",
+          "by": "Mohammad Zaini"
+        },
+        {
+          "state": "New",
+          "at": "2026-12-16T07:26:21.77Z",
+          "by": "Mohammad Zaini"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-16T07:26:42.507Z",
+          "by": "Mohammad Zaini"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-21T11:24:03.16Z",
+          "by": "Mohammad Zaini"
+        }
+      ],
+      "refreshedAt": "2026-12-24T15:17:03+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 2313,
+      "title": "Product Environment: the story asks for 4 tabs (Product Updates, Update Components, Test Environment Configuration, Backup Configuration), build 1.2.614 shows one page. Are the other three in scope of this story, and what are their fields?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-24T14:51:27+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261224-011"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 2313,
+      "title": "Rollback: does it also return the database, and what happens to invoices and work orders created after the update?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-24T14:51:27+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261224-012"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 2313,
+      "title": "If an environment update fails, does the Portal come back to work or stay on the maintenance page?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-24T14:51:28+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261224-013"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 2313,
+      "title": "Update clicked twice cancels the old request: is this for the environment update, the terminal update, or both? Can a database update that already started be cancelled?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-24T14:51:28+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261224-014"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 2313,
+      "title": "Which POS operations are blocked during maintenance, and is offline selling allowed?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-24T14:51:28+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261224-015"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 1306,
+      "title": "Minimum version (2313 and 1306): can the forced update interrupt an open invoice or work order, or does it wait for the home page?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-24T14:51:29+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261224-016"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 1306,
+      "title": "Schedule Update depends on story 2176, which is still New. Is scheduling out of scope of 1306 for this release?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-24T14:51:29+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261224-017"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 1306,
+      "title": "Navigation: the story says Master Portal > Companies > Company Profile > Version Management, the build has it in MAC1 > Company Profile > Product Versioning Management. Which one is right, or both?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-24T14:51:29+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261224-018"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 1306,
+      "title": "Test section modes: the story says Latest Always and Current Version, the build shows Always Get the Latest Version and Select Version Number. Which is right?",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-24T14:51:30+03:00",
+      "notes": "",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261224-019"
+    }
+  ],
+  "team": [
+    {
+      "name": "Rahaf Abdullah",
+      "stories": [],
+      "testcases": [],
+      "bugsOpened": [],
+      "bugsClosed": []
+    },
+    {
+      "name": "Ahmad Hayajneh",
+      "stories": [],
+      "testcases": [],
+      "bugsOpened": [],
+      "bugsClosed": []
+    }
+  ],
+  "teamSyncedAt": "2026-12-24T15:17:03+03:00",
+  "mySyncedAt": "2026-12-24T15:17:03+03:00",
+  "storyRefs": {
+    "180": {
+      "title": "myShop POS - Purchase Invoice",
+      "state": "Resolved"
+    },
+    "286": {
+      "title": "MiCAM - AI - Vehicle Entry Incident",
+      "state": "New"
+    },
+    "325": {
+      "title": "MiCAM - AI - Vehicle Exit Incident",
+      "state": "New"
+    },
+    "327": {
+      "title": "MiCAM - AI - Freon Start Service Incident",
+      "state": "Active"
+    },
+    "330": {
+      "title": "MiCAM - AI - Flush Engine Start Service Incident",
+      "state": "Active"
+    },
+    "331": {
+      "title": "MiCAM - AI - Flush Engine End Service Incident",
+      "state": "Active"
+    },
+    "332": {
+      "title": "MiCAM - AI - ATF Start Service Incident",
+      "state": "Active"
+    },
+    "333": {
+      "title": "MiCAM - AI - ATF End Service Incident",
+      "state": "Active"
+    },
+    "432": {
+      "title": "myShop POS - Closing Day",
+      "state": "Resolved"
+    },
+    "493": {
+      "title": "myShop POS - WO - Discount Screen",
+      "state": "Active"
+    },
+    "611": {
+      "title": "MiCAM - Enhancment on Incident managment",
+      "state": "Resolved"
+    },
+    "617": {
+      "title": "myShop Portal - E invoice KSA Onboarding EGS units ",
+      "state": "New"
+    },
+    "990": {
+      "title": "myShop POS - Manual Stock Adjustment",
+      "state": "Active"
+    },
+    "1041": {
+      "title": "myShop POS -  Share option Configurations & document assignment ",
+      "state": "Closed"
+    },
+    "1306": {
+      "title": "myShop POS - Company Version Management for Production and Test App",
+      "state": "Resolved"
+    },
+    "1624": {
+      "title": "myShop POS - Vehicle Service Reminder (Sticker Printing)",
+      "state": "Closed"
+    },
+    "1636": {
+      "title": "MiCAM - AI - Open Fridge Incident",
+      "state": "New"
+    },
+    "1718": {
+      "title": "myShop POS - Vehicle Advisory (VIS) in Work Order",
+      "state": "New"
+    },
+    "2262": {
+      "title": "myShop POS - Assign technician(s) to WO ",
+      "state": "New"
+    },
+    "2313": {
+      "title": "myShop POS/Portal - Update Product feature",
+      "state": "Resolved"
+    },
+    "2972": {
+      "title": "MiCAM - AI - Freon End Service Incident",
+      "state": "New"
+    },
+    "3301": {
+      "title": "MiCAM - App - Add Configurations per incident",
+      "state": "New"
+    }
+  }
+}

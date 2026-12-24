@@ -161,6 +161,7 @@
 | TC-CD-120 | 3318 | HideNumpadfromClosingDay = No (default) | 10.1.5 (rev 129) | Setting / Positive |  |
 | TC-CD-121 | 3319 | HideNumpadfromClosingDay = Yes | 10.1.5 (rev 129) | Setting / Alternative |  |
 | TC-CD-122 | 3320 | Reopen a closed day that is not today | 6.1 | State | e-20261223-021 |
+| TC-CD-123 | not uploaded | Reopen is refused after the working day end time | 6.1.3 | Setting / Boundary | |
 
 ## Coverage matrix
 

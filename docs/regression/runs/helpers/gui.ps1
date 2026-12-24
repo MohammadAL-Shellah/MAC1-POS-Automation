@@ -4,7 +4,7 @@ Add-Type 'using System;using System.Runtime.InteropServices;public class FG{[Dll
 $script:H=(Get-Process Minerets.Shop.MacOne | ? {$_.MainWindowHandle -ne 0} | select -First 1).MainWindowHandle
 function Guard { if([FG]::GetForegroundWindow() -ne $script:H){ throw 'MAC1 is not in front: stopped' } }
 function Start-M { $t=Get-Date; while([FG]::Idle() -lt 4){ if(((Get-Date)-$t).TotalSeconds -gt 25){ throw 'USER ACTIVE: nothing sent' }; Start-Sleep 1 }; [W32]::ShowWindow($script:H,3)|Out-Null; foreach($z in 1..5){ [FG]::Front($script:H); Start-Sleep -Milliseconds 700; if([FG]::GetForegroundWindow() -eq $script:H){break} }; Guard }
-function Click-XY([int]$X,[int]$Y){ Guard; [W32]::SetCursorPos($X,$Y)|Out-Null; Start-Sleep -Milliseconds 120; [W32]::mouse_event(2,0,0,0,0); Start-Sleep -Milliseconds 60; [W32]::mouse_event(4,0,0,0,0); Start-Sleep -Milliseconds 500 }
+function Click-XY([int]$X,[int]$Y){ Guard; $o=Get-O; [W32]::SetCursorPos($X+$o.X,$Y+$o.Y)|Out-Null; Start-Sleep -Milliseconds 120; [W32]::mouse_event(2,0,0,0,0); Start-Sleep -Milliseconds 60; [W32]::mouse_event(4,0,0,0,0); Start-Sleep -Milliseconds 500 }
 function Type-U([string]$S){ Guard; [UK]::Type($S); Start-Sleep -Milliseconds 300 }
 function Type-S([string]$S){ Guard; [System.Windows.Forms.SendKeys]::SendWait($S); Start-Sleep -Milliseconds 300 }
 

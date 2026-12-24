@@ -194,6 +194,25 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 | D37 | Payments and refunds on the working day 2026-12-23 | SalInvoice, SalInvoiceReceiptInvoice, SalInvoiceReceiptPayment, SalReturn, SalReturnReceiptPayment | SELECT | TC-CD-060, 086, 088, 108, 114 | W E V | 2026-12-23 |
 | D38 | Returns with the working day they were saved on | SalReturn, SalWorkingDay, SalReturnReceiptReturn, SalReturnReceiptPayment | SELECT | TC-CD-050, 089, 115 | W E V | 2026-12-23 |
 | D39 | Columns of the working day tables, and any Numpad column | INFORMATION_SCHEMA.COLUMNS | SELECT | TC-CD-056, 069, 120, 121 | W E V | 2026-12-23 |
+| D40 | Kept Work Orders: status, working day and shifted columns | SalWorkOrder, SalWorkingDay, AutVehicle | SELECT | TC-CD-022, 085, 100 | W E V | 2026-12-23 |
+| D41 | Drawer log rows of 2026-12-23 with user and reason | SalCashDrawerLog, SalCashDrawerLogReason, SalLkpCashDrawerReason | SELECT | TC-CD-063, 102 | W E V | 2026-12-23 |
+| D42 | Saved permissions of the role Branch Manager | PermissionPolicyRoleBase, SecSystemRolePagePermission, SecLkpSystemPermission | SELECT | TC-CD-017, 037, 063, 078, 102 | W E V | 2026-12-23 |
+| D43 | Columns that link a page to a permission | INFORMATION_SCHEMA.COLUMNS | SELECT | TC-CD-063 | W E V | 2026-12-23 |
+| D44 | Note of the drawer log row written by a reopen | SalCashDrawerLog | SELECT | TC-CD-056, 069 | W E V | 2026-12-23 |
+| D45 | Pages on which Open Cash Drawer can be set | SecLkpSystemPagePermission, SecLkpSystemPermission | SELECT | TC-CD-063 | W E V | 2026-12-23 |
+| D46 | PIN columns (metadata) | INFORMATION_SCHEMA.COLUMNS | SELECT | TC-CD-023, 059 | W E V | 2026-12-23 |
+| D47 | A typed access card code belongs to a user (code not kept in the file) | SecSystemUser | SELECT | TC-CD-023, 059 | W E V | 2026-12-23 |
+| D48 | Last 10 working day log rows, newest first | SalWorkingDayLog | SELECT | TC-CD-031, 044, 058, 059 | W E V | 2026-12-23 |
+| D49 | Columns of the vehicle table | INFORMATION_SCHEMA.COLUMNS | SELECT | Preparation | W E V | 2026-12-23 |
+| D50 | Payments dated 2026-12-23 grouped by working day | SalInvoice, SalWorkingDay, SalInvoiceReceiptPayment | SELECT | TC-CD-046, 097 | W E V | 2026-12-23 |
+| D51 | Last Work Orders with vehicle, status, total and invoice | SalWorkOrder, SalWorkOrderInvoice, AutVehicle | SELECT | TC-CD-095 | W E V | 2026-12-23 |
+| D52 | Stock in and out per item on 2026-12-23 | InvStoreTransaction, InvItem, InvItemService, InvStore | SELECT | Stock chain check | W E V | 2026-12-23 |
+| D53 | Stock rows of service items | InvStoreTransaction, InvItemService | SELECT | Stock chain check | W E V | 2026-12-23 |
+| D54 | Last working days with document counts and close values | SalWorkingDay, SalInvoice, SalReturn, SalWorkOrder | SELECT | TC-CD-055 | W E V | 2026-12-23 |
+| D55 | QA vehicles with the number of open Work Orders | AutVehicle, SalCustomer, SalWorkOrder | SELECT | Preparation | W E V | 2026-12-23 |
+| D56 | Kept Work Orders before and after the next Open Day, with invoice and its working day | SalWorkOrder, SalWorkingDay, SalWorkOrderInvoice, SalInvoice, AutVehicle | SELECT | TC-CD-022, 024, 085 | W E V | 2026-12-24 |
+| D57 | Tables with log or event data | sys.tables, sys.partitions | SELECT | TC-CD-084 | W E V | 2026-12-24 |
+| D58 | Invoice of the kept Work Order on the new day and stock rows | SalInvoice, SalWorkingDay, SalInvoiceReceiptPayment, InvStoreTransaction | SELECT | TC-CD-024 | W E V | 2026-12-24 |
 
 ## US-2469 Manual payment methods ([file](Database-Queries/US-2469-Manual-Payment-Methods.sql))
 

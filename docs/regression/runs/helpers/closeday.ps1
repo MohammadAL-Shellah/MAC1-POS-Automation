@@ -36,7 +36,7 @@ function Confirm-WD([string]$Tag,[string]$Note='',[switch]$StopAtPanel){
   Click-T 'Finish'|Out-Null; Wait-T 'Cash Register' -Wait 10|Out-Null; Start-Sleep 5; Shot "${Tag}_6_dashboard"|Out-Null; "dashboard: $(Txt 1340 1920 380 420)" }
 # Choose an action (Keep for next day|Complete|Void) for one voucher on Holding Vouchers and answer Yes. Then Finish-WD goes on from there to the end.
 function Act-Voucher([string]$Wo,[string]$Action,[string]$Tag){
-  $e=Find-E $Wo; if(-not $e){ throw "voucher $Wo not listed" }; Click-XY 51 ([int]$e.Current.BoundingRectangle.Y+19); Start-Sleep 1; "sel: $(Txt 20 1640 205 260)"; Shot "${Tag}_select"|Out-Null
+  $e=Find-E $Wo; if(-not $e){ throw "voucher $Wo not listed" }; Click-XY 51 ([int]($e.Current.BoundingRectangle.Y-(Get-O).Y)+19); Start-Sleep 1; "sel: $(Txt 20 1640 205 260)"; Shot "${Tag}_select"|Out-Null
   Click-T $Action|Out-Null; Start-Sleep 2; Shot "${Tag}_question"|Out-Null; "question: $(Txt 690 1240 480 640)"; if(-not (Find-E 'Yes')){ throw 'no question' }
   Click-T 'Yes'|Out-Null; Start-Sleep 2; Shot "${Tag}_after"|Out-Null; "after: $(Txt 20 1640 205 700)"; "foot: $(Txt 20 1260 880 1010)" }
 function Finish-WD([string]$Tag,[string]$Left=''){
@@ -50,7 +50,7 @@ function Save-Print([string]$Name){
   $f="C:\Users\m.alshellah\MAC1-POS-Automation\QA-Database-Reference\Screenshots\US-432-Closing-Day\raw\$Name.pdf"; $AE=[Windows.Automation.AutomationElement]; $main=$script:H
   $w=[IntPtr]::Zero; foreach($i in 1..30){ $g=[FG]::GetForegroundWindow(); if($AE::FromHandle($g).Current.Name -eq 'Save Print Output As'){ $w=$g; break }; Start-Sleep -Milliseconds 500 }
   if($w -eq [IntPtr]::Zero){ return 'print dialog is not in front' }
-  $script:H=$w; try { Start-Sleep 1; $r=$AE::FromHandle($w).Current.BoundingRectangle; Click-XY ([int]$r.X+390) ([int]$r.Y+397); Type-S '{END}{BACKSPACE 200}'; Type-U $f; Start-Sleep 1; Click-XY ([int]$r.X+783) ([int]$r.Y+501) } finally { $script:H=$main }
+  $script:H=$w; try { Start-Sleep 1; $r=$AE::FromHandle($w).Current.BoundingRectangle; $o=Get-O; Click-XY ([int]($r.X-$o.X)+390) ([int]($r.Y-$o.Y)+397); Type-S '{END}{BACKSPACE 200}'; Type-U $f; Start-Sleep 1; Click-XY ([int]($r.X-$o.X)+783) ([int]($r.Y-$o.Y)+501) } finally { $script:H=$main }
   Start-Sleep 3; if(Test-Path $f){ "saved $((Get-Item $f).Length) bytes" } else { "not saved: $f" } }
 # On the Payment screen: type a cash amount on the keypad and confirm. Stops when Total With VAT or the typed value differs. -Name of the saved receipt pdf.
 function Pay-Cash([string]$Amount,[string]$Tag){
@@ -117,3 +117,33 @@ function To-Count([string]$Who='QA',[string]$Tag='tocount'){
   foreach($i in 1..3){ if(Find-E 'Open Cash Drawer'){ break }; Click-XY 1535 993; Start-Sleep 2 }; if(-not (Find-E 'Open Cash Drawer')){ throw 'not on Counted Payment' }; "on Counted Payment" }
 # Leave Close Day from any step without closing: arrow, discard Yes, list, Dashboard.
 function Exit-CloseDay { foreach($i in 1..5){ if(Find-E 'Cash Register'){ return 'dashboard' }; if(Find-E 'You do not have permission to perform this action'){ Click-XY 1133 488 } elseif(Find-E 'Yes'){ Click-T 'Yes'|Out-Null } else { Click-XY 42 72 }; Start-Sleep 3 }; throw 'dashboard not reached' }
+
+# Guard with memory of our own last input: a window that took the front without any user input is put back once; real user input still stops the script.
+$script:LastIn=$null
+function Guard {
+  if([FG]::GetForegroundWindow() -eq $script:H){ $script:LastIn=Get-Date; return }
+  $p=0; [FG]::GetWindowThreadProcessId([FG]::GetForegroundWindow(),[ref]$p)|Out-Null; $n=(Get-Process -Id $p -ErrorAction SilentlyContinue).ProcessName; $idle=[FG]::Idle()
+  if($n -eq 'Code' -and $script:LastIn -and $idle -ge [math]::Floor(((Get-Date)-$script:LastIn).TotalSeconds)-1){
+    [W32]::ShowWindow($script:H,6)|Out-Null; Start-Sleep -Milliseconds 500; [W32]::ShowWindow($script:H,3)|Out-Null; Start-Sleep -Milliseconds 500; [FG]::Front($script:H); Start-Sleep -Milliseconds 700
+    if([FG]::GetForegroundWindow() -eq $script:H){ Write-Host "(front taken back from $n)"; $script:LastIn=Get-Date; return } }
+  throw "MAC1 is not in front ($n, idle $idle): stopped" }
+
+# Mouse wheel over a point (negative = down).
+function Wheel([int]$X,[int]$Y,[int]$Clicks){ Guard; $o=Get-O; [W32]::SetCursorPos($X+$o.X,$Y+$o.Y)|Out-Null; Start-Sleep -Milliseconds 150; foreach($i in 1..[math]::Abs($Clicks)){ [WH]::Roll($(if($Clicks -lt 0){-120}else{120})); Start-Sleep -Milliseconds 80 }; Start-Sleep -Milliseconds 700 }
+if(-not ('WH' -as [type])){ Add-Type 'using System;using System.Runtime.InteropServices;public static class WH{[DllImport("user32.dll")]static extern void mouse_event(int f,int x,int y,int d,int e);public static void Roll(int d){mouse_event(0x800,0,0,d,0);}}' }
+
+# Operational Setting (from the Dashboard). Set-Op '<label>' '<option>' picks a radio under a label; Set-Tog '<label>' On|Off reads the colour of the switch first; Set-Num types a value. Save-Op saves.
+function Open-Op { Open-Menu 'Administration' 'Operational Setting'; if(-not (Find-E 'Operational Setting')){ throw 'not on Operational Setting' }; Wheel 960 700 -8 }
+function Lbl([string]$L){ $e=Get-Texts 900 | ? { ($_ -split '\|')[1] -eq $L -and [int](($_ -split '\|')[2].Split(',')[1]) -gt 100 -and [int](($_ -split '\|')[2].Split(',')[1]) -lt 900 } | select -First 1; if(-not $e){ throw "label $L not visible" }; [int](($e -split '\|')[2].Split(',')[1]) }
+function Px([int]$X,[int]$Y){ $b=New-Object Drawing.Bitmap 1,1; $g=[Drawing.Graphics]::FromImage($b); $o=Get-O; $g.CopyFromScreen($X+$o.X,$Y+$o.Y,0,0,$b.Size); $c=$b.GetPixel(0,0); $g.Dispose(); $b.Dispose(); $c }
+function Set-Op([string]$L,[string]$Opt){ $y=Lbl $L; $e=Get-Texts 900 | ? { $q=($_ -split '\|'); $p=$q[2].Split(','); $q[1] -eq $Opt -and [int]$p[1] -gt $y -and [int]$p[1] -lt $y+150 } | select -First 1; if(-not $e){ throw "option $Opt" }; $oy=[int]($e -split '\|')[2].Split(',')[1]+8; Click-XY 43 $oy; Start-Sleep 1; $c=Px 43 $oy; if($c.B -lt 180 -or $c.R -gt 130){ throw "$L not set ($c)" }; "$L = $Opt" }
+function Tog([string]$L){ $y=(Lbl $L)+18; $c=Px 1853 $y; if($c.B -gt 180 -and $c.R -lt 130){ 'On' } else { 'Off' } }
+function Set-Tog([string]$L,[string]$Want){ if((Tog $L) -ne $Want){ Click-XY 1866 ((Lbl $L)+18); Start-Sleep 1 }; if((Tog $L) -ne $Want){ throw "$L not $Want" }; "$L = $Want" }
+function Set-Num([string]$L,[string]$V,[int]$Dy=62){ Click-XY 700 ((Lbl $L)+$Dy); Type-S '{END}{BACKSPACE 10}'; Type-U $V; Start-Sleep 1; "$L <- $V" }
+function Save-Op([string]$Tag){ Shot "${Tag}_set"|Out-Null; Click-XY 1441 988; Start-Sleep 2; Shot "${Tag}_saved"|Out-Null; "save: $(Txt 0 1940 880 960) $(Txt 690 1240 430 660)"; Start-Sleep 2; foreach($i in 1..3){ if(Find-E 'Cash Register'){ break }; if(Find-E 'Yes'){ throw 'question on leaving' }; Click-XY 38 64; Start-Sleep 3 }; "dash $([bool](Find-E 'Cash Register'))" }
+
+# Run one block of the story SQL file in SSMS: RQ C3 opA  -> mac1-shots\C3_opA.png
+function RQ([string]$Q,[string]$Tag){ & 'C:\Users\m.alshellah\MAC1-POS-Automation\docs\regression\runs\helpers\runq_safe.ps1' -Q $Q -Out "$env:LOCALAPPDATA\Temp\mac1-shots\${Q}_$Tag.png" -NeedIdle 3 | select -Last 1 }
+
+# System & Devices > Sync from the Dashboard, then close the message and the menu.
+function Sync-M { Click-XY 48 98; Start-Sleep 2; if(-not (Find-E 'Sync')){ Click-T 'System & Devices'|Out-Null; Start-Sleep 2 }; Click-T 'Sync'|Out-Null; "sync $(Wait-T 'Sync Completed' -Wait 20)"; Click-XY 960 589; Start-Sleep 2; if(Find-E 'Quick Access'){ Click-XY 404 100; Start-Sleep 2 } }

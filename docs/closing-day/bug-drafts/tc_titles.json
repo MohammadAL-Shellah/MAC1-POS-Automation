@@ -1,0 +1,86 @@
+[
+    {
+        "id":  2406,
+        "title":  "TC-CD-008 — List all open days of the branch, oldest first"
+    },
+    {
+        "id":  2416,
+        "title":  "TC-CD-018 — Complete a single voucher, answer Yes"
+    },
+    {
+        "id":  2419,
+        "title":  "TC-CD-021 — Keep a single voucher to the next day"
+    },
+    {
+        "id":  2420,
+        "title":  "TC-CD-022 — Keep several vouchers"
+    },
+    {
+        "id":  2422,
+        "title":  "TC-CD-024 — Kept WO is seen and completed on the next day"
+    },
+    {
+        "id":  2430,
+        "title":  "TC-CD-032 — Net Cash, Counted and voucher count per payment type"
+    },
+    {
+        "id":  2441,
+        "title":  "TC-CD-043 — Z-Report shows all fields"
+    },
+    {
+        "id":  2444,
+        "title":  "TC-CD-046 — Print the Z-Report after confirming (bug 1311)"
+    },
+    {
+        "id":  2448,
+        "title":  "TC-CD-050 — No transaction on a closed day"
+    },
+    {
+        "id":  2449,
+        "title":  "TC-CD-051 — Next day login when the previous day is not closed (see 431 cases TC-CD-079 to 082)"
+    },
+    {
+        "id":  2461,
+        "title":  "TC-CD-063 — Drawer blocked without Open Cash Drawer permission"
+    },
+    {
+        "id":  3155,
+        "title":  "TC-CD-078 — Start balance edit needs EditStartBalance (bug 1408)"
+    },
+    {
+        "id":  3159,
+        "title":  "TC-CD-082 — Previous day not closed, user without Close Working Day"
+    },
+    {
+        "id":  3162,
+        "title":  "TC-CD-085 — Kept vouchers appear on the day opened next"
+    },
+    {
+        "id":  3166,
+        "title":  "TC-CD-089 — Return Invoice of an invoice from a closed day"
+    },
+    {
+        "id":  3169,
+        "title":  "TC-CD-092 — Vouchers List after Void, Complete and Keep"
+    },
+    {
+        "id":  3171,
+        "title":  "TC-CD-094 — Stock after Void and Complete in Holding Vouchers"
+    },
+    {
+        "id":  3173,
+        "title":  "TC-CD-096 — End of Day report shows the Close Day values"
+    },
+    {
+        "id":  3179,
+        "title":  "TC-CD-102 — Role changes from Administration \u003e Permissions reach Close Day"
+    },
+    {
+        "id":  3308,
+        "title":  "TC-CD-110 — Reopen after a close with cash over"
+    },
+    {
+        "id":  3309,
+        "title":  "TC-CD-111 — Reopen after a close with cash short"
+    }
+]

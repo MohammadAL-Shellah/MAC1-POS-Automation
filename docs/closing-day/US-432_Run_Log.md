@@ -98,7 +98,59 @@ Still open: 23/12 (today).
 8. Test Run 95: 9 cases (3 Passed, 2 Failed, 4 Inconclusive), 32 screenshots, read back.
 9. New cases TC-CD-106 to 122 are on DevOps (3304 to 3320). Test Run 96: 12 cases (9 Passed, 3 Inconclusive), 41 screenshots, read back. Not run: 112, 119, 120, 121, 122.
 
+## Closes 7 to 12 of 23/12, settings and permissions (Test Run 97)
+
+| Close | Time | In the session | System cash | Counted | Left | Deposit | Reopened |
+|---|---|---|---|---|---|---|---|
+| 7 | 16:30:25 | Refund 40.00, cash 50.00 of INV 386; WO 555 and 556 kept | 33.00 | 33.00 | 0.00 | 33.00 | 16:33:46 |
+| 8 | 16:35:10 | nothing | 0.00 | 0.00 | 0.00 | 0.00 | 16:36:05 by Role |
+| 9 | 16:36:46 (Role) | nothing | 0.00 | 0.00 | 0.00 | 0.00 | 16:38:25 |
+| 10 | 17:18:04 | Cash 50.00 (INV 387), Hide Net Cash = Yes | 50.00 | 45.00 (short 5) | 0.00 | 45.00 | 17:19:53 with access card |
+| 11 | 17:30:36 | nothing, 5.00 is the old difference | 5.00 | 5.00 | 0.00 | 5.00 | 17:35:52 |
+| 12 | 17:58 | Cash 50.00 (INV 388) and 50.00 (INV 389, Complete at Close Day); WO 560 voided, 558 kept | 100.00 | 100.00 | 0.00 | 100.00 | 18:01 |
+
+1. Test Run 97: 36 cases (23 Passed, 3 Failed, 4 Inconclusive, 6 Blocked), 108 screenshots, read back.
+2. TC-CD-046 Failed: the printed End Of Day report adds INV - TO_11000380 of working day 21/12 (Expected 7,410.00, Difference -5,320.00) while the screen shows variance 0.00. Draft e-20261223-046, query D50.
+3. Story 6.1.3 (local TC-CD-123) checked: End Time 17:34, reopen question at 17:30:47, refused at 17:35:10 with 'You can not reopen the closing day after 05:34 PM.' c058e_before_end, c058e_after_end, D48_c14.
+4. Settings: Operational Setting works at once, a Portal change works after Sync. All values of Alshellah are back (C3_restored103).
+5. Stock check D52: the parts out match WO 377 and WO 550 at one package each. A returned service adds 1 to the stock (D53, draft e-20261223-047).
+6. Expected Cash 100.00 (WO 561, INV 390) is left in the drawer for the next-day cases.
+
 ## Open now
 
-1. Working day 23/12 is open (reopened at 16:03) with no pending WO, Expected Cash -17.00. WO 371 (1998LLL) is kept.
-2. Not run yet (47 of the 105 on DevOps): 004 to 007, 017, 020, 022 to 024, 031, 037, 044, 046, 051, 052, 054, 055, 058, 059, 063 to 066, 068, 073 to 082, 084, 085, 090, 093, 095, 097 to 104.
+1. Next-day cases are done (Test Run 98, see the end of this file). Partly checked and to finish on other new days: 075, 076, 077, 080.
+2. Blocked: 005, 006, 054, 099 (network cable), 104 (second terminal), 121 (setting missing).
+
+## Pending Work Orders asked by the user (2026-12-23, 18:47 to 18:52)
+
+Created on build 1.2.610, 50.00 each, status New (Pending on the Dashboard), working day TO_11000059. Checked on the Dashboard (7 Pending) and with D51. Do not pay, void or complete them.
+
+| WO | Vehicle | Bay |
+|---|---|---|
+| WO - TO_11000562 | 1111BBB | Bay - 02 |
+| WO - TO_11000563 | 8484RGB | Bay - 02 |
+| WO - TO_11000564 | 8989RGB | Bay - QA_INT |
+| WO - TO_11000565 | 9191RGB | Bay - QA_INT |
+| WO - TO_11000566 | 9393RGB | Bay - QA_INT |
+
+The other two pending Work Orders (556 on 5282GZT, 558 on 5281DRB) are for the next-day cases (024, 051).
+
+## Next working day, 24/12 (Test Run 98, 00:01 to 00:25)
+
+| Time | Action | Result |
+|---|---|---|
+| 23:54 | Reminder for End Time 23:59 | Shown over the Dashboard, 5 minutes before |
+| 00:02 | Open Day with 23/12 open | Message with Close Day, Continue without closing, Cancel |
+| 00:03 | Log out and log in | No message (draft e-20261224-001) |
+| 00:04 | Must Close Day = Yes | Only Close Day and Cancel; restored |
+| 00:07 | User Role with Close Working Day and Edit Start Balance = Deny | Same options, no access card, balance can be edited (drafts e-20261224-002, 003); permissions restored, D42 |
+| 00:13 | Close 13 of 23/12: WO 562 to 566 kept, cash 100.00, left 50.00, deposit 50.00 | TO_11000059 closed, day total 2,190.00 |
+| 00:14 | Open Day 50.00 / 550.00, Cancel, Workorder, Close Day, Reports | No day created, sales blocked, no record of the cancel |
+| 00:17 | Display Lift and Display Start Balance = No | Viewed, not confirmed; restored, C3 |
+| 00:19 | Open shift with 550.00 | TO_11000060 open, 8 pending Work Orders moved to it (D56) |
+| 00:22 | WO 556 paid 50.00 cash | INV - TO_11000391 on TO_11000060, Expected Cash 600.00, no stock row (D58) |
+
+1. Test Run 98: 16 cases (4 Passed, 6 Failed, 6 Inconclusive), 67 screenshots, read back.
+2. Correction: the kept vouchers do move, at the next Open Day. Draft e-20261223-013 is now about the missing label. The comments of TC-CD-021 and 092 in Test Run 94 still have the old reason; the result Failed stays because of the label.
+3. MustCloseDayBeforeOpening of Alshellah is now saved as 0; before the test it was empty (same meaning, default 0).
+4. Overall: 123 cases, 72 Passed, 20 Failed, 25 Inconclusive, 6 Blocked.

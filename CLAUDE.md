@@ -115,9 +115,42 @@ Every QA Task (child of the story) is written in English in this order, always:
 3. Integration checks that are not story lines go in a last section in the same QA block format.
 Reference: Task 2479 (rev 16, 2026-12-10), builder docs/payment-methods/Task2479_Build_v4.py (summary tables and line-by-line body in one script; a case whose scope changed shows its old evidence as "evidence of <date>, before the scope change").
 
+## Bug text (every bug, agreed 2026-12-24)
+
+Every bug draft is written in simple English that a person who does not know the system understands. Reference builder: `docs/closing-day/bug-drafts/build_bug_drafts_v2.py`.
+1. Fixed order: Summary, Good to know (words explained), Preconditions, Steps to Reproduce, Expected Result (green), Actual Result (red), a table Expected and Actual when there are numbers, Impact (amber), Environment (version, company, branch, terminal, test date), Test Case (work item ID and title only), Pictures (each with a sentence that explains it), Details for the developer.
+2. Document numbers, table and column names and story item numbers go only in "Details for the developer". The title is a plain sentence after "MAC1 - Screen |".
+3. Reproducibility (for example 2 of 2) and the video are added only from real attempts. The impact says only what follows from the test result. An expected result without a written rule says "to be confirmed".
+4. The text goes to the user as a PDF for review. The MAIN RULE stays: I never save a bug.
+
+## Bug videos (every bug, added 2026-12-24)
+
+Every bug has a screen video besides its screenshots (per bug, not per test case).
+1. Record it when the bug is found or reproduced, with `docs/regression/runs/helpers/record_bug.py`. It shows the steps from the start to the wrong result, and the SSMS result when the database proves the bug.
+2. Only a real run is recorded. Never build a video from screenshots. If the bug cannot be reproduced now, say so and note what is needed.
+3. File: `<draft id>.webm` in the `bug-drafts/videos` folder of the story, with the caption band (bug, date, time, build, company, branch). Keep it short, under 4 MB where possible.
+4. No password, PIN or private window in the video. Watch it before handing it over.
+5. The user works on two screens: MAC1 and SSMS can be on different ones, and can move. Before every recording or screenshot check where each one is (`record_bug.py --where`), capture the window itself and never a fixed screen, and check in the result that the right window is shown. The click helpers follow the screen MAC1 is on; never ask the user to move a program to a certain screen.
+6. The video goes to DevOps only with the bug, when the user asks for the forms. The MAIN RULE stays: I never save a bug.
+
+## Story test reports (fixed, agreed 2026-12-24)
+
+Every new User Story ends with two PDF reports, in English, at most 10 A4 pages each, sent to the user in the chat. Reference: US-432.
+1. Summary report: `docs/closing-day/report-v1/` (builder `build_us432_report.py`, texts `us432_report_data.py`). Cover with recommendation, donut and result cards; results by area and every case; settings (story default, database default, branch value, behaviour); value comparisons between screen, database and print; defects by area; business questions; not tested, risks, next steps, data changed in QA, evidence.
+2. Detailed report: `docs/closing-day/` (same file names). Adds Expected and Actual per defect, defects per stage of the flow, defects in pictures, a chart where the numbers need one, an empty Answer column for every question, and the list "Before the release" with empty Owner, Must and Done.
+
+Rules:
+1. Copy both builders to the story folder and change the texts, stages, tags and pictures. Do not edit the US-432 files. Leave out a section only when it does not apply to the story, and tell the user which one.
+2. Results are read live from the Test Runs on DevOps. Both reports show the same numbers.
+3. Every open bug draft and every open question of the story on the dashboard is in both reports with its dashboard number. Compare them with the dashboard before sending.
+4. Fixed colours: green Passed, red Failed, amber Needs decision, gray Blocked, always with the symbol. Area tags are not a severity.
+5. An expected result without a written rule is marked "rule to be confirmed". Owner, Must and Answer stay empty for the user.
+6. Look at every page before sending: no overflow, no cut text. Keep the earlier version when a report changes.
+These are story reports. Release regression reports keep their own templates in `docs/regression/reporting`.
+
 ## New story workflow (agreed 2026-11-21)
 
-When the user gives a new story ID, follow in order: 1) read it on DevOps, log it on the dashboard, read the knowledge base, raise business questions; 2) create its SQL file, screenshot folder and Story-Index row, map screens to tables, analyse regression impact; 3) write test cases in a logical flow, covering for every operation the happy path plus negative and boundary cases (empty or invalid data, minimum and maximum limits, duplicates and existing data, permissions and blocking an unauthorised user, cancel and undo, failure while saving or on connection loss) and integration cases (when the operation affects another screen, module or external service, test the data transfer and the resulting effect, not only the main screen); upload only after approval; 4) execute with the build from About, including the negative, boundary and integration cases, UI + DB evidence per case (query written in the story SQL file, readable style, run from that file), results per standard 7, bugs as drafts; 5) Test Run with screenshots, Test Case reference images, QA Task annotated, dashboard and query indexes updated; 6) add to the regression plan and write the final report.
+When the user gives a new story ID, follow in order: 1) read it on DevOps, log it on the dashboard, read the knowledge base, raise business questions; 2) create its SQL file, screenshot folder and Story-Index row, map screens to tables, analyse regression impact; 3) write test cases in a logical flow, covering for every operation the happy path plus negative and boundary cases (empty or invalid data, minimum and maximum limits, duplicates and existing data, permissions and blocking an unauthorised user, cancel and undo, failure while saving or on connection loss) and integration cases (when the operation affects another screen, module or external service, test the data transfer and the resulting effect, not only the main screen); upload only after approval; 4) execute with the build from About, including the negative, boundary and integration cases, UI + DB evidence per case (query written in the story SQL file, readable style, run from that file), results per standard 7, bugs as drafts; 5) Test Run with screenshots, Test Case reference images, QA Task annotated, dashboard and query indexes updated; 6) add to the regression plan and write the final report as the two PDFs of "Story test reports".
 
 ### Complete Scenario Coverage (mandatory, added 2026-11-21)
 
