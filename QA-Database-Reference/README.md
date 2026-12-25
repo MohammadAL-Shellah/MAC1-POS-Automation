@@ -20,7 +20,7 @@ Permanent library of every SQL query, database check and evidence screenshot use
 1. Header: Story, environment, fixed IDs (branch, stores), date and build.
 2. Sections per test scenario, each query preceded by a comment with its purpose and the test cases it covers.
 3. Before and after queries kept next to each other.
-4. UPDATE or DELETE only in the QA/Test database, after a SELECT of the target rows, and marked clearly.
+4. UPDATE or DELETE only in the QA/Test database, only with the user's explicit approval for that statement (`docs/qa-agent/DATA-SAFETY.md`), after a SELECT of the target rows, and marked clearly.
 5. Never mix queries from different Stories in one file.
 6. Queries are never deleted: every query used for a story stays in its file, appended at the end under a dated section.
 7. Retesting an old story: open and extend its existing file, do not start a new one.

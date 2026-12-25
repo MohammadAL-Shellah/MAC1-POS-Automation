@@ -196,7 +196,7 @@
           "by": "Mohammad Zaini"
         }
       ],
-      "refreshedAt": "2026-12-24T15:17:03+03:00"
+      "refreshedAt": "2026-12-24T17:08:55+03:00"
     },
     {
       "source": "claude",
@@ -253,7 +253,7 @@
           "by": "Mohammad Zaini"
         }
       ],
-      "refreshedAt": "2026-12-24T15:17:03+03:00"
+      "refreshedAt": "2026-12-24T17:08:55+03:00"
     },
     {
       "source": "claude",
@@ -425,8 +425,8 @@
       "bugsClosed": []
     }
   ],
-  "teamSyncedAt": "2026-12-24T15:17:03+03:00",
-  "mySyncedAt": "2026-12-24T15:17:03+03:00",
+  "teamSyncedAt": "2026-12-24T17:08:55+03:00",
+  "mySyncedAt": "2026-12-24T17:08:55+03:00",
   "storyRefs": {
     "180": {
       "title": "myShop POS - Purchase Invoice",

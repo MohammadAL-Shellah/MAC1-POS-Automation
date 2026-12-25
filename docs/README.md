@@ -1,5 +1,7 @@
 # QA documentation
 
+Instructions for the QA agent: [qa-agent/INSTRUCTION-INDEX.md](./qa-agent/INSTRUCTION-INDEX.md), [workflows/](./workflows/), [qa-templates/](./qa-templates/).
+
 The documentation is split by **product**. Use the same name for a product everywhere: in `docs/`, in `tests/`, in npm scripts, and in test case IDs.
 
 | Product | What it is | Docs | Automated tests | Test case ID prefix |

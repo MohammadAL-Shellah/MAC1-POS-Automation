@@ -482,6 +482,8 @@ The plan is also updated when:
 | 11.7 | A bug is closed | Add a retest case for it to Core, and remove its line from section 8 |
 | 11.8 | A story changes scope | Review its cases in the plan and move the ones no longer valid to section 8 |
 | 11.9 | A story is complete | Remove the `Provisional` tag after its cases are checked against the final story |
+| 11.10 | A new story is analysed | Write in its QA analysis: related modules, shared logic, affected tables, dependent workflows, integrations, the chosen regression cases and each exclusion with its reason (`docs/workflows/NEW-STORY-WORKFLOW.md`, step 2) |
+| 11.11 | A bug is fixed | Besides 11.7: list the related workflows the fix can affect, check if existing cases cover them, and add coverage or write why it is not needed (`docs/workflows/BUG-RETEST-WORKFLOW.md`). Suites on DevOps change only with approval |
 
 ## 12. Review of 20 November 2026
 
@@ -502,6 +504,7 @@ The plan is also updated when:
 | 12.14 | One run order for the 165 cases ([flow/Regression_Flow.md](flow/Regression_Flow.md)), Smoke as a separate first round in the same Test Run, and the cases reordered inside suites 2181, 2182 and 2183. Replaces the order of 12.4. Approved by the user | 23/12/2026 |
 | 12.15 | TC-SST-038 (2016), TC-SST-039 (2017) and TC-SOC-039 (2074): preconditions and notes now name the Auto print flag of Share Option Configurations; title of TC-SST-039 changed. Steps and expected results not changed. Approved by the user | 23/12/2026 |
 | 12.16 | Printer, drawer or OTP not available: the device part counts as Passed by decision of the QA lead, with a fixed comment and its own line in the report (flow file, section 3). Exception to the rule that a Pass needs evidence, for these cases only | 23/12/2026 |
+| 12.17 | Rows 11.10 and 11.11 added, and a note in 13.4 that the reports come from the reporting system. No case, level or suite changed | 24/12/2026 |
 | 12.9 | Executive Summary in Smoke: TC-POS 031 (1926), 034 (1929), 036 (1931) moved from Core to Smoke, Priority set to 1. Approved by the user | 23/11/2026 |
 
 ## 13. Release day runbook
@@ -544,6 +547,7 @@ For every case:
 
 1. Update the test_run on the dashboard and the run record in section 9.
 2. Write a short report: results per level and flow, new bugs, known failures, cases not run with the reason, and a Go or No-Go recommendation with its reason.
+   Since 22/12/2026 (user decision) all reports of a run are built only with [reporting/README.md](reporting/README.md): QA Technical, Business Release and Release Email. The next paragraph is the earlier way and stays as the description of the content.
    Also produce a formal business report as PDF (user request, 2026-12-21): `docs/regression/runs/RunNN_Business_Report.pdf`, built like `Run89_Business_Report_Build.py`. It explains to the business what was tested and how (method, result rules, environment), the results by business area in plain language, the financial figures check, findings with business impact, checks not completed, the recommendation with the decision needed and a glossary, in the formal layout of QA-RTR-2026-090 (Run90_Business_Report_Build.py: document control and sign-off table). No screenshots in the report (user decision 2026-12-21); all evidence goes to the results of the Test Run and the QA Task.
 3. Hand to the user: the QR scan on a phone (REG-PRT-002), the real printer check, and the Go or No-Go decision when a Core case fails.
 
