@@ -32,7 +32,7 @@ Do not touch application code when working on the dashboard. Everything stays in
 
 `log.js add` itself does not refuse a duplicate. The same work item may correctly appear on several days (opened, worked on, closed); on one day it appears once per type.
 
-`log.js update` with any count replaces the whole run line: a count or build that is not given becomes 0 or empty. When updating a `test_run`, always pass `--build --pass --fail --blocked --not-run` together. The same holds for the bug fields: pass `--issue-type --qa-type --severity --screen` together.
+`log.js update` changes only the values that are passed; the other counts, the build and the bug fields stay (fixed 2026-12-27). When cases move from one result to another, pass every count that changed.
 
 ## 3. Planned, executed, completed
 

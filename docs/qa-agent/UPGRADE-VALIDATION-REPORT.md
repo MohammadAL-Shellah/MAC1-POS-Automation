@@ -75,7 +75,7 @@ The ten findings and their solution are in section 6 of the baseline. In four pl
 |---|---|
 | "Saving Azure DevOps Bugs" was listed under actions that need authorization | It is in the class Never |
 | Changing Production data was listed under actions that need authorization, and as never in the database part | Never |
-| Passed is possible with DB verification "Not Executed", and also not possible when required verification is missing | Not Passed if the case needs the database: Blocked on DevOps, Partially Verified in documents |
+| Passed is possible with DB verification "Not Executed", and also not possible when required verification is missing | Not Passed if the case needs the database: Blocked on DevOps, Partially Verified in documents. Changed on 2026-12-27, see section 8 row 2 |
 | Verified system behaviour is level 4 of the sources | It never creates an expected result |
 
 ## 6. Structural validation
@@ -96,16 +96,18 @@ The checker proves that paths and texts exist. It cannot prove that two rules ag
 1. The rules are instructions. Only the sync, the validation in `log.js` and the two check scripts are programs, and the check scripts run only when started.
 2. The templates were not used on a real story yet.
 3. US-432 has no state file yet. It needs the real Test Run state, so it is made when the story is continued.
-4. Existing defect in `log.js`, not changed: `update` on a test run replaces all counts. What is not passed becomes 0 or empty. Confirmed on a copy. The entries of Run 90 and Run 91 have no build, which fits this. V2 tells the agent to pass all values.
+4. Existing defect in `log.js`, fixed on 2026-12-27 (section 8): `update` on a test run replaces all counts. What is not passed becomes 0 or empty. Confirmed on a copy. The entries of Run 90 and Run 91 have no build, which fits this. V2 tells the agent to pass all values.
 5. The daily backup pushes these files at 17:00 like all others.
 
 ## 8. Decisions for the user
 
-| No | Question | Used until answered |
+Answered by the user on 2026-12-27.
+
+| No | Question | Decision |
 |---|---|---|
-| 1 | Are the five standing approvals in CLAUDE.md section 2 correct? They come from my notes of your earlier decisions | As written |
-| 2 | A case that needs the database while the database is down: Blocked, or another result? | Blocked |
-| 3 | Approval before the first change of each QA Task, or a standing approval? | Ask once per story |
-| 4 | Fix `log.js update` so that it keeps the values that are not passed? | Not changed |
-| 5 | Folder of a new story: `docs/<story>` as in recent stories, or `docs/<product>/<story>` as in `docs/README.md`? | As in recent stories |
-| 6 | `docs/QA-Database-Reference/` in the wrong place (an empty index and empty folders): remove or keep? | Kept |
+| 1 | Are the five standing approvals in CLAUDE.md section 2 correct? They come from my notes of your earlier decisions | 1 to 4 yes. 5 no: ask every time, only Quality and Release |
+| 2 | A case that needs the database while the database is down: Blocked, or another result? | Test it on the screen and mark the result "UI Test" |
+| 3 | Approval before the first change of each QA Task, or a standing approval? | Ask once per story, the first time |
+| 4 | Fix `log.js update` so that it keeps the values that are not passed? | Yes, fixed |
+| 5 | Folder of a new story: `docs/<story>` as in recent stories, or `docs/<product>/<story>` as in `docs/README.md`? | Same place as before: `docs/<story>` |
+| 6 | QA-Database-Reference folder under docs (removed 2026-12-27) in the wrong place (an empty index and empty folders): remove or keep? | Removed |

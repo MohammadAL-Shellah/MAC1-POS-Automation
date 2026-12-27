@@ -178,14 +178,14 @@
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-24T17:08:55+03:00"
+      "refreshedAt": "2026-12-27T16:02:18+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 3085,
       "storyId": 1618,
       "title": "MAC1 - Reports - Daily Sales Report | Payment Method and Payment Amount are empty, COGS equals Net Sales, Returns and Net Receipt totals are wrong",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "claude",
       "notes": "22/12: opened as an UNSAVED new-bug form in Edge for the user (clear text, actual vs expected table, examples from DB R61, annotated screenshots BUG1_1/BUG1_2 in Regression-Run91-1.2.606/bug-drafts). Severity 2 - High, QA Bug Type Happy Scenario, Found in 1.2.606. Waiting for the user to save.",
@@ -199,7 +199,7 @@
         "severity": "2 - High",
         "screen": "Reports > Sales > Daily Sales Report"
       },
-      "assignedTo": "Mohammad Al Shellah",
+      "assignedTo": "Qusai Al Barahmeh",
       "statusLog": [
         {
           "state": "New",
@@ -215,11 +215,16 @@
           "state": "Resolved",
           "at": "2026-12-23T11:12:17.763Z",
           "by": "Raneen Al Abdalah"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-27T11:09:01.63Z",
+          "by": "Qusai Al Barahmeh"
         }
       ],
       "reopened": false,
-      "closedNow": false,
-      "refreshedAt": "2026-12-24T17:08:55+03:00"
+      "closedNow": true,
+      "refreshedAt": "2026-12-27T15:33:04+03:00"
     },
     {
       "source": "claude",
@@ -296,7 +301,7 @@
           "by": "Rahaf Abudelleh"
         }
       ],
-      "refreshedAt": "2026-12-24T17:08:55+03:00"
+      "refreshedAt": "2026-12-27T16:02:18+03:00"
     },
     {
       "source": "claude",
@@ -1285,14 +1290,14 @@
       "devopsId": 432,
       "storyId": 432,
       "title": "myShop POS - Closing Day",
-      "status": "Resolved",
+      "status": "Active",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-22T16:20:22+03:00",
       "notes": "Assigned to me",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/432",
       "id": "e-20261222-075",
-      "assignedTo": "Mohammad Al Shellah",
+      "assignedTo": "Haitham Tarakhan",
       "statusLog": [
         {
           "state": "New",
@@ -1410,7 +1415,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-24T17:08:55+03:00"
+      "refreshedAt": "2026-12-27T16:02:18+03:00"
     },
     {
       "source": "claude",

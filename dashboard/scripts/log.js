@@ -42,7 +42,7 @@ function entryFrom(opt) {
   for (const k of ['title', 'status', 'notes', 'owner']) if (opt[k] !== undefined) e[k] = String(opt[k]);
   if (opt.source) e.source = opt.source;
   if (['issue-type', 'qa-type', 'severity', 'screen'].some((k) => opt[k] !== undefined)) {
-    e.bug = { issueType: opt['issue-type'] || '', qaBugType: opt['qa-type'] || '', severity: opt.severity || '', screen: opt.screen || '' };
+    e.bug = { issueType: opt['issue-type'], qaBugType: opt['qa-type'], severity: opt.severity, screen: opt.screen };
   }
   if (['build', 'pass', 'fail', 'blocked', 'not-run'].some((k) => opt[k] !== undefined)) {
     e.run = { build: opt.build, pass: opt.pass, fail: opt.fail, blocked: opt.blocked, notRun: opt['not-run'] };

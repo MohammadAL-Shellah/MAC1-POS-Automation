@@ -40,7 +40,8 @@ Standing approvals already given by the user (nothing beyond their exact scope):
 | 2 | Create my own QA customers and vehicles (real make and model data) when a test needs them | 2026-11-20 |
 | 3 | Close and reopen the business day in QA when a test needs it | 2026-12-22 |
 | 4 | Change the permissions of the QA user Role for a permission case: note the original value, restore it right after the case, check it in the database | 2026-12-23 |
-| 5 | Master Portal: publish the latest version to Quality and Release and update MAC1. Never Publish Production | 2026-12-24 |
+
+Not a standing approval (user, 2026-12-27): publishing a version on the Master Portal and updating MAC1. Ask every time. Only Quality and Release, never Production. The first change of the QA Task of each story also needs the user's approval, once per story.
 
 Test cases are uploaded only after the user approves them. Never type a wrong password with the run user: use the second user, last in the run.
 
@@ -107,7 +108,7 @@ Also log, in the same step:
 2. Whenever the user says "sync", run `node dashboard/scripts/log.js sync` (or `sync YYYY-MM-DD` for another day).
 3. Azure DevOps is the source of truth for status. After a sync, report the items whose status changed (log.js prints them). Never report a sync as successful when it failed or printed nothing: run it again.
 
-`log.js list [date]` shows a day, `log.js open` shows open drafts, questions and blockers. `log.js update` on a test run needs the build and all four counts again: what is left out becomes empty or 0. Before adding a draft, question or blocker run `node dashboard/scripts/check.js find <words>`, so the same thing is not logged twice. The dashboard records what really happened, never planned work. Everything for the dashboard stays inside `dashboard/`; never touch application code.
+`log.js list [date]` shows a day, `log.js open` shows open drafts, questions and blockers. `log.js update` changes only the values that are passed. Before adding a draft, question or blocker run `node dashboard/scripts/check.js find <words>`, so the same thing is not logged twice. The dashboard records what really happened, never planned work. Everything for the dashboard stays inside `dashboard/`; never touch application code.
 
 ## 5. Permanent QA standards (every Story, Bug, Enhancement, testing task)
 
@@ -121,6 +122,7 @@ Every story or bug tested gets UI plus SQL Server verification, with real screen
 6. Final QA review before closing a Story, and a final report with: Story ID and title, AC coverage, UI results, DB results, related screens and tables, confirmed relationships, regression results, evidence references, SQL file, failed/blocked/unverified items, risks and open questions, recommendation. Statuses: Passed, Failed, Blocked, Not Tested, Needs Clarification, Partially Verified. Never Passed while important items stay unverified.
 7. Test case result rules (every executed case):
    - Passed (Verified): screen, Expected Result and database all match the expected behaviour, and the required evidence exists.
+   - Passed, UI Test (user, 2026-12-27): the database cannot be reached, so the case is executed on the screen only. Write "UI Test" next to the result everywhere it is shown. Details: `docs/qa-agent/EVIDENCE-QUALITY-GATE.md` section 2.
    - Failed (Defect): a confirmed difference between Actual and Expected Result.
    - Blocked: the test could not be completed because of environment, permissions, data or a dependency.
    - Needs Investigation (Unverified): a difference or an unclear result that needs investigation before a verdict. In the DevOps Test Run it is recorded as Inconclusive with the reason; it becomes Passed or Failed once investigated.

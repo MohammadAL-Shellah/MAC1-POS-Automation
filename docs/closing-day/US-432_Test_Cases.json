@@ -390,7 +390,7 @@
    "Select one WO and click Keep, answer Yes.",
    "Query the WO."
   ],
-  "exp": "'Are you sure you want to keep the selected vouchers pending and move to the next working day?' appears; after Yes the WO moves to the next working day with a label; IsShiftedEOD = 1 and ShiftedFromWorkingDayID = closed day (bug 1232). The move happens only after Close Day is confirmed, not when Keep is chosen (bug 2473); SalWorkingDayLog has the close row."
+  "exp": "'Are you sure you want to keep the selected vouchers pending and move to the next working day?' appears; after Yes the WO moves to the next working day; IsShiftedEOD = 1 and ShiftedFromWorkingDayID = the working day on which the Work Order was opened (bug 1232). The move happens only after Close Day is confirmed, not when Keep is chosen (bug 2473); SalWorkingDayLog has the close row."
  },
  {
   "id": "TC-CD-022",
@@ -409,7 +409,7 @@
    "On Opened Working Days click the oldest day (tag Close Day, arrow on the right).",
    "Select a WO and an invoice, click Keep, answer Yes."
   ],
-  "exp": "Both move to the next working day with the label."
+  "exp": "After Close Day is confirmed both move to the next working day; IsShiftedEOD = 1 and ShiftedFromWorkingDayID = the working day on which the Work Order was opened on both documents (SalWorkOrder and SalInvoice)."
  },
  {
   "id": "TC-CD-023",
@@ -447,7 +447,7 @@
    "Open Work Orders.",
    "Complete the kept WO and pay."
   ],
-  "exp": "The next user sees the WO marked as shifted; its invoice belongs to the new day and the POS Dashboard counts it on that day."
+  "exp": "The invoice belongs to the new day and the POS Dashboard counts it on that day; in SalInvoice the invoice has IsShiftedEOD = 1 and ShiftedFromWorkingDayID = the working day on which the Work Order was opened (bug 3324)."
  },
  {
   "id": "TC-CD-025",
@@ -1573,7 +1573,7 @@
    "Open Workorder and the POS Dashboard WO info.",
    "Run the WO query."
   ],
-  "exp": "After Open Day the kept WO shows with its shifted label, belongs to the new day (WorkingDayID) and counts as pending on the Dashboard."
+  "exp": "After Open Day the kept WO belongs to the new day (WorkingDayID) and counts as pending on the Dashboard; IsShiftedEOD stays 1 and ShiftedFromWorkingDayID = the working day on which the Work Order was opened (bug 3324)."
  },
  {
   "id": "TC-CD-086",
@@ -1702,7 +1702,7 @@
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
    "Open Operations > Vouchers List and find the three documents."
   ],
-  "exp": "The voided WO shows Voided, the completed one Completed with its invoice, the kept one Pending with its shifted label on the new day."
+  "exp": "The voided WO shows Voided, the completed one Completed with its invoice, the kept one Pending on the new day; in SalWorkOrder the kept one has IsShiftedEOD = 1 and ShiftedFromWorkingDayID = the working day on which the Work Order was opened (bug 3324)."
  },
  {
   "id": "TC-CD-093",

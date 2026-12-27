@@ -30,7 +30,7 @@ Read before any SQL, setting change or transaction. How queries are written, sav
 
 | Situation | What to do |
 |---|---|
-| Database not reachable | Mark the DB verification "Not Executed" with the reason and time. It is neither Passed nor Failed. Go on with screen checks if this is safe. Log a blocker. Result of the case: EVIDENCE-QUALITY-GATE section 2 |
+| Database not reachable | Mark the DB verification "Not Executed" with the reason and time. Test the case on the screen and mark its result "UI Test". Log a blocker. Result of the case: EVIDENCE-QUALITY-GATE section 2 |
 | Query incomplete or not sure | Status Written, not Verified. No conclusion from it. Finish it and run it again |
 | Relationship not verified | Confirm it by metadata (sys.foreign_keys), real records and behaviour. Until then section 5 of the knowledge base, and not the only proof of a result |
 | Screen and database differ | Check first: same company, branch, day, time zone, filter, and whether a Sync is due. Then repeat the query. A real difference goes to the defect investigation |

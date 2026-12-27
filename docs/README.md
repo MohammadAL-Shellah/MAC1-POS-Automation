@@ -13,8 +13,10 @@ Cross-product work, such as data moving between the Portal and the MacOne app, l
 
 ## Layout for one user story
 
+New stories are saved directly under `docs/`, as in `docs/closing-day/` (user, 2026-12-27). Older stories stay in their product folder.
+
 ```
-docs/<product>/<story-slug>/
+docs/<story-slug>/
 ├── <Story>_Test_Cases.md          # the cases (specification)
 ├── <Story>_Execution_Report.md    # results of each run (append new runs)
 ├── <Story>_AzureDevOps_Map.csv    # TC ID -> DevOps work item (if pushed)

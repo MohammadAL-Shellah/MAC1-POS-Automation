@@ -6,14 +6,14 @@
       "devopsId": 432,
       "storyId": 432,
       "title": "myShop POS - Closing Day",
-      "status": "Resolved",
+      "status": "Active",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-14T16:35:08+03:00",
       "notes": "Test cases or bugs logged under it",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/432",
       "id": "e-20261214-001",
-      "assignedTo": "Mohammad Al Shellah",
+      "assignedTo": "Haitham Tarakhan",
       "statusLog": [
         {
           "state": "New",
@@ -131,7 +131,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-24T17:08:55+03:00"
+      "refreshedAt": "2026-12-27T16:02:18+03:00"
     },
     {
       "type": "bug_opened",
@@ -183,7 +183,7 @@
       "devopsId": 2538,
       "storyId": null,
       "title": "MAC1 - Online feature - General | The system shares some data across all branches when the branches are working online.",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-14T12:55:26+03:00",
@@ -191,7 +191,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2538",
       "bug": {
         "issueType": "Incorrect Functionality",
-        "qaBugType": "",
+        "qaBugType": "Other",
         "severity": "3 - Medium",
         "screen": "WO"
       },
@@ -222,11 +222,16 @@
           "state": "Resolved",
           "at": "2026-12-16T09:26:27.273Z",
           "by": "Alaa Ashour"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-27T07:46:58.543Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
       "reopened": false,
-      "closedNow": false,
-      "refreshedAt": "2026-12-24T17:08:55+03:00"
+      "closedNow": true,
+      "refreshedAt": "2026-12-27T11:40:45+03:00"
     },
     {
       "type": "bug_closed",

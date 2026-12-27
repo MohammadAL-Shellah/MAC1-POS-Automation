@@ -11,9 +11,9 @@
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-12-07T08:58:29+03:00",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/432",
-      "status": "Resolved",
+      "status": "Active",
       "id": "e-20261207-001",
-      "assignedTo": "Mohammad Al Shellah",
+      "assignedTo": "Haitham Tarakhan",
       "statusLog": [
         {
           "state": "New",
@@ -131,7 +131,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-24T17:08:55+03:00"
+      "refreshedAt": "2026-12-27T16:02:18+03:00"
     },
     {
       "source": "claude",
@@ -347,10 +347,10 @@
       "timestamp": "2026-12-07T09:06:19+03:00",
       "notes": "",
       "url": null,
-      "status": "open",
+      "status": "answered",
       "question": {
-        "answer": "",
-        "answeredOn": null
+        "answer": "Not expected. It was an old problem that is solved; now one day has only one record (user, 2026-12-27).",
+        "answeredOn": "2026-12-27"
       },
       "id": "e-20261207-014"
     },
@@ -1544,7 +1544,7 @@
       "devopsId": 2472,
       "storyId": 432,
       "title": "MAC1 - Close day | The Allow Keep POS pending vouchers in EOD setting is not working",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-07T16:38:51+03:00",
@@ -1552,7 +1552,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2472",
       "bug": {
         "issueType": "Incorrect Functionality",
-        "qaBugType": "",
+        "qaBugType": "Other",
         "severity": "3 - Medium",
         "screen": "Close Day"
       },
@@ -1573,18 +1573,23 @@
           "state": "Resolved",
           "at": "2026-12-13T12:51:23.91Z",
           "by": "Alaa Ashour"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-27T11:15:01.427Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
       "reopened": false,
-      "closedNow": false,
-      "refreshedAt": "2026-12-24T17:08:55+03:00"
+      "closedNow": true,
+      "refreshedAt": "2026-12-27T15:33:04+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 2473,
       "storyId": 432,
       "title": "MAC1 - Close Day | The System Applies the \"Keep\" Action on Pending Transactions Before Confirming the Close Day Operation",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-07T16:38:53+03:00",
@@ -1592,7 +1597,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2473",
       "bug": {
         "issueType": "Incorrect Functionality",
-        "qaBugType": "",
+        "qaBugType": "Other",
         "severity": "3 - Medium",
         "screen": "Closing Day"
       },
@@ -1623,11 +1628,16 @@
           "state": "Resolved",
           "at": "2026-12-13T12:51:11.797Z",
           "by": "Alaa Ashour"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-27T11:15:48.437Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
       "reopened": false,
-      "closedNow": false,
-      "refreshedAt": "2026-12-24T17:08:55+03:00"
+      "closedNow": true,
+      "refreshedAt": "2026-12-27T15:33:04+03:00"
     },
     {
       "type": "bug_closed",

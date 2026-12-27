@@ -976,7 +976,7 @@ SELECT x.* FROM (
     LEFT JOIN GenLkpDocumentType dt ON dt.ID = t.DocumentTypeID
     LEFT JOIN SalInvoice inv ON inv.ID = t.DocumentID
 ) x
-WHERE x.StoreName = 'Mohammad store - Branch Store' AND x.DocumentDate >= '2026-12-23'
+WHERE x.StoreName = 'Mohammad store - Branch Store' AND x.DocumentDate >= '2026-12-27'
 ORDER BY x.DocumentDate, x.ItemNumber;
 GO
 
@@ -1374,4 +1374,98 @@ JOIN SalInvoiceReceiptInvoice ri ON ri.InvoiceID = i.ID
 JOIN SalInvoiceReceiptPayment p ON p.InvoiceReceiptID = ri.InvoiceReceiptID
 JOIN GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
 WHERE i.InvoiceNumber = 'INV - TO_11000391';
+GO
+
+-- D59
+-- Test case: TC-CD-024 (Bug 3324)
+-- Purpose  : The two shifted flags on the Work Orders kept on 2026-12-23 and on the invoices made from them.
+-- Expected : An invoice made from a kept Work Order has IsShiftedEOD and ShiftedFromWorkingDayID filled (user, 2026-12-27).
+-- Status   : Verified (2026-12-27): INV 391 and 392 NULL, 0 invoices with flags
+SELECT o.WorkOrderNumber, w.WorkingDayNumber AS WODay, o.IsShiftedEOD AS WO_IsShiftedEOD, o.ShiftedFromWorkingDayID AS WO_ShiftedFrom,
+       i.InvoiceNumber, iw.WorkingDayNumber AS InvoiceDay, i.IsShiftedEOD AS INV_IsShiftedEOD, i.ShiftedFromWorkingDayID AS INV_ShiftedFrom,
+       (SELECT COUNT(*) FROM SalInvoice x WHERE x.IsShiftedEOD IS NOT NULL OR x.ShiftedFromWorkingDayID IS NOT NULL) AS InvoicesWithFlags
+FROM SalWorkOrder o
+JOIN SalWorkingDay w ON w.ID = o.WorkingDayID
+LEFT JOIN SalWorkOrderInvoice wi ON wi.WorkOrderID = o.ID
+LEFT JOIN SalInvoice i ON i.ID = wi.InvoiceID
+LEFT JOIN SalWorkingDay iw ON iw.ID = i.WorkingDayID
+WHERE o.WorkOrderNumber IN ('WO - TO_11000556', 'WO - TO_11000558', 'WO - TO_11000562', 'WO - TO_11000563', 'WO - TO_11000564', 'WO - TO_11000565', 'WO - TO_11000566')
+   OR i.ID = '3E25AFBB-9239-4201-A02E-A8037490E5F5'
+ORDER BY o.WorkOrderNumber;
+GO
+
+-- D60
+-- Test case: TC-CD-021, TC-CD-022, TC-CD-085 (Bug 3324)
+-- Purpose  : For the kept Work Orders: the date they were opened, the working day of that date, the day they are on now and the day in ShiftedFromWorkingDayID.
+-- Expected : ShiftedFromWorkingDayID is the working day on which the Work Order was opened (user, 2026-12-27).
+-- Status   : Verified (2026-12-27): 5 kept Work Orders show TO_11000061 instead of the day they were opened
+SELECT o.WorkOrderNumber, o.ID, s.DocumentStatusName, CONVERT(varchar(19), o.WorkOrderDate, 120) AS WorkOrderDate,
+       (SELECT STRING_AGG(d.WorkingDayNumber, ', ') FROM SalWorkingDay d WHERE d.BranchID = o.BranchID AND CAST(d.WorkingDayDate AS date) = CAST(o.WorkOrderDate AS date)) AS DayOfThatDate,
+       w.WorkingDayNumber AS CurrentDay, CONVERT(varchar(10), w.WorkingDayDate, 120) AS CurrentDayDate, w.IsClosed, o.IsShiftedEOD, f.WorkingDayNumber AS ShiftedFrom, CONVERT(varchar(19), o.ModifiedOn, 120) AS ModifiedOn
+FROM SalWorkOrder o
+JOIN SalWorkingDay w ON w.ID = o.WorkingDayID
+JOIN GenLkpDocumentStatus s ON s.ID = o.DocumentStatusID
+LEFT JOIN SalWorkingDay f ON f.ID = o.ShiftedFromWorkingDayID
+WHERE o.WorkingDayID = '918281FB-15E4-4FCD-9E8A-B4AE94517BB8'
+ORDER BY o.WorkOrderNumber;
+GO
+
+-- D61
+-- Test case: Close and reopen of 2026-12-27 (asked by the user)
+-- Purpose  : Working day of 2026-12-27 as it is now, then every open, close and reopen row, oldest first.
+-- Expected : One row per open, close and reopen with the amounts of that moment.
+-- Status   : Executed 2026-12-27 in SSMS (ReadUser)
+SELECT 'Day now' AS RowType, w.WorkingDayNumber, w.IsClosed, CONVERT(varchar(19), w.CloseDate, 120) AS LogTime, NULL AS UserName, w.OpenBalanceCashAmount AS OpenBal,
+       w.CloseSystemCashAmount AS SystemCash, w.CloseActualCashAmount AS Counted, w.CloseDepositCashAmount AS Deposit, w.CloseLeftCashAmount AS LeftCash, w.WorkingDayNote AS Note
+FROM SalWorkingDay w JOIN GenBranch b ON b.ID = w.BranchID
+WHERE b.BranchName = 'Alshellah' AND w.WorkingDayDate >= '2026-12-27' AND w.WorkingDayDate < '2026-12-28'
+UNION ALL
+SELECT 'Log', w.WorkingDayNumber, l.IsClosed, CONVERT(varchar(19), l.CreatedDate, 120), u.UserName, l.OpenBalanceCashAmount,
+       l.CloseSystemCashAmount, l.CloseActualCashAmount, l.CloseDepositCashAmount, l.CloseLeftCashAmount, NULL
+FROM SalWorkingDayLog l JOIN SalWorkingDay w ON w.ID = l.WorkingDayID JOIN GenBranch b ON b.ID = w.BranchID LEFT JOIN SecSystemUser u ON u.ID = l.SystemUserID
+WHERE b.BranchName = 'Alshellah' AND w.WorkingDayDate >= '2026-12-27' AND w.WorkingDayDate < '2026-12-28'
+ORDER BY RowType, LogTime;
+GO
+
+-- D62
+-- Test case: Close and reopen of 2026-12-27 (asked by the user)
+-- Purpose  : Every payment and refund on the working day of 2026-12-27.
+-- Expected : Opening + cash receipts - cash refunds - deposits = expected cash.
+-- Status   : Executed 2026-12-27 in SSMS (ReadUser)
+SELECT 'Invoice' AS DocType, i.InvoiceNumber AS DocNumber, CONVERT(varchar(19), i.InvoiceDate, 120) AS DocDate, w.WorkingDayNumber, m.PaymentMethodName, p.PaymentAmount AS Amount
+FROM SalInvoice i JOIN SalWorkingDay w ON w.ID = i.WorkingDayID JOIN GenBranch b ON b.ID = w.BranchID
+JOIN SalInvoiceReceiptInvoice ri ON ri.InvoiceID = i.ID JOIN SalInvoiceReceiptPayment p ON p.InvoiceReceiptID = ri.InvoiceReceiptID JOIN GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE b.BranchName = 'Alshellah' AND w.WorkingDayDate >= '2026-12-27' AND w.WorkingDayDate < '2026-12-28'
+UNION ALL
+SELECT 'Return', r.ReturnNumber, CONVERT(varchar(19), r.ReturnDate, 120), w.WorkingDayNumber, m.PaymentMethodName, -p.PaymentAmount
+FROM SalReturn r JOIN SalWorkingDay w ON w.ID = r.WorkingDayID JOIN GenBranch b ON b.ID = w.BranchID
+JOIN SalReturnReceiptReturn rr ON rr.ReturnID = r.ID JOIN SalReturnReceiptPayment p ON p.ReturnReceiptID = rr.ReturnReceiptID JOIN GenLkpPaymentMethod m ON m.ID = p.PaymentMethodID
+WHERE b.BranchName = 'Alshellah' AND w.WorkingDayDate >= '2026-12-27' AND w.WorkingDayDate < '2026-12-28'
+ORDER BY DocDate;
+GO
+
+-- D63
+-- Test case: Close and reopen of 2026-12-27 (asked by the user)
+-- Purpose  : Counted rows per payment method saved for the day 2026-12-27.
+-- Expected : System and counted value per method.
+-- Status   : Executed 2026-12-27 in SSMS (ReadUser)
+SELECT w.WorkingDayNumber, m.PaymentMethodName, c.*
+FROM SalWorkingDayPaymentCounted c JOIN SalWorkingDay w ON w.ID = c.WorkingDayID JOIN GenBranch b ON b.ID = w.BranchID JOIN GenLkpPaymentMethod m ON m.ID = c.PaymentMethodID
+WHERE b.BranchName = 'Alshellah' AND w.WorkingDayDate >= '2026-12-27' AND w.WorkingDayDate < '2026-12-28'
+ORDER BY m.ID;
+GO
+
+-- D64
+-- Test case: Close and reopen of 2026-12-27 (asked by the user)
+-- Purpose  : Drawer log rows of 2026-12-27 with reason and the full note (the reopen row keeps the values of the close before).
+-- Expected : One row per drawer opening and per reopen.
+-- Status   : Executed 2026-12-27 in SSMS (ReadUser)
+SELECT CONVERT(varchar(19), l.CreatedDate, 120) AS CreatedDate, u.UserName, r.CashDrawerReasonName, SUBSTRING(l.ReasonNote, 1, 130) AS Note1, SUBSTRING(l.ReasonNote, 131, 200) AS Note2
+FROM SalCashDrawerLog l
+JOIN SalWorkingDay w ON w.ID = l.WorkingDayID
+LEFT JOIN SecSystemUser u ON u.ID = l.SystemUserID
+LEFT JOIN SalCashDrawerLogReason x ON x.CashDrawerLogID = l.ID
+LEFT JOIN SalLkpCashDrawerReason r ON r.ID = x.CashDrawerReasonID
+WHERE w.ID = '918281FB-15E4-4FCD-9E8A-B4AE94517BB8'
+ORDER BY l.CreatedDate;
 GO

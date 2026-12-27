@@ -84,4 +84,4 @@ No existing script reads the text of CLAUDE.md. Three scripts name it in comment
 | 6.7 | Standard 7 needs evidence for Passed, regression plan 12.16 allows device cases without it | Kept as the only named exception |
 | 6.8 | "Never create a work item without approval" next to a standing approval for Test Run uploads | Standing approvals listed in CLAUDE.md section 2 |
 | 6.9 | `docs/README.md` puts stories under a product folder, newer stories lie directly under `docs/` | Not changed, user decision |
-| 6.10 | A second, empty `docs/QA-Database-Reference/` (empty Story-Index.md and empty folders) beside the real library in the root | Not changed, user decision |
+| 6.10 | A second, empty QA-Database-Reference folder under docs (removed 2026-12-27) (empty Story-Index.md and empty folders) beside the real library in the root | Not changed, user decision |

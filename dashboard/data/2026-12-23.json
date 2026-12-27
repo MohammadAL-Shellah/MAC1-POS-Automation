@@ -6,14 +6,14 @@
       "devopsId": 432,
       "storyId": 432,
       "title": "myShop POS - Closing Day",
-      "status": "Resolved",
+      "status": "Active",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-23T10:02:32+03:00",
       "notes": "Assigned to me",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/432",
       "id": "e-20261223-001",
-      "assignedTo": "Mohammad Al Shellah",
+      "assignedTo": "Haitham Tarakhan",
       "statusLog": [
         {
           "state": "New",
@@ -131,7 +131,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-24T17:08:55+03:00"
+      "refreshedAt": "2026-12-27T16:02:18+03:00"
     },
     {
       "source": "claude",
@@ -175,7 +175,7 @@
       "type": "bug_draft",
       "storyId": 432,
       "title": "MAC1 - Close Day | Returns of another working day with the same date are deducted from the day being closed",
-      "notes": "Build 1.2.610, branch Alshellah. Day 2026-11-19 opened 11:11 (opening 150.00, no invoices or returns): Completed 2, system cash 25.10. Expected 0 and 150.00. The 124.90 are RTN-TO_11000017 (100.00) and RTN-TO_11000018 (24.90) of the other day of 2026-11-19, opened 11:27. Queries B5, D14, D20. Shots d1911a_2_counted, D20, B5",
+      "notes": "Build 1.2.610, branch Alshellah. Day 2026-11-19 opened 11:11 (opening 150.00, no invoices or returns): Completed 2, system cash 25.10. Expected 0 and 150.00. The 124.90 are RTN-TO_11000017 (100.00) and RTN-TO_11000018 (24.90) of the other day of 2026-11-19, opened 11:27. Queries B5, D14, D20. Shots d1911a_2_counted, D20, B5 | Not a bug (user, 27/12): two working days on one date was an old problem that is solved; now one day has only one record. Not saved on DevOps.",
       "bug": {
         "issueType": "Incorrect Functionality",
         "qaBugType": "Happy Scenario",
@@ -186,7 +186,7 @@
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-12-23T14:17:25+03:00",
       "url": null,
-      "status": "draft",
+      "status": "not a bug",
       "id": "e-20261223-004"
     },
     {
@@ -350,8 +350,9 @@
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-12-23T15:18:37+03:00",
       "url": null,
-      "status": "draft",
-      "id": "e-20261223-013"
+      "status": "logged as 3324",
+      "id": "e-20261223-013",
+      "loggedAs": 3324
     },
     {
       "source": "claude",
@@ -389,8 +390,9 @@
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-12-23T15:50:55+03:00",
       "url": null,
-      "status": "draft",
-      "id": "e-20261223-015"
+      "status": "logged as 3322",
+      "id": "e-20261223-015",
+      "loggedAs": 3322
     },
     {
       "source": "claude",
@@ -455,10 +457,10 @@
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-12-23T16:04:05+03:00",
       "url": null,
-      "status": "open",
+      "status": "answered",
       "question": {
-        "answer": "",
-        "answeredOn": null
+        "answer": "Business, through the user, 27/12/2026: it is a bug. After the day is opened again, a payment method must not be shown again on Counted Payment when it has no new sales after opening the day.",
+        "answeredOn": "2026-12-27"
       },
       "id": "e-20261223-019"
     },

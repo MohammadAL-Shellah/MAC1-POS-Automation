@@ -1,4 +1,4 @@
-﻿// Opens the Run 91 bug drafts (Run91_bug_drafts.json) as UNSAVED new-bug forms in a visible Edge window, one tab each.
+﻿// Opens the Run 91 bug drafts (Run91_bug_drafts.json) as UNSAVED new-bug forms in a visible Chrome window, one tab each.
 // Short fields go in the create URL; the Repro Steps HTML (too long for a URL) is inserted into the editor of the form.
 // Nothing is saved: the user reviews each tab and presses Save. The window stays open until the user closes it.
 import { chromium } from 'playwright';
@@ -7,8 +7,8 @@ import path from 'node:path';
 
 const BASE = 'https://devops2.minerets.com/DefaultCollection/Shop/_workitems/create/Bug';
 const drafts = JSON.parse(fs.readFileSync(path.resolve(process.argv[2] || 'docs/regression/runs/Run91_bug_drafts.json'), 'utf8').replace(/^\uFEFF/, ''));
-const ctx = await chromium.launchPersistentContext(path.resolve(process.argv[3] || 'playwright/.auth/devops-edge-profile'), {
-  channel: 'msedge', headless: false, viewport: null,
+const ctx = await chromium.launchPersistentContext(path.resolve(process.argv[3] || 'playwright/.auth/devops-chrome-profile'), {
+  channel: 'chrome', headless: false, viewport: null,
   args: ['--auth-server-allowlist=*.minerets.com', '--auth-negotiate-delegate-allowlist=*.minerets.com', '--start-maximized'],
 });
 let first = ctx.pages()[0];

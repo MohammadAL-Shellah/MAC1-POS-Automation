@@ -109,6 +109,16 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 | 101 | L4, L4b: per branch store, item rows with stock movements split by store setup (InvStoreItem) and quantity sign (L4 failed Msg 144, L4b corrected) | InvStoreTransaction, InvStoreBranch, InvStoreItem, InvStore | SELECT | Post-QA Inventory | W E V (L4b) | 2026-11-25 |
 | 102 | L5, L5b: Expected Cash Balance 16,737.80 on day TO_11000037 (opening 500, no sales): branch cash totals and cash in and out per working day | SalWorkingDay, SalInvoiceReceipt, SalInvoiceReceiptPayment, SalReturnReceipt, SalReturnReceiptPayment, GenLkpPaymentMethod, SalBankDepositWorkingDay | SELECT | Expected Cash check | W E | 2026-11-26 |
 
+## US-497 WO Item Details ([file](Database-Queries/US-497-WO-Item-Details.sql))
+
+| # | Query purpose | Tables | Operation | Verifies | Status | Added |
+|---|---|---|---|---|---|---|
+| A1 | Quantity of Tire - Item and Sticker Item per store of the branch | InvStoreTransaction, InvItem, InvStore, InvStoreBranch | SELECT | TC-ITD-008, draft e-20261227-005 | W E V | 2026-12-27 |
+| A2 | In and out per store and document type | InvStoreTransaction, InvItem, InvStore, InvStoreBranch, GenLkpDocumentType | SELECT | TC-ITD-008 | W E V | 2026-12-27 |
+| A3 | Store set for Work Orders (Document Type Warehouses) | GenBranchDocumentTypeDefaultWarehouse, GenLkpDocumentType, InvStore | SELECT | TC-ITD-008 | W E | 2026-12-27 |
+| A4 | Open Work Orders that hold the two items | SalWorkOrderItem, SalWorkOrder, InvItem, GenLkpDocumentStatus | SELECT | TC-ITD-008 | W E | 2026-12-27 |
+| A5 | Parameters of InvItemStockGet | sys.objects, sys.parameters | SELECT | TC-ITD-008 | W (no right with ReadUser) | 2026-12-27 |
+
 ## US-1718 Vehicle Advisory (VIS) in Work Order ([file](Database-Queries/US-1718-Vehicle-Advisory-VIS.sql))
 
 | # | Query purpose | Tables | Operation | Verifies | Status | Added |

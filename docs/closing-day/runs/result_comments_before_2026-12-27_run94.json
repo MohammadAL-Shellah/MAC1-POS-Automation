@@ -1,0 +1,16 @@
+[
+    {
+        "outcome":  "Failed",
+        "run":  94,
+        "comment":  "Build 1.2.610 (950), QA - Company, branch Alshellah, 2026-12-23. WO - TO_11000371 kept when 20/12 was closed. Question and label Kept are right, and it is saved only at Close Day. Failed because it did not move to the next working day: DB D28 has IsShiftedEOD 1 and ShiftedFrom TO_11000056, but WorkingDay is still TO_11000056 while 21/12 was open. No label in the Vouchers List or on the Workorder screen. Story 1.3.7.1. Bug draft e-20261223-013.",
+        "tc":  "2419",
+        "id":  100006
+    },
+    {
+        "outcome":  "Failed",
+        "run":  94,
+        "comment":  "Build 1.2.610 (950), QA - Company, branch Alshellah, 2026-12-23. Vouchers List: WO 373 is Cancelled, WO 377 is Submitted with its invoice, both match DB D28. Failed on the kept WO 371: New, but without a shifted label and still on the closed day. Bug draft e-20261223-013.",
+        "tc":  "3169",
+        "id":  100010
+    }
+]

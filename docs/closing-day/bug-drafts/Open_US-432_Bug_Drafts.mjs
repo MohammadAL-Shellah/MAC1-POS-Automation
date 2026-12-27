@@ -1,4 +1,4 @@
-// Opens US-432 bug drafts as UNSAVED new-bug forms in a visible Edge window, one tab each. It never presses Save.
+// Opens US-432 bug drafts as UNSAVED new-bug forms in a visible Chrome window, one tab each. It never presses Save.
 // RUN ONLY WHEN THE USER ASKS FOR IT. Usage: node Open_US-432_Bug_Drafts.mjs new | <draft id> [<draft id> ...]
 // "new" opens the drafts of group new. Drafts of group reopen or hold open only when their ID is given.
 import { chromium } from 'playwright';
@@ -8,13 +8,13 @@ import path from 'node:path';
 const root = 'C:/Users/m.alshellah/MAC1-POS-Automation';
 const args = process.argv.slice(2);
 if (!args.length) { console.log('Say what to open: new, or draft IDs. Nothing was opened.'); process.exit(1); }
-const all = JSON.parse(fs.readFileSync(`${root}/docs/closing-day/bug-drafts/US-432_bug_drafts_v2.json`, 'utf8'));
+const all = JSON.parse(fs.readFileSync(`${root}/docs/closing-day/bug-drafts/${process.env.DRAFTS_FILE ?? 'US-432_bug_drafts_v2.json'}`, 'utf8'));
 const drafts = all.filter((d) => (args.includes('new') && d.group === 'new') || args.includes(d.key));
 const missing = drafts.flatMap((d) => d.images.filter((i) => !i.url).map((i) => `${d.key}: ${i.name}`));
 if (missing.length) { console.log('These pictures have no DevOps address yet. Nothing was opened:\n' + missing.join('\n')); process.exit(1); }
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const ctx = await chromium.launchPersistentContext(path.resolve(root, 'playwright/.auth/devops-edge-profile'), {
-  channel: 'msedge', headless: false, viewport: null,
+const ctx = await chromium.launchPersistentContext(path.resolve(root, 'playwright/.auth', process.env.DEVOPS_PROFILE ?? 'devops-chrome-profile'), {
+  channel: 'chrome', headless: false, viewport: null,
   args: ['--auth-server-allowlist=*.minerets.com', '--auth-negotiate-delegate-allowlist=*.minerets.com', '--start-maximized'],
 });
 let first = ctx.pages()[0];

@@ -46,7 +46,7 @@ The steps below keep this order and add the V2 checks. Approval points: before t
 1. Create the Test Run, set the outcomes, attach the screenshots, and read it back.
 2. Attach reference images to the Test Cases by the first-run rule.
 3. Log the run on the dashboard with its real counts.
-4. Build the QA Task ([QA-TASK-TEMPLATE.md](../qa-templates/QA-TASK-TEMPLATE.md)) after approval.
+4. Build the QA Task ([QA-TASK-TEMPLATE.md](../qa-templates/QA-TASK-TEMPLATE.md)) after approval: ask once per story, before the first change of its QA Task.
 5. Check that no query is missing in the two indexes, and update the knowledge base.
 
 ### Step 6. Close

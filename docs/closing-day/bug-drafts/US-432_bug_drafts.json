@@ -44,44 +44,6 @@
   ]
  },
  {
-  "key": "e-20261223-004",
-  "group": "new",
-  "reopenBug": null,
-  "hold": null,
-  "suggestedParent": 432,
-  "fields": {
-   "System.Title": "MAC1 - Close Day | Returns of another working day with the same date are deducted from the day being closed",
-   "System.AreaPath": "Shop\\myShop",
-   "System.IterationPath": "Shop",
-   "Microsoft.VSTS.Common.Severity": "2 - High",
-   "Custom.IssueType": "Incorrect Functionality",
-   "Custom.QABugType": "Happy Scenario",
-   "Custom.ScreenName": "Close Day",
-   "Microsoft.VSTS.Build.FoundIn": "1.2.610"
-  },
-  "reproWithoutImages": "<div><b>Test case:</b> TC-CD-008, TC-CD-032, TC-CD-043</div><div><br></div><div><b>Steps:</b></div><ol><li>Have two working days with the same date. In QA: 19/11/2026 opened at 11:11 and at 11:27, both numbered TO_11000030.</li><li>The 11:11 day has opening cash 150.00 and no invoices or returns. The 11:27 day has two cash returns: RTN - TO_11000017 (100.00) and RTN - TO_11000018 (24.90).</li><li>Menu &gt; Close Day, sign in, choose the day. Here: the day opened at 11:11.</li><li>Read Completed in the days list and the Cash system amount on Counted Payment.</li></ol><div><b>Actual result:</b> Completed shows 2 and the Cash system amount is 25.10. The returns of the 11:27 day (124.90) were deducted.</div><div><br></div><div><b>Expected result:</b> Completed shows 0 and the Cash system amount is 150.00. Only documents of the selected working day count.</div><div><br></div><div><b>Note:</b> It needs two working days on one date. Question e-20261207-014 asks if two days may share one number.</div><div><br></div><div><b>Environment:</b> MAC1 1.2.610 (950), QA - Company, branch Alshellah, terminal TO_11, 23/12/2026. Database checks: US-432-Closing-Day.sql.</div><div><br></div>",
-  "images": [
-   {
-    "file": "C:/Users/m.alshellah/MAC1-POS-Automation/QA-Database-Reference/Screenshots/US-432-Closing-Day/TC-CD-008_ui_run2312b_1_list.png",
-    "name": "TC-CD-008_ui_run2312b_1_list.png",
-    "label": "Days list: the first 19/11 day shows Completed 2",
-    "url": null
-   },
-   {
-    "file": "C:/Users/m.alshellah/MAC1-POS-Automation/QA-Database-Reference/Screenshots/US-432-Closing-Day/TC-CD-032_ui_run2312b_2_1911.png",
-    "name": "TC-CD-032_ui_run2312b_2_1911.png",
-    "label": "Counted Payment: Cash 25.10",
-    "url": null
-   },
-   {
-    "file": "C:/Users/m.alshellah/MAC1-POS-Automation/QA-Database-Reference/Screenshots/US-432-Closing-Day/TC-CD-008_db_run2312b_D20.png",
-    "name": "TC-CD-008_db_run2312b_D20.png",
-    "label": "SSMS D20: both returns belong to the day opened at 11:27",
-    "url": null
-   }
-  ]
- },
- {
   "key": "e-20261223-041",
   "group": "new",
   "reopenBug": null,
@@ -121,7 +83,7 @@
     "file": "C:/Users/m.alshellah/MAC1-POS-Automation/docs/closing-day/bug-drafts/TC-CD-063_db_D41_caption_corrected.png",
     "name": "TC-CD-063_db_D41_caption_corrected.png",
     "label": "SSMS D41: two log rows of user Role",
-    "url": null
+    "url": "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/720438f4-7b93-4dfc-8b2a-d734876fa50b?fileName=TC-CD-063_db_D41_caption_corrected.png"
    }
   ]
  },

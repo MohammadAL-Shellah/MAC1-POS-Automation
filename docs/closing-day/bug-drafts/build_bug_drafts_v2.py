@@ -107,6 +107,7 @@ X = {
 'e-20261223-018': (['A working day is open and the system expects 35.00 in cash.'], ['Open Close Day and count 32.00, so 3.00 is missing.', 'Leave 20.00 in the drawer and finish closing.', 'Open the same day again. Do not sell or return anything.', 'Look at Expected Cash on the Dashboard.', 'Open Close Day again and count 20.00.'], 'The same missing 3.00 is reported two times.'),
 'e-20261223-010': (['Package 1 exists with a price of 590.00 and contains parts from the stock.'], ['Create a Work Order and add Package 1.', 'Change the package quantity to 2.', 'Pay the invoice.', 'Check how many parts left the stock.'], 'If the parts of both packages are used, the system shows more parts in stock than there really are.'),
 }
+T = [x for x in T if x['key'] != 'e-20261223-004']  # not a bug (user, 2026-12-27): two days on one date was an old, solved problem
 for x in T: x['pre'], x['steps'], x['impact'] = X[x['key']]
 C = dict(blue='#1550a8', red='#b3261e', green='#14703a', amber='#8a5a00', gray='#525c6a')
 def block(color, bg, head, inner): return f'<div style="border-left:5px solid {C[color]};background:{bg};padding:7px 11px;margin:0 0 9px 0;"><div style="color:{C[color]};font-weight:bold;font-size:15px;">{head}</div><div style="color:#1b2330;">{inner}</div></div>'

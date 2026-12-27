@@ -1,0 +1,92 @@
+{
+    "id":  3324,
+    "rev":  1,
+    "fields":  {
+                   "System.AreaPath":  "Shop\\myShop",
+                   "System.TeamProject":  "Shop",
+                   "System.IterationPath":  "Shop",
+                   "System.WorkItemType":  "Bug",
+                   "System.State":  "New",
+                   "System.Reason":  "New",
+                   "System.AssignedTo":  {
+                                             "displayName":  "Haitham Tarakhan",
+                                             "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/d6526b9f-0e21-48f7-a6b9-2a89282f52af",
+                                             "_links":  {
+                                                            "avatar":  {
+                                                                           "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE1Mg"
+                                                                       }
+                                                        },
+                                             "id":  "d6526b9f-0e21-48f7-a6b9-2a89282f52af",
+                                             "uniqueName":  "MINERETS\\h.tarakhan",
+                                             "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE1Mg",
+                                             "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE1Mg"
+                                         },
+                   "System.CreatedDate":  "2026-12-27T07:27:02.83Z",
+                   "System.CreatedBy":  {
+                                            "displayName":  "Mohammad Al Shellah",
+                                            "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/808e2a58-e419-4038-895d-0699f348c35d",
+                                            "_links":  {
+                                                           "avatar":  {
+                                                                          "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                                      }
+                                                       },
+                                            "id":  "808e2a58-e419-4038-895d-0699f348c35d",
+                                            "uniqueName":  "MINERETS\\m.alshellah",
+                                            "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA",
+                                            "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                        },
+                   "System.ChangedDate":  "2026-12-27T07:27:02.83Z",
+                   "System.ChangedBy":  {
+                                            "displayName":  "Mohammad Al Shellah",
+                                            "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/808e2a58-e419-4038-895d-0699f348c35d",
+                                            "_links":  {
+                                                           "avatar":  {
+                                                                          "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                                      }
+                                                       },
+                                            "id":  "808e2a58-e419-4038-895d-0699f348c35d",
+                                            "uniqueName":  "MINERETS\\m.alshellah",
+                                            "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA",
+                                            "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                        },
+                   "System.CommentCount":  0,
+                   "System.Title":  "MAC1 - Close Day | A Work Order moved to the next day has no label that says it was moved",
+                   "System.BoardColumn":  "New",
+                   "System.BoardColumnDone":  false,
+                   "Microsoft.VSTS.Common.StateChangeDate":  "2026-12-27T07:27:02.83Z",
+                   "Microsoft.VSTS.Common.Priority":  2,
+                   "Microsoft.VSTS.Common.Severity":  "3 - Medium",
+                   "Microsoft.VSTS.Common.ValueArea":  "Business",
+                   "Microsoft.VSTS.Build.FoundIn":  "1.2.610",
+                   "WEF_1619C9733CF84317B0BF849FF7CFB21B_Kanban.Column":  "New",
+                   "WEF_1619C9733CF84317B0BF849FF7CFB21B_Kanban.Column.Done":  false,
+                   "Custom.QABugType":  "Other",
+                   "Custom.ScreenName":  "Close Day",
+                   "Custom.IssueType":  "Incorrect Functionality",
+                   "Microsoft.VSTS.TCM.ReproSteps":  "\u003cdiv\u003e\u003cdiv style=\"border-left:5px solid #1550a8;background:#eaf2fd;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#1550a8;font-weight:bold;font-size:15px;\"\u003eSummary \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003eAt closing, the cashier can keep an unfinished Work Order for the next day. It moves to the next day, but no screen says that it came from the day before. \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#525c6a;font-weight:bold;font-size:15px;\"\u003eGood to know \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003eWork Order: the service job of a customer car. Pending means it is not paid yet. Keep for next day is the button that moves it to the next working day. \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"color:#1550a8;font-weight:bold;font-size:15px;\"\u003ePreconditions \u003c/div\u003e\u003cul style=\"margin:3px 0 9px 0;\"\u003e\u003cli\u003eA working day is open. \u003c/li\u003e\u003cli\u003eSome Work Orders on this day are not paid (pending). \u003c/li\u003e \u003c/ul\u003e\u003cdiv style=\"color:#1550a8;font-weight:bold;font-size:15px;\"\u003eSteps to Reproduce \u003c/div\u003e\u003col style=\"margin:3px 0 9px 0;\"\u003e\u003cli\u003eOpen Menu \u0026gt; Close Day, sign in and choose the day. \u003c/li\u003e\u003cli\u003eOn Holding Vouchers select the Work Orders, click Keep for next day and then Yes. \u003c/li\u003e\u003cli\u003eFinish closing the day, then open the next day. \u003c/li\u003e\u003cli\u003eLook for the same Work Orders in the Dashboard (WO info), the Workorder screen and Operations \u0026gt; Vouchers List. \u003c/li\u003e \u003c/ol\u003e\u003cdiv style=\"border-left:5px solid #14703a;background:#e8f5ec;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#14703a;font-weight:bold;font-size:15px;\"\u003eExpected Result \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003eEach moved Work Order has a label that says it was shifted from the previous day. \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"border-left:5px solid #b3261e;background:#fdeceb;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#b3261e;font-weight:bold;font-size:15px;\"\u003eActual Result \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003eThe Work Orders are in the new day, but they look like new ones. There is no label on any of the three screens. \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"border-left:5px solid #8a5a00;background:#fff6df;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#8a5a00;font-weight:bold;font-size:15px;\"\u003eImpact \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003eThe staff cannot tell which Work Orders are new and which are left from the day before. \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"border-left:5px solid #1550a8;background:#eaf2fd;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#1550a8;font-weight:bold;font-size:15px;\"\u003eEnvironment \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003e\u003cb\u003eVersion:\u003c/b\u003e MAC1 1.2.610 (950)\u003cbr\u003e\u003cb\u003eCompany:\u003c/b\u003e QA - Company\u003cbr\u003e\u003cb\u003eBranch:\u003c/b\u003e Alshellah\u003cbr\u003e\u003cb\u003eTerminal:\u003c/b\u003e TO_11\u003cbr\u003e\u003cb\u003eTest date:\u003c/b\u003e 24/12/2026 \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#525c6a;font-weight:bold;font-size:15px;\"\u003eTest Cases \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003e\u003ca style=\"color:#1550a8;font-weight:bold;\" href=\"https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2419\"\u003e2419\u003c/a\u003e TC-CD-021 — Keep a single voucher to the next day\u003cbr\u003e\u003ca style=\"color:#1550a8;font-weight:bold;\" href=\"https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2420\"\u003e2420\u003c/a\u003e TC-CD-022 — Keep several vouchers\u003cbr\u003e\u003ca style=\"color:#1550a8;font-weight:bold;\" href=\"https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2422\"\u003e2422\u003c/a\u003e TC-CD-024 — Kept WO is seen and completed on the next day\u003cbr\u003e\u003ca style=\"color:#1550a8;font-weight:bold;\" href=\"https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3162\"\u003e3162\u003c/a\u003e TC-CD-085 — Kept vouchers appear on the day opened next\u003cbr\u003e\u003ca style=\"color:#1550a8;font-weight:bold;\" href=\"https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3169\"\u003e3169\u003c/a\u003e TC-CD-092 — Vouchers List after Void, Complete and Keep \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"color:#1550a8;font-weight:bold;font-size:15px;\"\u003ePictures \u003c/div\u003e\u003col\u003e\u003cli\u003e\u003cb\u003eClose Day: the five Work Orders are marked Kept\u003c/b\u003e\u003cbr\u003e\u003cimg src=\"https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/3fe8b288-0d4a-48f8-b2c7-7cfb1fdc1bb7\" alt=Image\u003e\u003cbr\u003e\u003cbr\u003e \u003c/li\u003e\u003cli\u003e\u003cb\u003eNew day, Dashboard: no label\u003c/b\u003e\u003cbr\u003e\u003cimg src=\"https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/d3bc6994-3460-456d-8a66-2d8ed444781a\" alt=Image\u003e\u003cbr\u003e\u003cbr\u003e \u003c/li\u003e\u003cli\u003e\u003cb\u003eNew day, Vouchers List: no label\u003c/b\u003e\u003cbr\u003e\u003cimg src=\"https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/c555784f-b4e2-486f-a144-e7e57cd28546\" alt=Image\u003e\u003cbr\u003e\u003cbr\u003e \u003c/li\u003e\u003cli\u003e\u003cb\u003eDatabase after closing: the \u0026quot;shifted\u0026quot; mark is on (1)\u003c/b\u003e\u003cbr\u003e\u003cimg src=\"https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/e8aed51d-c681-4ebc-87c1-14747f18fbcc\" alt=Image\u003e\u003cbr\u003e\u003cbr\u003e \u003c/li\u003e\u003cli\u003e\u003cb\u003eDatabase after opening the new day: the mark is off again (0)\u003c/b\u003e\u003cbr\u003e\u003cimg src=\"https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/3914806f-5eb5-4a5a-b7ea-f7f94bc990ca\" alt=Image\u003e\u003cbr\u003e\u003cbr\u003e \u003c/li\u003e \u003c/ol\u003e\u003cdiv style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#525c6a;font-weight:bold;font-size:15px;\"\u003eDetails for the developer \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003eWO - TO_11000562 to 566, moved from 23/12 to 24/12/2026 (TO_11000060). IsShiftedEOD goes from 1 back to 0 at Open Day. Also seen: when a later day is already open at closing, the kept Work Order stays on the closed day until the next Open Day (WO - TO_11000371, kept on 20/12, moved on 24/12). Rule: story 432, item 1.3.7.1. \u003c/div\u003e \u003c/div\u003e \u003c/div\u003e"
+               },
+    "_links":  {
+                   "self":  {
+                                "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3324"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3324/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3324/revisions"
+                                         },
+                   "workItemComments":  {
+                                            "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3324/comments"
+                                        },
+                   "html":  {
+                                "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_workitems/edit/3324"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItemTypes/Bug"
+                                    },
+                   "fields":  {
+                                  "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3324"
+}

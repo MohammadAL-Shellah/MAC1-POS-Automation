@@ -24,12 +24,15 @@ All must be true:
 |---|---|---|
 | All of section 1 is true | Passed | Passed |
 | Confirmed difference | Failed | Failed |
-| Screen part matches, the required DB verification was not possible | Blocked. Comment: "Screen part matches. DB verification Not Executed: <reason>". In documents: Partially Verified | Blocked |
+| The database cannot be reached and the screen matches the expected result | Passed, marked "UI Test". Comment: "UI Test. DB verification Not Executed: <reason>" | Passed |
+| The database cannot be reached and the case checks only the database, so the screen shows nothing to test | Blocked, with the reason | Blocked |
 | Difference or unclear result, or an open business question | Needs Investigation, with the reason | Inconclusive |
 | Could not be completed | Blocked, with the reason | Blocked |
 | Not started | Not Tested | No outcome |
 
 A confirmed failure on the screen is Failed even if the database could not be read.
+
+UI Test rule (user, 2026-12-27): when the database is down the case is still tested on the screen. "UI Test" stands next to its result in the Test Run comment, the QA Task, the reports and the dashboard notes, and the reports count these cases on their own line. Point 5 of section 1 does not apply to them, and point 11 is checked on the screen only. When the database is back, do the database check, add its evidence and remove the mark. If it shows a difference, the result changes.
 
 Only agreed exception (user, 2026-12-23, regression runs only): cases that need a printer, drawer or OTP that is not available. Follow section 3 of `docs/regression/flow/Regression_Flow.md`, use its fixed comment and show these cases on their own line in the report.
 

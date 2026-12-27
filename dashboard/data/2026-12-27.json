@@ -1,0 +1,908 @@
+{
+  "date": "2026-12-27",
+  "entries": [
+    {
+      "type": "story",
+      "devopsId": 432,
+      "storyId": 432,
+      "title": "myShop POS - Closing Day",
+      "status": "Active",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-27T11:40:39+03:00",
+      "notes": "Assigned to me",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/432",
+      "id": "e-20261227-001",
+      "assignedTo": "Haitham Tarakhan",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2025-12-25T07:36:33.047Z",
+          "by": "Banan H. Al Rahamneh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-08-05T08:48:39.713Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-08-13T12:38:08.787Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-02T06:33:19.43Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-06T11:16:28.363Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-06T12:44:37.697Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "New",
+          "at": "2026-09-06T13:42:35.877Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-07T04:19:12.267Z",
+          "by": "Dania Al Hijazi"
+        },
+        {
+          "state": "New",
+          "at": "2026-09-07T07:24:44.993Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-07T07:25:17.54Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-09T05:06:55.16Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-10T08:39:12.997Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-16T05:15:00.2Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-20T11:48:53.52Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "New",
+          "at": "2026-09-22T13:37:21.04Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-10-04T08:30:32.87Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "New",
+          "at": "2026-10-08T13:19:07.55Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-18T09:01:11.71Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "New",
+          "at": "2026-11-23T08:00:55.873Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-24T06:17:44.34Z",
+          "by": "Ehab Younes"
+        },
+        {
+          "state": "New",
+          "at": "2026-11-24T06:41:30.99Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-26T05:38:45.01Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-02T13:29:19.727Z",
+          "by": "Haitham Tarakhan"
+        }
+      ],
+      "refreshedAt": "2026-12-27T16:02:18+03:00"
+    },
+    {
+      "type": "bug_opened",
+      "devopsId": 3322,
+      "storyId": 432,
+      "title": "MAC1 - Return Invoice | Money can be returned to a customer after the day is closed",
+      "status": "New",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-27T09:56:52+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3322",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "2 - High",
+        "screen": "Return Invoice"
+      },
+      "id": "e-20261227-002",
+      "assignedTo": "Haitham Tarakhan",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-27T06:56:52.587Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": false,
+      "refreshedAt": "2026-12-27T16:02:18+03:00"
+    },
+    {
+      "type": "bug_opened",
+      "devopsId": 3324,
+      "storyId": 432,
+      "title": "MAC1 - Close Day / Open Day | The two \"shifted\" flags of a kept Work Order are not saved correctly",
+      "status": "New",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-27T10:27:02+03:00",
+      "notes": "Edited on 2026-12-27 at the user's request (rev 5): label removed, business no longer wants it; the bug is about the two flags IsShiftedEOD and ShiftedFromWorkingDayID. SalInvoice: both flags NULL on INV 391 and 392 (D59). Second Keep on 27/12 (1.2.615) overwrites ShiftedFromWorkingDayID with TO_11000061 instead of the day the WO was opened (D60, 5 Work Orders).",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3324",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "3 - Medium",
+        "screen": "Open Day"
+      },
+      "id": "e-20261227-003",
+      "assignedTo": "Haitham Tarakhan",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-27T07:27:02.83Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": false,
+      "refreshedAt": "2026-12-27T16:02:18+03:00"
+    },
+    {
+      "type": "bug_closed",
+      "devopsId": 2538,
+      "storyId": null,
+      "title": "MAC1 - Online feature - General | The system shares some data across all branches when the branches are working online.",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-27T10:46:58+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2538",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "3 - Medium",
+        "screen": "WO"
+      },
+      "id": "e-20261227-004",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-14T09:55:26.79Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-14T11:26:55.43Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-14T12:37:04.347Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-14T13:47:10.28Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-16T09:26:27.273Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-27T07:46:58.543Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-27T16:02:18+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 497,
+      "title": "MAC1 - Workorder - Item Details and Dashboard | Wrong item quantity: Out of Stock with an error message, and pieces in an open Work Order are still counted",
+      "notes": "Build 1.2.615. Tire - Item and Sticker Item. Message: @DocumentTypeID is not a parameter for procedure InvItemStockGet. Parent story 497 is a suggestion.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "2 - High",
+        "screen": "Item Details"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-27T11:51:19+03:00",
+      "url": null,
+      "status": "logged as 3345",
+      "id": "e-20261227-005",
+      "loggedAs": 3345
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 432,
+      "title": "MAC1 - Close Day | A cash return is subtracted from the wrong day, and Close Day and the Dashboard show different cash",
+      "notes": "ON HOLD (user, 2026-12-27): remind the user when Bug 3322 is Resolved or Closed, then retest. 27/12, MAC1 1.2.615. RTN - TO_11000042 (30.00 cash, 09:21, WorkingDayID NULL, TO_11000060 still open): close of TO_11000060 system 600 (no 30), first close of TO_11000061 system 70 = 100 - 30. After reopen and 50 cash sale, at 13:28: Close Day Counted Payment 60 (100 - 30 + 50 - 60), Dashboard 90, drawer 60. The day was not closed. Queries D38, D54, D61, D62. No video yet. Related: 3322, 3323, e-20261223-018. Duplicate check 27/12: none.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "2 - High",
+        "screen": "Close Day"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-27T13:25:09+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261227-006"
+    },
+    {
+      "type": "bug_closed",
+      "devopsId": 1774,
+      "storyId": 432,
+      "title": "MAC ONE - POS Close a Working Day – Cash to Deposit is not recalculated when “Left in Drawer” is cleared, and the old value is saved",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-27T14:16:04+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1774",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "2 - High",
+        "screen": "Close a Working Day"
+      },
+      "id": "e-20261227-007",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-10-28T08:17:11.49Z",
+          "by": "Ahmad Hayajneh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-03T07:14:58.737Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-03T08:56:41.993Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-27T11:16:04.62Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-27T16:02:18+03:00"
+    },
+    {
+      "type": "bug_closed",
+      "devopsId": 2472,
+      "storyId": 432,
+      "title": "MAC1 - Close day | The Allow Keep POS pending vouchers in EOD setting is not working",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-27T14:15:01+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2472",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "3 - Medium",
+        "screen": "Close Day"
+      },
+      "id": "e-20261227-008",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-07T13:38:51.453Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-13T12:38:09.51Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-13T12:51:23.91Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-27T11:15:01.427Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-27T16:02:18+03:00"
+    },
+    {
+      "type": "bug_closed",
+      "devopsId": 2473,
+      "storyId": 432,
+      "title": "MAC1 - Close Day | The System Applies the \"Keep\" Action on Pending Transactions Before Confirming the Close Day Operation",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-27T14:15:48+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2473",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "3 - Medium",
+        "screen": "Closing Day"
+      },
+      "id": "e-20261227-009",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-07T13:38:53.537Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-08T05:05:14.553Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "New",
+          "at": "2026-12-08T08:14:44.06Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-13T12:38:16.153Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-13T12:51:11.797Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-27T11:15:48.437Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-27T16:02:18+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 432,
+      "title": "MAC1 - Close Day - Counted Payment | A payment method already counted in the first closing is shown again after the day is reopened, although it has no new sales",
+      "notes": "Build 1.2.615, TO_11000061, Tasheel 1,180.00 (INV - TO_11000392, 12:21, before the first close at 12:52). Business answer on e-20261223-019. Same on 1.2.610 with Hala 50.00 (TC-CD-113). Not on DevOps.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "3 - Medium",
+        "screen": "Close Day"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-27T15:47:18+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261227-010"
+    },
+    {
+      "source": "claude",
+      "type": "question",
+      "storyId": 432,
+      "title": "After a reopen, a payment method already counted in the first closing gets a new sale (Tasheel 1,180.00 counted, then a new 200.00). Should Counted Payment show only the new 200.00 or the total of the day 1,380.00?",
+      "notes": "Follow-up of e-20261223-019 (business answer: a method with no new sales is not shown again). Related draft e-20261227-010. The 200.00 is an example, not tested.",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-27T15:50:06+03:00",
+      "url": null,
+      "status": "open",
+      "question": {
+        "answer": "",
+        "answeredOn": null
+      },
+      "id": "e-20261227-011"
+    },
+    {
+      "type": "bug_opened",
+      "devopsId": 3345,
+      "storyId": 408,
+      "title": "MAC1 - Workorder - Item Details and Dashboard | Wrong item quantity: Out of Stock with an error message, and pieces in an open Work Order are still counted",
+      "status": "New",
+      "owner": "Mohammad Alshellah",
+      "source": "claude",
+      "notes": "Build 1.2.615. Tire - Item and Sticker Item. Message: @DocumentTypeID is not a parameter for procedure InvItemStockGet. Parent story 497 is a suggestion.",
+      "fromDraft": "2026-12-27/e-20261227-005",
+      "timestamp": "2026-12-27T16:02:09+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3345",
+      "id": "e-20261227-012",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "2 - High",
+        "screen": "WO / Item Details"
+      },
+      "assignedTo": "Haitham Tarakhan",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-27T13:01:27.107Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": false,
+      "refreshedAt": "2026-12-27T16:02:18+03:00"
+    },
+    {
+      "type": "story",
+      "devopsId": 408,
+      "storyId": 408,
+      "title": "myShop POS - WO - Oil Service",
+      "status": "New",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-27T16:02:11+03:00",
+      "notes": "Test cases or bugs logged under it",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/408",
+      "id": "e-20261227-013",
+      "assignedTo": "Haitham Tarakhan",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2025-12-23T20:48:21.81Z",
+          "by": "Banan H. Al Rahamneh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-07-22T06:41:11.4Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "New",
+          "at": "2026-08-05T05:28:26.143Z",
+          "by": "Haitham Tarakhan"
+        }
+      ],
+      "refreshedAt": "2026-12-27T16:02:18+03:00"
+    }
+  ],
+  "team": [
+    {
+      "name": "Rahaf Abdullah",
+      "stories": [
+        {
+          "id": 157,
+          "title": "myShop POS - QR Code Generation",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/157"
+        }
+      ],
+      "testcases": [],
+      "bugsOpened": [],
+      "bugsClosed": []
+    },
+    {
+      "name": "Ahmad Hayajneh",
+      "stories": [
+        {
+          "id": 457,
+          "title": "myShop Portal - Role - Assigned KPIs (new tab)",
+          "state": "Resolved",
+          "storyId": null,
+          "reason": "assigned",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/457"
+        },
+        {
+          "id": 1011,
+          "title": "myShop POS - Sales Return - Full Return",
+          "state": "Active",
+          "storyId": null,
+          "reason": "linked work",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1011"
+        }
+      ],
+      "testcases": [
+        {
+          "id": 3329,
+          "title": "TC-RK-001 — Assigned KPIs tab is shown on the Role form",
+          "state": "Design",
+          "storyId": 457,
+          "reason": "written",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3329"
+        },
+        {
+          "id": 3330,
+          "title": "TC-RK-002 — Assigned KPIs grid columns match the story",
+          "state": "Design",
+          "storyId": 457,
+          "reason": "written",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3330"
+        },
+        {
+          "id": 3331,
+          "title": "TC-RK-003 — KPI list in New shows only visible KPIs from the lookup",
+          "state": "Design",
+          "storyId": 457,
+          "reason": "written",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3331"
+        },
+        {
+          "id": 3332,
+          "title": "TC-RK-004 — Hidden KPI in the lookup is not offered",
+          "state": "Design",
+          "storyId": 457,
+          "reason": "written",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3332"
+        },
+        {
+          "id": 3333,
+          "title": "TC-RK-005 — Add a KPI to a role and save",
+          "state": "Design",
+          "storyId": 457,
+          "reason": "written",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3333"
+        },
+        {
+          "id": 3334,
+          "title": "TC-RK-006 — KPI Code, Name and Category are read-only and come from the lookup",
+          "state": "Design",
+          "storyId": 457,
+          "reason": "written",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3334"
+        },
+        {
+          "id": 3335,
+          "title": "TC-RK-007 — KPI Priority accepts whole numbers 0,1,2,3...",
+          "state": "Design",
+          "storyId": 457,
+          "reason": "written",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3335"
+        },
+        {
+          "id": 3336,
+          "title": "TC-RK-008 — Status Active / Inactive",
+          "state": "Design",
+          "storyId": 457,
+          "reason": "written",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3336"
+        },
+        {
+          "id": 3337,
+          "title": "TC-RK-009 — Same KPI can not be added twice to one role",
+          "state": "Design",
+          "storyId": 457,
+          "reason": "written",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3337"
+        },
+        {
+          "id": 3338,
+          "title": "TC-RK-010 — Same KPI on two roles is independent",
+          "state": "Design",
+          "storyId": 457,
+          "reason": "written",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3338"
+        },
+        {
+          "id": 3339,
+          "title": "TC-RK-011 — Edit and delete an assigned KPI",
+          "state": "Design",
+          "storyId": 457,
+          "reason": "written",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3339"
+        },
+        {
+          "id": 3340,
+          "title": "TC-RK-012 — Required fields in the Role Kpi dialog",
+          "state": "Design",
+          "storyId": 457,
+          "reason": "written",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3340"
+        },
+        {
+          "id": 3341,
+          "title": "TC-RK-013 — Assign KPIs on a new role before first save",
+          "state": "Design",
+          "storyId": 457,
+          "reason": "written",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3341"
+        },
+        {
+          "id": 3342,
+          "title": "TC-RK-014 — Priority controls the order of KPIs",
+          "state": "Design",
+          "storyId": 457,
+          "reason": "written",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3342"
+        },
+        {
+          "id": 3343,
+          "title": "TC-RK-015 — Dashboard shows only active assigned KPIs (POS, story 3327)",
+          "state": "Design",
+          "storyId": 457,
+          "reason": "written",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3343"
+        },
+        {
+          "id": 3344,
+          "title": "TC-RK-016 — Assigned KPIs grid search, filter and export",
+          "state": "Design",
+          "storyId": 457,
+          "reason": "written",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3344"
+        }
+      ],
+      "bugsOpened": [
+        {
+          "id": 3323,
+          "title": "MAC ONE - POS Sales Return - Return is allowed when no working day is open",
+          "state": "Active",
+          "storyId": 1011,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3323",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "2 - High",
+            "screen": "Return"
+          }
+        },
+        {
+          "id": 3325,
+          "title": "MAC ONE - POS Sales Return - Full Return screen missing fields in header and Returnable Items table",
+          "state": "Active",
+          "storyId": 1011,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3325",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "Return"
+          }
+        },
+        {
+          "id": 3326,
+          "title": "MAC ONE - POS Sales Return - Return Completed popup stays on top of Share Options screen",
+          "state": "Active",
+          "storyId": 1011,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3326",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "Return"
+          }
+        },
+        {
+          "id": 3328,
+          "title": "MAC ONE - POS Sales Return - Full Return screen - date filter has no clear button and selected invoice stays when filter hides it",
+          "state": "New",
+          "storyId": 1011,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3328",
+          "bug": {
+            "issueType": "Usability",
+            "qaBugType": "Other",
+            "severity": "4 - Low",
+            "screen": "Return"
+          }
+        }
+      ],
+      "bugsClosed": [
+        {
+          "id": 3074,
+          "title": "MAC ONE - POS Sales Return - New return is not shown in Return Invoice list until Sync",
+          "state": "Closed",
+          "storyId": 1011,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3074",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "4 - Low",
+            "screen": "Return"
+          }
+        },
+        {
+          "id": 3075,
+          "title": "MAC ONE - POS Sales Return - Full Return screen keeps the returned invoice selected and allows Submit again",
+          "state": "Closed",
+          "storyId": 1011,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3075",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "Return"
+          }
+        }
+      ]
+    }
+  ],
+  "teamSyncedAt": "2026-12-27T16:02:18+03:00",
+  "mySyncedAt": "2026-12-27T16:02:18+03:00",
+  "storyRefs": {
+    "138": {
+      "title": "myShop POS - Signup (Create User)",
+      "state": "Resolved"
+    },
+    "139": {
+      "title": "myShop POS - General Dashboard",
+      "state": "Closed"
+    },
+    "157": {
+      "title": "myShop POS - QR Code Generation",
+      "state": "Resolved"
+    },
+    "167": {
+      "title": "myShop Portal - Item",
+      "state": "Active"
+    },
+    "180": {
+      "title": "myShop POS - Purchase Invoice",
+      "state": "Resolved"
+    },
+    "219": {
+      "title": "myShop POS - Add a new Vehicle",
+      "state": "Closed"
+    },
+    "284": {
+      "title": "MiCAM APIs for AI service and Integrated systems",
+      "state": "Resolved"
+    },
+    "304": {
+      "title": "Master - Profile management form",
+      "state": "Resolved"
+    },
+    "408": {
+      "title": "myShop POS - WO - Oil Service",
+      "state": "New"
+    },
+    "431": {
+      "title": "myShop POS - Opening Day",
+      "state": "Active"
+    },
+    "432": {
+      "title": "myShop POS - Closing Day",
+      "state": "Active"
+    },
+    "457": {
+      "title": "myShop Portal - Role - Assigned KPIs (new tab)",
+      "state": "Resolved"
+    },
+    "611": {
+      "title": "MiCAM - Enhancment on Incident managment",
+      "state": "Resolved"
+    },
+    "617": {
+      "title": "myShop Portal - E invoice KSA Onboarding EGS units ",
+      "state": "Resolved"
+    },
+    "647": {
+      "title": "MiCAM - AI - Human Smoking Incident ",
+      "state": "New"
+    },
+    "648": {
+      "title": "MiCAM - AI - Using Mobile Phone During Service Work",
+      "state": "New"
+    },
+    "860": {
+      "title": "myShop POS - my master items",
+      "state": "Closed"
+    },
+    "990": {
+      "title": "myShop POS - Manual Stock Adjustment",
+      "state": "Active"
+    },
+    "1009": {
+      "title": "myShop POS - Cash Deposit",
+      "state": "New"
+    },
+    "1011": {
+      "title": "myShop POS - Sales Return - Full Return",
+      "state": "Active"
+    },
+    "1075": {
+      "title": "MiCAM - AI - Missing Face Mask",
+      "state": "New"
+    },
+    "1076": {
+      "title": "MiCAM - AI - Missing Head Protection",
+      "state": "New"
+    },
+    "1306": {
+      "title": "myShop POS - Company Version Management for Production and Test App",
+      "state": "Resolved"
+    },
+    "1581": {
+      "title": "myShop POS - Database Reset & Cleanup Management",
+      "state": "Active"
+    },
+    "1586": {
+      "title": "myShop POS - About Screen",
+      "state": "Closed"
+    },
+    "1842": {
+      "title": "MiCAM - AI - Sandwich Counting Incident",
+      "state": "Active"
+    },
+    "2377": {
+      "title": "myShop Portal - Remote Developer Mode & POS Diagnostics",
+      "state": "Active"
+    },
+    "3327": {
+      "title": "myShop POS - Manage KPIs per Role",
+      "state": "New"
+    }
+  }
+}

@@ -45,45 +45,6 @@
   "details": "<div style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#525c6a;font-weight:bold;font-size:15px;\">Details for the developer</div><div style=\"color:#1b2330;\">Invoice INV - TO_11000383, return RTN - TO_11000040 on 23/12/2026 at 15:50:02. The day TO_11000059 was closed at 15:48:17. SalReturn.WorkingDayID is NULL. Rule: story 432, items 5.4 and 5.4.1.</div></div>"
  },
  {
-  "key": "e-20261223-004",
-  "group": "new",
-  "reopenBug": null,
-  "hold": null,
-  "suggestedParent": 432,
-  "fields": {
-   "System.Title": "MAC1 - Close Day | Returns of one day are subtracted from another day that has the same date",
-   "System.AreaPath": "Shop\\myShop",
-   "System.IterationPath": "Shop",
-   "Microsoft.VSTS.Common.Severity": "2 - High",
-   "Custom.IssueType": "Incorrect Functionality",
-   "Custom.QABugType": "Happy Scenario",
-   "Custom.ScreenName": "Close Day",
-   "Microsoft.VSTS.Build.FoundIn": "1.2.610"
-  },
-  "reproWithoutImages": "<div style=\"border-left:5px solid #1550a8;background:#eaf2fd;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#1550a8;font-weight:bold;font-size:15px;\">Summary</div><div style=\"color:#1b2330;\">Two working days were opened on the same date. When the first one is closed, the system subtracts the returns that were made in the second one. The cash amount is wrong.</div></div><div style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#525c6a;font-weight:bold;font-size:15px;\">Good to know</div><div style=\"color:#1b2330;\">Cash system amount: the cash that the system says should be in the drawer. The cashier compares it with the cash counted by hand.</div></div><div style=\"color:#1550a8;font-weight:bold;font-size:15px;\">Preconditions</div><ul style=\"margin:3px 0 9px 0;\"><li>Two working days with the same date are open.</li><li>The first day has 150.00 opening cash and no sales or returns.</li><li>The second day has two cash returns: 100.00 and 24.90.</li></ul><div style=\"color:#1550a8;font-weight:bold;font-size:15px;\">Steps to Reproduce</div><ol style=\"margin:3px 0 9px 0;\"><li>Open Menu &gt; Close Day and sign in.</li><li>Look at the Completed number of the first day, then choose this day.</li><li>Continue to Counted Payment.</li><li>Look at the cash system amount.</li></ol><div style=\"border-left:5px solid #14703a;background:#e8f5ec;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#14703a;font-weight:bold;font-size:15px;\">Expected Result</div><div style=\"color:#1b2330;\">Only the sales and returns of the chosen day are counted, so the cash stays 150.00.</div></div><div style=\"border-left:5px solid #b3261e;background:#fdeceb;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#b3261e;font-weight:bold;font-size:15px;\">Actual Result</div><div style=\"color:#1b2330;\">The first day shows the two returns of the second day. The system calculates 150.00 - 124.90 = 25.10.</div></div><table style=\"border-collapse:collapse;margin:0 0 9px 0;min-width:70%;\"><tr><th style=\"text-align:left;padding:4px 9px;color:#fff;background:#525c6a;\">For the first day</th><th style=\"text-align:left;padding:4px 9px;color:#fff;background:#14703a;\">Expected</th><th style=\"text-align:left;padding:4px 9px;color:#fff;background:#b3261e;\">Actual</th></tr><tr><td style=\"padding:4px 9px;border-bottom:1px solid #d5dbe3;\">Completed documents</td><td style=\"padding:4px 9px;border-bottom:1px solid #d5dbe3;font-weight:bold;color:#14703a;\">0</td><td style=\"padding:4px 9px;border-bottom:1px solid #d5dbe3;font-weight:bold;color:#b3261e;\">2</td></tr><tr><td style=\"padding:4px 9px;border-bottom:1px solid #d5dbe3;\">Cash system amount</td><td style=\"padding:4px 9px;border-bottom:1px solid #d5dbe3;font-weight:bold;color:#14703a;\">150.00</td><td style=\"padding:4px 9px;border-bottom:1px solid #d5dbe3;font-weight:bold;color:#b3261e;\">25.10</td></tr></table><div style=\"border-left:5px solid #8a5a00;background:#fff6df;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#8a5a00;font-weight:bold;font-size:15px;\">Impact</div><div style=\"color:#1b2330;\">The cashier compares the counted cash with a wrong amount. A correct drawer looks like it has 124.90 too much.</div></div><div style=\"border-left:5px solid #1550a8;background:#eaf2fd;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#1550a8;font-weight:bold;font-size:15px;\">Environment</div><div style=\"color:#1b2330;\"><b>Version:</b> MAC1 1.2.610 (950)<br><b>Company:</b> QA - Company<br><b>Branch:</b> Alshellah<br><b>Terminal:</b> TO_11<br><b>Test date:</b> 23/12/2026</div></div><div style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#525c6a;font-weight:bold;font-size:15px;\">Test Cases</div><div style=\"color:#1b2330;\"><a style=\"color:#1550a8;font-weight:bold;\" href=\"https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2406\">2406</a> TC-CD-008 — List all open days of the branch, oldest first<br><a style=\"color:#1550a8;font-weight:bold;\" href=\"https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2430\">2430</a> TC-CD-032 — Net Cash, Counted and voucher count per payment type<br><a style=\"color:#1550a8;font-weight:bold;\" href=\"https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/2441\">2441</a> TC-CD-043 — Z-Report shows all fields</div></div>",
-  "images": [
-   {
-    "file": "C:/Users/m.alshellah/MAC1-POS-Automation/QA-Database-Reference/Screenshots/US-432-Closing-Day/TC-CD-008_ui_run2312b_1_list.png",
-    "name": "TC-CD-008_ui_run2312b_1_list.png",
-    "label": "List of days: the first day shows Completed 2",
-    "url": null
-   },
-   {
-    "file": "C:/Users/m.alshellah/MAC1-POS-Automation/QA-Database-Reference/Screenshots/US-432-Closing-Day/TC-CD-032_ui_run2312b_2_1911.png",
-    "name": "TC-CD-032_ui_run2312b_2_1911.png",
-    "label": "Counted Payment: the cash is 25.10 and not 150.00",
-    "url": null
-   },
-   {
-    "file": "C:/Users/m.alshellah/MAC1-POS-Automation/QA-Database-Reference/Screenshots/US-432-Closing-Day/TC-CD-008_db_run2312b_D20.png",
-    "name": "TC-CD-008_db_run2312b_D20.png",
-    "label": "Database: both returns belong to the second day",
-    "url": null
-   }
-  ],
-  "details": "<div style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#525c6a;font-weight:bold;font-size:15px;\">Details for the developer</div><div style=\"color:#1b2330;\">Both days are of 19/11/2026 (opened at 11:11 and 11:27) and both have the number TO_11000030. Returns RTN - TO_11000017 and RTN - TO_11000018 belong to the 11:27 day.</div></div>"
- },
- {
   "key": "e-20261223-041",
   "group": "new",
   "reopenBug": null,
@@ -123,7 +84,7 @@
     "file": "C:/Users/m.alshellah/MAC1-POS-Automation/docs/closing-day/bug-drafts/TC-CD-063_db_D41_caption_corrected.png",
     "name": "TC-CD-063_db_D41_caption_corrected.png",
     "label": "Database: two drawer openings are recorded for this user",
-    "url": null
+    "url": "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/720438f4-7b93-4dfc-8b2a-d734876fa50b?fileName=TC-CD-063_db_D41_caption_corrected.png"
    }
   ],
   "details": "<div style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#525c6a;font-weight:bold;font-size:15px;\">Details for the developer</div><div style=\"color:#1b2330;\">User Role, role Branch Manager. Two rows in SalCashDrawerLog on 23/12/2026 at 16:46:30 and 17:00:52. The Close Day screen has no Open Cash Drawer permission of its own to set. Rule: story 432, section 7 and Permissions.</div></div>"

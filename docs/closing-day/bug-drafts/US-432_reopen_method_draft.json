@@ -1,0 +1,45 @@
+[
+ {
+  "key": "e-20261227-010",
+  "group": "new",
+  "suggestedParent": 432,
+  "fields": {
+   "System.Title": "MAC1 - Close Day - Counted Payment | A payment method already counted in the first closing is shown again after the day is reopened, although it has no new sales",
+   "System.AreaPath": "Shop\\myShop",
+   "System.IterationPath": "Shop",
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Custom.IssueType": "Incorrect Functionality",
+   "Custom.QABugType": "Other",
+   "Custom.ScreenName": "Close Day",
+   "Microsoft.VSTS.Build.FoundIn": "1.2.615"
+  },
+  "reproWithoutImages": "<div style=\"border-left:5px solid #1550a8;background:#eaf2fd;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#1550a8;font-weight:bold;font-size:15px;\">Summary</div><div style=\"color:#1b2330;\">A sale of 1,180.00 was paid with Tasheel and counted when the day was closed. The same day was then opened again, and no new Tasheel sale was made. In the second closing, Counted Payment shows Tasheel 1,180.00 again.</div></div><div style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#525c6a;font-weight:bold;font-size:15px;\">Good to know</div><div style=\"color:#1b2330;\"><b>Counted Payment:</b> the step of Close Day where the cashier compares the system amount of each payment method with the counted amount.</div></div><div style=\"color:#1550a8;font-weight:bold;font-size:15px;\">Preconditions</div><ul style=\"margin:3px 0 9px 0;\"><li>The setting that allows opening a closed day again is on (AllowOpenCloseWorkingDay = Yes).</li><li>The day of today is open.</li></ul><div style=\"color:#1550a8;font-weight:bold;font-size:15px;\">Steps to Reproduce</div><ol style=\"margin:3px 0 9px 0;\"><li>Make a sale of 1,180.00 and pay it with Tasheel.</li><li>Open Close Day, count Tasheel 1,180.00 in Counted Payment and close the day.</li><li>Open the same day again: Menu, then Open Day.</li><li>Make a cash sale of 50.00. Do not make any sale with Tasheel.</li><li>Open Close Day again and go to Counted Payment.</li></ol><div style=\"border-left:5px solid #14703a;background:#e8f5ec;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#14703a;font-weight:bold;font-size:15px;\">Expected Result</div><div style=\"color:#1b2330;\">Tasheel is not shown again, because it has no new sales after the day was opened again. (Confirmed by the business on 27/12/2026.)</div></div><div style=\"border-left:5px solid #b3261e;background:#fdeceb;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#b3261e;font-weight:bold;font-size:15px;\">Actual Result</div><div style=\"color:#1b2330;\">Tasheel is shown again with system amount 1,180.00, the same amount that was counted in the first closing.</div></div><div style=\"color:#1550a8;font-weight:bold;font-size:15px;\">What happened on 27/12</div><table style=\"border-collapse:collapse;margin:3px 0 9px 0;\"><tr style=\"background:#1550a8;color:#ffffff;\"><th style=\"border:1px solid #b9c2cf;padding:5px 9px;\">Time</th><th style=\"border:1px solid #b9c2cf;padding:5px 9px;\">Action</th><th style=\"border:1px solid #b9c2cf;padding:5px 9px;\">Tasheel</th></tr><tr><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">12:21</td><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">Sale INV - TO_11000392 paid with Tasheel</td><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">1,180.00</td></tr><tr><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">12:52</td><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">First closing</td><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">1,180.00 counted</td></tr><tr><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">12:53</td><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">The same day is opened again</td><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">No new sale</td></tr><tr><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">13:00</td><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">Sale INV - TO_11000393 paid in cash, 50.00</td><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">No new sale</td></tr><tr><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">13:27</td><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">Second closing, Counted Payment</td><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">1,180.00 shown again</td></tr></table><div style=\"border-left:5px solid #8a5a00;background:#fff6df;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#8a5a00;font-weight:bold;font-size:15px;\">Impact</div><div style=\"color:#1b2330;\">The cashier is asked to count an amount that was already counted, and can think it is a new payment.</div></div><div style=\"border-left:5px solid #1550a8;background:#eaf2fd;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#1550a8;font-weight:bold;font-size:15px;\">Environment</div><div style=\"color:#1b2330;\"><b>Version:</b> MAC1 1.2.615<br><b>Company:</b> QA - Company<br><b>Branch:</b> Alshellah<br><b>Terminal:</b> TO_11<br><b>Test date:</b> 27/12/2026</div></div><div style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#525c6a;font-weight:bold;font-size:15px;\">Test Cases</div><div style=\"color:#1b2330;\"><a style=\"color:#1550a8;font-weight:bold;\" href=\"https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3311\">3311</a> TC-CD-113 — Payment method other than cash is counted once over two closes</div></div>",
+  "details": "<div style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#525c6a;font-weight:bold;font-size:15px;\">Details for the developer</div><div style=\"color:#1b2330;\">Working day TO_11000061: closed 12:52:17, opened again 12:53:44. SalWorkingDayPaymentCounted has one Tasheel row: SystemAmount 1180, ActualAmount 1180, ModifiedOn 12:52:18. The same behaviour was seen on 23/12/2026 on MAC1 1.2.610 with Hala 50.00 (TO_11000059). In that test the saved amount and the Z-Report had the 50.00 once, so the total of the day was not doubled.</div></div>",
+  "images": [
+   {
+    "name": "reopen_tasheel_4_counted_payment.png",
+    "file": "C:/Users/m.alshellah/MAC1-POS-Automation/QA-Database-Reference/Screenshots/US-432-Closing-Day/reopen_tasheel_4_counted_payment.png",
+    "label": "Counted Payment after opening the day again: Tasheel 1,180.00 is shown again",
+    "url": "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/a77a0ac1-fd29-47d8-9fd3-9770ce6f1bd7"
+   },
+   {
+    "name": "reopen_tasheel_1_counted_first_close.png",
+    "file": "C:/Users/m.alshellah/MAC1-POS-Automation/QA-Database-Reference/Screenshots/US-432-Closing-Day/reopen_tasheel_1_counted_first_close.png",
+    "label": "Tasheel 1,180.00 was already counted and saved in the first closing (12:52)",
+    "url": "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/a8c1c6cc-efbb-4bac-90dd-140d6e4c76fa"
+   },
+   {
+    "name": "reopen_tasheel_2_reopen.png",
+    "file": "C:/Users/m.alshellah/MAC1-POS-Automation/QA-Database-Reference/Screenshots/US-432-Closing-Day/reopen_tasheel_2_reopen.png",
+    "label": "The day was closed at 12:52 (red) and opened again at 12:53 (yellow)",
+    "url": "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/b0c7721a-c130-4aef-a6e3-6eeed6b857a9"
+   },
+   {
+    "name": "reopen_tasheel_3_payments.png",
+    "file": "C:/Users/m.alshellah/MAC1-POS-Automation/QA-Database-Reference/Screenshots/US-432-Closing-Day/reopen_tasheel_3_payments.png",
+    "label": "All payments of the day: the Tasheel sale is before the first closing (red). The only sale after opening again is cash (yellow)",
+    "url": "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/3944c1e5-3341-4a4e-b5ea-31978aa4de80"
+   }
+  ]
+ }
+]

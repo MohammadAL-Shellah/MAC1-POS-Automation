@@ -160,11 +160,19 @@ function addEntry(date, input) {
   return e;
 }
 
+// Values that are not passed keep what the entry already has, also inside run, bug and question.
+function keepOld(old, patch) {
+  const given = Object.fromEntries(Object.entries(patch).filter(([, v]) => v !== undefined));
+  return Object.assign({}, old, given);
+}
+
 function updateEntry(date, id, patch) {
   const day = readDay(date);
   const i = day.entries.findIndex((e) => e.id === id);
   if (i < 0) throw new Error(`Entry ${id} not found on ${date}`);
-  const merged = normalise(Object.assign({}, patch, { id }), day.entries[i]);
+  const full = Object.assign({}, patch, { id });
+  for (const k of ['run', 'bug', 'question']) if (patch[k]) full[k] = keepOld(day.entries[i][k], patch[k]);
+  const merged = normalise(full, day.entries[i]);
   day.entries[i] = merged;
   writeDay(day);
   return merged;

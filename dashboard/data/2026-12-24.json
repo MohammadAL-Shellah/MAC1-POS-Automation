@@ -158,7 +158,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1306",
       "status": "Resolved",
       "id": "e-20261224-009",
-      "assignedTo": "Mohammad Zaini",
+      "assignedTo": "Eslam Khalailh",
       "statusLog": [
         {
           "state": "New",
@@ -196,7 +196,7 @@
           "by": "Mohammad Zaini"
         }
       ],
-      "refreshedAt": "2026-12-24T17:08:55+03:00"
+      "refreshedAt": "2026-12-27T16:02:18+03:00"
     },
     {
       "source": "claude",
@@ -253,7 +253,7 @@
           "by": "Mohammad Zaini"
         }
       ],
-      "refreshedAt": "2026-12-24T17:08:55+03:00"
+      "refreshedAt": "2026-12-27T16:02:18+03:00"
     },
     {
       "source": "claude",

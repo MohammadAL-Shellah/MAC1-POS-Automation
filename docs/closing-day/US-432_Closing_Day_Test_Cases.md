@@ -495,7 +495,7 @@ Preconditions: AllowKeepPendingVouchersInEOD = Yes in the Portal. A pending WO.
 | 2 | Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In. |  |
 | 3 | On Opened Working Days click the oldest day (tag Close Day, arrow on the right). |  |
 | 4 | Select one WO and click Keep, answer Yes. |  |
-| 5 | Query the WO. | 'Are you sure you want to keep the selected vouchers pending and move to the next working day?' appears; after Yes the WO moves to the next working day with a label; IsShiftedEOD = 1 and ShiftedFromWorkingDayID = closed day (bug 1232). The move happens only after Close Day is confirmed, not when Keep is chosen (bug 2473); SalWorkingDayLog has the close row. |
+| 5 | Query the WO. | 'Are you sure you want to keep the selected vouchers pending and move to the next working day?' appears; after Yes the WO moves to the next working day; IsShiftedEOD = 1 and ShiftedFromWorkingDayID = the working day on which the Work Order was opened (bug 1232). The move happens only after Close Day is confirmed, not when Keep is chosen (bug 2473); SalWorkingDayLog has the close row. |
 
 #### TC-CD-022 (2420): Keep several vouchers
 
@@ -508,7 +508,7 @@ Preconditions: Setting Yes. Pending WO and invoice.
 | 1 | Open MAC1, confirm company QA - Company and branch Alshellah on the header. |  |
 | 2 | Click the Menu icon (top left), then Close Day under Quick Access; on the side panel 'Sign in to close the day' enter Username and Password (.env) and click Sign In. |  |
 | 3 | On Opened Working Days click the oldest day (tag Close Day, arrow on the right). |  |
-| 4 | Select a WO and an invoice, click Keep, answer Yes. | Both move to the next working day with the label. |
+| 4 | Select a WO and an invoice, click Keep, answer Yes. | After Close Day is confirmed both move to the next working day; IsShiftedEOD = 1 and ShiftedFromWorkingDayID = the working day on which the Work Order was opened on both documents (SalWorkOrder and SalInvoice). |
 
 #### TC-CD-023 (2421): Keep with access code
 
@@ -534,7 +534,7 @@ Preconditions: A WO kept from a closed day.
 |---|---|---|
 | 1 | Open MAC1, confirm company QA - Company and branch Alshellah on the header. Open the next working day. |  |
 | 2 | Open Work Orders. |  |
-| 3 | Complete the kept WO and pay. | The next user sees the WO marked as shifted; its invoice belongs to the new day and the POS Dashboard counts it on that day. |
+| 3 | Complete the kept WO and pay. | The invoice belongs to the new day and the POS Dashboard counts it on that day; in SalInvoice the invoice has IsShiftedEOD = 1 and ShiftedFromWorkingDayID = the working day on which the Work Order was opened (bug 3324). |
 
 ### D. Counted Payment
 
@@ -1312,7 +1312,7 @@ Preconditions: A WO kept from a closed day (TC-CD-021). No open day for today.
 | 2 | Click the Menu icon, then Open Day under Quick Access. |  |
 | 3 | Confirm the start balance. |  |
 | 4 | Open Workorder and the POS Dashboard WO info. |  |
-| 5 | Run the WO query. | After Open Day the kept WO shows with its shifted label, belongs to the new day (WorkingDayID) and counts as pending on the Dashboard. |
+| 5 | Run the WO query. | After Open Day the kept WO belongs to the new day (WorkingDayID) and counts as pending on the Dashboard; IsShiftedEOD stays 1 and ShiftedFromWorkingDayID = the working day on which the Work Order was opened (bug 3324). |
 
 #### TC-CD-086 (3163): Close today, reopen it, and Open Day is not asked again
 
@@ -1401,7 +1401,7 @@ Preconditions: Three WOs handled in TC-CD-070 (void, complete, keep).
 | # | Action | Expected result |
 |---|---|---|
 | 1 | Open MAC1, confirm company QA - Company and branch Alshellah on the header. |  |
-| 2 | Open Operations > Vouchers List and find the three documents. | The voided WO shows Voided, the completed one Completed with its invoice, the kept one Pending with its shifted label on the new day. |
+| 2 | Open Operations > Vouchers List and find the three documents. | The voided WO shows Voided, the completed one Completed with its invoice, the kept one Pending on the new day; in SalWorkOrder the kept one has IsShiftedEOD = 1 and ShiftedFromWorkingDayID = the working day on which the Work Order was opened (bug 3324). |
 
 #### TC-CD-093 (3170): POS Dashboard after Close Day
 

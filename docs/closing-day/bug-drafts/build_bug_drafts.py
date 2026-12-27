@@ -100,6 +100,7 @@ NOBUG = [
  ('e-20261223-047', 'Returning a service adds quantity to the stock', 'Same as draft e-20261120-007, which you closed as not needed on 25/11/2026.'),
 ]
 
+D = [x for x in D if x['key'] != 'e-20261223-004']  # not a bug (user, 2026-12-27)
 urls = {x['name']: x['url'] for x in json.load(open(OUT + 'tc_image_urls.json', encoding='utf-8-sig'))}
 rows = []
 for x in D:
