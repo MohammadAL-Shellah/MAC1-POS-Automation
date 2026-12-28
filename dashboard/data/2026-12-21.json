@@ -197,7 +197,7 @@
       "devopsId": 493,
       "storyId": 493,
       "title": "myShop POS - WO - Discount Screen",
-      "status": "Active",
+      "status": "New",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-21T10:58:52+03:00",
@@ -285,9 +285,14 @@
           "state": "Active",
           "at": "2026-12-23T05:40:09.377Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "New",
+          "at": "2026-12-28T06:21:13.373Z",
+          "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-27T16:02:18+03:00"
+      "refreshedAt": "2026-12-28T16:34:14+03:00"
     },
     {
       "type": "bug_opened",

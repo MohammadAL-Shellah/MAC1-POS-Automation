@@ -6,14 +6,14 @@
       "devopsId": 432,
       "storyId": 432,
       "title": "myShop POS - Closing Day",
-      "status": "Active",
+      "status": "Resolved",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-27T11:40:39+03:00",
       "notes": "Assigned to me",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/432",
       "id": "e-20261227-001",
-      "assignedTo": "Haitham Tarakhan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
@@ -131,14 +131,14 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-27T16:02:18+03:00"
+      "refreshedAt": "2026-12-28T16:34:14+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 3322,
       "storyId": 432,
       "title": "MAC1 - Return Invoice | Money can be returned to a customer after the day is closed",
-      "status": "New",
+      "status": "Resolved",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-27T09:56:52+03:00",
@@ -151,24 +151,34 @@
         "screen": "Return Invoice"
       },
       "id": "e-20261227-002",
-      "assignedTo": "Haitham Tarakhan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
           "at": "2026-12-27T06:56:52.587Z",
           "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-28T05:35:30.717Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-28T07:02:10.613Z",
+          "by": "Haitham Tarakhan"
         }
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-27T16:02:18+03:00"
+      "refreshedAt": "2026-12-28T16:34:14+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 3324,
       "storyId": 432,
       "title": "MAC1 - Close Day / Open Day | The two \"shifted\" flags of a kept Work Order are not saved correctly",
-      "status": "New",
+      "status": "Resolved",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-27T10:27:02+03:00",
@@ -181,17 +191,27 @@
         "screen": "Open Day"
       },
       "id": "e-20261227-003",
-      "assignedTo": "Haitham Tarakhan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
           "at": "2026-12-27T07:27:02.83Z",
           "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-28T05:28:44.503Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-28T07:02:20.59Z",
+          "by": "Haitham Tarakhan"
         }
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-27T16:02:18+03:00"
+      "refreshedAt": "2026-12-28T16:34:14+03:00"
     },
     {
       "type": "bug_closed",
@@ -448,23 +468,24 @@
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-12-27T15:47:18+03:00",
       "url": null,
-      "status": "draft",
-      "id": "e-20261227-010"
+      "status": "logged as 3347",
+      "id": "e-20261227-010",
+      "loggedAs": 3347
     },
     {
       "source": "claude",
       "type": "question",
       "storyId": 432,
       "title": "After a reopen, a payment method already counted in the first closing gets a new sale (Tasheel 1,180.00 counted, then a new 200.00). Should Counted Payment show only the new 200.00 or the total of the day 1,380.00?",
-      "notes": "Follow-up of e-20261223-019 (business answer: a method with no new sales is not shown again). Related draft e-20261227-010. The 200.00 is an example, not tested.",
+      "notes": "Follow-up of e-20261223-019 (business answer: a method with no new sales is not shown again). Related Bug 3347. The 200.00 is an example, not tested.",
       "devopsId": null,
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-12-27T15:50:06+03:00",
       "url": null,
-      "status": "open",
+      "status": "answered",
       "question": {
-        "answer": "",
-        "answeredOn": null
+        "answer": "Business, through the user, 28/12/2026: Counted Payment shows only the new sales (200.00). On saving, the database row of the payment method is updated by adding the new amount to the amount already saved: 1,180 + 200 = 1,380.",
+        "answeredOn": "2026-12-28"
       },
       "id": "e-20261227-011"
     },
@@ -473,7 +494,7 @@
       "devopsId": 3345,
       "storyId": 408,
       "title": "MAC1 - Workorder - Item Details and Dashboard | Wrong item quantity: Out of Stock with an error message, and pieces in an open Work Order are still counted",
-      "status": "New",
+      "status": "Resolved",
       "owner": "Mohammad Alshellah",
       "source": "claude",
       "notes": "Build 1.2.615. Tire - Item and Sticker Item. Message: @DocumentTypeID is not a parameter for procedure InvItemStockGet. Parent story 497 is a suggestion.",
@@ -487,17 +508,27 @@
         "severity": "2 - High",
         "screen": "WO / Item Details"
       },
-      "assignedTo": "Haitham Tarakhan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
           "at": "2026-12-27T13:01:27.107Z",
           "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-28T06:21:53.077Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-28T06:54:20.923Z",
+          "by": "Haitham Tarakhan"
         }
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-27T16:02:18+03:00"
+      "refreshedAt": "2026-12-28T16:34:14+03:00"
     },
     {
       "type": "story",
@@ -529,7 +560,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-27T16:02:18+03:00"
+      "refreshedAt": "2026-12-28T16:34:14+03:00"
     }
   ],
   "team": [

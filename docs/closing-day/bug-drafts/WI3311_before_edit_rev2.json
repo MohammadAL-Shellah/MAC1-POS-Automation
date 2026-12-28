@@ -1,0 +1,99 @@
+{
+    "id":  3311,
+    "rev":  2,
+    "fields":  {
+                   "System.AreaPath":  "Shop\\myShop",
+                   "System.TeamProject":  "Shop",
+                   "System.IterationPath":  "Shop",
+                   "System.WorkItemType":  "Test Case",
+                   "System.State":  "Design",
+                   "System.Reason":  "New",
+                   "System.AssignedTo":  {
+                                             "displayName":  "Mohammad Al Shellah",
+                                             "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/808e2a58-e419-4038-895d-0699f348c35d",
+                                             "_links":  {
+                                                            "avatar":  {
+                                                                           "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                                       }
+                                                        },
+                                             "id":  "808e2a58-e419-4038-895d-0699f348c35d",
+                                             "uniqueName":  "MINERETS\\m.alshellah",
+                                             "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA",
+                                             "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                         },
+                   "System.CreatedDate":  "2026-12-23T13:13:33.493Z",
+                   "System.CreatedBy":  {
+                                            "displayName":  "Mohammad Al Shellah",
+                                            "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/808e2a58-e419-4038-895d-0699f348c35d",
+                                            "_links":  {
+                                                           "avatar":  {
+                                                                          "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                                      }
+                                                       },
+                                            "id":  "808e2a58-e419-4038-895d-0699f348c35d",
+                                            "uniqueName":  "MINERETS\\m.alshellah",
+                                            "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA",
+                                            "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                        },
+                   "System.ChangedDate":  "2026-12-23T13:15:34.5Z",
+                   "System.ChangedBy":  {
+                                            "displayName":  "Mohammad Al Shellah",
+                                            "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/808e2a58-e419-4038-895d-0699f348c35d",
+                                            "_links":  {
+                                                           "avatar":  {
+                                                                          "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                                      }
+                                                       },
+                                            "id":  "808e2a58-e419-4038-895d-0699f348c35d",
+                                            "uniqueName":  "MINERETS\\m.alshellah",
+                                            "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA",
+                                            "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                        },
+                   "System.CommentCount":  0,
+                   "System.Title":  "TC-CD-113 — Payment method other than cash is counted once over two closes",
+                   "Microsoft.VSTS.Common.StateChangeDate":  "2026-12-23T13:13:33.493Z",
+                   "Microsoft.VSTS.Common.ActivatedDate":  "2026-12-23T13:13:33.493Z",
+                   "Microsoft.VSTS.Common.ActivatedBy":  {
+                                                             "displayName":  "Mohammad Al Shellah",
+                                                             "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/808e2a58-e419-4038-895d-0699f348c35d",
+                                                             "_links":  {
+                                                                            "avatar":  {
+                                                                                           "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                                                       }
+                                                                        },
+                                                             "id":  "808e2a58-e419-4038-895d-0699f348c35d",
+                                                             "uniqueName":  "MINERETS\\m.alshellah",
+                                                             "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA",
+                                                             "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                         },
+                   "Microsoft.VSTS.Common.Priority":  2,
+                   "Microsoft.VSTS.TCM.AutomationStatus":  "Not Automated",
+                   "System.Description":  "\u003cp\u003e\u003cb\u003eStory:\u003c/b\u003e 432 myShop POS - Closing Day. \u003cb\u003eGroup:\u003c/b\u003e H. Reopen and close again. \u003cb\u003eStory section:\u003c/b\u003e 2; 6. \u003cb\u003eCategory:\u003c/b\u003e Data integrity. \u003c/p\u003e\u003cp\u003e\u003cb\u003ePreconditions:\u003c/b\u003e \u003c/p\u003e\u003col\u003e\u003cli\u003eAllowOpenCloseWorkingDay = Yes (Alshellah). \u003c/li\u003e\u003cli\u003eToday open. \u003c/li\u003e \u003c/ol\u003e\u003cp\u003e\u003cb\u003eDB check:\u003c/b\u003e SalWorkingDay, SalWorkingDayLog (D35), SalWorkingDayPaymentCounted (D36). SQL file: QA-Database-Reference/Database-Queries/US-432-Closing-Day.sql (run in SSMS). \u003c/p\u003e\u003cp\u003e\u003cb\u003eScreen:\u003c/b\u003e labels checked on MAC1 build 1.2.610 (950) on 2026-12-23. Evidence per execution: annotated POS and SSMS screenshots. \u003c/p\u003e\u003cp\u003e\u003cb\u003eOpen question:\u003c/b\u003e QA dashboard entry e-20261223-019 \u003c/p\u003e",
+                   "Microsoft.VSTS.TCM.Steps":  "\u003csteps id=\"0\" last=\"6\"\u003e\u003cstep id=\"2\" type=\"ActionStep\"\u003e\u003cparameterizedString isformatted=\"true\"\u003e\u0026lt;DIV\u0026gt;\u0026lt;P\u0026gt;Open MAC1, confirm company QA - Company and branch Alshellah on the header.\u0026lt;/P\u0026gt;\u0026lt;/DIV\u0026gt;\u003c/parameterizedString\u003e\u003cparameterizedString isformatted=\"true\"\u003e\u003c/parameterizedString\u003e\u003cdescription/\u003e\u003c/step\u003e\u003cstep id=\"3\" type=\"ActionStep\"\u003e\u003cparameterizedString isformatted=\"true\"\u003e\u0026lt;DIV\u0026gt;\u0026lt;P\u0026gt;Make one Hala sale and close the day.\u0026lt;/P\u0026gt;\u0026lt;/DIV\u0026gt;\u003c/parameterizedString\u003e\u003cparameterizedString isformatted=\"true\"\u003e\u003c/parameterizedString\u003e\u003cdescription/\u003e\u003c/step\u003e\u003cstep id=\"4\" type=\"ActionStep\"\u003e\u003cparameterizedString isformatted=\"true\"\u003e\u0026lt;DIV\u0026gt;\u0026lt;P\u0026gt;Click the Menu icon (top left), then Open Day under Quick Access, and click Ok on the reopen message.\u0026lt;/P\u0026gt;\u0026lt;/DIV\u0026gt;\u003c/parameterizedString\u003e\u003cparameterizedString isformatted=\"true\"\u003e\u003c/parameterizedString\u003e\u003cdescription/\u003e\u003c/step\u003e\u003cstep id=\"5\" type=\"ActionStep\"\u003e\u003cparameterizedString isformatted=\"true\"\u003e\u0026lt;DIV\u0026gt;\u0026lt;P\u0026gt;Close the day again without a new Hala sale.\u0026lt;/P\u0026gt;\u0026lt;/DIV\u0026gt;\u003c/parameterizedString\u003e\u003cparameterizedString isformatted=\"true\"\u003e\u003c/parameterizedString\u003e\u003cdescription/\u003e\u003c/step\u003e\u003cstep id=\"6\" type=\"ValidateStep\"\u003e\u003cparameterizedString isformatted=\"true\"\u003e\u0026lt;DIV\u0026gt;\u0026lt;P\u0026gt;Run D36.\u0026lt;/P\u0026gt;\u0026lt;/DIV\u0026gt;\u003c/parameterizedString\u003e\u003cparameterizedString isformatted=\"true\"\u003e\u0026lt;DIV\u0026gt;\u0026lt;P\u0026gt;The Z-Report and D36 show the Hala amount once after both closes. If Counted Payment shows only the new amounts after a reopen or the whole day is a question.\u0026lt;/P\u0026gt;\u0026lt;/DIV\u0026gt;\u003c/parameterizedString\u003e\u003cdescription/\u003e\u003c/step\u003e\u003c/steps\u003e",
+                   "System.Tags":  "Closing Day; Needs Clarification; US-432"
+               },
+    "_links":  {
+                   "self":  {
+                                "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3311"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3311/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3311/revisions"
+                                         },
+                   "workItemComments":  {
+                                            "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3311/comments"
+                                        },
+                   "html":  {
+                                "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_workitems/edit/3311"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItemTypes/Test%20Case"
+                                    },
+                   "fields":  {
+                                  "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3311"
+}

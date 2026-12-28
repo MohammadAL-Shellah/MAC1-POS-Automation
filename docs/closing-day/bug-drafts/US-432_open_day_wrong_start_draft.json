@@ -1,0 +1,39 @@
+[
+ {
+  "key": "e-20261228-005",
+  "group": "new",
+  "suggestedParent": 432,
+  "fields": {
+   "System.Title": "MAC1 - Open Day | A wrong Start Cash Balance cannot be corrected, because the Open Day screen is not shown when the same day is reopened",
+   "System.AreaPath": "Shop\\myShop",
+   "System.IterationPath": "Shop",
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Custom.IssueType": "Business Issue",
+   "Custom.QABugType": "Other",
+   "Custom.ScreenName": "Open Day",
+   "Microsoft.VSTS.Build.FoundIn": "1.2.617"
+  },
+  "reproWithoutImages": "<div style=\"border-left:5px solid #1550a8;background:#eaf2fd;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#1550a8;font-weight:bold;font-size:15px;\">Summary</div><div style=\"color:#1b2330;\">If the user enters a wrong Start Cash Balance when opening the day, the value cannot be corrected. Closing the day and opening it again does not help, because the Open Day screen is not shown for the same day.</div></div><div style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#525c6a;font-weight:bold;font-size:15px;\">Good to know</div><div style=\"color:#1b2330;\"><b>Start Cash Balance:</b> the cash in the drawer when the day starts. The user enters it on the Open Day screen.<br><b>Default Start Cash Balance Amount:</b> the setting that gives the value suggested on the Open Day screen.</div></div><div style=\"color:#1550a8;font-weight:bold;font-size:15px;\">Preconditions</div><ul style=\"margin:3px 0 9px 0;\"><li>Default Start Cash Balance Amount is 500.</li><li>The setting that allows opening a closed day again is on (AllowOpenCloseWorkingDay = Yes).</li><li>The day of today is not opened yet.</li></ul><div style=\"color:#1550a8;font-weight:bold;font-size:15px;\">Steps to Reproduce</div><ol style=\"margin:3px 0 9px 0;\"><li>Go to Menu, then Open Day. The suggested Start Cash Balance is 500.00.</li><li>Enter 0 by mistake and open the day.</li><li>Close the day.</li><li>Go to Menu, then Open Day again, to correct the value.</li><li>Click Ok on the message &quot;The working day was closed, are you sure you want to reopen it?&quot;.</li></ol><div style=\"border-left:5px solid #14703a;background:#e8f5ec;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#14703a;font-weight:bold;font-size:15px;\">Expected Result</div><div style=\"color:#1b2330;\">The Open Day screen is shown when the same day is opened again, so the user can correct the Start Cash Balance.</div></div><div style=\"border-left:5px solid #b3261e;background:#fdeceb;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#b3261e;font-weight:bold;font-size:15px;\">Actual Result</div><div style=\"color:#1b2330;\">The day is opened directly. The Open Day screen is not shown, and the wrong Start Cash Balance (0.00) stays saved.</div></div><div style=\"border-left:5px solid #8a5a00;background:#fff6df;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#8a5a00;font-weight:bold;font-size:15px;\">Impact</div><div style=\"color:#1b2330;\">One typing mistake makes the cash of the day wrong. Example: there is 500.00 in the drawer, but 0 was entered. After cash sales of 150.00 the system expects 150.00, and the cashier counts 650.00. Close Day shows a difference of 500.00 that is not real.</div></div><div style=\"border-left:5px solid #1550a8;background:#eaf2fd;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#1550a8;font-weight:bold;font-size:15px;\">Environment</div><div style=\"color:#1b2330;\"><b>Version:</b> MAC1 1.2.617 (same on 1.2.610)<br><b>Company:</b> QA - Company<br><b>Branch:</b> Alshellah<br><b>Test date:</b> 28/12/2026</div></div><div style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#525c6a;font-weight:bold;font-size:15px;\">Test Cases</div><div style=\"color:#1b2330;\"><a style=\"color:#1550a8;font-weight:bold;\" href=\"https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3304\">3304</a> TC-CD-106 — Reopen does not ask for the opening values again</div></div>",
+  "details": "<div style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#525c6a;font-weight:bold;font-size:15px;\">Details for the developer</div><div style=\"color:#1b2330;\">Story 432, section 6.1.4 says: &quot;open the day without entering the opening values again&quot;. This bug asks to change that rule, so the story needs an update. WorkingDayID 1918F807-1FD1-479D-A87E-C30625AF5B70. SalWorkingDayPaymentCounted, Cash, IsClosed 0: SystemAmount 500, ActualAmount 0, 28/12/2026 08:46:26.</div></div>",
+  "images": [
+   {
+    "name": "open_day_wrong_start_1_db.png",
+    "file": "C:/Users/m.alshellah/MAC1-POS-Automation/QA-Database-Reference/Screenshots/US-432-Closing-Day/open_day_wrong_start_1_db.png",
+    "label": "Working day of 28/12: the suggested value was 500.00 and the saved value is 0.00",
+    "url": "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/0726be1e-858c-42c8-ab4c-b847feb3f914"
+   },
+   {
+    "name": "open_day_wrong_start_2_message.png",
+    "file": "C:/Users/m.alshellah/MAC1-POS-Automation/QA-Database-Reference/Screenshots/US-432-Closing-Day/open_day_wrong_start_2_message.png",
+    "label": "Opening a closed day again shows only this message (picture of 23/12)",
+    "url": "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/f27bf7e4-93b7-4e59-8073-37ebc5569157"
+   },
+   {
+    "name": "open_day_wrong_start_3_reopened.png",
+    "file": "C:/Users/m.alshellah/MAC1-POS-Automation/QA-Database-Reference/Screenshots/US-432-Closing-Day/open_day_wrong_start_3_reopened.png",
+    "label": "After Ok the day is open, without the Open Day screen (picture of 23/12)",
+    "url": "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/56a0d7ee-2715-4bc0-afe1-8200c8844db6"
+   }
+  ]
+ }
+]

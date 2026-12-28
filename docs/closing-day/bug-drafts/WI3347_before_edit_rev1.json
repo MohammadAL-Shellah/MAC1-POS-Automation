@@ -1,0 +1,92 @@
+{
+    "id":  3347,
+    "rev":  1,
+    "fields":  {
+                   "System.AreaPath":  "Shop\\myShop",
+                   "System.TeamProject":  "Shop",
+                   "System.IterationPath":  "Shop",
+                   "System.WorkItemType":  "Bug",
+                   "System.State":  "New",
+                   "System.Reason":  "New",
+                   "System.AssignedTo":  {
+                                             "displayName":  "Haitham Tarakhan",
+                                             "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/d6526b9f-0e21-48f7-a6b9-2a89282f52af",
+                                             "_links":  {
+                                                            "avatar":  {
+                                                                           "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE1Mg"
+                                                                       }
+                                                        },
+                                             "id":  "d6526b9f-0e21-48f7-a6b9-2a89282f52af",
+                                             "uniqueName":  "MINERETS\\h.tarakhan",
+                                             "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE1Mg",
+                                             "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE1Mg"
+                                         },
+                   "System.CreatedDate":  "2026-12-28T06:09:09.94Z",
+                   "System.CreatedBy":  {
+                                            "displayName":  "Mohammad Al Shellah",
+                                            "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/808e2a58-e419-4038-895d-0699f348c35d",
+                                            "_links":  {
+                                                           "avatar":  {
+                                                                          "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                                      }
+                                                       },
+                                            "id":  "808e2a58-e419-4038-895d-0699f348c35d",
+                                            "uniqueName":  "MINERETS\\m.alshellah",
+                                            "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA",
+                                            "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                        },
+                   "System.ChangedDate":  "2026-12-28T06:09:09.94Z",
+                   "System.ChangedBy":  {
+                                            "displayName":  "Mohammad Al Shellah",
+                                            "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/808e2a58-e419-4038-895d-0699f348c35d",
+                                            "_links":  {
+                                                           "avatar":  {
+                                                                          "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                                      }
+                                                       },
+                                            "id":  "808e2a58-e419-4038-895d-0699f348c35d",
+                                            "uniqueName":  "MINERETS\\m.alshellah",
+                                            "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA",
+                                            "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                        },
+                   "System.CommentCount":  0,
+                   "System.Title":  "MAC1 - Close Day - Counted Payment | A payment method already counted in the first closing is shown again after the day is reopened, although it has no new sales",
+                   "System.BoardColumn":  "New",
+                   "System.BoardColumnDone":  false,
+                   "Microsoft.VSTS.Common.StateChangeDate":  "2026-12-28T06:09:09.94Z",
+                   "Microsoft.VSTS.Common.Priority":  2,
+                   "Microsoft.VSTS.Common.Severity":  "3 - Medium",
+                   "Microsoft.VSTS.Common.ValueArea":  "Business",
+                   "Microsoft.VSTS.Build.FoundIn":  "1.2.615",
+                   "WEF_1619C9733CF84317B0BF849FF7CFB21B_Kanban.Column":  "New",
+                   "WEF_1619C9733CF84317B0BF849FF7CFB21B_Kanban.Column.Done":  false,
+                   "Custom.QABugType":  "Other",
+                   "Custom.ScreenName":  "Close Day",
+                   "Custom.IssueType":  "Feature Request",
+                   "Microsoft.VSTS.TCM.ReproSteps":  "\u003cdiv\u003e\u003cdiv style=\"border-left:5px solid #1550a8;background:#eaf2fd;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#1550a8;font-weight:bold;font-size:15px;\"\u003eSummary \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003eA sale of 1,180.00 was paid with Tasheel and counted when the day was closed. The same day was then opened again, and no new Tasheel sale was made. In the second closing, Counted Payment shows Tasheel 1,180.00 again. \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#525c6a;font-weight:bold;font-size:15px;\"\u003eGood to know \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003e\u003cb\u003eCounted Payment:\u003c/b\u003e the step of Close Day where the cashier compares the system amount of each payment method with the counted amount. \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"color:#1550a8;font-weight:bold;font-size:15px;\"\u003ePreconditions \u003c/div\u003e\u003cul style=\"margin:3px 0 9px 0;\"\u003e\u003cli\u003eThe setting that allows opening a closed day again is on (AllowOpenCloseWorkingDay = Yes). \u003c/li\u003e\u003cli\u003eThe day of today is open. \u003c/li\u003e \u003c/ul\u003e\u003cdiv style=\"color:#1550a8;font-weight:bold;font-size:15px;\"\u003eSteps to Reproduce \u003c/div\u003e\u003col style=\"margin:3px 0 9px 0;\"\u003e\u003cli\u003eMake a sale of 1,180.00 and pay it with Tasheel. \u003c/li\u003e\u003cli\u003eOpen Close Day, count Tasheel 1,180.00 in Counted Payment and close the day. \u003c/li\u003e\u003cli\u003eOpen the same day again: Menu, then Open Day. \u003c/li\u003e\u003cli\u003eMake a cash sale of 50.00. Do not make any sale with Tasheel. \u003c/li\u003e\u003cli\u003eOpen Close Day again and go to Counted Payment. \u003c/li\u003e \u003c/ol\u003e\u003cdiv style=\"border-left:5px solid #14703a;background:#e8f5ec;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#14703a;font-weight:bold;font-size:15px;\"\u003eExpected Result \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003eTasheel is not shown again, because it has no new sales after the day was opened again. (Confirmed by the business on 27/12/2026.) \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"border-left:5px solid #b3261e;background:#fdeceb;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#b3261e;font-weight:bold;font-size:15px;\"\u003eActual Result \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003eTasheel is shown again with system amount 1,180.00, the same amount that was counted in the first closing. \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"color:#1550a8;font-weight:bold;font-size:15px;\"\u003eWhat happened on 27/12 \u003c/div\u003e\u003ctable style=\"margin:3px 0px 9px;\"\u003e\u003ctbody\u003e\u003ctr style=\"background:#1550a8;color:#ffffff;\"\u003e\u003cth style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eTime\u003c/th\u003e\u003cth style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eAction\u003c/th\u003e\u003cth style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eTasheel\u003c/th\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003e12:21 \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eSale INV - TO_11000392 paid with Tasheel \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003e1,180.00 \u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003e12:52 \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eFirst closing \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003e1,180.00 counted \u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003e12:53 \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eThe same day is opened again \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eNo new sale \u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003e13:00 \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eSale INV - TO_11000393 paid in cash, 50.00 \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eNo new sale \u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003e13:27 \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eSecond closing, Counted Payment \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003e1,180.00 shown again \u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003cdiv style=\"border-left:5px solid #8a5a00;background:#fff6df;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#8a5a00;font-weight:bold;font-size:15px;\"\u003eImpact \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003eThe cashier is asked to count an amount that was already counted, and can think it is a new payment. \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"border-left:5px solid #1550a8;background:#eaf2fd;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#1550a8;font-weight:bold;font-size:15px;\"\u003eEnvironment \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003e\u003cb\u003eVersion:\u003c/b\u003e MAC1 1.2.615\u003cbr\u003e\u003cb\u003eCompany:\u003c/b\u003e QA - Company\u003cbr\u003e\u003cb\u003eBranch:\u003c/b\u003e Alshellah\u003cbr\u003e\u003cb\u003eTerminal:\u003c/b\u003e TO_11\u003cbr\u003e\u003cb\u003eTest date:\u003c/b\u003e 27/12/2026 \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#525c6a;font-weight:bold;font-size:15px;\"\u003eTest Cases \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003e\u003ca style=\"color:#1550a8;font-weight:bold;\" href=\"https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3311\"\u003e3311\u003c/a\u003e TC-CD-113 — Payment method other than cash is counted once over two closes \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"color:#1550a8;font-weight:bold;font-size:15px;\"\u003ePictures \u003c/div\u003e\u003col\u003e\u003cli\u003e\u003cb\u003eCounted Payment after opening the day again: Tasheel 1,180.00 is shown again\u003c/b\u003e\u003cbr\u003e\u003cimg src=\"https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/a77a0ac1-fd29-47d8-9fd3-9770ce6f1bd7\" alt=Image\u003e\u003cbr\u003e\u003cbr\u003e \u003c/li\u003e\u003cli\u003e\u003cb\u003eTasheel 1,180.00 was already counted and saved in the first closing (12:52)\u003c/b\u003e\u003cbr\u003e\u003cimg src=\"https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/a8c1c6cc-efbb-4bac-90dd-140d6e4c76fa\" alt=Image\u003e\u003cbr\u003e\u003cbr\u003e \u003c/li\u003e\u003cli\u003e\u003cb\u003eThe day was closed at 12:52 (red) and opened again at 12:53 (yellow)\u003c/b\u003e\u003cbr\u003e\u003cimg src=\"https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/b0c7721a-c130-4aef-a6e3-6eeed6b857a9\" alt=Image\u003e\u003cbr\u003e\u003cbr\u003e \u003c/li\u003e\u003cli\u003e\u003cb\u003eAll payments of the day: the Tasheel sale is before the first closing (red). The only sale after opening again is cash (yellow)\u003c/b\u003e\u003cbr\u003e\u003cimg src=\"https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/3944c1e5-3341-4a4e-b5ea-31978aa4de80\" alt=Image\u003e\u003cbr\u003e\u003cbr\u003e \u003c/li\u003e \u003c/ol\u003e\u003cdiv style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#525c6a;font-weight:bold;font-size:15px;\"\u003eDetails for the developer \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003eWorking day TO_11000061: closed 12:52:17, opened again 12:53:44. SalWorkingDayPaymentCounted has one Tasheel row: SystemAmount 1180, ActualAmount 1180, ModifiedOn 12:52:18. The same behaviour was seen on 23/12/2026 on MAC1 1.2.610 with Hala 50.00 (TO_11000059). In that test the saved amount and the Z-Report had the 50.00 once, so the total of the day was not doubled. \u003c/div\u003e \u003c/div\u003e \u003c/div\u003e"
+               },
+    "_links":  {
+                   "self":  {
+                                "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3347"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3347/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3347/revisions"
+                                         },
+                   "workItemComments":  {
+                                            "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3347/comments"
+                                        },
+                   "html":  {
+                                "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_workitems/edit/3347"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItemTypes/Bug"
+                                    },
+                   "fields":  {
+                                  "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3347"
+}

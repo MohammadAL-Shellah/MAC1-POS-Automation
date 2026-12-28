@@ -1,0 +1,402 @@
+[
+[
+"Automotive",
+"Bay Type",
+"garage"
+],
+[
+"Automotive",
+"Vehicle",
+"directions_car"
+],
+[
+"Automotive",
+"Vehicle Engine",
+"settings_input_component"
+],
+[
+"Automotive",
+"Vehicle Group",
+"commute"
+],
+[
+"Automotive",
+"Vehicle Make",
+"factory"
+],
+[
+"Automotive",
+"Vehicle Model",
+"car_repair"
+],
+[
+"Default",
+"System Role",
+"admin_panel_settings"
+],
+[
+"Finance",
+"Account Type Category",
+"category"
+],
+[
+"Finance",
+"Bank",
+"account_balance"
+],
+[
+"Finance",
+"Bank Account",
+"account_balance_wallet"
+],
+[
+"Finance",
+"Bank Branch",
+"location_city"
+],
+[
+"Finance",
+"Chart Of Account",
+"account_tree"
+],
+[
+"Finance",
+"Cost Center",
+"donut_small"
+],
+[
+"Finance",
+"Credit Card Type",
+"credit_card"
+],
+[
+"Finance",
+"General Journal",
+"menu_book"
+],
+[
+"Finance",
+"Journal Entry Notice",
+"notifications"
+],
+[
+"Finance",
+"Voucher Major Type",
+"receipt"
+],
+[
+"Finance",
+"Voucher Minor Type",
+"receipt_long"
+],
+[
+"General",
+"Branch",
+"store"
+],
+[
+"General",
+"Company",
+"business"
+],
+[
+"General",
+"Company Contact",
+"contact_phone"
+],
+[
+"General",
+"Document Number",
+"tag"
+],
+[
+"General",
+"E- Invoice Certificate",
+"verified"
+],
+[
+"General",
+"Franchise",
+"storefront"
+],
+[
+"General",
+"Business Category",
+"business_center"
+],
+[
+"General",
+"Print Document",
+"print"
+],
+[
+"General",
+"Setting",
+"settings"
+],
+[
+"General",
+"Payment Term",
+"event_available"
+],
+[
+"General",
+"Schedule",
+"calendar_month"
+],
+[
+"General",
+"Term And Condition",
+"gavel"
+],
+[
+"General",
+"Terminal",
+"point_of_sale"
+],
+[
+"General",
+"Workflow",
+"schema"
+],
+[
+"General",
+"Workflow Instance",
+"play_circle"
+],
+[
+"General",
+"Working Hour",
+"schedule"
+],
+[
+"General",
+"ExceptionTemplate",
+"report_problem"
+],
+[
+"Hr",
+"Department",
+"corporate_fare"
+],
+[
+"Hr",
+"Employee",
+"badge"
+],
+[
+"Hr",
+"Employee Group",
+"groups"
+],
+[
+"Hr",
+"Job Position",
+"work"
+],
+[
+"Inventory",
+"Attribute",
+"tune"
+],
+[
+"Inventory",
+"Item",
+"inventory_2"
+],
+[
+"Inventory",
+"Item Brand",
+"branding_watermark"
+],
+[
+"Inventory",
+"Item Group",
+"widgets"
+],
+[
+"Inventory",
+"Item Service After Service",
+"update"
+],
+[
+"Inventory",
+"Item Status",
+"fact_check"
+],
+[
+"Inventory",
+"Opening Balance",
+"balance"
+],
+[
+"Inventory",
+"Service Item Group",
+"home_repair_service"
+],
+[
+"Inventory",
+"Stock Adjustment",
+"published_with_changes"
+],
+[
+"Inventory",
+"Stock Request",
+"move_to_inbox"
+],
+[
+"Inventory",
+"Store",
+"warehouse"
+],
+[
+"Inventory",
+"Unit",
+"straighten"
+],
+[
+"Security",
+"System User Group",
+"supervised_user_circle"
+],
+[
+"InventoryLookup",
+"Stock Adjustment Type",
+"rule"
+],
+[
+"Procurement",
+"Invoice",
+"request_quote"
+],
+[
+"Procurement",
+"Order",
+"add_shopping_cart"
+],
+[
+"Procurement",
+"Supplier",
+"local_shipping"
+],
+[
+"Procurement",
+"Supplier Group",
+"hub"
+],
+[
+"Sales",
+"Competitor",
+"leaderboard"
+],
+[
+"Sales",
+"Customer",
+"person"
+],
+[
+"Sales",
+"Customer Contract",
+"handshake"
+],
+[
+"Sales",
+"Customer Group",
+"group"
+],
+[
+"Sales",
+"Customer Journey",
+"timeline"
+],
+[
+"Sales",
+"Customer Visit",
+"pin_drop"
+],
+[
+"Sales",
+"Discount",
+"percent"
+],
+[
+"Sales",
+"Electronic Invoice",
+"qr_code_2"
+],
+[
+"Sales",
+"Invoice",
+"description"
+],
+[
+"Sales",
+"Order",
+"shopping_cart"
+],
+[
+"Sales",
+"Order Customer",
+"shopping_bag"
+],
+[
+"Sales",
+"Price List",
+"sell"
+],
+[
+"Sales",
+"Promotion",
+"campaign"
+],
+[
+"Sales",
+"Return",
+"assignment_return"
+],
+[
+"Sales",
+"Route",
+"route"
+],
+[
+"Sales",
+"Service Provider",
+"engineering"
+],
+[
+"Sales",
+"Service Provider Branch",
+"add_business"
+],
+[
+"Sales",
+"Service Provider Contract",
+"history_edu"
+],
+[
+"Sales",
+"Tax",
+"paid"
+],
+[
+"Sales",
+"Tax Procedure",
+"calculate"
+],
+[
+"Sales",
+"Tax Procedure Rule",
+"checklist"
+],
+[
+"Sales",
+"Working Day",
+"today"
+],
+[
+"Sales",
+"Work Order",
+"build"
+]
+]

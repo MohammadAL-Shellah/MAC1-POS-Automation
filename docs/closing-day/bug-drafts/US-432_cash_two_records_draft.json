@@ -1,0 +1,39 @@
+[
+ {
+  "key": "e-20261228-003",
+  "group": "new",
+  "suggestedParent": 432,
+  "fields": {
+   "System.Title": "MAC1 - Open Day / Close Day | Cash is saved in two records for the same working day in SalWorkingDayPaymentCounted",
+   "System.AreaPath": "Shop\\myShop",
+   "System.IterationPath": "Shop",
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Custom.IssueType": "Incorrect Functionality",
+   "Custom.QABugType": "Other",
+   "Custom.ScreenName": "Close Day",
+   "Microsoft.VSTS.Build.FoundIn": "1.2.615"
+  },
+  "reproWithoutImages": "<div style=\"border-left:5px solid #1550a8;background:#eaf2fd;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#1550a8;font-weight:bold;font-size:15px;\">Summary</div><div style=\"color:#1b2330;\">Cash is saved in two records for the same working day. The first record is added when the day is opened, and the second record is added when the day is closed. Every other payment method has one record.</div></div><div style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#525c6a;font-weight:bold;font-size:15px;\">Good to know</div><div style=\"color:#1b2330;\"><b>SalWorkingDayPaymentCounted:</b> the table that keeps the system amount and the counted amount of each payment method for a working day.<br><b>PaymentMethodID 1:</b> Cash.<br><b>IsClosed:</b> 0 in the record added at Open Day, 1 in the record added at Close Day.</div></div><div style=\"color:#1550a8;font-weight:bold;font-size:15px;\">Preconditions</div><ul style=\"margin:3px 0 9px 0;\"><li>The day before is closed.</li><li>The day of today is not opened yet.</li></ul><div style=\"color:#1550a8;font-weight:bold;font-size:15px;\">Steps to Reproduce</div><ol style=\"margin:3px 0 9px 0;\"><li>Open the day with 100.00 start cash.</li><li>Look at the records of this working day in the table SalWorkingDayPaymentCounted.</li><li>Make a sale and close the day.</li><li>Look at the records of the same working day again.</li></ol><div style=\"border-left:5px solid #14703a;background:#e8f5ec;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#14703a;font-weight:bold;font-size:15px;\">Expected Result</div><div style=\"color:#1b2330;\">Cash has one record for the working day. The record is updated when the day is closed. No second record is added.</div></div><div style=\"border-left:5px solid #b3261e;background:#fdeceb;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#b3261e;font-weight:bold;font-size:15px;\">Actual Result</div><div style=\"color:#1b2330;\">Cash has two records for the same working day. Close Day does not update the record of Open Day, it adds a second one.</div></div><div style=\"color:#1550a8;font-weight:bold;font-size:15px;\">Cash records of the day 27/12 (TO_11000061)</div><table style=\"border-collapse:collapse;margin:3px 0 9px 0;\"><tr style=\"background:#1550a8;color:#ffffff;\"><th style=\"border:1px solid #b9c2cf;padding:5px 9px;\">Added at</th><th style=\"border:1px solid #b9c2cf;padding:5px 9px;\">IsClosed</th><th style=\"border:1px solid #b9c2cf;padding:5px 9px;\">SystemAmount</th><th style=\"border:1px solid #b9c2cf;padding:5px 9px;\">ActualAmount</th><th style=\"border:1px solid #b9c2cf;padding:5px 9px;\">ModifiedOn</th></tr><tr><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">Open Day</td><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">0</td><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">600.00</td><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">100.00</td><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">27/12 11:32:08</td></tr><tr><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">Close Day</td><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">1</td><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">1,300.00</td><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">1,300.00</td><td style=\"border:1px solid #b9c2cf;padding:5px 9px;\">27/12 16:51:24</td></tr></table><div style=\"border-left:5px solid #8a5a00;background:#fff6df;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#8a5a00;font-weight:bold;font-size:15px;\">Impact</div><div style=\"color:#1b2330;\">The system amount of Cash is not in one place. A report or a query that reads the Cash of the day can take the wrong record or add the two amounts.</div></div><div style=\"border-left:5px solid #1550a8;background:#eaf2fd;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#1550a8;font-weight:bold;font-size:15px;\">Environment</div><div style=\"color:#1b2330;\"><b>Version:</b> MAC1 1.2.615 (also seen on 1.2.610)<br><b>Company:</b> QA - Company<br><b>Branch:</b> Alshellah<br><b>Terminal:</b> TO_11<br><b>Test date:</b> 27/12/2026</div></div><div style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#525c6a;font-weight:bold;font-size:15px;\">Test Cases</div><div style=\"color:#1b2330;\"><a style=\"color:#1550a8;font-weight:bold;\" href=\"https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3310\">3310</a> TC-CD-112 — Reopen and close again without any movement, after an exact count</div></div>",
+  "details": "<div style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"><div style=\"color:#525c6a;font-weight:bold;font-size:15px;\">Details for the developer</div><div style=\"color:#1b2330;\">WorkingDayID 918281FB-15E4-4FCD-9E8A-B4AE94517BB8. Record of Open Day: D61AC16E-98B9-4A4B-B4B7-4905122BD082. Record of Close Day: D70F941C-9EC6-4827-807C-01583BA30733. When the day is opened again and closed again, the record with IsClosed 1 is updated and no third record is added. Working day of 23/12 (TO_11000059): 500 / 500 with IsClosed 0, and 1,940 / 1,940 with IsClosed 1.</div></div>",
+  "images": [
+   {
+    "name": "cash_two_records_1_last_close.png",
+    "file": "C:/Users/m.alshellah/MAC1-POS-Automation/QA-Database-Reference/Screenshots/US-432-Closing-Day/cash_two_records_1_last_close.png",
+    "label": "Two Cash records (PaymentMethodID 1) for the same working day, after the last closing of 27/12",
+    "url": "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/81d2e554-0773-4aa9-9828-83af50b127e2"
+   },
+   {
+    "name": "cash_two_records_2_first_close.png",
+    "file": "C:/Users/m.alshellah/MAC1-POS-Automation/QA-Database-Reference/Screenshots/US-432-Closing-Day/cash_two_records_2_first_close.png",
+    "label": "The same day after the first closing: the two Cash records with the payment method name",
+    "url": "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/b5eac504-ba74-461e-90c8-e3b2f7aabf2f"
+   },
+   {
+    "name": "cash_two_records_3_day2312.png",
+    "file": "C:/Users/m.alshellah/MAC1-POS-Automation/QA-Database-Reference/Screenshots/US-432-Closing-Day/cash_two_records_3_day2312.png",
+    "label": "Another working day (23/12) has the same problem",
+    "url": "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/ff0348d8-d774-41d4-914c-93ada4923d1d"
+   }
+  ]
+ }
+]

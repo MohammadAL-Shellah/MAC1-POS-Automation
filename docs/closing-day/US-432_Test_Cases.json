@@ -2111,10 +2111,10 @@
    "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
    "Make one Hala sale and close the day.",
    "Click the Menu icon (top left), then Open Day under Quick Access, and click Ok on the reopen message.",
-   "Close the day again without a new Hala sale.",
+   "Without a new Hala sale, open Close Day again, check Counted Payment, then close the day.",
    "Run D36."
   ],
-  "exp": "The Z-Report and D36 show the Hala amount once after both closes. If Counted Payment shows only the new amounts after a reopen or the whole day is a question."
+  "exp": "Hala is not shown again on Counted Payment in the second close, because it has no new sales after the reopen. The Z-Report and D36 show the Hala amount once after both closes."
  },
  {
   "id": "TC-CD-114",
@@ -2306,5 +2306,30 @@
    "Set the end time back."
   ],
   "exp": "Before the end time the reopen question is shown. After it MAC1 refuses with a message that names the end time, and no log row is written."
+ },
+ {
+  "id": "TC-CD-124",
+  "title": "New sale with an already counted payment method after the reopen",
+  "group": "H. Reopen and close again",
+  "sec": "2; 6",
+  "cat": "Calculation / Data integrity",
+  "db": "SalWorkingDayLog (D35), SalWorkingDayPaymentCounted (D36), with the date of the test day",
+  "q": "e-20261227-011",
+  "pre": [
+   "AllowOpenCloseWorkingDay = Yes (Alshellah).",
+   "Today open, with no Tasheel sale yet."
+  ],
+  "steps": [
+   "Open MAC1, confirm company QA - Company and branch Alshellah on the header.",
+   "Make a sale of 1,180.00 paid with Tasheel.",
+   "Open Close Day, count Tasheel 1,180.00 on Counted Payment and close the day.",
+   "Run D36 and note the ID and the amounts of the Tasheel row.",
+   "Click the Menu icon (top left), then Open Day under Quick Access, and click Ok on the reopen message.",
+   "Make a new sale of 200.00 paid with Tasheel.",
+   "Open Close Day again, go to Counted Payment and read the Tasheel system amount.",
+   "Count Tasheel 200.00 and close the day.",
+   "Run D35 and D36."
+  ],
+  "exp": "In the second close, Counted Payment shows Tasheel 200.00 (only the new sale), and 200.00 counted is a Match. After the second close, D36 has one Tasheel row for the day with the same ID, updated to SystemAmount 1,380.00 and ActualAmount 1,380.00 (1,180.00 + 200.00)."
  }
 ]

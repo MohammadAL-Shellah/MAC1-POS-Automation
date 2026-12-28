@@ -154,3 +154,15 @@ The other two pending Work Orders (556 on 5282GZT, 558 on 5281DRB) are for the n
 2. Correction: the kept vouchers do move, at the next Open Day. Draft e-20261223-013 is now about the missing label. The comments of TC-CD-021 and 092 in Test Run 94 still have the old reason; the result Failed stays because of the label.
 3. MustCloseDayBeforeOpening of Alshellah is now saved as 0; before the test it was empty (same meaning, default 0).
 4. Overall: 123 cases, 72 Passed, 20 Failed, 25 Inconclusive, 6 Blocked.
+
+## Pending Work Orders asked by the user (2026-12-28, 16:52 to 17:00)
+
+Created on build 1.2.620, QA - Company, Alshellah, one QA Run91 Service (50.00) each, working day TO_11000062. The Dashboard shows 5 Pending (0 before). Checked on the screen only, not in the database. Not paid, voided or completed.
+
+| WO | Vehicle | Bay |
+|---|---|---|
+| WO - TO_11000573 | 1111BBB | Bay - 02 |
+| WO - TO_11000574 | 8484RGB | Bay - 02 |
+| WO - TO_11000575 | 8989RGB | Bay - 02 |
+| WO - TO_11000576 | 9191RGB | Bay - 02 |
+| WO - TO_11000577 | 9393RGB | Bay - QA_INT |

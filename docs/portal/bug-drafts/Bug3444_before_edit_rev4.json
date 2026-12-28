@@ -1,0 +1,92 @@
+{
+    "id":  3444,
+    "rev":  4,
+    "fields":  {
+                   "System.AreaPath":  "Shop\\myShop",
+                   "System.TeamProject":  "Shop",
+                   "System.IterationPath":  "Shop",
+                   "System.WorkItemType":  "Bug",
+                   "System.State":  "New",
+                   "System.Reason":  "New",
+                   "System.AssignedTo":  {
+                                             "displayName":  "Mohammad Al Shellah",
+                                             "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/808e2a58-e419-4038-895d-0699f348c35d",
+                                             "_links":  {
+                                                            "avatar":  {
+                                                                           "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                                       }
+                                                        },
+                                             "id":  "808e2a58-e419-4038-895d-0699f348c35d",
+                                             "uniqueName":  "MINERETS\\m.alshellah",
+                                             "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA",
+                                             "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                         },
+                   "System.CreatedDate":  "2026-12-28T12:34:22.537Z",
+                   "System.CreatedBy":  {
+                                            "displayName":  "Mohammad Al Shellah",
+                                            "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/808e2a58-e419-4038-895d-0699f348c35d",
+                                            "_links":  {
+                                                           "avatar":  {
+                                                                          "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                                                      }
+                                                       },
+                                            "id":  "808e2a58-e419-4038-895d-0699f348c35d",
+                                            "uniqueName":  "MINERETS\\m.alshellah",
+                                            "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA",
+                                            "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTE5OA"
+                                        },
+                   "System.ChangedDate":  "2026-12-28T13:09:12.213Z",
+                   "System.ChangedBy":  {
+                                            "displayName":  "Ahmad Al-Soub",
+                                            "url":  "https://devops2.minerets.com/DefaultCollection/_apis/Identities/93d1a4e3-0160-48c7-ba16-89e7cebf5ec1",
+                                            "_links":  {
+                                                           "avatar":  {
+                                                                          "href":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTEzNA"
+                                                                      }
+                                                       },
+                                            "id":  "93d1a4e3-0160-48c7-ba16-89e7cebf5ec1",
+                                            "uniqueName":  "MINERETS\\a.alsoub",
+                                            "imageUrl":  "https://devops2.minerets.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTEzNA",
+                                            "descriptor":  "win.Uy0xLTUtMjEtMTk3NTQwNDY3OC0xMjUzNDI3ODQ4LTMzODIyNzc3NzAtMTEzNA"
+                                        },
+                   "System.CommentCount":  0,
+                   "System.Title":  "MyShop - Portal - General | Most forms in the side menu use the same icon instead of an icon that fits each form",
+                   "System.BoardColumn":  "New",
+                   "System.BoardColumnDone":  false,
+                   "Microsoft.VSTS.Common.StateChangeDate":  "2026-12-28T12:34:22.537Z",
+                   "Microsoft.VSTS.Common.Priority":  2,
+                   "Microsoft.VSTS.Common.Severity":  "4 - Low",
+                   "Microsoft.VSTS.Common.ValueArea":  "Business",
+                   "Microsoft.VSTS.Build.FoundIn":  "2026.12.27.4",
+                   "WEF_1619C9733CF84317B0BF849FF7CFB21B_Kanban.Column":  "New",
+                   "WEF_1619C9733CF84317B0BF849FF7CFB21B_Kanban.Column.Done":  false,
+                   "Custom.QABugType":  "Other",
+                   "Custom.ScreenName":  "General",
+                   "Custom.IssueType":  "Cosmetic",
+                   "Microsoft.VSTS.TCM.ReproSteps":  "\u003cdiv style=\"border-left:5px solid #1550a8;background:#eaf2fd;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#1550a8;font-weight:bold;font-size:15px;\"\u003eSummary \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003eIn the side menu of the Portal, 79 of the 90 forms have the same list icon. The icon does not show what the form is about. Each form needs an icon that fits it. \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"border-left:5px solid #525c6a;background:#f3f5f8;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#525c6a;font-weight:bold;font-size:15px;\"\u003eGood to know \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003e\u003cb\u003eSide menu:\u003c/b\u003e the list on the left side of the Portal. The user opens every form from it.\u003cbr\u003e\u003cb\u003eForm:\u003c/b\u003e one line of the menu, for example Bank, Branch or Customer. \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"color:#1550a8;font-weight:bold;font-size:15px;\"\u003ePreconditions \u003c/div\u003e\u003cul style=\"margin:3px 0 9px 0;\"\u003e\u003cli\u003eThe user can sign in to the Portal and see all groups of the side menu. \u003c/li\u003e \u003c/ul\u003e\u003cdiv style=\"color:#1550a8;font-weight:bold;font-size:15px;\"\u003eSteps to Reproduce \u003c/div\u003e\u003col style=\"margin:3px 0 9px 0;\"\u003e\u003cli\u003eSign in to the Portal. \u003c/li\u003e\u003cli\u003eOpen the groups of the side menu, for example Finance, General and Sales. \u003c/li\u003e\u003cli\u003eLook at the icon beside each form name. \u003c/li\u003e \u003c/ol\u003e\u003cdiv style=\"border-left:5px solid #14703a;background:#e8f5ec;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#14703a;font-weight:bold;font-size:15px;\"\u003eExpected Result \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003eEach form has an icon that fits its meaning, for example a bank building for Bank, a car for Vehicle and a person for Customer. The icons have the same style and size. The pictures named here are only examples. \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"border-left:5px solid #b3261e;background:#fdeceb;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#b3261e;font-weight:bold;font-size:15px;\"\u003eActual Result \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003e79 of the 90 forms have the same list icon. ExceptionTemplate shows a question mark. Only 10 forms have their own icon. \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"color:#1550a8;font-weight:bold;font-size:15px;\"\u003eForms that need an icon \u003c/div\u003e\u003ctable style=\"border-collapse:collapse;margin:3px 0 9px 0;\"\u003e\u003ctr style=\"background:#1550a8;color:#ffffff;\"\u003e\u003cth style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eGroup\u003c/th\u003e\u003cth style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eCount\u003c/th\u003e\u003cth style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eForms\u003c/th\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eAutomotive \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003e6 \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eBay Type, Vehicle, Vehicle Engine, Vehicle Group, Vehicle Make, Vehicle Model \u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eDefault \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003e1 \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eSystem Role \u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eFinance \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003e11 \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eAccount Type Category, Bank, Bank Account, Bank Branch, Chart Of Account, Cost Center, Credit Card Type, General Journal, Journal Entry Notice, Voucher Major Type, Voucher Minor Type \u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eGeneral \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003e16 \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eBranch, Company, Company Contact, Document Number, E- Invoice Certificate, Franchise, Business Category, Print Document, Setting, Payment Term, Schedule, Term And Condition, Terminal, Workflow, Workflow Instance, Working Hour \u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eHr \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003e4 \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eDepartment, Employee, Employee Group, Job Position \u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eInventory \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003e12 \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eAttribute, Item, Item Brand, Item Group, Item Service After Service, Item Status, Opening Balance, Service Item Group, Stock Adjustment, Stock Request, Store, Unit \u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eInventoryLookup \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003e1 \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eStock Adjustment Type \u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eProcurement \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003e4 \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eInvoice, Order, Supplier, Supplier Group \u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eSales \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003e23 \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eCompetitor, Customer, Customer Contract, Customer Group, Customer Journey, Customer Visit, Discount, Electronic Invoice, Invoice, Order, Order Customer, Price List, Promotion, Return, Route, Service Provider, Service Provider Branch, Service Provider Contract, Tax, Tax Procedure, Tax Procedure Rule, Working Day, Work Order \u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eSecurity \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003e1 \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eSystem User Group \u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eGeneral \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003e1 \u003c/td\u003e\u003ctd style=\"border:1px solid #b9c2cf;padding:5px 9px;\"\u003eExceptionTemplate (question mark) \u003c/td\u003e\u003c/tr\u003e\u003c/table\u003e\u003cdiv style=\"border-left:5px solid #8a5a00;background:#fff6df;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#8a5a00;font-weight:bold;font-size:15px;\"\u003eImpact \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003eThe icons do not help the user to find a form. The user must read the names one by one. \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"border-left:5px solid #1550a8;background:#eaf2fd;padding:7px 11px;margin:0 0 9px 0;\"\u003e\u003cdiv style=\"color:#1550a8;font-weight:bold;font-size:15px;\"\u003eEnvironment \u003c/div\u003e\u003cdiv style=\"color:#1b2330;\"\u003e\u003cb\u003eVersion:\u003c/b\u003e Portal 2026.12.27.4\u003cbr\u003e\u003cb\u003eCompany:\u003c/b\u003e QA - Company\u003cbr\u003e\u003cb\u003eBrowser:\u003c/b\u003e Google Chrome\u003cbr\u003e\u003cb\u003eTest date:\u003c/b\u003e 28/12/2026 \u003c/div\u003e \u003c/div\u003e\u003cdiv style=\"color:#1550a8;font-weight:bold;font-size:15px;\"\u003ePictures \u003c/div\u003e\u003col\u003e\u003cli\u003e\u003cb\u003eFinance and General: the forms have the same icon. ExceptionTemplate shows a question mark\u003c/b\u003e\u003cbr\u003e\u003cimg src=\"https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/a4ad14ff-920c-4f72-b2ba-ade8a9a24179\" alt=Image\u003e\u003cbr\u003e\u003cbr\u003e \u003c/li\u003e\u003cli\u003e\u003cb\u003eAutomotive, Default and Finance: My Details, System Users and User Request have their own icon, the other forms do not\u003c/b\u003e\u003cbr\u003e\u003cimg src=\"https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/351be0a8-d7c7-4a61-b70d-cc9fc96dafb9\" alt=Image\u003e\u003cbr\u003e\u003cbr\u003e \u003c/li\u003e\u003cli\u003e\u003cb\u003eSales: Customer, Invoice, Return, Tax and the other forms all have the same icon\u003c/b\u003e\u003cbr\u003e\u003cimg src=\"https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/attachments/b3626c84-8033-4ef3-956f-2ae39e65400f\" alt=Image\u003e\u003cbr\u003e\u003cbr\u003e \u003c/li\u003e \u003c/ol\u003e"
+               },
+    "_links":  {
+                   "self":  {
+                                "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3444"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3444/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3444/revisions"
+                                         },
+                   "workItemComments":  {
+                                            "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3444/comments"
+                                        },
+                   "html":  {
+                                "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_workitems/edit/3444"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItemTypes/Bug"
+                                    },
+                   "fields":  {
+                                  "href":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://devops2.minerets.com/DefaultCollection/ee329a8f-ba56-41cc-bb64-cb5a6c01484f/_apis/wit/workItems/3444"
+}

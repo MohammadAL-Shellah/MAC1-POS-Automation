@@ -118,6 +118,8 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 | A3 | Store set for Work Orders (Document Type Warehouses) | GenBranchDocumentTypeDefaultWarehouse, GenLkpDocumentType, InvStore | SELECT | TC-ITD-008 | W E | 2026-12-27 |
 | A4 | Open Work Orders that hold the two items | SalWorkOrderItem, SalWorkOrder, InvItem, GenLkpDocumentStatus | SELECT | TC-ITD-008 | W E | 2026-12-27 |
 | A5 | Parameters of InvItemStockGet | sys.objects, sys.parameters | SELECT | TC-ITD-008 | W (no right with ReadUser) | 2026-12-27 |
+| B1 | Movements, pieces in open Work Orders and available quantity per store | InvStoreTransaction, InvItem, InvStore, InvStoreBranch, SalWorkOrderItem, SalWorkOrder | SELECT | Bug 3345 retest, TC-ITD-008 | W E V | 2026-12-28 |
+| B2 | Status, invoice and stock movements of WO 569, 570 and 571 | SalWorkOrder, SalWorkOrderItem, SalWorkOrderInvoice, SalInvoice, InvStoreTransaction, InvItem, GenLkpDocumentStatus | SELECT | Bug 3345 retest, TC-ITD-008 | W E V | 2026-12-28 |
 
 ## US-1718 Vehicle Advisory (VIS) in Work Order ([file](Database-Queries/US-1718-Vehicle-Advisory-VIS.sql))
 

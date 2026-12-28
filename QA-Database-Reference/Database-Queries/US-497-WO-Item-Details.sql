@@ -89,3 +89,46 @@ LEFT JOIN sys.parameters p ON p.object_id = o.object_id
 WHERE  o.name = 'InvItemStockGet'
 ORDER BY p.parameter_id;
 GO
+
+-- =====================================================================
+-- Section B: Retest of Bug 3345   |   2026-12-28   |   Build 1.2.618, product environment 2026.12.27.4
+-- =====================================================================
+
+-- [B1]
+-- Test case: TC-ITD-008 Show the real stock quantity and Out of Stock (retest of Bug 3345)
+-- Purpose  : Stock movements, pieces in open Work Orders and the available quantity, per item and store of the branch.
+-- Expected : AvailableQty is the same as CURRENT Qty on the Dashboard. An open Work Order takes its pieces from the default store.
+-- Status   : Verified 28/12/2026 14:24 (SSMS), WO 571 open with 2 pieces: 39, 77, 0 and 0, same as the Dashboard
+SELECT q.ItemName, q.StoreName, q.MovementsQty, q.InOpenWorkOrders, q.MovementsQty - q.InOpenWorkOrders AS AvailableQty
+FROM  (SELECT i.ItemName, s.StoreName, sb.IsDefault,
+              CAST(SUM(t.BaseItemQuantity) AS decimal(18,2)) AS MovementsQty,
+              CAST(CASE WHEN sb.IsDefault = 1 THEN ISNULL((SELECT SUM(l.BaseItemQuantity) FROM SalWorkOrderItem l
+                     JOIN SalWorkOrder w ON w.ID = l.WorkOrderID
+                     WHERE l.ItemID = i.ID AND w.BranchID = sb.BranchID AND w.DocumentStatusID = 1), 0) ELSE 0 END AS decimal(18,2)) AS InOpenWorkOrders
+       FROM   InvStoreTransaction t
+       JOIN   InvItem i         ON i.ID = t.ItemID
+       JOIN   InvStore s        ON s.ID = t.StoreID
+       JOIN   InvStoreBranch sb ON sb.StoreID = s.ID
+       WHERE  i.ItemNumber IN ('TO_11000008', 'TO_1000001')
+         AND  sb.BranchID = 'ff31fb19-e1c3-4f75-834b-7341cfe74817'
+       GROUP BY i.ID, i.ItemName, s.StoreName, sb.IsDefault, sb.BranchID) q
+ORDER BY q.ItemName, q.IsDefault DESC;
+GO
+
+-- [B2]
+-- Test case: TC-ITD-008 Show the real stock quantity and Out of Stock (retest of Bug 3345)
+-- Purpose  : Status, invoice and stock movements of the three Work Orders of the retest.
+-- Expected : 569 Cancelled without movement, 570 Submitted with -1 of each item, 571 without movement.
+-- Status   : Verified 28/12/2026 14:24 (SSMS): as expected, invoice INV - TO_11000398. WO 571 was cancelled afterwards
+SELECT w.WorkOrderNumber, ds.DocumentStatusName, i.ItemName, CAST(l.BaseItemQuantity AS decimal(18,2)) AS QtyInWorkOrder,
+       v.InvoiceNumber, CAST(t.BaseItemQuantity AS decimal(18,2)) AS StockMovement, CAST(t.ItemCost AS decimal(18,2)) AS ItemCost
+FROM   SalWorkOrder w
+JOIN   GenLkpDocumentStatus ds ON ds.ID = w.DocumentStatusID
+LEFT JOIN SalWorkOrderItem l   ON l.WorkOrderID = w.ID
+LEFT JOIN InvItem i            ON i.ID = l.ItemID
+LEFT JOIN SalWorkOrderInvoice k ON k.WorkOrderID = w.ID
+LEFT JOIN SalInvoice v         ON v.ID = k.InvoiceID
+LEFT JOIN InvStoreTransaction t ON t.DocumentID = v.ID AND t.ItemID = l.ItemID
+WHERE  w.WorkOrderNumber IN ('WO - TO_11000569', 'WO - TO_11000570', 'WO - TO_11000571')
+ORDER BY w.WorkOrderNumber, i.ItemName;
+GO

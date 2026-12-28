@@ -162,6 +162,7 @@
 | TC-CD-121 | 3319 | HideNumpadfromClosingDay = Yes | 10.1.5 (rev 129) | Setting / Alternative |  |
 | TC-CD-122 | 3320 | Reopen a closed day that is not today | 6.1 | State | e-20261223-021 |
 | TC-CD-123 | not uploaded | Reopen is refused after the working day end time | 6.1.3 | Setting / Boundary | |
+| TC-CD-124 | 3357 | New sale with an already counted payment method after the reopen | 2; 6 | Calculation / Data integrity | Answered: e-20261227-011 |
 
 ## Coverage matrix
 
@@ -1655,7 +1656,7 @@ Preconditions: AllowOpenCloseWorkingDay = Yes (Alshellah). Day closed with count
 
 #### TC-CD-113: Payment method other than cash is counted once over two closes
 
-Section 2; 6. Category Data integrity. DB check: SalWorkingDay, SalWorkingDayLog (D35), SalWorkingDayPaymentCounted (D36). Depends on e-20261223-019.
+Section 2; 6. Category Data integrity. DB check: SalWorkingDay, SalWorkingDayLog (D35), SalWorkingDayPaymentCounted (D36). Business answer 27/12/2026: e-20261223-019.
 
 Preconditions: AllowOpenCloseWorkingDay = Yes (Alshellah). Today open.
 
@@ -1664,8 +1665,8 @@ Preconditions: AllowOpenCloseWorkingDay = Yes (Alshellah). Today open.
 | 1 | Open MAC1, confirm company QA - Company and branch Alshellah on the header. |  |
 | 2 | Make one Hala sale and close the day. |  |
 | 3 | Click the Menu icon (top left), then Open Day under Quick Access, and click Ok on the reopen message. |  |
-| 4 | Close the day again without a new Hala sale. |  |
-| 5 | Run D36. | The Z-Report and D36 show the Hala amount once after both closes. If Counted Payment shows only the new amounts after a reopen or the whole day is a question. |
+| 4 | Without a new Hala sale, open Close Day again, check Counted Payment, then close the day. |  |
+| 5 | Run D36. | Hala is not shown again on Counted Payment in the second close, because it has no new sales after the reopen. The Z-Report and D36 show the Hala amount once after both closes. |
 
 #### TC-CD-114: Kept Work Order can be used after the reopen and is in the next close
 
@@ -1777,3 +1778,21 @@ Preconditions: AllowOpenCloseWorkingDay = Yes (Alshellah). Yesterday closed, tod
 |---|---|---|
 | 1 | Open MAC1, confirm company QA - Company and branch Alshellah on the header. |  |
 | 2 | Look for a way to reopen the closed day of yesterday (Open Day, Close Day list). | Behaves as answered in the question: only today can be reopened, or the earlier day is reopened with the message of 6.1.4 and a log row. |
+
+#### TC-CD-124: New sale with an already counted payment method after the reopen
+
+Section 2; 6. Category Calculation / Data integrity. DB check: SalWorkingDayLog (D35), SalWorkingDayPaymentCounted (D36), with the date of the test day. Business answer 28/12/2026: e-20261227-011. Related Bug 3347.
+
+Preconditions: AllowOpenCloseWorkingDay = Yes (Alshellah). Today open, with no Tasheel sale yet.
+
+| # | Action | Expected result |
+|---|---|---|
+| 1 | Open MAC1, confirm company QA - Company and branch Alshellah on the header. |  |
+| 2 | Make a sale of 1,180.00 paid with Tasheel. |  |
+| 3 | Open Close Day, count Tasheel 1,180.00 on Counted Payment and close the day. |  |
+| 4 | Run D36 and note the ID and the amounts of the Tasheel row. |  |
+| 5 | Click the Menu icon (top left), then Open Day under Quick Access, and click Ok on the reopen message. |  |
+| 6 | Make a new sale of 200.00 paid with Tasheel. |  |
+| 7 | Open Close Day again, go to Counted Payment and read the Tasheel system amount. |  |
+| 8 | Count Tasheel 200.00 and close the day. |  |
+| 9 | Run D35 and D36. | In the second close, Counted Payment shows Tasheel 200.00 (only the new sale), and 200.00 counted is a Match. After the second close, D36 has one Tasheel row for the day with the same ID, updated to SystemAmount 1,380.00 and ActualAmount 1,380.00 (1,180.00 + 200.00). |

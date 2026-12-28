@@ -11,9 +11,9 @@
       "owner": "Mohammad Alshellah",
       "timestamp": "2026-12-07T08:58:29+03:00",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/432",
-      "status": "Active",
+      "status": "Resolved",
       "id": "e-20261207-001",
-      "assignedTo": "Haitham Tarakhan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
@@ -131,7 +131,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-27T16:02:18+03:00"
+      "refreshedAt": "2026-12-28T16:34:14+03:00"
     },
     {
       "source": "claude",
