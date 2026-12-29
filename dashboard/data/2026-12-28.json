@@ -6,7 +6,7 @@
       "devopsId": 3347,
       "storyId": 432,
       "title": "MAC1 - Close Day - Counted Payment | A payment method already counted in the first closing is shown again after the day is reopened, although it has no new sales",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "claude",
       "notes": "28/12: expected result extended on the user's request (new sale after reopen: screen shows 200, database 1,180 + 200 = 1,380).",
@@ -36,11 +36,16 @@
           "state": "Resolved",
           "at": "2026-12-28T11:09:19.32Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-29T06:58:43.913Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
       "reopened": false,
-      "closedNow": false,
-      "refreshedAt": "2026-12-28T16:34:14+03:00"
+      "closedNow": true,
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
     },
     {
       "source": "claude",
@@ -167,7 +172,7 @@
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-28T16:34:14+03:00"
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
     },
     {
       "source": "claude",
@@ -351,7 +356,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-28T16:34:14+03:00"
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
     },
     {
       "type": "bug_opened",
@@ -387,7 +392,7 @@
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-28T16:34:14+03:00"
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
     },
     {
       "source": "claude",
@@ -436,14 +441,14 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-28T16:34:14+03:00"
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
     },
     {
       "type": "story",
       "devopsId": 493,
       "storyId": 493,
       "title": "myShop POS - WO - Discount Screen",
-      "status": "New",
+      "status": "Active",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-28T15:25:26+03:00",
@@ -536,9 +541,14 @@
           "state": "New",
           "at": "2026-12-28T06:21:13.373Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-29T05:47:05.397Z",
+          "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-28T16:34:14+03:00"
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
     },
     {
       "type": "bug_closed",
@@ -784,7 +794,7 @@
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-28T15:13:51+03:00",
-      "notes": "",
+      "notes": "Not a bug any more (user, 28/12/2026): two Cash records per working day (Open Day and Close Day) stay as the accepted behaviour. No retest.",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3351",
       "bug": {
         "issueType": "Incorrect Functionality",
@@ -955,7 +965,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-28T16:34:14+03:00"
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
     },
     {
       "type": "bug_opened",
@@ -985,7 +995,7 @@
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-28T16:34:14+03:00"
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
     }
   ],
   "team": [

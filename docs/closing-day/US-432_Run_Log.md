@@ -166,3 +166,51 @@ Created on build 1.2.620, QA - Company, Alshellah, one QA Run91 Service (50.00) 
 | WO - TO_11000575 | 8989RGB | Bay - 02 |
 | WO - TO_11000576 | 9191RGB | Bay - 02 |
 | WO - TO_11000577 | 9393RGB | Bay - QA_INT |
+
+Close of 28/12 (TO_11000062) at 17:01:13, asked by the user, build 1.2.620: WO 573 to 577 kept with an access card code; cash system 710.00, counted 710.00, left 0.00, deposit 710.00. Day total 860.00 = 150.00 (close 10:00) + 710.00. Z-Report, SalWorkingDay, SalWorkingDayLog and SalWorkingDayPaymentCounted match (D65 to D68). The five WOs: status New, IsShiftedEOD 1, ShiftedFrom TO_11000062, no invoice. Two Cash rows are still in SalWorkingDayPaymentCounted (IsClosed 0: 500 / 0 from 08:46, IsClosed 1: 860 / 860); this is the accepted behaviour (user, 28/12/2026: Bug 3351 is no longer a bug), no retest needed. Pictures: raw/close2812_*.
+
+## Opens and closes of 29/12 made by the user (TO_11000063), checked in the database (D69 to D73, 11:08 to 11:10)
+
+| Session | Open to close | Cash in the session | System cash | Counted | Deposit | Left |
+|---|---|---|---|---|---|---|
+| 1 | 09:17:05 to 09:54:19 | Opening 100.00 | 100.00 | 100.00 | 100.00 | 0.00 |
+| 2 | 09:56:15 to 10:05:42 | none | 0.00 | 0.00 | 0.00 | 0.00 |
+| 3 | 10:09:14 to 10:42:48 | INV 400 +50.00, RTN 43 -100.00 | -50.00 | 0.00 (over 50) | 0.00 | 0.00 |
+| Day | | 100 + 50 - 100 | 50.00 | 100.00 | 100.00 | 0.00 |
+
+1. SalWorkingDay, SalWorkingDayLog, SalWorkingDayPaymentCounted and the payments match. Other methods, system = counted = payments: Credit Card 100, Hala 100, Tabby 50, Tamara 50, MISPay 50.
+2. RTN - TO_11000043 refunds 100.00 in cash for INV - TO_11000284 (18/12, TO_11000055, paid with Tasheel). It is on the day of the refund. The session had only 50.00 cash, so the system cash is negative. Accepted behaviour: it depends on a flag (user, 29/12/2026; flag name not confirmed yet). Not a bug.
+3. WO 573 to 577 were paid by the user (INV 399 to 403). WO and invoice both have IsShiftedEOD 1 and ShiftedFrom TO_11000062, working day TO_11000063: as expected in Bug 3324.
+4. Not checked: Z-Report and Dashboard screens of this day.
+Pictures: raw/day2912_1 to 3.
+
+## Expected Cash Balance before and after a close, Demo Company, 29/12 14:18 to 14:20 (asked by the user)
+
+Day TO_1000010 (demo user), opened 11:52, reopened by the user before this check. Closed by me: system -50.00, counted 0.00, left 0.00, deposit 0.00 (Z-Report closed 2:19 PM). Screen only, no database check in Demo Company.
+
+| Cash tab | Day open | After Close Day |
+|---|---|---|
+| Opening Cash Balance | 100.00 | 100.00 |
+| Cash Sales Balance | 50.00 | 50.00 |
+| Cash Refunds Balance | 100.00 | 100.00 |
+| Cash to Deposit | 100.00 | 0.00 |
+| Expected Cash Balance | -50.00 | 50.00 |
+
+Cause: after the close the Dashboard no longer subtracts the deposit of 100.00. The Z-Report of the same day shows Cash to Deposit 100.00 and Left in Drawer 0.00. Same subject as question e-20261223-016. Pictures: raw/demo2912_*.
+One sign-in attempt with m98 at 14:17 did not open Close Day in Demo Company; the demo user of .env works.
+
+## Retest of Bug 3477 on build 1.2.624, QA - Company, 29/12 16:45 to 16:50 (asked by the user)
+
+Bug state on DevOps at the time: New (the user said the developer forgot to move it). Day TO_11000063 was closed; reopened 16:47:36 and closed 16:49:24 by me: system -50.00, counted 0.00, left 0.00, deposit 0.00.
+
+| Cash tab | Closed (before) | Open | Closed again |
+|---|---|---|---|
+| Cash to Deposit | 100.00 | 100.00 | 100.00 |
+| Expected Cash Balance | -50.00 | -50.00 | -50.00 |
+
+1. Result: fixed for this scenario. 100 + 50 - 100 - 100 = -50 with the day open and closed. Z-Report: system 50, counted 100, over 50, deposit 100.
+2. Database (D74, Verified): the day row stays 50 / 100 / 100 / 0.
+3. Same as draft e-20261223-018, still there on 1.2.624: after a reopen without a new sale or refund, Close Day shows system cash -50.00 again. SalWorkingDayLog has -50.00 for three closes (10:42:48, 16:41:11, 16:49:24), so the log rows no longer add up to the day row (50.00). Session 2 of this morning started from 0.00.
+4. Draft e-20261229-001 (Cash to Deposit 0.00 after the close) is also not reproduced any more: 100.00 on the Dashboard and the Z-Report.
+5. Not done: Demo Company, a close with a new cash sale, video, Test Run on DevOps.
+Pictures: raw/rt3477_1 to 8.

@@ -131,14 +131,14 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-28T16:34:14+03:00"
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 3322,
       "storyId": 432,
       "title": "MAC1 - Return Invoice | Money can be returned to a customer after the day is closed",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-27T09:56:52+03:00",
@@ -167,18 +167,23 @@
           "state": "Resolved",
           "at": "2026-12-28T07:02:10.613Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-29T06:11:10.12Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
       "reopened": false,
-      "closedNow": false,
-      "refreshedAt": "2026-12-28T16:34:14+03:00"
+      "closedNow": true,
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
     },
     {
       "type": "bug_opened",
       "devopsId": 3324,
       "storyId": 432,
       "title": "MAC1 - Close Day / Open Day | The two \"shifted\" flags of a kept Work Order are not saved correctly",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-27T10:27:02+03:00",
@@ -207,11 +212,16 @@
           "state": "Resolved",
           "at": "2026-12-28T07:02:20.59Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-29T06:50:00.313Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
       "reopened": false,
-      "closedNow": false,
-      "refreshedAt": "2026-12-28T16:34:14+03:00"
+      "closedNow": true,
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
     },
     {
       "type": "bug_closed",
@@ -528,7 +538,7 @@
       ],
       "reopened": false,
       "closedNow": false,
-      "refreshedAt": "2026-12-28T16:34:14+03:00"
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
     },
     {
       "type": "story",
@@ -560,7 +570,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-28T16:34:14+03:00"
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
     }
   ],
   "team": [

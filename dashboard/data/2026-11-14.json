@@ -46,7 +46,7 @@
       "devopsId": 493,
       "storyId": 493,
       "title": "myShop POS - WO - Discount Screen",
-      "status": "New",
+      "status": "Active",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-11-16T14:56:06+03:00",
@@ -54,7 +54,7 @@
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/493",
       "id": "e-20261114-003",
       "assignedTo": "Haitham Tarakhan",
-      "refreshedAt": "2026-12-28T16:34:14+03:00",
+      "refreshedAt": "2026-12-29T15:36:42+03:00",
       "statusLog": [
         {
           "state": "New",
@@ -139,6 +139,11 @@
         {
           "state": "New",
           "at": "2026-12-28T06:21:13.373Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-29T05:47:05.397Z",
           "by": "Haitham Tarakhan"
         }
       ]

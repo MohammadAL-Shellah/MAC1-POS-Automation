@@ -125,7 +125,7 @@
       "devopsId": 1011,
       "storyId": 1011,
       "title": "myShop POS - Sales Return - Full Return",
-      "status": "Active",
+      "status": "New",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-11-22T10:39:16+03:00",
@@ -238,9 +238,24 @@
           "state": "Active",
           "at": "2026-12-27T13:57:51.027Z",
           "by": "Alaa Ashour"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-28T13:41:41.383Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-29T06:55:54Z",
+          "by": "Ahmad Hayajneh"
+        },
+        {
+          "state": "New",
+          "at": "2026-12-29T09:09:45.36Z",
+          "by": "Alaa Ashour"
         }
       ],
-      "refreshedAt": "2026-12-28T16:34:14+03:00"
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
     },
     {
       "source": "claude",

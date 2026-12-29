@@ -1,0 +1,806 @@
+{
+  "date": "2026-12-29",
+  "entries": [
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 432,
+      "title": "MAC1 - Dashboard | Cash to Deposit becomes 0.00 after the day is closed, but the Z-Report of the same day shows 100.00",
+      "notes": "Demo Company TO_1000010, build 1.2.621, 2026-12-29. Expected Cash Balance after the close stays a business question (e-20261223-016). Parent story to be chosen by the user.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "3 - Medium",
+        "screen": "Dashboard"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-29T14:23:39+03:00",
+      "url": null,
+      "status": "draft",
+      "id": "e-20261229-001"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "storyId": 432,
+      "title": "MAC1 - Dashboard | Expected Cash Balance changes from -50.00 to 50.00 when the day is closed, without any new sale or refund",
+      "notes": "Asked by the user 2026-12-29. Demo Company TO_1000010, build 1.2.621. Same likely cause as draft e-20261229-001. Expected value to be confirmed: question e-20261223-016. Parent story to be chosen by the user.",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "3 - Medium",
+        "screen": "Dashboard"
+      },
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-29T14:25:36+03:00",
+      "url": null,
+      "status": "logged as 3477",
+      "id": "e-20261229-002",
+      "loggedAs": 3477
+    },
+    {
+      "type": "bug_opened",
+      "devopsId": 3477,
+      "storyId": 432,
+      "title": "MAC1 - Dashboard | Expected Cash Balance changes from -50.00 to 50.00 when the day is closed, without any new sale or refund",
+      "status": "New",
+      "owner": "Mohammad Alshellah",
+      "source": "claude",
+      "notes": "Asked by the user 2026-12-29. Demo Company TO_1000010, build 1.2.621. Same likely cause as draft e-20261229-001. Expected value to be confirmed: question e-20261223-016. Parent story to be chosen by the user.",
+      "fromDraft": "2026-12-29/e-20261229-002",
+      "timestamp": "2026-12-29T14:34:12+03:00",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3477",
+      "id": "e-20261229-003",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "3 - Medium",
+        "screen": "Dashboard / Close Day"
+      },
+      "assignedTo": "Haitham Tarakhan",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-29T11:31:45.46Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": false,
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
+    },
+    {
+      "type": "story",
+      "devopsId": 431,
+      "storyId": 431,
+      "title": "myShop POS - Opening Day",
+      "status": "Resolved",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-29T15:36:35+03:00",
+      "notes": "Assigned to me",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/431",
+      "id": "e-20261229-004",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2025-12-25T07:35:59.547Z",
+          "by": "Banan H. Al Rahamneh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-07-22T09:33:12.59Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-07-30T15:02:20.03Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-08-26T06:41:56.5Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "New",
+          "at": "2026-08-30T07:13:50.06Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-08-31T11:22:37.07Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-08-31T14:43:24.883Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-01T17:42:02.537Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "New",
+          "at": "2026-09-06T11:15:03.793Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-06T11:15:44.963Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-10T09:30:59.09Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-14T06:53:21.107Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-20T11:24:37.87Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "New",
+          "at": "2026-09-22T13:36:57.013Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-15T13:55:14.92Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-15T13:55:31.077Z",
+          "by": "Saif Aladwan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-08T12:06:04.71Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-15T09:10:39.55Z",
+          "by": "Banan H. Al Rahamneh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-16T13:03:40.147Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-27T08:26:30.04Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-28T12:34:21.487Z",
+          "by": "Haitham Tarakhan"
+        }
+      ],
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
+    },
+    {
+      "type": "story",
+      "devopsId": 432,
+      "storyId": 432,
+      "title": "myShop POS - Closing Day",
+      "status": "Resolved",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-29T15:36:35+03:00",
+      "notes": "Assigned to me",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/432",
+      "id": "e-20261229-005",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2025-12-25T07:36:33.047Z",
+          "by": "Banan H. Al Rahamneh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-08-05T08:48:39.713Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-08-13T12:38:08.787Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-02T06:33:19.43Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-06T11:16:28.363Z",
+          "by": "Yahya Al Falah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-06T12:44:37.697Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "New",
+          "at": "2026-09-06T13:42:35.877Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-07T04:19:12.267Z",
+          "by": "Dania Al Hijazi"
+        },
+        {
+          "state": "New",
+          "at": "2026-09-07T07:24:44.993Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-07T07:25:17.54Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-09T05:06:55.16Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-10T08:39:12.997Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-09-16T05:15:00.2Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-09-20T11:48:53.52Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "New",
+          "at": "2026-09-22T13:37:21.04Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-10-04T08:30:32.87Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "New",
+          "at": "2026-10-08T13:19:07.55Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-11-18T09:01:11.71Z",
+          "by": "Alaa Ashour"
+        },
+        {
+          "state": "New",
+          "at": "2026-11-23T08:00:55.873Z",
+          "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-24T06:17:44.34Z",
+          "by": "Ehab Younes"
+        },
+        {
+          "state": "New",
+          "at": "2026-11-24T06:41:30.99Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Active",
+          "at": "2026-11-26T05:38:45.01Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-02T13:29:19.727Z",
+          "by": "Haitham Tarakhan"
+        }
+      ],
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
+    },
+    {
+      "type": "bug_closed",
+      "devopsId": 3322,
+      "storyId": 432,
+      "title": "MAC1 - Return Invoice | Money can be returned to a customer after the day is closed",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-29T09:11:10+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3322",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "2 - High",
+        "screen": "Return Invoice"
+      },
+      "id": "e-20261229-006",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-27T06:56:52.587Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-28T05:35:30.717Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-28T07:02:10.613Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-29T06:11:10.12Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
+    },
+    {
+      "type": "bug_closed",
+      "devopsId": 3324,
+      "storyId": 432,
+      "title": "MAC1 - Close Day / Open Day | The two \"shifted\" flags of a kept Work Order are not saved correctly",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-29T09:50:00+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3324",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Other",
+        "severity": "3 - Medium",
+        "screen": "Open Day"
+      },
+      "id": "e-20261229-007",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-27T07:27:02.83Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-28T05:28:44.503Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-28T07:02:20.59Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-29T06:50:00.313Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
+    },
+    {
+      "type": "bug_closed",
+      "devopsId": 3347,
+      "storyId": 432,
+      "title": "MAC1 - Close Day - Counted Payment | A payment method already counted in the first closing is shown again after the day is reopened, although it has no new sales",
+      "status": "Closed",
+      "owner": "Mohammad Alshellah",
+      "source": "devops-sync",
+      "timestamp": "2026-12-29T09:58:43+03:00",
+      "notes": "",
+      "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3347",
+      "bug": {
+        "issueType": "Feature Request",
+        "qaBugType": "Other",
+        "severity": "3 - Medium",
+        "screen": "Close Day"
+      },
+      "id": "e-20261229-008",
+      "assignedTo": "Mohammad Al Shellah",
+      "statusLog": [
+        {
+          "state": "New",
+          "at": "2026-12-28T06:09:09.94Z",
+          "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Active",
+          "at": "2026-12-28T09:49:55.59Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-28T11:09:19.32Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-29T06:58:43.913Z",
+          "by": "Mohammad Al Shellah"
+        }
+      ],
+      "reopened": false,
+      "closedNow": true,
+      "refreshedAt": "2026-12-29T15:36:42+03:00"
+    },
+    {
+      "source": "claude",
+      "type": "blocker",
+      "storyId": 928,
+      "title": "MAC1 POS cannot be updated from 1.2.621 to 1.2.623: The update could not be started",
+      "notes": "Cause: Acronis Cyber Protect blocked the MAC1 updater (ML:Generic.MaliciousExe). IT allowed the file (user, 2026-12-29). MAC1 log: started on 1.2.623 at 16:21:09 and on 1.2.624 at 16:33:41",
+      "devopsId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-29T15:41:25+03:00",
+      "url": null,
+      "status": "resolved",
+      "resolvedOn": "2026-12-29",
+      "id": "e-20261229-009"
+    },
+    {
+      "source": "claude",
+      "type": "bug_draft",
+      "title": "MAC1 - Company Profile | The app cannot be updated from version 1.2.621 to 1.2.623",
+      "notes": "Not a MAC1 bug: Acronis blocked the updater on this computer. IT allowed the file and the update worked on 2026-12-29. See e-20261229-009",
+      "bug": {
+        "issueType": "Incorrect Functionality",
+        "qaBugType": "Happy Scenario",
+        "severity": "2 - High",
+        "screen": "Company Profile"
+      },
+      "devopsId": null,
+      "storyId": null,
+      "owner": "Mohammad Alshellah",
+      "timestamp": "2026-12-29T15:43:10+03:00",
+      "url": null,
+      "status": "not needed",
+      "id": "e-20261229-010"
+    }
+  ],
+  "team": [
+    {
+      "name": "Rahaf Abdullah",
+      "stories": [
+        {
+          "id": 435,
+          "title": "myShop POS - WO - Service Package Selection",
+          "state": "Closed",
+          "storyId": null,
+          "reason": "linked work",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/435"
+        }
+      ],
+      "testcases": [],
+      "bugsOpened": [],
+      "bugsClosed": [
+        {
+          "id": 1698,
+          "title": "MAC-ONE POS - WO - items price display zero in  Service Packages Selection",
+          "state": "Closed",
+          "storyId": 435,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1698",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "2 - High",
+            "screen": "Service Packages Selection"
+          }
+        },
+        {
+          "id": 1741,
+          "title": "MAC-ONE POS - WO - Switching from branch to another will not return the recorded milage for the same vehicle ",
+          "state": "Closed",
+          "storyId": null,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1741",
+          "bug": {
+            "issueType": "Feature Request",
+            "qaBugType": "Other",
+            "severity": "2 - High",
+            "screen": "Milage"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ahmad Hayajneh",
+      "stories": [
+        {
+          "id": 1011,
+          "title": "myShop POS - Sales Return - Full Return",
+          "state": "New",
+          "storyId": null,
+          "reason": "linked work",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/1011"
+        }
+      ],
+      "testcases": [],
+      "bugsOpened": [
+        {
+          "id": 3461,
+          "title": "MAC ONE - POS Sales Return - Return Voucher print is missing invoice number, items and payment method",
+          "state": "New",
+          "storyId": 1011,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3461",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "Return"
+          }
+        },
+        {
+          "id": 3475,
+          "title": "MAC ONE - POS Sales Return - Expected cash is wrong when the returned invoice is from another terminal's open day",
+          "state": "New",
+          "storyId": 1011,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3475",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "2 - High",
+            "screen": "Close Day"
+          }
+        },
+        {
+          "id": 3476,
+          "title": "MAC ONE - POS Sales Return - No audit log is saved for the return",
+          "state": "New",
+          "storyId": 1011,
+          "reason": "opened",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3476",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "Return"
+          }
+        }
+      ],
+      "bugsClosed": [
+        {
+          "id": 3071,
+          "title": "MAC ONE - POS Close Day - Cash variance from refund with negative balance is shown in green not red",
+          "state": "Closed",
+          "storyId": 1011,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3071",
+          "bug": {
+            "issueType": "Cosmetic",
+            "qaBugType": "Other",
+            "severity": "4 - Low",
+            "screen": "Return"
+          }
+        },
+        {
+          "id": 3323,
+          "title": "MAC ONE - POS Sales Return - Return is allowed when no working day is open",
+          "state": "Closed",
+          "storyId": 1011,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3323",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "2 - High",
+            "screen": "Return"
+          }
+        },
+        {
+          "id": 3325,
+          "title": "MAC ONE - POS Sales Return - Full Return screen missing fields in header and Returnable Items table",
+          "state": "Closed",
+          "storyId": 1011,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3325",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "Return"
+          }
+        },
+        {
+          "id": 3326,
+          "title": "MAC ONE - POS Sales Return - Return Completed popup stays on top of Share Options screen",
+          "state": "Closed",
+          "storyId": 1011,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3326",
+          "bug": {
+            "issueType": "Incorrect Functionality",
+            "qaBugType": "Other",
+            "severity": "3 - Medium",
+            "screen": "Return"
+          }
+        },
+        {
+          "id": 3328,
+          "title": "MAC ONE - POS Sales Return - Full Return screen - date filter has no clear button and selected invoice stays when filter hides it",
+          "state": "Closed",
+          "storyId": 1011,
+          "reason": "closed",
+          "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/3328",
+          "bug": {
+            "issueType": "Usability",
+            "qaBugType": "Other",
+            "severity": "4 - Low",
+            "screen": "Return"
+          }
+        }
+      ]
+    }
+  ],
+  "teamSyncedAt": "2026-12-29T15:36:43+03:00",
+  "mySyncedAt": "2026-12-29T15:36:43+03:00",
+  "storyRefs": {
+    "180": {
+      "title": "myShop POS - Purchase Invoice",
+      "state": "Active"
+    },
+    "284": {
+      "title": "MiCAM APIs for AI service and Integrated systems",
+      "state": "Resolved"
+    },
+    "286": {
+      "title": "MiCAM - AI - Vehicle Entry Incident",
+      "state": "New"
+    },
+    "325": {
+      "title": "MiCAM - AI - Vehicle Exit Incident",
+      "state": "New"
+    },
+    "335": {
+      "title": "MiCAM - AI - liquid spill Incident",
+      "state": "New"
+    },
+    "397": {
+      "title": "POS - Invoice - Print Dataset",
+      "state": "Resolved"
+    },
+    "408": {
+      "title": "myShop POS - WO - Oil Service",
+      "state": "New"
+    },
+    "431": {
+      "title": "myShop POS - Opening Day",
+      "state": "Resolved"
+    },
+    "432": {
+      "title": "myShop POS - Closing Day",
+      "state": "Resolved"
+    },
+    "435": {
+      "title": "myShop POS - WO - Service Package Selection",
+      "state": "Closed"
+    },
+    "457": {
+      "title": "myShop Portal - Role - Assigned KPIs (new tab)",
+      "state": "New"
+    },
+    "493": {
+      "title": "myShop POS - WO - Discount Screen",
+      "state": "Active"
+    },
+    "497": {
+      "title": "myShop POS - WO - Item Details (Normal)",
+      "state": "Closed"
+    },
+    "528": {
+      "title": "myShop POS - WO - Promotion screen",
+      "state": "New"
+    },
+    "611": {
+      "title": "MiCAM - Enhancment on Incident managment",
+      "state": "Resolved"
+    },
+    "647": {
+      "title": "MiCAM - AI - Human Smoking Incident ",
+      "state": "New"
+    },
+    "648": {
+      "title": "MiCAM - AI - Using Mobile Phone During Service Work",
+      "state": "New"
+    },
+    "758": {
+      "title": "myShop POS - WO integrated with Camera System",
+      "state": "New"
+    },
+    "990": {
+      "title": "myShop POS - Manual Stock Adjustment",
+      "state": "Active"
+    },
+    "1009": {
+      "title": "myShop POS - Cash Deposit",
+      "state": "New"
+    },
+    "1011": {
+      "title": "myShop POS - Sales Return - Full Return",
+      "state": "New"
+    },
+    "1073": {
+      "title": "MiCAM - AI - Missing Gloves",
+      "state": "New"
+    },
+    "1075": {
+      "title": "MiCAM - AI - Missing Face Mask",
+      "state": "New"
+    },
+    "1076": {
+      "title": "MiCAM - AI - Missing Head Protection",
+      "state": "New"
+    },
+    "1326": {
+      "title": "MiCAM - AI - Food Dropped and Reused",
+      "state": "New"
+    },
+    "1327": {
+      "title": "MiCAM - AI - Trash Overflow",
+      "state": "New"
+    },
+    "1337": {
+      "title": "MiCAM - AI - Fire/Smoke Incident",
+      "state": "New"
+    },
+    "1581": {
+      "title": "myShop POS - Database Reset & Cleanup Management",
+      "state": "Active"
+    },
+    "1636": {
+      "title": "MiCAM - AI - Open Fridge Incident",
+      "state": "Active"
+    },
+    "1842": {
+      "title": "MiCAM - AI - Sandwich Counting Incident",
+      "state": "New"
+    },
+    "3346": {
+      "title": "myShop Portal - Health Check Management",
+      "state": "New"
+    },
+    "3463": {
+      "title": "MiCAM - AI - Unauthorized Access",
+      "state": "New"
+    }
+  }
+}
