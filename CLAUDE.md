@@ -50,6 +50,7 @@ Test cases are uploaded only after the user approves them. Never type a wrong pa
 | Trigger | Read first |
 |---|---|
 | A new story ID | `docs/workflows/NEW-STORY-WORKFLOW.md`, it names the other files step by step |
+| A new story ID, before its test cases (user rule, 2026-12-30) | `QA-Database-Reference/System-Map.md`, and run its tool `impact.py story <ID>`: tell the user the connected screens the story does not mention |
 | A bug is Closed or Resolved, or the user asks for a retest | `docs/workflows/BUG-RETEST-WORKFLOW.md` |
 | "run regression", a new release or build to accept | `docs/workflows/RELEASE-REGRESSION-WORKFLOW.md` |
 | Before saying a story is finished or sending its reports | `docs/workflows/FINAL-DELIVERY-WORKFLOW.md` |

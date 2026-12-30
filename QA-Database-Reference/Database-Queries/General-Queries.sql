@@ -837,3 +837,136 @@ FROM   ProInvoice
 WHERE  BranchID = 'ff31fb19-e1c3-4f75-834b-7341cfe74817'
 ORDER BY InvoiceDate DESC;
 -- [G-REG2] end
+
+-- =====================================================================
+-- Section G-MAP: Review of the whole database   |   2026-12-30   |   read only, run with sqlcmd
+-- =====================================================================
+
+-- For      : System map, foreign keys of the database
+-- Purpose  : Every foreign key with both tables and columns.
+-- Status   : Executed 30/12/2026: 1,681 rows, saved in system-map/foreign_keys.csv
+-- [G-MAP1] start
+SELECT f.name, tp.name AS TableName, cp.name AS ColumnName, tr.name AS RefTable, cr.name AS RefColumn
+FROM   sys.foreign_keys f
+JOIN   sys.foreign_key_columns c ON c.constraint_object_id = f.object_id
+JOIN   sys.tables tp ON tp.object_id = f.parent_object_id
+JOIN   sys.columns cp ON cp.object_id = c.parent_object_id AND cp.column_id = c.parent_column_id
+JOIN   sys.tables tr ON tr.object_id = f.referenced_object_id
+JOIN   sys.columns cr ON cr.object_id = c.referenced_object_id AND cr.column_id = c.referenced_column_id
+ORDER BY tp.name, cp.name;
+-- [G-MAP1] end
+
+-- For      : Knowledge base section 5, items 1 to 5
+-- Purpose  : Source documents of Stock In that exist in each document table.
+-- Status   : Executed 30/12/2026. Same check for InvStockOut and InvStoreTransaction (DocumentID).
+-- [G-MAP2] start
+SELECT s.RefDocumentTypeID, COUNT(DISTINCT s.RefDocumentID) AS Documents,
+       COUNT(DISTINCT a.ID) AS StockAdjustment, COUNT(DISTINCT o.ID) AS OpeningBalance,
+       COUNT(DISTINCT p.ID) AS PurchaseInvoice, COUNT(DISTINCT i.ID) AS SalesInvoice
+FROM   InvStockIn s
+LEFT JOIN InvStockAdjustment a ON a.ID = s.RefDocumentID
+LEFT JOIN InvOpeningBalance  o ON o.ID = s.RefDocumentID
+LEFT JOIN ProInvoice         p ON p.ID = s.RefDocumentID
+LEFT JOIN SalInvoice         i ON i.ID = s.RefDocumentID
+GROUP BY s.RefDocumentTypeID;
+-- [G-MAP2] end
+
+-- For      : Knowledge base section 5, item 2
+-- Purpose  : Stock In typed Sales Invoice compared with the time of the return of the same invoice.
+-- Status   : Executed 30/12/2026: 71 of 71 within 2 minutes
+-- [G-MAP3] start
+SELECT COUNT(*) AS StockInOfReturns,
+       SUM(CASE WHEN ABS(DATEDIFF(second, si.StockInDate, r.ReturnDate)) < 120 THEN 1 ELSE 0 END) AS SameTime
+FROM   InvStockIn si
+JOIN   SalReturn r ON r.InvoiceID = si.RefDocumentID
+WHERE  si.RefDocumentTypeID = 40007;
+-- [G-MAP3] end
+
+-- For      : Knowledge base section 5, item 46
+-- Purpose  : Status of the Stock Out header per status of its Work Order.
+-- Status   : Executed 30/12/2026
+-- [G-MAP4] start
+SELECT w.DocumentStatusID AS WoStatus, so.DocumentStatusID AS StockOutStatus, COUNT(*) AS Headers
+FROM   SalWorkOrder w
+LEFT JOIN InvStockOut so ON so.RefDocumentID = w.ID
+GROUP BY w.DocumentStatusID, so.DocumentStatusID;
+-- [G-MAP4] end
+
+-- For      : Knowledge base section 5, items 41 and 47
+-- Purpose  : Credit note of each return, and returns without a working day.
+-- Status   : Executed 30/12/2026: 71 returns, 71 credit notes with the same total, 38 without a day
+-- [G-MAP5] start
+SELECT COUNT(*) AS Returns, COUNT(DISTINCT cr.CreditNoteID) AS CreditNotes,
+       SUM(CASE WHEN cn.CreditNoteTotalAmount = r.ReturnTotalAmount THEN 1 ELSE 0 END) AS SameTotal,
+       SUM(CASE WHEN r.WorkingDayID IS NULL THEN 1 ELSE 0 END) AS NoWorkingDay
+FROM   SalReturn r
+LEFT JOIN SalReturnInvoice ri ON ri.ReturnID = r.ID
+LEFT JOIN SalCreditNoteReturnInvoice cr ON cr.ReturnInvoiceID = ri.ID
+LEFT JOIN SalCreditNote cn ON cn.ID = cr.CreditNoteID;
+-- [G-MAP5] end
+
+-- For      : Knowledge base section 5, item 48
+-- Purpose  : Deposits of closed days compared with the bank deposits made for them.
+-- Status   : Executed 30/12/2026: 213 closed days, 122 with a deposit, 106 not in a bank deposit
+-- [G-MAP6] start
+SELECT COUNT(*) AS ClosedDays,
+       SUM(CASE WHEN w.CloseDepositCashAmount > 0 THEN 1 ELSE 0 END) AS WithDeposit,
+       SUM(CASE WHEN w.CloseDepositCashAmount > 0 AND x.Banked IS NULL THEN 1 ELSE 0 END) AS NotBanked
+FROM   SalWorkingDay w
+LEFT JOIN (SELECT WorkingDayID, SUM(DepositAmount) AS Banked FROM SalBankDepositWorkingDay GROUP BY WorkingDayID) x ON x.WorkingDayID = w.ID
+WHERE  w.IsClosed = 1;
+-- [G-MAP6] end
+
+-- For      : Stories 1011 and 1872, item 50
+-- Purpose  : Refund flag of each payment method on the branches.
+-- Status   : Executed 30/12/2026
+-- [G-MAP7] start
+SELECT m.PaymentMethodName, x.IsAllowRefund, COUNT(*) AS Branches
+FROM   GenBranchPaymentMethod x
+JOIN   GenLkpPaymentMethod m ON m.ID = x.PaymentMethodID
+GROUP BY m.PaymentMethodName, x.IsAllowRefund
+ORDER BY m.PaymentMethodName;
+-- [G-MAP7] end
+
+-- For      : Item 51
+-- Purpose  : Where the price list of each Work Order comes from.
+-- Status   : Executed 30/12/2026: customer 278, branch 716, other 0
+-- [G-MAP8] start
+SELECT x.Source, COUNT(*) AS WorkOrders
+FROM  (SELECT CASE WHEN w.PriceListID = c.PriceListID THEN 'Customer list'
+                   WHEN w.PriceListID = b.PriceListID THEN 'Branch list' ELSE 'Other' END AS Source
+       FROM SalWorkOrder w JOIN SalCustomer c ON c.ID = w.CustomerID JOIN GenBranch b ON b.ID = w.BranchID) x
+GROUP BY x.Source;
+-- [G-MAP8] end
+
+-- For      : Item 52
+-- Purpose  : Visit count of each vehicle compared with its completed Work Orders.
+-- Status   : Executed 30/12/2026: 22 vehicles, 13 equal
+-- [G-MAP9] start
+SELECT COUNT(*) AS Vehicles, SUM(CASE WHEN l.VisitCount = x.Completed THEN 1 ELSE 0 END) AS SameCount
+FROM   SalWorkOrderVehicleLastVisit l
+CROSS APPLY (SELECT COUNT(*) AS Completed FROM SalWorkOrder w WHERE w.VehicleID = l.VehicleID AND w.DocumentStatusID = 2) x;
+-- [G-MAP9] end
+
+-- For      : Item 53
+-- Purpose  : Electronic invoices per status, with the date of the last one.
+-- Status   : Executed 30/12/2026: 25 Rejected, 3 Failed, last on 26/10/2026
+-- [G-MAP10] start
+SELECT s.ElectronicInvoiceStatusName, e.DocumentTypeID, COUNT(*) AS Documents, MAX(e.DocumentDate) AS LastDate
+FROM   SalElectronicInvoice e
+JOIN   SalLkpElectronicInvoiceStatus s ON s.ID = e.ElectronicInvoiceStatusID
+GROUP BY s.ElectronicInvoiceStatusName, e.DocumentTypeID;
+-- [G-MAP10] end
+
+-- For      : Items 56 and 57
+-- Purpose  : Submitted purchase invoices with their Stock In and number of stock movements.
+-- Status   : Executed 30/12/2026: PR - TO_10000008 and 009 have no movement. Same check for ProReturn and InvStockOut.
+-- [G-MAP11] start
+SELECT p.InvoiceNumber, p.InvoiceDate, b.BranchName, si.StockInNumber, si.DocumentStatusID AS StockInStatus,
+       (SELECT COUNT(*) FROM InvStoreTransaction t WHERE t.DocumentID = p.ID) AS Movements
+FROM   ProInvoice p
+JOIN   GenBranch b ON b.ID = p.BranchID
+LEFT JOIN InvStockIn si ON si.RefDocumentID = p.ID
+WHERE  p.DocumentStatusID = 2
+ORDER BY p.InvoiceDate DESC;
+-- [G-MAP11] end

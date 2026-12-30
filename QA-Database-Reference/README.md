@@ -9,6 +9,7 @@ Permanent library of every SQL query, database check and evidence screenshot use
 |---|---|
 | `README.md` | This guide |
 | `ALL-QUERIES-INDEX.md` | Central index of every query, searchable by Story, table, purpose and operation |
+| `System-Map.md`, `system-map/` | Map of screens, tables and connections, and the lookup tool `impact.py` for a new story (2026-12-30) |
 | `Story-Index.md` | One row per tested Story: tables, files, impact, status |
 | `Database-Queries/` | One `.sql` file per Story, plus `General-Queries.sql` for lookups that belong to no story |
 | `Screenshots/<Story folder>/` | Real UI and SSMS screenshots for that Story |

@@ -327,3 +327,19 @@ Database: `MacOne_255b989cce714d828b70d1f9e4367412` on `qadb.minerets.com,55009`
 | Regression Run 91 continued (22/12/2026 08:54-09:50, build 1.2.606): R53-R60 in US-214 Section R (End of Day report vs SalWorkingDay close amounts, settings for start date and EnableWorkflow GenLkpSettingOption / GenSettingValueBranch, MAC1 service packages and price rows, Portal item, opening balance stock row under EnableWorkflow = No) | 214, Regression |
 | Bug draft evidence Run 91 (22/12/2026): R61 in US-214 Section R (Daily Sales Report vs real payment methods, paid amount and store-row COGS per invoice and return of 22/12) | 214, Regression |
 | Bug draft evidence Run 91 (22/12/2026): R62 and R63 in US-214 Section R (End of Day: cash received per method on working day TO_11000024 of 13/11, and cash drawer movements of that day) | 214, Regression |
+
+## General: review of the whole database ([file](Database-Queries/General-Queries.sql))
+
+| # | Query purpose | Tables | Operation | Verifies | Status | Added |
+|---|---|---|---|---|---|---|
+| G-MAP1 | All foreign keys | sys.foreign_keys | SELECT | System map | W E (sqlcmd) | 2026-12-30 |
+| G-MAP2 | Source documents of Stock In, by type | InvStockIn, InvStockAdjustment, InvOpeningBalance, ProInvoice, SalInvoice | SELECT | KB items 1 to 5 | W E (sqlcmd) | 2026-12-30 |
+| G-MAP3 | Stock In of returns against the return time | InvStockIn, SalReturn | SELECT | KB item 2 | W E (sqlcmd) | 2026-12-30 |
+| G-MAP4 | Stock Out header per Work Order status | SalWorkOrder, InvStockOut | SELECT | KB item 46 | W E (sqlcmd) | 2026-12-30 |
+| G-MAP5 | Credit note and working day of each return | SalReturn, SalReturnInvoice, SalCreditNote | SELECT | KB items 41, 47 | W E (sqlcmd) | 2026-12-30 |
+| G-MAP6 | Close Day deposits not in a bank deposit | SalWorkingDay, SalBankDepositWorkingDay | SELECT | KB item 48 | W E (sqlcmd) | 2026-12-30 |
+| G-MAP7 | Refund flag per payment method | GenBranchPaymentMethod, GenLkpPaymentMethod | SELECT | KB item 50 | W E (sqlcmd) | 2026-12-30 |
+| G-MAP8 | Price list source of each Work Order | SalWorkOrder, SalCustomer, GenBranch | SELECT | KB item 51 | W E (sqlcmd) | 2026-12-30 |
+| G-MAP9 | Visit count per vehicle | SalWorkOrderVehicleLastVisit, SalWorkOrder | SELECT | KB item 52 | W E (sqlcmd) | 2026-12-30 |
+| G-MAP10 | Electronic invoices per status | SalElectronicInvoice | SELECT | KB item 53 | W E (sqlcmd) | 2026-12-30 |
+| G-MAP11 | Purchase invoices and their stock movements | ProInvoice, InvStockIn, InvStoreTransaction | SELECT | KB items 56, 57 | W E (sqlcmd) | 2026-12-30 |

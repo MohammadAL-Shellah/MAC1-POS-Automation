@@ -1,0 +1,1675 @@
+[
+ {
+  "menu": "Analysis",
+  "view": "Analysis_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Name",
+   "Criteria",
+   "Data Type"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Audit Event",
+  "view": "AuditDataItemPersistent_ListView",
+  "records_on_first_page": 20,
+  "list_columns": [
+   "Audited Object",
+   "User Name",
+   "Modified On",
+   "Operation Type",
+   "Property Name",
+   "Old Value",
+   "New Value",
+   "Object Type"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": [
+   "User Name",
+   "Modified On",
+   "Audited Object",
+   "Operation Type",
+   "Property Name",
+   "Old Value",
+   "New Value",
+   "Object Type"
+  ]
+ },
+ {
+  "menu": "Bay Type",
+  "view": "AutBayType_ListView",
+  "records_on_first_page": 8,
+  "list_columns": [
+   "Bay Type Name"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": [
+   "Media Data Object",
+   "Bay Type Name*",
+   "Document Type",
+   "Document Status"
+  ]
+ },
+ {
+  "menu": "Vehicle Engine",
+  "view": "AutVehicleEngine_ListView",
+  "records_on_first_page": 20,
+  "list_columns": [
+   "Engine Name",
+   "Engine Liter",
+   "Engine CC",
+   "Document Status",
+   "Modified On"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": [
+   "Make*",
+   "Engine Name*",
+   "Engine Liter",
+   "Cylinder",
+   "Engine CC",
+   "Primary Engine Fuel Type*",
+   "Secondary Engine Fuel Type",
+   "Document Status",
+   "Image / Logo"
+  ]
+ },
+ {
+  "menu": "Vehicle Group",
+  "view": "AutVehicleGroup_ListView",
+  "records_on_first_page": 9,
+  "list_columns": [
+   "Group Name",
+   "Sort Order",
+   "Description"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": [
+   "Group Name*",
+   "Description",
+   "Parent Group",
+   "Sort Order*",
+   "Document Status",
+   "Icon / Image"
+  ]
+ },
+ {
+  "menu": "Vehicle Make",
+  "view": "AutVehicleMake_ListView",
+  "records_on_first_page": 18,
+  "list_columns": [
+   "Document Type",
+   "Vehicle Make Name",
+   "Document Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": [
+   "Media Data Object",
+   "Vehicle Make Name*",
+   "Vehicle Make Sort Order*",
+   "Document Type",
+   "Document Status"
+  ]
+ },
+ {
+  "menu": "Vehicle Model",
+  "view": "AutVehicleModel_ListView",
+  "records_on_first_page": 20,
+  "list_columns": [
+   "Vehicle Make",
+   "Model Name",
+   "Sort Order",
+   "Document Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": [
+   "Vehicle Make*",
+   "Model Name*",
+   "Sort Order*",
+   "Document Status",
+   "Image / Model Photo"
+  ]
+ },
+ {
+  "menu": "Vehicle",
+  "view": "AutVehicle_ListView",
+  "records_on_first_page": 20,
+  "list_columns": [
+   "Document Type",
+   "VehiclePlate",
+   "Document Status",
+   "Modified On"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": [
+   "Vehicle Group*",
+   "FK_AutVehicle_SalCustomer",
+   "VehicleVin",
+   "VinCode",
+   "FK_AutVehicle_AutLkpVehiclePlateType",
+   "VehiclePlate*",
+   "FK_AutVehicle_AutVehicleMake",
+   "FK_AutVehicle_AutVehicleModel",
+   "FK_AutVehicle_AutVehicleEngine",
+   "VehicleYear",
+   "VehicleColor",
+   "FK_AutVehicle_AutLkpDistanceMeasure",
+   "Vehicle Limit Period Type",
+   "Vehicle Limit Value",
+   "Fuel Filling Mode",
+   "Tank Capacity",
+   "Created On*",
+   "Document Type",
+   "Document Status"
+  ]
+ },
+ {
+  "menu": "Dashboards",
+  "view": "DashboardData_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Title"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Account Type Category",
+  "view": "FinAccountTypeCategory_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Document Type",
+   "Document Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Bank Account",
+  "view": "FinBankAccount_ListView",
+  "records_on_first_page": 1,
+  "list_columns": [
+   "Account Name",
+   "Bank Name",
+   "Bank Branch",
+   "Account Number",
+   "IBAN",
+   "Currency",
+   "Account Type",
+   "Status"
+  ],
+  "form_tabs": [
+   "Definition"
+  ],
+  "form_fields_seen": [
+   "Account Name*",
+   "Bank",
+   "Bank Branch*",
+   "Account Number*",
+   "IBAN",
+   "Account Holder Name*",
+   "Currency*",
+   "Status",
+   "Account Ref No.",
+   "Description",
+   "Default*"
+  ]
+ },
+ {
+  "menu": "Bank Branch",
+  "view": "FinBankBranch_ListView",
+  "records_on_first_page": 1,
+  "list_columns": [
+   "Bank Name",
+   "Branch Name",
+   "Branch Reference Number",
+   "City",
+   "Branch Address",
+   "Status"
+  ],
+  "form_tabs": [
+   "Definition"
+  ],
+  "form_fields_seen": [
+   "Bank",
+   "Branch Name*",
+   "Branch Ref Number",
+   "Status",
+   "Mobile Number",
+   "Email Address",
+   "Fax Number",
+   "Country*",
+   "City *",
+   "District",
+   "Street Address",
+   "Postal Code",
+   "Building",
+   "Additional Address",
+   "Latitude",
+   "Longitude",
+   "Description / Note"
+  ]
+ },
+ {
+  "menu": "Bank",
+  "view": "FinBank_ListView",
+  "records_on_first_page": 2,
+  "list_columns": [
+   "Bank Name",
+   "Country",
+   "Status",
+   "Number Of Bank Accounts",
+   "Modified On"
+  ],
+  "form_tabs": [
+   "Definition",
+   "Company Branches",
+   "Bank Accounts"
+  ],
+  "form_fields_seen": [
+   "Is Apply To All Branch*"
+  ]
+ },
+ {
+  "menu": "Chart Of Account",
+  "view": "FinChartOfAccount_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Document Type",
+   "Document Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Cost Center",
+  "view": "FinCostCenter_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Document Type",
+   "Document Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Credit Card Type",
+  "view": "FinCreditCardType_ListView",
+  "records_on_first_page": 5,
+  "list_columns": [
+   "Credit Card Type Name",
+   "Document Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": [
+   "Logo Media Data Object",
+   "Credit Card Type Name*",
+   "Document Type",
+   "Document Status"
+  ]
+ },
+ {
+  "menu": "General Journal",
+  "view": "FinGeneralJournal_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Document Type",
+   "Document Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Journal Entry Notice",
+  "view": "FinJournalEntryNotice_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Document Type",
+   "Document Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Voucher Major Type",
+  "view": "FinVoucherMajorType_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Document Type",
+   "Document Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Voucher Minor Type",
+  "view": "FinVoucherMinorType_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Document Type",
+   "Document Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Branch",
+  "view": "GenBranch_ListView",
+  "records_on_first_page": 11,
+  "list_columns": [
+   "Branch Code",
+   "Branch Name",
+   "Branch Manager"
+  ],
+  "form_tabs": [
+   "Definition",
+   "Contact",
+   "Financial",
+   "Address",
+   "Bays",
+   "Store",
+   "Document Type Warehouses",
+   "Working Hours"
+  ],
+  "form_fields_seen": [
+   "Default Price List",
+   "Tax Procedure"
+  ]
+ },
+ {
+  "menu": "Company Contact",
+  "view": "GenCompanyContact_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Modified On"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Company",
+  "view": "GenCompany_ListView",
+  "records_on_first_page": 1,
+  "list_columns": [
+   "Company Name",
+   "Company Industry",
+   "Business Type",
+   "Commercial Registration Number",
+   "Mobile Number",
+   "Email Address"
+  ],
+  "form_tabs": [
+   "Definition",
+   "Industry",
+   "Address",
+   "Contacts Person",
+   "Payment Methods",
+   "Language",
+   "Working Hours"
+  ],
+  "form_fields_seen": [
+   "Email Address",
+   "Mobile Number",
+   "Fax Number",
+   "WebSite"
+  ]
+ },
+ {
+  "menu": "Document Number",
+  "view": "GenDocumentNumber_ListView",
+  "records_on_first_page": 2,
+  "list_columns": [
+   "Modified On"
+  ],
+  "form_tabs": [
+   "GenDocumentNumberDocumentTypes",
+   "GenDocumentNumberCompanies",
+   "GenDocumentNumberBranches",
+   "GenDocumentNumberSystemUsers",
+   "GenDocumentNumberTerminals"
+  ],
+  "form_fields_seen": [
+   "DocumentNumberName*",
+   "FK_GenDocumentNumber_GenLkpSystem*",
+   "DocumentNumberTemplate*"
+  ]
+ },
+ {
+  "menu": "E- Invoice Certificate",
+  "view": "GenElectronicInvoiceCertificate_ListView",
+  "records_on_first_page": null,
+  "list_columns": [],
+  "form_tabs": [],
+  "form_fields_seen": [],
+  "error": "locator.waitFor: Timeout 30000ms exceeded."
+ },
+ {
+  "menu": "ExceptionTemplate",
+  "view": "GenExceptionTemplate_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Document Type",
+   "Document Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Franchise",
+  "view": "GenFranchise_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Document Type",
+   "Document Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Business Category",
+  "view": "GenLkpBusinessCategory_ListView",
+  "records_on_first_page": 5,
+  "list_columns": [
+   "Business Category Code",
+   "Business Category Name"
+  ],
+  "form_tabs": [
+   "Item"
+  ],
+  "form_fields_seen": [
+   "Business Type"
+  ]
+ },
+ {
+  "menu": "Print Document",
+  "view": "GenLkpPrintDocument_ListView",
+  "records_on_first_page": 17,
+  "list_columns": [
+   "Print Document Name"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Setting",
+  "view": "GenLkpSetting_ListView",
+  "records_on_first_page": 20,
+  "list_columns": [
+   "Setting Name",
+   "Modified On"
+  ],
+  "form_tabs": [
+   "Company Level",
+   "Branch Level"
+  ],
+  "form_fields_seen": [
+   "Setting Name*",
+   "Setting Value"
+  ]
+ },
+ {
+  "menu": "Payment Term",
+  "view": "GenPaymentTerm_ListView",
+  "records_on_first_page": 1,
+  "list_columns": [
+   "Payment Term Name",
+   "Payment Term Due Days"
+  ],
+  "form_tabs": [
+   "Definitions",
+   "Discount Details"
+  ],
+  "form_fields_seen": [
+   "Payment Term Name*",
+   "Description",
+   "Due Date Based On*",
+   "Payment Due Value*",
+   "Allowance Days",
+   "Document Status"
+  ]
+ },
+ {
+  "menu": "Schedule",
+  "view": "GenSchedule_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Document Type",
+   "Document Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Term And Condition",
+  "view": "GenTermAndCondition_ListView",
+  "records_on_first_page": 7,
+  "list_columns": [
+   "Term And Condition Name",
+   "Version Number",
+   "Status",
+   "Term And Condition Type",
+   "Created By",
+   "Modified By"
+  ],
+  "form_tabs": [
+   "Definition",
+   "Versions",
+   "Version History"
+  ],
+  "form_fields_seen": [
+   "Term And Condition Name*",
+   "Term And Condition Type*",
+   "From Date*",
+   "Status",
+   "To Date*",
+   "Version Number*",
+   "Term And Condition Template*"
+  ]
+ },
+ {
+  "menu": "Terminal",
+  "view": "GenTerminal_ListView",
+  "records_on_first_page": 19,
+  "list_columns": [
+   "Connection",
+   "Device Name",
+   "Mac Address",
+   "Device Platform",
+   "Device Model",
+   "Document Status",
+   "Modified On"
+  ],
+  "form_tabs": [
+   "Terminal Users",
+   "Gen Terminal Remote Sessions"
+  ],
+  "form_fields_seen": [
+   "Mac Address*",
+   "Device Platform*",
+   "Device Manufacturer",
+   "Device Os Version",
+   "Device Serial Number*",
+   "Branch*",
+   "Device Idiom*",
+   "Terminal Environment*",
+   "Device Model*",
+   "Device Name*",
+   "Document Code",
+   "Notification Token",
+   "Connection",
+   "Last Connected",
+   "POS Version",
+   "Remote Support Enabled",
+   "Require Cashier Approval"
+  ]
+ },
+ {
+  "menu": "Workflow Instance",
+  "view": "GenWorkflowInstance_ListView",
+  "records_on_first_page": 8,
+  "list_columns": [
+   "Modified On"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": [
+   "FK_GenWorkflowInstance_GenWorkflow*",
+   "FK_GenWorkflowInstance_GenWorkflowState*",
+   "FK_GenWorkflowInstance_GenWorkflowTransition*",
+   "TransactionID*",
+   "WorkflowInstanceDate*"
+  ]
+ },
+ {
+  "menu": "Workflow",
+  "view": "GenWorkflow_ListView",
+  "records_on_first_page": 1,
+  "list_columns": [
+   "Workflow Name",
+   "Target Document Type",
+   "Status"
+  ],
+  "form_tabs": [
+   "Workflow States",
+   "Workflow Transitions"
+  ],
+  "form_fields_seen": [
+   "Workflow Name*",
+   "Target Document Type*",
+   "Status",
+   "Workflow Layout Preview",
+   "Default*"
+  ]
+ },
+ {
+  "menu": "Working Hour",
+  "view": "GenWorkingHour_ListView",
+  "records_on_first_page": 1,
+  "list_columns": [
+   "Modified On"
+  ],
+  "form_tabs": [
+   "Gen Working Hour Days"
+  ],
+  "form_fields_seen": [
+   "Working Hour Name*",
+   "Is Apply To All Week Day*"
+  ]
+ },
+ {
+  "menu": "Department",
+  "view": "HrDepartment_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Logo",
+   "Name",
+   "Manager"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Employee Group",
+  "view": "HrEmployeeGroup_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Group Name",
+   "Employment Type",
+   "Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Employee",
+  "view": "HrEmployee_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Employee Name",
+   "Employment Type",
+   "Job Position",
+   "Department"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Job Position",
+  "view": "HrJobPosition_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Name",
+   "Type"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Attribute",
+  "view": "InvAttribute_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Name",
+   "Document Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Item Brand",
+  "view": "InvItemBrand_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Brand Name",
+   "Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Item Group",
+  "view": "InvItemGroup_ListView",
+  "records_on_first_page": 12,
+  "list_columns": [
+   "Group Name",
+   "Group Type"
+  ],
+  "form_tabs": [
+   "Definitions",
+   "Document Types",
+   "Branches"
+  ],
+  "form_fields_seen": [
+   "Definitions Document Types Branches Is Apply To All Branch*",
+   "Is Apply To All Branch*"
+  ]
+ },
+ {
+  "menu": "Item Service After Service",
+  "view": "InvItemServiceAfterService_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Modified On"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Item Status",
+  "view": "InvItemStatus_ListView",
+  "records_on_first_page": 3,
+  "list_columns": [
+   "Item Status Name",
+   "Description",
+   "Document Status"
+  ],
+  "form_tabs": [
+   "Definition",
+   "Document Types",
+   "Branches"
+  ],
+  "form_fields_seen": [
+   "Is Apply To All Document Types*",
+   "Sort Order*"
+  ]
+ },
+ {
+  "menu": "Item",
+  "view": "InvItem_ListView",
+  "records_on_first_page": 20,
+  "list_columns": [
+   "Name",
+   "Item Number",
+   "Group",
+   "Type",
+   "Document Status",
+   "Item Parent ID",
+   "Modified On"
+  ],
+  "form_tabs": [
+   "Definition",
+   "Service Package",
+   "Units",
+   "Document Types",
+   "Document Type Units",
+   "Document Default Units",
+   "Branches"
+  ],
+  "form_fields_seen": [
+   "Service Pricing Type*"
+  ]
+ },
+ {
+  "menu": "Stock Adjustment Type",
+  "view": "InvLkpStockAdjustmentType_ListView",
+  "records_on_first_page": 2,
+  "list_columns": [
+   "Stock Adjustment Type Name"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Opening Balance",
+  "view": "InvOpeningBalance_ListView",
+  "records_on_first_page": 20,
+  "list_columns": [
+   "Document Type",
+   "Document Status",
+   "Modified On"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": [
+   "FK_InvOpeningBalance_GenBranch*",
+   "FK_InvOpeningBalance_GenTerminal",
+   "FK_InvOpeningBalance_SecSystemUser*",
+   "FK_InvOpeningBalance_InvStore*",
+   "OpeningBalanceNumber*",
+   "OpeningBalanceDate*",
+   "Document Type",
+   "Document Status",
+   "OpeningBalanceNote"
+  ]
+ },
+ {
+  "menu": "Service Item Group",
+  "view": "InvServiceItemGroup_ListView",
+  "records_on_first_page": 20,
+  "list_columns": [
+   "Document Type",
+   "Group Name",
+   "Document Status",
+   "Item Kind",
+   "Group Description"
+  ],
+  "form_tabs": [
+   "Definition",
+   "Items"
+  ],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Stock Adjustment",
+  "view": "InvStockAdjustment_ListView",
+  "records_on_first_page": 20,
+  "list_columns": [
+   "Document Type",
+   "Document Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": [
+   "Branch*",
+   "Terminal",
+   "System User*",
+   "Store*",
+   "Adjustment Type Reason*",
+   "Adjustment Type*",
+   "Adjustment Number*",
+   "Reference Document",
+   "Adjustment Date*",
+   "Document Type",
+   "Document Status",
+   "Adjustment Note"
+  ]
+ },
+ {
+  "menu": "Stock Request",
+  "view": "InvStockRequest_ListView",
+  "records_on_first_page": 1,
+  "list_columns": [
+   "Document Type",
+   "Document Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": [
+   "FK_InvStockRequest_GenBranch*",
+   "FK_InvStockRequest_GenTerminal",
+   "FK_InvStockRequest_SecSystemUser*",
+   "FK_InvStockRequest_InvStore*",
+   "StockRequestNumber*",
+   "StockRequestDate*",
+   "Document Type",
+   "Document Status",
+   "StockRequestNote"
+  ]
+ },
+ {
+  "menu": "Store",
+  "view": "InvStore_ListView",
+  "records_on_first_page": 16,
+  "list_columns": [
+   "Store Name",
+   "Store Type",
+   "Parent Store",
+   "Status",
+   "Number Of Assigned Items",
+   "Modified On"
+  ],
+  "form_tabs": [
+   "Definition",
+   "Items"
+  ],
+  "form_fields_seen": [
+   "Definition Items Apply To All Item*",
+   "Apply To All Item*"
+  ]
+ },
+ {
+  "menu": "Unit",
+  "view": "InvUnit_ListView",
+  "records_on_first_page": 4,
+  "list_columns": [
+   "Name",
+   "Short Name"
+  ],
+  "form_tabs": [
+   "Definition"
+  ],
+  "form_fields_seen": [
+   "Name*",
+   "Short Name*",
+   "Description",
+   "Document Status",
+   "Unit Note"
+  ]
+ },
+ {
+  "menu": "Definition",
+  "view": "KpiDefinition_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Name",
+   "Active",
+   "Target Object Type",
+   "Green Zone",
+   "Red Zone",
+   "Compare",
+   "Range",
+   "Range To Compare",
+   "Measurement Frequency",
+   "Direction",
+   "Period"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Scorecard",
+  "view": "KpiScorecard_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Name"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Invoice",
+  "view": "ProInvoice_ListView",
+  "records_on_first_page": 20,
+  "list_columns": [
+   "Document Type",
+   "Document Status"
+  ],
+  "form_tabs": [
+   "ProInvoiceDiscounts",
+   "ProInvoiceItems"
+  ],
+  "form_fields_seen": [
+   "FK_ProInvoice_InvStore*",
+   "FK_ProInvoice_ProOrder",
+   "ReferenceDocumentNumber",
+   "FK_ProInvoice_GenBranch*",
+   "FK_ProInvoice_GenTerminal",
+   "FK_ProInvoice_SecSystemUser*",
+   "FK_ProInvoice_ProSupplier*",
+   "InvoiceNumber*",
+   "InvoiceBeforeDiscountAmount*",
+   "InvoiceDiscountAmount*",
+   "InvoiceBeforeTaxAmount*",
+   "InvoiceTaxAmount*",
+   "InvoiceTotalAmount*",
+   "InvoiceDate*",
+   "Document Type",
+   "Document Status",
+   "InvoiceNote"
+  ]
+ },
+ {
+  "menu": "Order",
+  "view": "ProOrder_ListView",
+  "records_on_first_page": 1,
+  "list_columns": [
+   "Document Type",
+   "Document Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": [
+   "FK_ProOrder_GenBranch*",
+   "FK_ProOrder_GenTerminal",
+   "FK_ProOrder_SecSystemUser*",
+   "FK_ProOrder_ProSupplier*",
+   "OrderNumber*",
+   "OrderBeforeDiscountAmount*",
+   "OrderDiscountAmount*",
+   "OrderBeforeTaxAmount*",
+   "OrderTaxAmount*",
+   "OrderTotalAmount*",
+   "OrderDate*",
+   "Document Type",
+   "Document Status",
+   "OrderNote"
+  ]
+ },
+ {
+  "menu": "Supplier Group",
+  "view": "ProSupplierGroup_ListView",
+  "records_on_first_page": 1,
+  "list_columns": [
+   "Name",
+   "Status"
+  ],
+  "form_tabs": [
+   "Definitions",
+   "Financial"
+  ],
+  "form_fields_seen": [
+   "Name*",
+   "Description",
+   "Document Status",
+   "Remarks"
+  ]
+ },
+ {
+  "menu": "Supplier",
+  "view": "ProSupplier_ListView",
+  "records_on_first_page": 2,
+  "list_columns": [
+   "Name",
+   "Group"
+  ],
+  "form_tabs": [
+   "Definition",
+   "Contacts Details",
+   "Financial Details",
+   "Branches",
+   "Items"
+  ],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Reports",
+  "view": "ReportDataV3_ListView",
+  "records_on_first_page": 18,
+  "list_columns": [
+   "Display Name",
+   "Report Group"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Competitor",
+  "view": "SalCompetitor_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Name",
+   "Business Type"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Customer Contract",
+  "view": "SalCustomerContract_ListView",
+  "records_on_first_page": null,
+  "list_columns": [],
+  "form_tabs": [],
+  "form_fields_seen": [],
+  "error": "locator.waitFor: Timeout 30000ms exceeded."
+ },
+ {
+  "menu": "Customer Group",
+  "view": "SalCustomerGroup_ListView",
+  "records_on_first_page": 1,
+  "list_columns": [
+   "Name",
+   "Price List",
+   "Payment Term"
+  ],
+  "form_tabs": [
+   "Definition",
+   "Payment"
+  ],
+  "form_fields_seen": [
+   "Name*",
+   "Description",
+   "Customer Group Parent",
+   "Market Segment",
+   "Document Status",
+   "Notes"
+  ]
+ },
+ {
+  "menu": "Customer Journey",
+  "view": "SalCustomerJourney_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Document Type",
+   "Document Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Customer Visit",
+  "view": "SalCustomerVisit_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Modified On"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Customer",
+  "view": "SalCustomer_ListView",
+  "records_on_first_page": 20,
+  "list_columns": [
+   "Customer Name",
+   "Customer Group",
+   "Status"
+  ],
+  "form_tabs": [
+   "Definition",
+   "Financial",
+   "Contacts",
+   "Address"
+  ],
+  "form_fields_seen": [
+   "Default Price List",
+   "Payment Terms",
+   "Is Credit Customer *",
+   "Customer Currency*",
+   "Customer Credit Limit*",
+   "Customer Check Limit",
+   "Checks Count limit",
+   "Outstanding Count limit"
+  ]
+ },
+ {
+  "menu": "Discount",
+  "view": "SalDiscount_ListView",
+  "records_on_first_page": 13,
+  "list_columns": [
+   "Discount Name",
+   "Discount Type",
+   "Start Date",
+   "Expiry Date",
+   "Status"
+  ],
+  "form_tabs": [
+   "Definition",
+   "Details"
+  ],
+  "form_fields_seen": [
+   "Discount Name*",
+   "Discount Description",
+   "Discount Type*",
+   "Discount Value*",
+   "Discount Value Type*",
+   "Discount Value From",
+   "Start Date",
+   "Status",
+   "Discount Value To",
+   "Expiry Date",
+   "Discount Level*",
+   "Is Auto Applied*",
+   "Is Mandatory Reason*"
+  ]
+ },
+ {
+  "menu": "Electronic Invoice",
+  "view": "SalElectronicInvoice_ListView",
+  "records_on_first_page": 20,
+  "list_columns": [
+   "Modified On"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": [
+   "Document Type*",
+   "Document ID*",
+   "Recreated Document ID",
+   "Document Date*",
+   "Electronic Invoice Type*",
+   "Electronic Invoice Status*",
+   "Electronic Invoice Certificate ID",
+   "Electronic Invoice Counter*",
+   "Electronic Invoice Hash",
+   "Electronic Invoice Error Code",
+   "Is Completed*",
+   "Electronic Invoice Qr Code",
+   "Electronic Invoice Result"
+  ]
+ },
+ {
+  "menu": "Invoice",
+  "view": "SalInvoice_ListView",
+  "records_on_first_page": 20,
+  "list_columns": [
+   "Document Type",
+   "InvoiceNumber",
+   "Document Status",
+   "Modified On"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": [
+   "Electronic Invoice QR Code",
+   "FK_SalInvoice_SalWorkingDay*",
+   "FK_SalInvoice_GenBranch*",
+   "FK_SalInvoice_GenTerminal",
+   "FK_SalInvoice_SecSystemUser*",
+   "FK_SalInvoice_SalCustomer*",
+   "InvoiceNumber*",
+   "InvoiceDate*",
+   "InvoiceDueDate*",
+   "FK_SalInvoice_SalPriceList*",
+   "InvoiceBeforeDiscountAmount*",
+   "InvoiceDiscountAmount*",
+   "InvoiceBeforeTaxAmount*",
+   "InvoiceTaxAmount*",
+   "InvoiceTotalAmount*",
+   "IsCreditInvoice*",
+   "Is Shifted EOD",
+   "Shifted From Working Day",
+   "Document Type",
+   "Document Status",
+   "InvoiceNote"
+  ]
+ },
+ {
+  "menu": "Order Customer",
+  "view": "SalOrderCustomer_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Modified On"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Order",
+  "view": "SalOrder_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Document Type",
+   "Document Status"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Price List",
+  "view": "SalPriceList_ListView",
+  "records_on_first_page": 2,
+  "list_columns": [
+   "Price List Name",
+   "Price List Type",
+   "Price List Start Date",
+   "Price List End Date",
+   "Parent Price List"
+  ],
+  "form_tabs": [
+   "Definition",
+   "Price List Items"
+  ],
+  "form_fields_seen": [
+   "Price List Name*",
+   "Periodic Type*",
+   "Price List Start Date*",
+   "Parent Price List",
+   "Auto Calculate Unit Prices",
+   "Price List End Date*",
+   "Price List Type*",
+   "Document Status"
+  ]
+ },
+ {
+  "menu": "Promotion",
+  "view": "SalPromotion_ListView",
+  "records_on_first_page": 1,
+  "list_columns": [
+   "Promotion Name",
+   "Promotion Type",
+   "Promotion Start Date",
+   "Promotion End Date",
+   "Status"
+  ],
+  "form_tabs": [
+   "General Information",
+   "Input",
+   "Output",
+   "Branches",
+   "Customers",
+   "Customer Groups",
+   "Customer Contracts",
+   "Document Types"
+  ],
+  "form_fields_seen": [
+   "Promotion Name*",
+   "Promotion Description",
+   "Promotion Type*",
+   "Promotion Start Date*",
+   "Document Status",
+   "Promotion End Date*",
+   "Promotion Start Time",
+   "Promotion End Time",
+   "Promotion Note",
+   "Is Mixed*",
+   "Is Multiplied*",
+   "Is Inside Package*",
+   "Output Editable*",
+   "Applicable With Other Promotion*",
+   "Auto Applied*"
+  ]
+ },
+ {
+  "menu": "Return",
+  "view": "SalReturn_ListView",
+  "records_on_first_page": 20,
+  "list_columns": [
+   "Document Type",
+   "Document Status"
+  ],
+  "form_tabs": [
+   "Sal Return Items",
+   "Sal Return Service Package Services"
+  ],
+  "form_fields_seen": [
+   "InvoiceID*",
+   "FK_SalReturn_GenBranch*",
+   "FK_SalReturn_GenTerminal",
+   "FK_SalReturn_SecSystemUser*",
+   "Working Day",
+   "FK_SalReturn_SalCustomer*",
+   "Return Reason",
+   "ReturnNumber*",
+   "ReturnDate*",
+   "FK_SalReturn_SalPriceList*",
+   "ReturnBeforeDiscountAmount*",
+   "ReturnDiscountAmount*",
+   "ReturnBeforeTaxAmount*",
+   "ReturnTaxAmount*",
+   "ReturnTotalAmount*",
+   "Reason Description",
+   "Document Type",
+   "Document Status",
+   "ReturnNote"
+  ]
+ },
+ {
+  "menu": "Route",
+  "view": "SalRoute_ListView",
+  "records_on_first_page": null,
+  "list_columns": [],
+  "form_tabs": [],
+  "form_fields_seen": [],
+  "error": "locator.waitFor: Timeout 30000ms exceeded."
+ },
+ {
+  "menu": "Service Provider Branch",
+  "view": "SalServiceProviderBranch_ListView",
+  "records_on_first_page": 9,
+  "list_columns": [
+   "Map",
+   "Branch Name",
+   "Branch Code"
+  ],
+  "form_tabs": [
+   "Definitions",
+   "Contacts",
+   "location"
+  ],
+  "form_fields_seen": [
+   "Service Provider*",
+   "Branch Code*",
+   "Branch Name*",
+   "Document Status",
+   "Phone Number",
+   "Fax",
+   "Email",
+   "Website",
+   "Tax Procedure",
+   "Branch",
+   "Logo / Image"
+  ]
+ },
+ {
+  "menu": "Service Provider Contract",
+  "view": "SalServiceProviderContract_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Contract No",
+   "Contract Date",
+   "Contract Name",
+   "Contract Type",
+   "Service Provider",
+   "Contract Start Date",
+   "Contract End Date",
+   "Document Status",
+   "Contract Description"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Service Provider",
+  "view": "SalServiceProvider_ListView",
+  "records_on_first_page": 1,
+  "list_columns": [
+   "Service provider no",
+   "Service Provider Name",
+   "Business Type",
+   "Status"
+  ],
+  "form_tabs": [
+   "Service Provider",
+   "Location"
+  ],
+  "form_fields_seen": [
+   "Service provider no",
+   "Service Provider Name*",
+   "Service Provider Description",
+   "Business Type*",
+   "Phone Number",
+   "Email",
+   "Document Status",
+   "Logo/ Image"
+  ]
+ },
+ {
+  "menu": "Tax Procedure Rule",
+  "view": "SalTaxProcedureRule_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Name",
+   "Tax Procedure Name",
+   "Priority"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "Tax Procedure",
+  "view": "SalTaxProcedure_ListView",
+  "records_on_first_page": 2,
+  "list_columns": [
+   "Name",
+   "Status"
+  ],
+  "form_tabs": [
+   "Definition"
+  ],
+  "form_fields_seen": [
+   "Definition Name* Description Notes Document Status",
+   "Name*",
+   "Description",
+   "Notes",
+   "Document Status"
+  ]
+ },
+ {
+  "menu": "Tax",
+  "view": "SalTax_ListView",
+  "records_on_first_page": 2,
+  "list_columns": [
+   "Tax Name",
+   "Tax Type",
+   "Tax Value",
+   "Document Status"
+  ],
+  "form_tabs": [
+   "Definition",
+   "Accounting",
+   "Additional Details"
+  ],
+  "form_fields_seen": [
+   "Tax Name*",
+   "Tax Type*",
+   "Tax Description",
+   "Document Status"
+  ]
+ },
+ {
+  "menu": "Work Order",
+  "view": "SalWorkOrder_ListView",
+  "records_on_first_page": 20,
+  "list_columns": [
+   "Document Type",
+   "Document Status",
+   "Modified On"
+  ],
+  "form_tabs": [
+   "SalWorkOrderDiscounts",
+   "SalWorkOrderInvoices",
+   "SalWorkOrderItems"
+  ],
+  "form_fields_seen": [
+   "FK_SalWorkOrder_SalWorkingDay*",
+   "FK_SalWorkOrder_GenBranch*",
+   "FK_SalWorkOrder_GenTerminal",
+   "FK_SalWorkOrder_SecSystemUser*",
+   "FK_SalWorkOrder_SalCustomer*",
+   "FK_SalWorkOrder_SalPriceList*",
+   "Vehicle Capture Method*",
+   "Customer Contract",
+   "FK_SalWorkOrder_AutVehicle",
+   "FK_SalWorkOrder_AutBay",
+   "Vehicle Current Odometer",
+   "Vehicle Previous Odometer",
+   "Vehicle Distance Measure",
+   "WorkOrderNumber*",
+   "WorkOrderDate*",
+   "WorkOrderBeforeDiscountAmount*",
+   "WorkOrderDiscountAmount*",
+   "WorkOrderBeforeTaxAmount*",
+   "WorkOrderTaxAmount*",
+   "WorkOrderTotalAmount*",
+   "Is Shifted EOD",
+   "Shifted From Working Day",
+   "Visit Camera Incident",
+   "Is Created After Detection*",
+   "Document Type",
+   "Document Status",
+   "WorkOrderNote"
+  ]
+ },
+ {
+  "menu": "Working Day",
+  "view": "SalWorkingDay_ListView",
+  "records_on_first_page": 20,
+  "list_columns": [
+   "Working Day Number",
+   "Working Day Date",
+   "Branch",
+   "Open Date",
+   "Close Date"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": [
+   "Working Day Number*",
+   "Branch",
+   "Open System User*",
+   "Open Date*",
+   "Open Actual Cash Amount*",
+   "Open System Cash Amount*",
+   "Open Balance Cash Amount*",
+   "Is Closed*",
+   "Working Day Date*",
+   "Document Status",
+   "Close System User*",
+   "Close Date*",
+   "Close Actual Cash Amount*",
+   "Close System Cash Amount*",
+   "Close Left Cash Amount*",
+   "Close Deposit Cash Amount*",
+   "Working Day Note"
+  ]
+ },
+ {
+  "menu": "System Role",
+  "view": "SecSystemRole_ListView",
+  "records_on_first_page": 9,
+  "list_columns": [
+   "Name",
+   "Is Administrative",
+   "Can Edit Model"
+  ],
+  "form_tabs": [
+   "Assigned KPIs",
+   "Page Permissions",
+   "Users",
+   "Type Permissions",
+   "Navigation Permissions",
+   "Denied Actions"
+  ],
+  "form_fields_seen": [
+   "Name*",
+   "Is Administrative",
+   "Can Edit Model",
+   "Permission Policy"
+  ]
+ },
+ {
+  "menu": "System User Group",
+  "view": "SecSystemUserGroup_ListView",
+  "records_on_first_page": 2,
+  "list_columns": [
+   "Document Type",
+   "SystemUserGroupName",
+   "Document Status"
+  ],
+  "form_tabs": [
+   "SecSystemUsers"
+  ],
+  "form_fields_seen": [
+   "SystemUserGroupName*",
+   "Document Type",
+   "Document Status",
+   "SystemUserGroupDescription",
+   "SystemUserGroupNote"
+  ]
+ },
+ {
+  "menu": "System Users",
+  "view": "SecSystemUser_ListView",
+  "records_on_first_page": 15,
+  "list_columns": [
+   "Full Name",
+   "User Name",
+   "User Group",
+   "Email Address",
+   "Mobile Number",
+   "All Branches"
+  ],
+  "form_tabs": [
+   "General",
+   "Roles",
+   "Branch Access"
+  ],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "State Machine",
+  "view": "StateMachine_ListView",
+  "records_on_first_page": 0,
+  "list_columns": [
+   "Name",
+   "Active",
+   "Target Object Type",
+   "State Property Name",
+   "Start State",
+   "Expand Actions In Detail View"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ },
+ {
+  "menu": "User Request",
+  "view": "UserRequestModel_ListView",
+  "records_on_first_page": 3,
+  "list_columns": [
+   "Full Name",
+   "User Name",
+   "Mobile Number",
+   "Email Address",
+   "User Request Date",
+   "Requested by Company",
+   "Request Status",
+   "Role"
+  ],
+  "form_tabs": [],
+  "form_fields_seen": []
+ }
+]

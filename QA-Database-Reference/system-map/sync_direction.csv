@@ -1,0 +1,711 @@
+table,direction,level
+AutBay,Upload and download,6
+AutBayType,Upload and download,3
+AutLkpDistanceMeasure,Download,1
+AutLkpDistanceMeasureLanguage,Download,2
+AutLkpEngineFuelType,Download,1
+AutLkpFuelFillingMode,Download,1
+AutLkpRestriction,Download,1
+AutLkpVehiclePlateType,Download,1
+AutLkpVehiclePlateTypeLanguage,Download,2
+AutVehicle,Upload and download,6
+AutVehicleBranch,Upload and download,7
+AutVehicleEngine,Upload and download,4
+AutVehicleEngineFuelGrade,Upload and download,7
+AutVehicleGroup,Upload and download,3
+AutVehicleMake,Upload and download,3
+AutVehicleModel,Upload and download,4
+AutVehicleOwnershipTransferRequest,Upload and download,7
+FinAccountTypeCategory,None,3
+FinBank,Upload and download,3
+FinBankAccount,Upload and download,5
+FinBankBranch,Upload and download,4
+FinBankCompanyBranch,Upload and download,6
+FinChartOfAccount,None,4
+FinCostCenter,None,3
+FinCostCenterAccount,None,5
+FinCreditCardType,Upload and download,3
+FinGeneralJournal,None,5
+FinGeneralJournalCostCenterElement,None,7
+FinGeneralJournalElement,None,6
+FinJournalEntryNotice,None,5
+FinJournalEntrySerial,None,1
+FinJournalEntrySubSerial,None,1
+FinLkpAccountNature,Upload and download,1
+FinLkpAccountType,Upload and download,1
+FinLkpCostCenterType,Upload and download,1
+FinLkpDistributionAmountType,Upload and download,1
+FinLkpFinalStatement,Download,1
+FinLkpJournalEntryStatus,Upload and download,1
+FinLkpTransactionAcceptanceType,Download,1
+FinVoucherMajorType,None,3
+FinVoucherMinorType,None,4
+FrmAnalysis,None,1
+FrmAuditData,None,2
+FrmAuditEFCoreWeakReference,None,1
+FrmDashboardData,None,1
+FrmEvent,None,1
+FrmEventResource,None,2
+FrmFileData,None,1
+FrmKpiDefinition,None,1
+FrmKpiHistoryItem,None,3
+FrmKpiInstance,None,2
+FrmKpiInstanceKpiScorecard,None,3
+FrmKpiScorecard,None,1
+FrmMediaDataObject,None,2
+FrmMediaResourceObject,None,1
+FrmModelDifferenceAspects,None,2
+FrmModelDifferences,None,1
+FrmPermissionPolicyActionPermissionObject,None,2
+FrmPermissionPolicyMemberPermissionsObject,None,3
+FrmPermissionPolicyNavigationPermissionObject,None,2
+FrmPermissionPolicyObjectPermissionsObject,None,3
+FrmPermissionPolicyRoleBase,Download,1
+FrmPermissionPolicyRolePermissionPolicyUser,Download,5
+FrmPermissionPolicyTypePermissionObject,None,2
+FrmReportDataV2,Download,2
+FrmResource,None,1
+FrmStateMachineAppearances,None,3
+FrmStateMachines,None,1
+FrmStateMachineStates,None,2
+FrmStateMachineTransitions,None,3
+GenBranch,Upload and download,5
+GenBranchContact,Upload and download,6
+GenBranchDocumentTypeDefaultWarehouse,Upload and download,6
+GenBranchIdentificationSchema,Upload and download,6
+GenBranchLanguage,Upload and download,6
+GenBranchPaymentMethod,Upload and download,6
+GenBranchPriceList,Upload and download,6
+GenCameraIncident,None,7
+GenCameraIncidentMediaDataObject,None,8
+GenCompany,Upload and download,4
+GenCompanyContact,Upload and download,5
+GenCompanyCurrency,Upload and download,5
+GenCompanyCurrencyDenomination,Upload and download,6
+GenCompanyHoliday,Upload and download,5
+GenCompanyLanguage,Upload and download,5
+GenCompanyLanguageActive,Upload and download,5
+GenCompanyPaymentMethod,Upload and download,5
+GenCompanySetting,Download,7
+GenDocumentNumber,Upload and download,2
+GenDocumentNumberBranch,Upload and download,6
+GenDocumentNumberCompany,Upload and download,5
+GenDocumentNumberDocumentType,Upload and download,3
+GenDocumentNumberSystemUser,Upload and download,5
+GenDocumentNumberTerminal,Upload and download,7
+GenDocumentSharingLog,Upload and download,6
+GenElectronicInvoiceCertificate,Upload and download,7
+GenElectronicInvoiceCertificateLanguage,None,8
+GenElectronicInvoiceCertificateTerminal,Upload and download,8
+GenException,Download,8
+GenExceptionAction,Upload and download,9
+GenExceptionMediaDataObject,None,9
+GenExceptionService,Download,9
+GenExceptionTemplate,Download,5
+GenExceptionTemplateBay,Download,7
+GenExceptionTemplateBranch,Download,6
+GenExceptionTemplateTerminal,Download,7
+GenFranchise,Upload and download,4
+GenFranchiseBranch,Upload and download,5
+GenLkpBalanceDeductionType,Download,1
+GenLkpBranchType,Download,1
+GenLkpBusinessCategory,Download,2
+GenLkpBusinessCategoryLanguage,Download,3
+GenLkpBusinessType,Download,1
+GenLkpBusinessTypeLanguage,Download,2
+GenLkpCameraIncidentProcessingStatus,Download,1
+GenLkpCameraIncidentProcessingStatusLanguage,Download,2
+GenLkpCameraIncidentType,Download,1
+GenLkpCameraIncidentTypeLanguage,Download,2
+GenLkpCaptureMethod,Download,1
+GenLkpCompanyFiscalDay,Download,1
+GenLkpCompanyFiscalDayLanguage,Download,2
+GenLkpCompanyFiscalMonth,Download,1
+GenLkpCompanyFiscalMonthLanguage,Download,2
+GenLkpCountry,Download,2
+GenLkpCountryLanguage,Download,3
+GenLkpCurrency,Download,1
+GenLkpCurrencyDenomination,Download,2
+GenLkpCurrencyLanguage,Download,2
+GenLkpDatabaseVersion,Download,1
+GenLkpDeviceIdiom,Download,1
+GenLkpDeviceIdiomLanguage,Download,2
+GenLkpDevicePlatform,Download,1
+GenLkpDevicePlatformLanguage,Download,2
+GenLkpDocumentEntryType,Download,1
+GenLkpDocumentStatus,Download,1
+GenLkpDocumentStatusLanguage,Download,2
+GenLkpDocumentType,Download,2
+GenLkpDocumentTypeLanguage,Download,3
+GenLkpEngineFuelGrade,Download,2
+GenLkpExceptionActionType,Download,1
+GenLkpExceptionActionTypeLanguage,Download,2
+GenLkpExceptionActivityType,Download,1
+GenLkpExceptionActivityTypeLanguage,Download,2
+GenLkpExceptionImportance,Download,1
+GenLkpExceptionImportanceLanguage,Download,2
+GenLkpExceptionReason,Download,3
+GenLkpExceptionReasonLanguage,Download,4
+GenLkpExceptionStatus,Download,1
+GenLkpExceptionStatusLanguage,Download,2
+GenLkpExceptionType,Download,2
+GenLkpExceptionTypeCategory,Download,1
+GenLkpExceptionTypeCategoryLanguage,Download,2
+GenLkpExceptionTypeLanguage,Download,3
+GenLkpExportType,Download,1
+GenLkpExportTypeLanguage,Download,2
+GenLkpFranchiseType,Download,1
+GenLkpFranchiseTypeLanguage,Download,2
+GenLkpGender,Download,1
+GenLkpGenderLanguage,Download,2
+GenLkpIdentificationSchema,Download,1
+GenLkpIdentificationSchemaLanguage,Download,2
+GenLkpLanguage,Download,1
+GenLkpNationality,Download,1
+GenLkpNationalityLanguage,Download,2
+GenLkpOpenCashDrawerMode,Download,1
+GenLkpOpenCashDrawerModeLanguage,Download,2
+GenLkpPaymentMethod,Download,1
+GenLkpPaymentMethodLanguage,Download,2
+GenLkpPaymentTermDueDateMode,Download,1
+GenLkpPaymentTermDueDateModeLanguage,Download,2
+GenLkpPeriodType,Download,1
+GenLkpPeriodTypeLanguage,Download,2
+GenLkpPrintDocument,Download,1
+GenLkpPrintDocumentLanguage,Download,2
+GenLkpPrinterType,Download,1
+GenLkpPrinterTypeLanguage,Download,2
+GenLkpRemoteSessionEndReason,Download,1
+GenLkpRemoteSessionEndReasonLanguage,Download,2
+GenLkpRemoteSessionLogType,None,1
+GenLkpRemoteSessionLogTypeLanguage,None,2
+GenLkpReportGroup,Download,1
+GenLkpReportGroupLanguage,Download,2
+GenLkpReportSize,Download,1
+GenLkpReportSizeLanguage,Download,2
+GenLkpReportType,Download,1
+GenLkpReportTypeLanguage,Download,2
+GenLkpScheduleActionType,Download,1
+GenLkpScheduleActionTypeLanguage,Download,2
+GenLkpScheduleJobStatus,Download,1
+GenLkpScheduleJobStatusLanguage,Download,2
+GenLkpScheduleMisfirePolicy,Download,1
+GenLkpScheduleMisfirePolicyLanguage,Download,2
+GenLkpScheduleType,Download,1
+GenLkpScheduleTypeLanguage,Download,2
+GenLkpSetting,Download,2
+GenLkpSettingAllowedLevel,Download,3
+GenLkpSettingGroup,Download,1
+GenLkpSettingGroupLanguage,Download,2
+GenLkpSettingLanguage,Download,3
+GenLkpSettingLevel,Download,1
+GenLkpSettingLevelLanguage,Download,2
+GenLkpSettingOption,Download,3
+GenLkpSettingOptionLanguage,Download,4
+GenLkpSettingType,Download,1
+GenLkpSettingTypeLanguage,Download,2
+GenLkpSharingMethod,Download,1
+GenLkpSharingMethodLanguage,Download,2
+GenLkpSystem,Download,1
+GenLkpSystemLanguage,Download,2
+GenLkpSystemPage,Download,1
+GenLkpSystemPageLanguage,Download,2
+GenLkpTermAndConditionType,Download,1
+GenLkpTermAndConditionTypeLanguage,Download,2
+GenLkpTerminalEnvironment,Download,1
+GenLkpTerminalEnvironmentLanguage,Download,2
+GenLkpTerminalUpdateStatus,Download,1
+GenLkpTerminalUpdateStatusLanguage,Download,2
+GenLkpWeekDay,Download,1
+GenLkpWeekDayLanguage,Download,2
+GenLkpWorkflowAction,Download,3
+GenLkpWorkflowActionLanguage,Download,4
+GenLkpWorkflowReasonEntryMode,Download,1
+GenLkpWorkflowReasonEntryModeLanguage,Download,2
+GenLkpWorkflowTransitionAction,Download,3
+GenLkpWorkflowTransitionActionLanguage,Download,4
+GenPaymentMethodDocumentType,Upload and download,3
+GenPaymentTerm,Upload and download,3
+GenPaymentTermDiscount,Upload and download,4
+GenPaymentTermLanguage,Upload and download,4
+GenPrintDocumentReportDataV2,Upload and download,3
+GenPrintDocumentSharingMethodExportType,Upload and download,8
+GenPrinter,Upload and download,7
+GenPrinterLanguage,Upload and download,8
+GenReport,Upload and download,2
+GenReportLanguage,Upload and download,3
+GenSchedule,Upload and download,5
+GenScheduleDay,Upload and download,6
+GenScheduleJob,Upload and download,6
+GenSettingValueBranch,Upload and download,6
+GenSettingValueCompany,Upload and download,5
+GenSettingValueTerminal,Upload and download,7
+GenSettingValueUser,Upload and download,5
+GenTermAndCondition,Upload and download,5
+GenTermAndConditionHistory,Upload and download,6
+GenTermAndConditionLanguage,Upload and download,6
+GenTerminal,Upload and download,6
+GenTerminalLanguage,Upload and download,7
+GenTerminalRemoteSession,Upload and download,7
+GenTerminalRemoteSessionLog,None,8
+GenTerminalSyncInfo,None,7
+GenTerminalSystemUser,Upload and download,7
+GenTerminalUpdate,Upload and download,7
+GenUserRequest,Upload and download,5
+GenUserRequestPermissionPolicyRoleBase,Upload and download,6
+GenWorkflow,Upload and download,3
+GenWorkflowInstance,Upload and download,6
+GenWorkflowInstanceTransition,Upload and download,7
+GenWorkflowInstanceTransitionReason,Upload and download,8
+GenWorkflowLanguage,Upload and download,4
+GenWorkflowState,Upload and download,4
+GenWorkflowStateAction,Upload and download,5
+GenWorkflowStateLanguage,Upload and download,5
+GenWorkflowTransition,Upload and download,5
+GenWorkflowTransitionAction,Upload and download,6
+GenWorkflowTransitionLanguage,Upload and download,6
+GenWorkflowTransitionReason,Upload and download,6
+GenWorkflowTransitionReasonLanguage,Upload and download,7
+GenWorkflowTransitionSystemUserGroup,Upload and download,6
+GenWorkingHour,Upload and download,1
+GenWorkingHourDay,Upload and download,2
+GenWorkingHourDayShift,Upload and download,3
+GenWorkingHourShift,Upload and download,2
+HrDepartment,Upload and download,3
+HrDepartmentApprover,Upload and download,4
+HrDepartmentBranch,Upload and download,6
+HrDepartmentHoliday,Upload and download,4
+HrDepartmentJobPossition,Upload and download,4
+HrDepartmentLanguage,Upload and download,4
+HrEmployee,Upload and download,5
+HrEmployeeBranch,Upload and download,6
+HrEmployeeCertification,Upload and download,6
+HrEmployeeCertificationLanguage,Upload and download,7
+HrEmployeeCertificationResource,Upload and download,7
+HrEmployeeContact,Upload and download,6
+HrEmployeeEducation,Upload and download,6
+HrEmployeeEducationLanguage,Upload and download,7
+HrEmployeeEducationResource,Upload and download,7
+HrEmployeeFamily,Upload and download,6
+HrEmployeeFamilyLanguage,Upload and download,7
+HrEmployeeGroup,Upload and download,4
+HrEmployeeGroupEmploymentType,Upload and download,5
+HrEmployeeLanguage,Upload and download,6
+HrEmployeeLanguageSkill,Upload and download,6
+HrEmployeeSkill,Upload and download,6
+HrEmployeeSkillLanguage,Upload and download,7
+HrEmployeeVolunteerExperience,Upload and download,6
+HrEmployeeWorkExperience,Upload and download,6
+HrEmployeeWorkExperienceResource,Upload and download,7
+HrJobPosition,Upload and download,2
+HrJobPositionLanguage,Upload and download,3
+HrLkpBloodGroup,Download,1
+HrLkpBloodGroupLanguage,Download,2
+HrLkpDepartmentApprovalLevel,Download,1
+HrLkpDepartmentApprovalLevelLanguage,Download,2
+HrLkpDepartmentRequestType,Download,1
+HrLkpDepartmentRequestTypeLanguage,Download,2
+HrLkpEducationLevel,Download,1
+HrLkpEducationLevelLanguage,Download,2
+HrLkpEmployeeExperienceLocationType,Download,1
+HrLkpEmployeeExperienceLocationTypeLanguage,Download,2
+HrLkpEmployeeSkillLevel,Download,1
+HrLkpEmployeeSkillLevelLanguage,Download,2
+HrLkpEmployeeStatus,Download,1
+HrLkpEmployeeStatusLanguage,Download,2
+HrLkpEmploymentType,Download,1
+HrLkpEmploymentTypeLanguage,Download,2
+HrLkpFamilyRelation,Download,1
+HrLkpFamilyRelationLanguage,Download,2
+HrLkpJobPositionType,Download,1
+HrLkpJobPositionTypeLanguage,Download,2
+HrLkpMaterialStatus,Download,1
+HrLkpMaterialStatusLanguage,Download,2
+HrLkpQualification,Download,1
+HrLkpQualificationLanguage,Download,2
+InvAttribute,Upload and download,3
+InvAttributeLanguage,Upload and download,4
+InvAttributeValue,Upload and download,4
+InvAttributeValueLanguage,Upload and download,5
+InvBatteryCapacity,Upload and download,3
+InvBatteryType,Upload and download,3
+InvBatteryVoltage,Upload and download,3
+InvEngineOilFilterType,Upload and download,3
+InvEngineOilType,Upload and download,3
+InvEngineOilViscosity,Upload and download,3
+InvItem,Upload and download,5
+InvItemAlternative,Upload and download,6
+InvItemBatch,Upload and download,6
+InvItemBatchCost,Upload and download,7
+InvItemBatchCostTransaction,Upload,7
+InvItemBattery,Upload and download,6
+InvItemBranch,Upload and download,6
+InvItemBrand,Upload and download,3
+InvItemBrandBranch,Upload and download,6
+InvItemBrandLanguage,Upload and download,4
+InvItemBusinessCategory,Download,6
+InvItemCatalog,Upload and download,6
+InvItemCatchWeightUnit,Upload and download,6
+InvItemDocumentType,Upload and download,6
+InvItemDocumentTypeDefaultUnit,Upload and download,7
+InvItemDocumentTypeUnit,Upload and download,7
+InvItemEngineOil,Upload and download,6
+InvItemEngineOilFilter,Upload and download,6
+InvItemGroup,Upload and download,4
+InvItemGroupBranch,Upload and download,6
+InvItemGroupDocumentType,Upload and download,5
+InvItemGroupLanguage,Upload and download,5
+InvItemGroupMediaDataObject,Upload and download,5
+InvItemGroupProduct,Upload and download,5
+InvItemGroupProductPackage,Upload and download,5
+InvItemLanguage,Upload and download,6
+InvItemMediaDataObject,Upload and download,6
+InvItemProduct,Upload and download,6
+InvItemProductPackage,Upload and download,6
+InvItemProductPackageItem,Upload and download,6
+InvItemService,Upload and download,6
+InvItemServiceAfterService,Upload and download,6
+InvItemServicePackage,Upload and download,6
+InvItemServicePackageItem,Upload and download,6
+InvItemServicePackageService,Upload and download,6
+InvItemServicePackageServiceItem,Upload and download,7
+InvItemStatus,Upload and download,3
+InvItemStatusBranch,Upload and download,6
+InvItemStatusDocumentType,Upload and download,4
+InvItemTire,Upload and download,6
+InvItemUnit,Upload and download,6
+InvItemUnitBarcode,Upload and download,7
+InvItemVariant,Upload and download,6
+InvItemVariantMatrix,Upload and download,7
+InvLkpDocumentCostType,Download,1
+InvLkpItemGroupType,Download,1
+InvLkpItemGroupTypeLanguage,Download,2
+InvLkpItemKind,Download,1
+InvLkpItemKindFilter,Download,1
+InvLkpItemKindLanguage,Download,2
+InvLkpItemReorderAction,Download,1
+InvLkpItemReorderActionLanguage,Download,2
+InvLkpItemTrackingMode,Download,1
+InvLkpItemTrackingModeLanguage,Download,2
+InvLkpItemType,Download,1
+InvLkpItemTypeItemKind,Download,2
+InvLkpItemTypeLanguage,Download,2
+InvLkpItemValuationRate,Download,1
+InvLkpItemValuationRateLanguage,Download,2
+InvLkpServicePricingMethod,Download,1
+InvLkpServicePricingMethodLanguage,Download,2
+InvLkpServicePricingType,Download,1
+InvLkpServicePricingTypeLanguage,Download,2
+InvLkpServiceType,Download,1
+InvLkpServiceTypeLanguage,Download,2
+InvLkpStockAdjustmentType,Download,1
+InvLkpStoreInventoryValuation,Download,1
+InvLkpStoreInventoryValuationLanguage,Download,2
+InvLkpStoreItemCosting,Download,1
+InvLkpStoreItemCostingLanguage,Download,2
+InvLkpStoreType,Download,1
+InvLkpStoreTypeLanguage,Download,2
+InvLkpTireSpeedRating,Download,1
+InvOpeningBalance,Upload and download,7
+InvOpeningBalanceItem,Upload and download,8
+InvOpeningBalanceItemSerialBatch,Upload and download,9
+InvServiceItemGroup,Upload and download,3
+InvServiceItemGroupItem,Upload and download,6
+InvServiceItemGroupLanguage,Upload and download,4
+InvStockAdjustment,Upload and download,7
+InvStockAdjustmentItem,Upload and download,8
+InvStockAdjustmentItemSerialBatch,Upload and download,9
+InvStockAdjustmentMediaDataObject,Upload and download,8
+InvStockAdjustmentRequest,Upload and download,7
+InvStockAdjustmentRequestItem,Upload and download,8
+InvStockAdjustmentRequestItemLog,Upload and download,9
+InvStockAdjustmentRequestItemSerialBatch,Upload and download,9
+InvStockAdjustmentRequestItemSerialBatchLog,Upload and download,10
+InvStockAdjustmentRequestStockAdjustment,Upload and download,8
+InvStockAdjustmentTypeReason,Upload and download,2
+InvStockIn,Upload and download,7
+InvStockInItem,Upload and download,8
+InvStockInItemBatch,Upload and download,9
+InvStockInItemSerialBatch,Upload and download,9
+InvStockOut,Upload and download,7
+InvStockOutItem,Upload and download,8
+InvStockOutItemBatch,Upload and download,9
+InvStockOutItemSerialBatch,Upload and download,9
+InvStockRequest,Upload and download,7
+InvStockRequestItem,Upload and download,8
+InvStockRequestItemLog,Upload and download,9
+InvStockRequestTransferRequest,Upload and download,8
+InvStockTaking,Upload and download,7
+InvStockTakingItem,Upload and download,8
+InvStockTakingItemSerialBatch,Upload and download,9
+InvStockTakingStockAdjustment,Upload and download,8
+InvStore,Upload and download,3
+InvStoreBranch,Upload and download,6
+InvStoreItem,Upload and download,6
+InvStoreLanguage,Upload and download,4
+InvStoreTransaction,Upload and download,7
+InvStoreTransactionSerial,Upload and download,8
+InvTransferIn,Upload and download,8
+InvTransferInItem,Upload and download,9
+InvTransferInItemSerialBatch,Upload and download,10
+InvTransferInTransferOut,Upload and download,9
+InvTransferOut,Upload and download,8
+InvTransferOutItem,Upload and download,9
+InvTransferOutItemSerialBatch,Upload and download,10
+InvTransferRequest,Upload and download,7
+InvTransferRequestItem,Upload and download,8
+InvTransferRequestItemLog,Upload and download,9
+InvUnit,Upload and download,3
+InvUnitLanguage,Upload and download,4
+ProInvoice,Upload and download,8
+ProInvoiceDiscount,Upload and download,9
+ProInvoiceItem,Upload and download,9
+ProInvoiceItemBatch,Upload and download,10
+ProInvoiceItemBatchSerial,Upload and download,10
+ProInvoiceItemDiscount,Upload and download,10
+ProInvoiceItemTax,Upload and download,10
+ProOrder,Upload and download,7
+ProOrderDiscount,Upload and download,8
+ProOrderItem,Upload and download,8
+ProOrderItemBatch,Upload and download,9
+ProOrderItemDiscount,Upload and download,9
+ProOrderItemTax,Upload and download,9
+ProOrderRequest,Upload and download,8
+ProRequest,Upload and download,7
+ProRequestDiscount,Upload and download,8
+ProRequestItem,Upload and download,8
+ProRequestItemDiscount,Upload and download,9
+ProRequestItemTax,Upload and download,9
+ProRequestStockRequest,Upload and download,8
+ProReturn,Upload and download,9
+ProReturnDiscount,Upload and download,10
+ProReturnItem,Upload and download,10
+ProReturnItemBatch,Upload and download,11
+ProReturnItemBatchSerial,Upload and download,11
+ProReturnItemDiscount,Upload and download,11
+ProReturnItemTax,Upload and download,11
+ProSupplier,Upload and download,5
+ProSupplierBranch,Upload and download,6
+ProSupplierContact,Upload and download,6
+ProSupplierGroup,Upload and download,4
+ProSupplierGroupLanguage,Upload and download,5
+ProSupplierItem,Upload and download,6
+ProSupplierLanguage,Upload and download,6
+ProSupplierPaymentMethod,Upload and download,6
+SalBalance,Upload and download,1
+SalBalanceTransaction,Upload and download,3
+SalBankDeposit,Upload and download,7
+SalBankDepositWorkingDay,Upload and download,8
+SalCashDrawerLog,Schema,7
+SalCashDrawerLogReason,Upload and download,8
+SalCompetitor,Upload and download,3
+SalCompetitorContact,Upload and download,4
+SalCompetitorItem,Upload and download,6
+SalCreditNote,Upload and download,7
+SalCreditNoteReturnInvoice,Upload and download,9
+SalCustomer,Upload and download,5
+SalCustomerBillingAddress,Upload and download,6
+SalCustomerContact,Upload and download,6
+SalCustomerContract,Upload and download,6
+SalCustomerContractBalanceDeduction,Upload and download,7
+SalCustomerContractBranch,Upload and download,7
+SalCustomerContractFranchise,Upload and download,7
+SalCustomerContractItem,Upload and download,7
+SalCustomerContractPaymentMethod,Upload and download,7
+SalCustomerContractPlate,Upload and download,7
+SalCustomerContractRestriction,Upload and download,7
+SalCustomerContractRestrictionCapture,Upload and download,8
+SalCustomerContractServiceProviderContract,Upload and download,7
+SalCustomerContractVehicle,Upload and download,7
+SalCustomerGroup,Upload and download,4
+SalCustomerGroupLanguage,Upload and download,5
+SalCustomerIdentificationSchema,Upload and download,6
+SalCustomerJourney,Upload and download,7
+SalCustomerLanguage,Upload and download,6
+SalCustomerMediaDataObject,Upload and download,6
+SalCustomerMobileChangeRequest,Upload and download,6
+SalCustomerPaymentMethod,Upload and download,6
+SalCustomerShippingAddress,Upload and download,6
+SalCustomerTax,Upload and download,6
+SalCustomerVisit,Upload and download,8
+SalDiscount,Upload and download,4
+SalDiscountApplicableDiscount,Upload and download,5
+SalDiscountBranch,Upload and download,6
+SalDiscountCustomer,Upload and download,6
+SalDiscountCustomerGroup,Upload and download,5
+SalDiscountDocumentType,Upload and download,5
+SalDiscountItem,Upload and download,6
+SalDiscountItemGroup,Upload and download,5
+SalDiscountLanguage,Upload and download,5
+SalDiscountReason,Upload and download,5
+SalElectronicInvoice,Upload and download,3
+SalElectronicInvoiceCorrection,None,4
+SalElectronicInvoiceXml,Upload and download,4
+SalInvoice,Upload and download,7
+SalInvoiceDiscount,Upload and download,8
+SalInvoiceItem,Upload and download,8
+SalInvoiceItemBatch,Upload and download,9
+SalInvoiceItemCost,Upload and download,9
+SalInvoiceItemDiscount,Upload and download,9
+SalInvoiceItemTax,Upload and download,9
+SalInvoiceReceipt,Upload and download,7
+SalInvoiceReceiptInvoice,Upload and download,8
+SalInvoiceReceiptPayment,Upload and download,8
+SalInvoiceServicePackageItem,Upload and download,9
+SalInvoiceServicePackageService,Upload and download,9
+SalInvoiceServicePackageServiceItem,Upload and download,10
+SalInvoiceStockOut,Upload and download,8
+SalLkpCashDrawerReason,Download,1
+SalLkpCashDrawerReasonLanguage,Download,2
+SalLkpContractType,Download,1
+SalLkpContractTypeLanguage,Download,2
+SalLkpCreditNoteType,Download,1
+SalLkpCustomerType,Download,1
+SalLkpCustomerTypeLanguage,Download,2
+SalLkpDiscountType,Download,1
+SalLkpDiscountValueType,Download,1
+SalLkpElectronicInvoiceCertificateStatus,Download,1
+SalLkpElectronicInvoiceCertificateStatusLanguage,Download,2
+SalLkpElectronicInvoiceStatus,Download,1
+SalLkpElectronicInvoiceStatusLanguage,Download,2
+SalLkpElectronicInvoiceType,Download,1
+SalLkpElectronicInvoiceTypeLanguage,Download,2
+SalLkpItemEntryType,Download,1
+SalLkpItemEntryTypeLanguage,Download,2
+SalLkpMarketSegment,Download,1
+SalLkpMarketSegmentLanguage,Download,2
+SalLkpPriceListPeriodicType,Download,1
+SalLkpPriceListType,Download,1
+SalLkpPromotionInputType,Download,1
+SalLkpPromotionInputTypeLanguage,Download,2
+SalLkpPromotionOutputType,Download,1
+SalLkpPromotionOutputTypeLanguage,Download,2
+SalLkpPromotionType,Download,1
+SalLkpPromotionTypeLanguage,Download,2
+SalLkpReturnReason,Download,1
+SalLkpTaxCategory,Download,1
+SalLkpTaxCategoryLanguage,Download,2
+SalLkpTaxCategoryReason,Download,2
+SalLkpTaxCategoryReasonLanguage,Download,3
+SalLkpTaxType,Download,1
+SalLkpTaxTypeLanguage,Download,2
+SalLkpTaxValueType,Download,1
+SalLkpTaxValueTypeLanguage,Download,2
+SalOrder,Upload and download,7
+SalOrderCustomer,Upload and download,8
+SalOrderCustomerVisit,Upload and download,9
+SalOrderEmployee,Upload and download,8
+SalOrderItem,Upload and download,8
+SalOrderItemDiscount,Upload and download,9
+SalOrderItemTax,Upload and download,9
+SalOrderPrintData,Upload and download,8
+SalOrderService,Upload and download,8
+SalPriceList,Upload and download,3
+SalPriceListItem,Upload and download,7
+SalPriceListLanguage,Upload and download,4
+SalPromotion,Upload and download,3
+SalPromotionBranch,Upload and download,6
+SalPromotionCustomer,Upload and download,6
+SalPromotionCustomerContract,Upload and download,7
+SalPromotionCustomerGroup,Upload and download,5
+SalPromotionDocumentType,Upload and download,4
+SalPromotionLanguage,Upload and download,4
+SalPromotionSimple,Upload and download,4
+SalPromotionSimpleInputItem,Upload and download,6
+SalPromotionSimpleOutputItem,Upload and download,6
+SalPromotionTransaction,Upload and download,7
+SalPromotionTransactionInput,Upload and download,8
+SalPromotionTransactionOutput,Upload and download,8
+SalQuickSelectAmount,Upload and download,3
+SalReturn,Upload and download,7
+SalReturnDiscount,Upload and download,8
+SalReturnInvoice,Upload and download,8
+SalReturnInvoiceDiscount,Upload and download,9
+SalReturnInvoiceItem,Upload and download,9
+SalReturnInvoiceItemBatch,Upload and download,10
+SalReturnInvoiceItemDiscount,Upload and download,10
+SalReturnInvoiceItemTax,Upload and download,10
+SalReturnItem,Upload and download,8
+SalReturnItemBatch,Upload and download,9
+SalReturnItemCost,Upload and download,9
+SalReturnItemDiscount,Upload and download,9
+SalReturnItemTax,Upload and download,9
+SalReturnLog,Upload and download,8
+SalReturnReceipt,Upload and download,7
+SalReturnReceiptPayment,Upload and download,8
+SalReturnReceiptReturn,Upload and download,8
+SalReturnServicePackageItem,Upload and download,9
+SalReturnServicePackageService,Upload and download,9
+SalReturnServicePackageServiceItem,Upload and download,10
+SalReturnStockIn,Upload and download,8
+SalRoute,Upload and download,6
+SalRouteCustomer,Upload and download,7
+SalRouteTemplate,Upload and download,1
+SalRouteTemplateCustomer,Upload and download,6
+SalServiceProvider,Upload and download,3
+SalServiceProviderBranch,Upload and download,6
+SalServiceProviderBranchContact,Upload and download,7
+SalServiceProviderBranchIdentificationSchema,Upload and download,7
+SalServiceProviderBusinessCategory,Upload and download,4
+SalServiceProviderContract,Upload and download,6
+SalServiceProviderContractBalanceDeduction,Upload and download,7
+SalServiceProviderContractItem,Upload and download,7
+SalServiceProviderContractPaymentMethod,None,7
+SalServiceProviderContractServiceProviderBranch,Upload and download,7
+SalServiceProviderIdentificationSchema,Upload and download,4
+SalTax,Upload and download,3
+SalTaxFileData,Upload and download,4
+SalTaxLanguage,Upload and download,4
+SalTaxProcedure,Upload and download,3
+SalTaxProcedureLanguage,Upload and download,4
+SalTaxProcedureRule,Upload and download,4
+SalTaxProcedureTax,Upload and download,4
+SalWorkingDay,Upload and download,6
+SalWorkingDayCashCounted,Upload and download,7
+SalWorkingDayLog,Upload and download,7
+SalWorkingDayPaymentCounted,Upload and download,7
+SalWorkOrder,Upload and download,7
+SalWorkOrderDiscount,Upload and download,8
+SalWorkOrderDiscountReason,Upload and download,9
+SalWorkOrderInvoice,Upload and download,8
+SalWorkOrderItem,Upload and download,8
+SalWorkOrderItemBatch,Upload and download,9
+SalWorkOrderItemBatchSerial,Upload and download,10
+SalWorkOrderItemDiscount,Upload and download,9
+SalWorkOrderItemDiscountReason,Upload and download,10
+SalWorkOrderItemTax,Upload and download,9
+SalWorkOrderService,Upload and download,9
+SalWorkOrderServicePackageItem,Upload and download,9
+SalWorkOrderServicePackageService,Upload and download,9
+SalWorkOrderServicePackageServiceItem,Upload and download,10
+SalWorkOrderVehicleLastItem,Upload and download,8
+SalWorkOrderVehicleLastVisit,Upload and download,8
+SecAuthenticateToken,Upload and download,1
+SecLicense,Upload and download,1
+SecLkpKpiCategory,Download,1
+SecLkpPermissionPolicy,Download,1
+SecLkpRoleKpi,Download,2
+SecLkpSystemApplication,Download,1
+SecLkpSystemApplicationLanguage,Download,2
+SecLkpSystemModule,Download,1
+SecLkpSystemModuleLanguage,Download,2
+SecLkpSystemPagePermission,Download,2
+SecLkpSystemPermission,Download,1
+SecLkpSystemPermissionLanguage,Download,2
+SecLkpSystemPermissionType,Download,1
+SecLkpSystemPermissionTypeLanguage,Download,2
+SecSystemRoleKpi,Upload and download,3
+SecSystemRolePagePermission,Upload and download,2
+SecSystemUser,Upload and download,4
+SecSystemUserBranch,Upload and download,6
+SecSystemUserGroup,Upload and download,3
+SecSystemUserGroupLanguage,Upload and download,4
+SecSystemUserLanguage,Upload and download,5
+SecSystemUserLoginInfo,None,5
+SyncDelete,Upload and download,1
+SyncLkpTable,Download,2
+SyncLkpTableType,Download,1
+SyncLkpTableTypeLanguage,Download,2
+SyncLkpUploadStatus,Download,1
+SyncLkpUploadStatusLanguage,Download,2
+SyncUpload,Schema,7

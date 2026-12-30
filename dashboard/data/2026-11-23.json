@@ -325,14 +325,14 @@
       "devopsId": 990,
       "storyId": 990,
       "title": "myShop POS - Manual Stock Adjustment",
-      "status": "Active",
+      "status": "Resolved",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-11-23T13:55:39+03:00",
       "notes": "Test cases or bugs logged under it",
       "url": "https://devops2.minerets.com/DefaultCollection/Shop/_workitems/edit/990",
       "id": "e-20261123-010",
-      "assignedTo": "Saif Aladwan",
+      "assignedTo": "Rahaf Abudelleh",
       "statusLog": [
         {
           "state": "New",
@@ -393,9 +393,14 @@
           "state": "Active",
           "at": "2026-12-23T07:44:11.433Z",
           "by": "Rahaf Abudelleh"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-30T06:31:49.9Z",
+          "by": "Saif Aladwan"
         }
       ],
-      "refreshedAt": "2026-12-29T15:36:42+03:00"
+      "refreshedAt": "2026-12-30T16:20:16+03:00"
     },
     {
       "type": "bug_opened",

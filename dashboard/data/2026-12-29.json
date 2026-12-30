@@ -45,7 +45,7 @@
       "devopsId": 3477,
       "storyId": 432,
       "title": "MAC1 - Dashboard | Expected Cash Balance changes from -50.00 to 50.00 when the day is closed, without any new sale or refund",
-      "status": "New",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "claude",
       "notes": "Asked by the user 2026-12-29. Demo Company TO_1000010, build 1.2.621. Same likely cause as draft e-20261229-001. Expected value to be confirmed: question e-20261223-016. Parent story to be chosen by the user.",
@@ -59,24 +59,34 @@
         "severity": "3 - Medium",
         "screen": "Dashboard / Close Day"
       },
-      "assignedTo": "Haitham Tarakhan",
+      "assignedTo": "Mohammad Al Shellah",
       "statusLog": [
         {
           "state": "New",
           "at": "2026-12-29T11:31:45.46Z",
           "by": "Mohammad Al Shellah"
+        },
+        {
+          "state": "Resolved",
+          "at": "2026-12-30T06:03:52.163Z",
+          "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-30T12:50:31.387Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
       "reopened": false,
-      "closedNow": false,
-      "refreshedAt": "2026-12-29T15:36:42+03:00"
+      "closedNow": true,
+      "refreshedAt": "2026-12-30T16:20:16+03:00"
     },
     {
       "type": "story",
       "devopsId": 431,
       "storyId": 431,
       "title": "myShop POS - Opening Day",
-      "status": "Resolved",
+      "status": "Closed",
       "owner": "Mohammad Alshellah",
       "source": "devops-sync",
       "timestamp": "2026-12-29T15:36:35+03:00",
@@ -189,9 +199,14 @@
           "state": "Resolved",
           "at": "2026-12-28T12:34:21.487Z",
           "by": "Haitham Tarakhan"
+        },
+        {
+          "state": "Closed",
+          "at": "2026-12-30T12:40:26.04Z",
+          "by": "Mohammad Al Shellah"
         }
       ],
-      "refreshedAt": "2026-12-29T15:36:42+03:00"
+      "refreshedAt": "2026-12-30T16:20:16+03:00"
     },
     {
       "type": "story",
@@ -323,7 +338,7 @@
           "by": "Haitham Tarakhan"
         }
       ],
-      "refreshedAt": "2026-12-29T15:36:42+03:00"
+      "refreshedAt": "2026-12-30T16:20:16+03:00"
     },
     {
       "type": "bug_closed",

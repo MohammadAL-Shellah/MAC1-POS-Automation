@@ -16,7 +16,13 @@ The steps below keep this order and add the V2 checks. Approval points: before t
 3. Look in `docs/` and in the indexes for earlier work on the same screens.
 4. Read `QA-Database-Reference/Relationship-Knowledge-Base.md` and list the entries to re-validate.
 5. Compare the sources. Log business questions for conflicts and gaps.
-6. Create the execution state file ([EXECUTION-STATE-TEMPLATE.md](../qa-templates/EXECUTION-STATE-TEMPLATE.md)).
+6. Check the missing connections (user rule, 2026-12-30, mandatory for every new story):
+   - Run `python QA-Database-Reference/system-map/impact.py story <ID>` and read `QA-Database-Reference/System-Map.md`.
+   - Read the whole story myself against each line. The tool only searches for words: its lines are points to check, not defects, and it can miss a connection.
+   - Tell the user which connected screens, tables, settings and permissions the story does not mention, and why each one matters. Do this before the test cases are written.
+   - Log an unclear point as a business question. Use the confirmed connections in the regression impact and in the integration cases.
+   - Add every new connection found during the story to `QA-Database-Reference/system-map/links.json`.
+7. Create the execution state file ([EXECUTION-STATE-TEMPLATE.md](../qa-templates/EXECUTION-STATE-TEMPLATE.md)).
 
 ### Step 2. Prepare
 1. Create the story's own SQL file `QA-Database-Reference/Database-Queries/US-<ID>-<Name>.sql`, the screenshot folder `QA-Database-Reference/Screenshots/US-<ID>-<Name>/` and the row in `QA-Database-Reference/Story-Index.md`. Rules: [EVIDENCE-STANDARDS.md](../qa-agent/EVIDENCE-STANDARDS.md) section 1.

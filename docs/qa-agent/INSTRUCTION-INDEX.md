@@ -32,6 +32,7 @@ Read when changing the instruction system. The table "What to read and when" is 
 | Regression reports | `docs/regression/reporting/README.md` |
 | Query format and library | `QA-Database-Reference/README.md` |
 | Verified relationships | `QA-Database-Reference/Relationship-Knowledge-Base.md` |
+| Connections between screens, tables and stories | `QA-Database-Reference/System-Map.md` |
 | Work Order cases | `docs/workorder/WO_Test_Cases.md` |
 | Folder layout of the documents | `docs/README.md` |
 | Trainee guide | `docs/training/guide/README.md` |

@@ -1,0 +1,23 @@
+table,column,target,evidence
+InvStockIn,RefDocumentID,InvStockAdjustment,25 of 27 documents (RefDocumentTypeID 20001)
+InvStockIn,RefDocumentID,InvOpeningBalance,54 of 54 (20009)
+InvStockIn,RefDocumentID,ProInvoice,18 of 18 (30004)
+InvStockIn,RefDocumentID,SalInvoice,"71 of 71 (40007), stock of a sales return, points to the original invoice"
+InvStockOut,RefDocumentID,InvStockAdjustment,2 of 2 (20001)
+InvStockOut,RefDocumentID,ProReturn,5 of 5 (30003)
+InvStockOut,RefDocumentID,SalInvoice,357 of 357 (40007)
+InvStockOut,RefDocumentID,SalWorkOrder,"642 of 642 (40016), pending, cancelled or service-only work orders"
+InvStoreTransaction,DocumentID,InvStockAdjustment,27 of 29 (20001)
+InvStoreTransaction,DocumentID,InvOpeningBalance,54 of 54 (20009)
+InvStoreTransaction,DocumentID,ProReturn,3 of 3 (30003)
+InvStoreTransaction,DocumentID,ProInvoice,17 of 17 (30004)
+InvStoreTransaction,DocumentID,SalInvoice,357 of 359 sales (40007); 71 of 71 returns (40012) also hold the invoice ID
+SalReturn,InvoiceID,SalInvoice,71 of 71
+SalCreditNoteReturnInvoice,CreditNoteID,SalCreditNote,71 of 71
+SalElectronicInvoice,DocumentID,SalInvoice,28 of 28
+SalElectronicInvoice,ElectronicInvoiceCertificateID,GenElectronicInvoiceCertificate,3 of 4
+GenWorkflowInstance,TransactionID,InvStockAdjustment,8 of 8
+GenDocumentSharingLog,DocumentID,SalInvoice,34 of 34 (40007)
+GenDocumentSharingLog,DocumentID,ProInvoice,2 of 2 (30004)
+GenDocumentSharingLog,DocumentID,SalReturn,1 of 1 (40012)
+SalInvoiceReceiptPayment,PaymentInfoJson,FinCreditCardType,"key CreditCardTypeID, 249 of 249 Credit Card lines"
